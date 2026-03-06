@@ -76,8 +76,8 @@ std::expected<intlib::Program, build_error_e> build_ast_test(
 	ale::parser::ParseResult (*parse_func)(ale::lexer::TokenVector&, size_t)
 );
 
-#define TESTS_BUILD_AST(func)                                                  \
+#define ALE_TEST_CASE_BUILD_AST(func)                                          \
 	const auto test_name_m = doctest::detail::g_cs->currentTest->m_name;       \
-	const auto res_m = build_ast_test(test_name_m, func);                      \
+	auto res_m = build_ast_test(test_name_m, func);                            \
 	CHECK(res_m.has_value());                                                  \
-	auto& program = *res_m;
+	auto p = std::move(*res_m);

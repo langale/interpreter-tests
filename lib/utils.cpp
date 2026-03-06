@@ -51,18 +51,23 @@ std::expected<intlib::Program, build_error_e> build_ast_test(
 	ale::parser::ParseResult (*parse_func)(ale::lexer::TokenVector&, size_t)
 )
 {
-	const ale::lexer::ReadResult read_res = ale::lexer::read_chars(s);
-
 	auto& l = ale::logger::get_instance();
-	l.use_terminal_only();
 
-	const ale::lexer::SuccessfulRead& read = *read_res;
+	ale::lexer::ReadResult read_res = ale::lexer::read_chars(s);
+	if (not read_res) {
+		l.force_flush();
+		log::println("Program could not be read.");
+		return std::unexpected{build_error_e::read_program};
+	}
 
+	ale::lexer::SuccessfulRead read = std::move(*read_res);
 	ale::lexer::TokenizeResult tokenize_res = ale::lexer::tokenize(read);
+
 	if (not tokenize_res) {
 		const auto& [error, line, character, unmatched_text] =
 			tokenize_res.error();
 
+		l.force_flush();
 		log::println("Program could not be tokenized.");
 		log::println("    Error:          {}.", error);
 		log::println("    At line:        {}.", line);
@@ -71,16 +76,14 @@ std::expected<intlib::Program, build_error_e> build_ast_test(
 		return std::unexpected{build_error_e::tokenize};
 	}
 
-	ale::lexer::TokenVector& tokvec = *tokenize_res;
-
+	ale::lexer::TokenVector tokvec = std::move(*tokenize_res);
 	ale::parser::ParseResult parse_res = parse_func(tokvec, 0);
 
 	if (ale::parser::result_is_match_error(parse_res)) {
-		l.force_flush();
-
 		const auto& [rules, errors, messages, program_token_numbers] =
 			std::get<ale::parser::MatchError>(parse_res);
 
+		l.force_flush();
 		log::println("Program could not be parsed.");
 
 		size_t num_errors = errors.size();
@@ -99,7 +102,7 @@ std::expected<intlib::Program, build_error_e> build_ast_test(
 	auto m = std::move(std::get<ale::parser::MatchedRule>(parse_res));
 
 	intlib::Program p;
-	p.add_instructions(std::move(m.node));
+	p.set_program_node(std::move(m.node));
 
 	return p;
 }

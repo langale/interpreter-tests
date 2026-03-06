@@ -36,6 +36,7 @@
 #include <cstdint>
 
 enum class build_error_e : uint8_t {
+	read_program,
 	tokenize,
 	parse
 };
