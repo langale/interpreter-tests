@@ -31,13 +31,25 @@
  *
  ********************************************************************/
 
-#include <tests/lib/utils.hpp>
+#include <print>
 
 #include <ale/parser/arithmetic_expression.hpp>
 
-TEST_CASE("2 + 2")
+#include <intlib/detail/any_type.hpp>
+
+#include <tests/lib/utils.hpp>
+
+TEST_CASE("2")
 {
-	TESTS_BUILD_AST(ale::parser::parse_arithmetic_expression);
+	ALE_TEST_CASE_BUILD_AST(ale::parser::parse_arithmetic_expression);
+
+	const auto& main = p.get_program_node();
+	const auto res = p.interpret_node(main);
+	CHECK(res);
+
+	const auto& value = *res;
+	CHECK(intlib::detail::is_type<uint64_t>(value));
+	CHECK_EQ(2, std::any_cast<uint64_t>(value));
 }
 
 MAIN_TESTS;
