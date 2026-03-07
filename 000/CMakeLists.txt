@@ -13,3 +13,11 @@ endfunction(add_sub_test)
 message(STATUS "Tests for arithmetic expressions")
 
 add_sub_test(000)
+add_sub_test(001)
+add_sub_test(002)
+add_sub_test(003)
+add_sub_test(004)
+add_sub_test(005)
+add_sub_test(006)
+
+add_sub_test(010)
