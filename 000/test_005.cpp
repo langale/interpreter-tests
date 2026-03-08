@@ -180,4 +180,32 @@ TEST_CASE("(2 ^ 2) ^ 1 ^ 2")
 	CHECK_EQ(16, std::any_cast<double>(value));
 }
 
+// -----------------------------------------------------------------------------
+
+TEST_CASE("2.5 ^ 2")
+{
+	INTERPRETER_TEST_CASE_BUILD_AST(ale::parser::parse_arithmetic_expression);
+
+	const auto& main = p.get_program_node();
+	const auto res = p.interpret_node(main);
+	CHECK(res);
+
+	const auto& value = *res;
+	CHECK(intlib::detail::is_type<double>(value));
+	CHECK_EQ(6.25, std::any_cast<double>(value));
+}
+
+TEST_CASE("4 ^ 0.5")
+{
+	INTERPRETER_TEST_CASE_BUILD_AST(ale::parser::parse_arithmetic_expression);
+
+	const auto& main = p.get_program_node();
+	const auto res = p.interpret_node(main);
+	CHECK(res);
+
+	const auto& value = *res;
+	CHECK(intlib::detail::is_type<double>(value));
+	CHECK_EQ(2, std::any_cast<double>(value));
+}
+
 MAIN_TESTS;

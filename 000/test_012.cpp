@@ -141,4 +141,45 @@ TEST_CASE("(10 + 2) / 3")
 	CHECK_EQ(4, std::any_cast<uint64_t>(value));
 }
 
+// -----------------------------------------------------------------------------
+
+TEST_CASE("(10.1 + 2) / 2")
+{
+	INTERPRETER_TEST_CASE_BUILD_AST(ale::parser::parse_arithmetic_expression);
+
+	const auto& main = p.get_program_node();
+	const auto res = p.interpret_node(main);
+	CHECK(res);
+
+	const auto& value = *res;
+	CHECK(intlib::detail::is_type<double>(value));
+	CHECK_EQ(6.05, std::any_cast<double>(value));
+}
+
+TEST_CASE("(10 + 2.1) / 2")
+{
+	INTERPRETER_TEST_CASE_BUILD_AST(ale::parser::parse_arithmetic_expression);
+
+	const auto& main = p.get_program_node();
+	const auto res = p.interpret_node(main);
+	CHECK(res);
+
+	const auto& value = *res;
+	CHECK(intlib::detail::is_type<double>(value));
+	CHECK_EQ(6.05, std::any_cast<double>(value));
+}
+
+TEST_CASE("(10 + 2) / 2.5")
+{
+	INTERPRETER_TEST_CASE_BUILD_AST(ale::parser::parse_arithmetic_expression);
+
+	const auto& main = p.get_program_node();
+	const auto res = p.interpret_node(main);
+	CHECK(res);
+
+	const auto& value = *res;
+	CHECK(intlib::detail::is_type<double>(value));
+	CHECK_EQ(4.8, std::any_cast<double>(value));
+}
+
 MAIN_TESTS;

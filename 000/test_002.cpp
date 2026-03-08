@@ -154,4 +154,45 @@ TEST_CASE("1 - (1 - 2) - 10")
 	CHECK_EQ(-8, std::any_cast<int64_t>(value));
 }
 
+// -----------------------------------------------------------------------------
+
+TEST_CASE("1.2 - (1 - 2)")
+{
+	INTERPRETER_TEST_CASE_BUILD_AST(ale::parser::parse_arithmetic_expression);
+
+	const auto& main = p.get_program_node();
+	const auto res = p.interpret_node(main);
+	CHECK(res);
+
+	const auto& value = *res;
+	CHECK(intlib::detail::is_type<double>(value));
+	CHECK_EQ(2.2, std::any_cast<double>(value));
+}
+
+TEST_CASE("1 - (1.2 - 2)")
+{
+	INTERPRETER_TEST_CASE_BUILD_AST(ale::parser::parse_arithmetic_expression);
+
+	const auto& main = p.get_program_node();
+	const auto res = p.interpret_node(main);
+	CHECK(res);
+
+	const auto& value = *res;
+	CHECK(intlib::detail::is_type<double>(value));
+	CHECK_EQ(1.8, std::any_cast<double>(value));
+}
+
+TEST_CASE("1.2 - 2 - 10")
+{
+	INTERPRETER_TEST_CASE_BUILD_AST(ale::parser::parse_arithmetic_expression);
+
+	const auto& main = p.get_program_node();
+	const auto res = p.interpret_node(main);
+	CHECK(res);
+
+	const auto& value = *res;
+	CHECK(intlib::detail::is_type<double>(value));
+	CHECK_EQ(-10.8, std::any_cast<double>(value));
+}
+
 MAIN_TESTS;

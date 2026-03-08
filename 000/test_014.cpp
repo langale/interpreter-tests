@@ -141,4 +141,45 @@ TEST_CASE("(3 % 2) + 4")
 	CHECK_EQ(5, std::any_cast<uint64_t>(value));
 }
 
+// -----------------------------------------------------------------------------
+
+TEST_CASE("(3 % 2) + 4.5")
+{
+	INTERPRETER_TEST_CASE_BUILD_AST(ale::parser::parse_arithmetic_expression);
+
+	const auto& main = p.get_program_node();
+	const auto res = p.interpret_node(main);
+	CHECK(res);
+
+	const auto& value = *res;
+	CHECK(intlib::detail::is_type<double>(value));
+	CHECK_EQ(5.5, std::any_cast<double>(value));
+}
+
+TEST_CASE("(3.2 % 2) + 4.5")
+{
+	INTERPRETER_TEST_CASE_BUILD_AST(ale::parser::parse_arithmetic_expression);
+
+	const auto& main = p.get_program_node();
+	const auto res = p.interpret_node(main);
+	CHECK(res);
+
+	const auto& value = *res;
+	CHECK(intlib::detail::is_type<double>(value));
+	CHECK_EQ(5.5, std::any_cast<double>(value));
+}
+
+TEST_CASE("(3 % 2.9) + 4.5")
+{
+	INTERPRETER_TEST_CASE_BUILD_AST(ale::parser::parse_arithmetic_expression);
+
+	const auto& main = p.get_program_node();
+	const auto res = p.interpret_node(main);
+	CHECK(res);
+
+	const auto& value = *res;
+	CHECK(intlib::detail::is_type<double>(value));
+	CHECK_EQ(5.5, std::any_cast<double>(value));
+}
+
 MAIN_TESTS;
