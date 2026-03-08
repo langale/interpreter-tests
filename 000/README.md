@@ -1,5 +1,7 @@
 # Tests for the evaluation of arithmetic expressions
 
+Simple operations
+
 - `000`: single literals
 - `001`: addition of literals
 - `002`: subtraction of literals
@@ -23,3 +25,17 @@
 - `043`: division and exponentiation of literals
 - `044`: division and modulus of literals
 - `054`: exponentiation and modulus of literals
+
+Unary operations
+
+- `100`: minus
+- `101`: plus
+
+All paths tests
+
+- `200`: addition
+- `201`: subtraction
+- `202`: multiplication
+- `203`: division
+- `204`: exponentiation
+- `205`: modulus
