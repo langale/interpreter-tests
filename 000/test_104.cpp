@@ -46,8 +46,8 @@ TEST_CASE("-2 ^ 6")
 	CHECK(res);
 
 	const auto& value = *res;
-	CHECK(intlib::detail::is_type<uint64_t>(value));
-	CHECK_EQ(64, std::any_cast<uint64_t>(value));
+	CHECK(intlib::detail::is_type<double>(value));
+	CHECK_EQ(64, std::any_cast<double>(value));
 }
 
 TEST_CASE("2 ^ -2")
@@ -72,8 +72,8 @@ TEST_CASE("-(2 ^ 6)")
 	CHECK(res);
 
 	const auto& value = *res;
-	CHECK(intlib::detail::is_type<int64_t>(value));
-	CHECK_EQ(-64, std::any_cast<int64_t>(value));
+	CHECK(intlib::detail::is_type<double>(value));
+	CHECK_EQ(-64, std::any_cast<double>(value));
 }
 
 TEST_CASE("+2 ^ 6")
@@ -85,8 +85,8 @@ TEST_CASE("+2 ^ 6")
 	CHECK(res);
 
 	const auto& value = *res;
-	CHECK(intlib::detail::is_type<uint64_t>(value));
-	CHECK_EQ(64, std::any_cast<uint64_t>(value));
+	CHECK(intlib::detail::is_type<double>(value));
+	CHECK_EQ(64, std::any_cast<double>(value));
 }
 
 TEST_CASE("+(2 ^ 6)")
@@ -98,8 +98,8 @@ TEST_CASE("+(2 ^ 6)")
 	CHECK(res);
 
 	const auto& value = *res;
-	CHECK(intlib::detail::is_type<uint64_t>(value));
-	CHECK_EQ(64, std::any_cast<uint64_t>(value));
+	CHECK(intlib::detail::is_type<double>(value));
+	CHECK_EQ(64, std::any_cast<double>(value));
 }
 
 MAIN_TESTS
