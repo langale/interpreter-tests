@@ -43,3 +43,4 @@ find_package(doctest REQUIRED)
 
 add_subdirectory(lib)
 add_subdirectory(000)
+add_subdirectory(001)
