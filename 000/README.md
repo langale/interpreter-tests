@@ -28,8 +28,12 @@ Simple operations
 
 Unary operations
 
-- `100`: minus
-- `101`: plus
+- `100`: addition
+- `101`: subtraction
+- `102`: multiplication
+- `103`: division
+- `104`: exponentiation
+- `105`: modulus
 
 All paths tests
 

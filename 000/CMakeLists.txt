@@ -36,6 +36,13 @@ add_sub_test(043)
 add_sub_test(044)
 add_sub_test(054)
 
+add_sub_test(100)
+add_sub_test(101)
+add_sub_test(102)
+add_sub_test(103)
+add_sub_test(104)
+add_sub_test(105)
+
 add_sub_test(200)
 add_sub_test(201)
 add_sub_test(202)
