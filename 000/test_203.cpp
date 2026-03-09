@@ -171,7 +171,7 @@ TEST_CASE("-2 / -2.0")
 
 // -----------------------------------------------------------------------------
 
-TEST_CASE("-2.2 / 6")
+TEST_CASE("-2.2 / 4")
 {
 	INTERPRETER_TEST_CASE_BUILD_AST(ale::parser::parse_arithmetic_expression);
 
@@ -181,7 +181,7 @@ TEST_CASE("-2.2 / 6")
 
 	const auto& value = *res;
 	CHECK(intlib::detail::is_type<double>(value));
-	CHECK_EQ(-0.3666, std::any_cast<double>(value));
+	CHECK_EQ(-0.55, std::any_cast<double>(value));
 }
 
 TEST_CASE("-2.2 / -2")

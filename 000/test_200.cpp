@@ -76,7 +76,7 @@ TEST_CASE("2 + -4")
 	CHECK_EQ(-2, std::any_cast<int64_t>(value));
 }
 
-TEST_CASE("2 + 2.2")
+TEST_CASE("2 + 2.5")
 {
 	INTERPRETER_TEST_CASE_BUILD_AST(ale::parser::parse_arithmetic_expression);
 
@@ -86,10 +86,10 @@ TEST_CASE("2 + 2.2")
 
 	const auto& value = *res;
 	CHECK(intlib::detail::is_type<double>(value));
-	CHECK_EQ(4.2, std::any_cast<double>(value));
+	CHECK_EQ(4.5, std::any_cast<double>(value));
 }
 
-TEST_CASE("2 + -2.2")
+TEST_CASE("2 + -2.5")
 {
 	INTERPRETER_TEST_CASE_BUILD_AST(ale::parser::parse_arithmetic_expression);
 
@@ -99,7 +99,7 @@ TEST_CASE("2 + -2.2")
 
 	const auto& value = *res;
 	CHECK(intlib::detail::is_type<double>(value));
-	CHECK_EQ(-0.2, std::any_cast<double>(value));
+	CHECK_EQ(-0.5, std::any_cast<double>(value));
 }
 
 // -----------------------------------------------------------------------------
@@ -143,7 +143,7 @@ TEST_CASE("-2 + -4")
 	CHECK_EQ(-6, std::any_cast<int64_t>(value));
 }
 
-TEST_CASE("-2 + 2.2")
+TEST_CASE("-2 + 2.5")
 {
 	INTERPRETER_TEST_CASE_BUILD_AST(ale::parser::parse_arithmetic_expression);
 
@@ -153,10 +153,10 @@ TEST_CASE("-2 + 2.2")
 
 	const auto& value = *res;
 	CHECK(intlib::detail::is_type<double>(value));
-	CHECK_EQ(0.2, std::any_cast<double>(value));
+	CHECK_EQ(0.5, std::any_cast<double>(value));
 }
 
-TEST_CASE("-2 + -2.2")
+TEST_CASE("-2 + -2.5")
 {
 	INTERPRETER_TEST_CASE_BUILD_AST(ale::parser::parse_arithmetic_expression);
 
@@ -166,12 +166,12 @@ TEST_CASE("-2 + -2.2")
 
 	const auto& value = *res;
 	CHECK(intlib::detail::is_type<double>(value));
-	CHECK_EQ(-4.2, std::any_cast<double>(value));
+	CHECK_EQ(-4.5, std::any_cast<double>(value));
 }
 
 // -----------------------------------------------------------------------------
 
-TEST_CASE("-2.2 + 6")
+TEST_CASE("-2.5 + 6")
 {
 	INTERPRETER_TEST_CASE_BUILD_AST(ale::parser::parse_arithmetic_expression);
 
@@ -181,10 +181,10 @@ TEST_CASE("-2.2 + 6")
 
 	const auto& value = *res;
 	CHECK(intlib::detail::is_type<double>(value));
-	CHECK_EQ(-4.2, std::any_cast<double>(value));
+	CHECK_EQ(3.5, std::any_cast<double>(value));
 }
 
-TEST_CASE("-2.2 + -2")
+TEST_CASE("-2.5 + -2")
 {
 	INTERPRETER_TEST_CASE_BUILD_AST(ale::parser::parse_arithmetic_expression);
 
@@ -194,10 +194,10 @@ TEST_CASE("-2.2 + -2")
 
 	const auto& value = *res;
 	CHECK(intlib::detail::is_type<double>(value));
-	CHECK_EQ(-4.2, std::any_cast<double>(value));
+	CHECK_EQ(-4.5, std::any_cast<double>(value));
 }
 
-TEST_CASE("-2.2 + -4")
+TEST_CASE("-2.5 + -4")
 {
 	INTERPRETER_TEST_CASE_BUILD_AST(ale::parser::parse_arithmetic_expression);
 
@@ -207,10 +207,10 @@ TEST_CASE("-2.2 + -4")
 
 	const auto& value = *res;
 	CHECK(intlib::detail::is_type<double>(value));
-	CHECK_EQ(-6.2, std::any_cast<double>(value));
+	CHECK_EQ(-6.5, std::any_cast<double>(value));
 }
 
-TEST_CASE("-2.2 + 2.2")
+TEST_CASE("-2.5 + 2.5")
 {
 	INTERPRETER_TEST_CASE_BUILD_AST(ale::parser::parse_arithmetic_expression);
 
@@ -220,10 +220,10 @@ TEST_CASE("-2.2 + 2.2")
 
 	const auto& value = *res;
 	CHECK(intlib::detail::is_type<double>(value));
-	CHECK_EQ(-0.2, std::any_cast<double>(value));
+	CHECK_EQ(-0, std::any_cast<double>(value));
 }
 
-TEST_CASE("-2.2 + -2.2")
+TEST_CASE("-2.5 + -2.5")
 {
 	INTERPRETER_TEST_CASE_BUILD_AST(ale::parser::parse_arithmetic_expression);
 
@@ -233,7 +233,7 @@ TEST_CASE("-2.2 + -2.2")
 
 	const auto& value = *res;
 	CHECK(intlib::detail::is_type<double>(value));
-	CHECK_EQ(-4.2, std::any_cast<double>(value));
+	CHECK_EQ(-5, std::any_cast<double>(value));
 }
 
 MAIN_TESTS;

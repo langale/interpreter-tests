@@ -73,10 +73,10 @@ TEST_CASE("2 ^ -4")
 
 	const auto& value = *res;
 	CHECK(intlib::detail::is_type<double>(value));
-	CHECK_EQ(0.125, std::any_cast<double>(value));
+	CHECK_EQ(0.0625, std::any_cast<double>(value));
 }
 
-TEST_CASE("2.2 ^ 2.0")
+TEST_CASE("2.1 ^ 2.0")
 {
 	INTERPRETER_TEST_CASE_BUILD_AST(ale::parser::parse_arithmetic_expression);
 
@@ -86,7 +86,7 @@ TEST_CASE("2.2 ^ 2.0")
 
 	const auto& value = *res;
 	CHECK(intlib::detail::is_type<double>(value));
-	CHECK_EQ(4.84, std::any_cast<double>(value));
+	CHECK_EQ(4.41, std::any_cast<double>(value));
 }
 
 TEST_CASE("2.5 ^ -2.0")

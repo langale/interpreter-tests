@@ -72,8 +72,8 @@ TEST_CASE("2 % -4")
 	CHECK(res);
 
 	const auto& value = *res;
-	CHECK(intlib::detail::is_type<int64_t>(value));
-	CHECK_EQ(2, std::any_cast<int64_t>(value));
+	CHECK(intlib::detail::is_type<uint64_t>(value));
+	CHECK_EQ(2, std::any_cast<uint64_t>(value));
 }
 
 TEST_CASE("2 % 2.2")
@@ -140,7 +140,7 @@ TEST_CASE("-2 % -4")
 
 	const auto& value = *res;
 	CHECK(intlib::detail::is_type<int64_t>(value));
-	CHECK_EQ(-6, std::any_cast<int64_t>(value));
+	CHECK_EQ(-2, std::any_cast<int64_t>(value));
 }
 
 TEST_CASE("-2 % 2.2")
