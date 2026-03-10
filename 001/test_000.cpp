@@ -37,6 +37,34 @@
 
 #include <tests/lib/utils.hpp>
 
+TEST_CASE("let a: u64 = 5;")
+{
+	auto res =
+		build_ast_test("let a: u64 = 5;", ale::parser::parse_declaration);
+	CHECK(res.has_value());
+
+	intlib::Program p = std::move(*res);
+	const auto eval = p.interpret_node(p.get_program_node());
+	CHECK(eval.has_value());
+
+	CHECK(intlib::detail::is_type<void>(*eval));
+
+	const auto& memory = p.get_memory();
+	CHECK(memory.is_current_scope_global());
+
+	const auto& global_scope = memory.get_global_scope();
+	CHECK(global_scope.variable_exists("a"));
+
+	const auto var_a_w = global_scope.get_variable("a");
+	CHECK(var_a_w.has_value());
+
+	const auto& var_a = *var_a_w;
+	CHECK(not var_a.is_constant);
+	CHECK_EQ(var_a.type, "u64");
+	CHECK(intlib::detail::is_type<uint64_t>(var_a.value));
+	CHECK_EQ(std::any_cast<uint64_t>(var_a.value), 5);
+}
+
 TEST_CASE("let a: u32 = 5;")
 {
 	auto res =
@@ -63,6 +91,34 @@ TEST_CASE("let a: u32 = 5;")
 	CHECK_EQ(var_a.type, "u32");
 	CHECK(intlib::detail::is_type<uint32_t>(var_a.value));
 	CHECK_EQ(std::any_cast<uint32_t>(var_a.value), 5);
+}
+
+TEST_CASE("let a: i64 = -5;")
+{
+	auto res =
+		build_ast_test("let a: i64 = -5;", ale::parser::parse_declaration);
+	CHECK(res.has_value());
+
+	intlib::Program p = std::move(*res);
+	const auto eval = p.interpret_node(p.get_program_node());
+	CHECK(eval.has_value());
+
+	CHECK(intlib::detail::is_type<void>(*eval));
+
+	const auto& memory = p.get_memory();
+	CHECK(memory.is_current_scope_global());
+
+	const auto& global_scope = memory.get_global_scope();
+	CHECK(global_scope.variable_exists("a"));
+
+	const auto var_a_w = global_scope.get_variable("a");
+	CHECK(var_a_w.has_value());
+
+	const auto& var_a = *var_a_w;
+	CHECK(not var_a.is_constant);
+	CHECK_EQ(var_a.type, "i64");
+	CHECK(intlib::detail::is_type<int64_t>(var_a.value));
+	CHECK_EQ(std::any_cast<int64_t>(var_a.value), -5);
 }
 
 TEST_CASE("let a: i32 = -5;")
