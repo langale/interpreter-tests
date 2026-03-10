@@ -89,7 +89,7 @@ TEST_CASE("let a: i32 = -5;")
 	const auto& var_a = *var_a_w;
 	CHECK(not var_a.is_constant);
 	CHECK_EQ(var_a.type, "i32");
-	CHECK(intlib::detail::is_type<uint32_t>(var_a.value));
+	CHECK(intlib::detail::is_type<int32_t>(var_a.value));
 	CHECK_EQ(std::any_cast<int32_t>(var_a.value), -5);
 }
 
