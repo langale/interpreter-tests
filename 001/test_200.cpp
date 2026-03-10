@@ -31,15 +31,66 @@
  *
  ********************************************************************/
 
-#include <ale/parser/arithmetic_expression.hpp>
+#include <ale/parser/declaration.hpp>
 
 #include <intlib/detail/any_type.hpp>
 
 #include <tests/lib/utils.hpp>
 
-TEST_CASE("let a: u32 = 5;")
+TEST_CASE("const a: u32 = 5;")
 {
+	auto res =
+		build_ast_test("const a: u32 = 5;", ale::parser::parse_declaration);
+	CHECK(res.has_value());
 
+	intlib::Program p = std::move(*res);
+	const auto eval = p.interpret_node(p.get_program_node());
+	CHECK(eval.has_value());
+
+	CHECK(intlib::detail::is_type<void>(*eval));
+
+	const auto& memory = p.get_memory();
+	CHECK(memory.is_current_scope_global());
+
+	const auto& global_scope = memory.get_global_scope();
+	CHECK(global_scope.variable_exists("a"));
+
+	const auto var_a_w = global_scope.get_variable("a");
+	CHECK(var_a_w.has_value());
+
+	const auto& var_a = *var_a_w;
+	CHECK(var_a.is_constant);
+	CHECK_EQ(var_a.type, "u32");
+	CHECK(intlib::detail::is_type<uint32_t>(var_a.value));
+	CHECK_EQ(std::any_cast<uint32_t>(var_a.value), 5);
+}
+
+TEST_CASE("const a: i32 = -5;")
+{
+	auto res =
+		build_ast_test("const a: i32 = -5;", ale::parser::parse_declaration);
+	CHECK(res.has_value());
+
+	intlib::Program p = std::move(*res);
+	const auto eval = p.interpret_node(p.get_program_node());
+	CHECK(eval.has_value());
+
+	CHECK(intlib::detail::is_type<void>(*eval));
+
+	const auto& memory = p.get_memory();
+	CHECK(memory.is_current_scope_global());
+
+	const auto& global_scope = memory.get_global_scope();
+	CHECK(global_scope.variable_exists("a"));
+
+	const auto var_a_w = global_scope.get_variable("a");
+	CHECK(var_a_w.has_value());
+
+	const auto& var_a = *var_a_w;
+	CHECK(var_a.is_constant);
+	CHECK_EQ(var_a.type, "i32");
+	CHECK(intlib::detail::is_type<uint32_t>(var_a.value));
+	CHECK_EQ(std::any_cast<int32_t>(var_a.value), -5);
 }
 
 MAIN_TESTS;
