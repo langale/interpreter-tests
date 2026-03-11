@@ -41,8 +41,7 @@ TEST_CASE("4 - 5 + 4")
 {
 	INTERPRETER_TEST_CASE_BUILD_AST(ale::parser::parse_arithmetic_expression);
 
-	const auto& main = p.get_program_node();
-	const auto res = p.interpret_node(main);
+	const auto res = intlib::ast::interpret_node(n, ctx);
 	CHECK(res);
 
 	const auto& value = *res;
@@ -54,8 +53,7 @@ TEST_CASE("4 - 5 + 4 - 10")
 {
 	INTERPRETER_TEST_CASE_BUILD_AST(ale::parser::parse_arithmetic_expression);
 
-	const auto& main = p.get_program_node();
-	const auto res = p.interpret_node(main);
+	const auto res = intlib::ast::interpret_node(n, ctx);
 	CHECK(res);
 
 	const auto& value = *res;
@@ -67,8 +65,7 @@ TEST_CASE("4 - (1 + 1)")
 {
 	INTERPRETER_TEST_CASE_BUILD_AST(ale::parser::parse_arithmetic_expression);
 
-	const auto& main = p.get_program_node();
-	const auto res = p.interpret_node(main);
+	const auto res = intlib::ast::interpret_node(n, ctx);
 	CHECK(res);
 
 	const auto& value = *res;
@@ -80,8 +77,7 @@ TEST_CASE("4 - 1 + 1")
 {
 	INTERPRETER_TEST_CASE_BUILD_AST(ale::parser::parse_arithmetic_expression);
 
-	const auto& main = p.get_program_node();
-	const auto res = p.interpret_node(main);
+	const auto res = intlib::ast::interpret_node(n, ctx);
 	CHECK(res);
 
 	const auto& value = *res;
@@ -93,8 +89,7 @@ TEST_CASE("4 - 1 - 1")
 {
 	INTERPRETER_TEST_CASE_BUILD_AST(ale::parser::parse_arithmetic_expression);
 
-	const auto& main = p.get_program_node();
-	const auto res = p.interpret_node(main);
+	const auto res = intlib::ast::interpret_node(n, ctx);
 	CHECK(res);
 
 	const auto& value = *res;
@@ -108,8 +103,7 @@ TEST_CASE("4 - 1.2")
 {
 	INTERPRETER_TEST_CASE_BUILD_AST(ale::parser::parse_arithmetic_expression);
 
-	const auto& main = p.get_program_node();
-	const auto res = p.interpret_node(main);
+	const auto res = intlib::ast::interpret_node(n, ctx);
 	CHECK(res);
 
 	const auto& value = *res;
@@ -121,8 +115,7 @@ TEST_CASE("1.2 - 4")
 {
 	INTERPRETER_TEST_CASE_BUILD_AST(ale::parser::parse_arithmetic_expression);
 
-	const auto& main = p.get_program_node();
-	const auto res = p.interpret_node(main);
+	const auto res = intlib::ast::interpret_node(n, ctx);
 	CHECK(res);
 
 	const auto& value = *res;
@@ -134,8 +127,7 @@ TEST_CASE("1.2 - 4 + 8")
 {
 	INTERPRETER_TEST_CASE_BUILD_AST(ale::parser::parse_arithmetic_expression);
 
-	const auto& main = p.get_program_node();
-	const auto res = p.interpret_node(main);
+	const auto res = intlib::ast::interpret_node(n, ctx);
 	CHECK(res);
 
 	const auto& value = *res;

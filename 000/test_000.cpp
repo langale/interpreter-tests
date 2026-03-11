@@ -36,6 +36,7 @@
 #include <ale/parser/arithmetic_expression.hpp>
 
 #include <intlib/detail/any_type.hpp>
+#include <intlib/ast/interpretation.hpp>
 
 #include <tests/lib/utils.hpp>
 
@@ -43,8 +44,7 @@ TEST_CASE("2")
 {
 	INTERPRETER_TEST_CASE_BUILD_AST(ale::parser::parse_arithmetic_expression);
 
-	const auto& main = p.get_program_node();
-	const auto res = p.interpret_node(main);
+	const auto res = intlib::ast::interpret_node(n, ctx);
 	CHECK(res);
 
 	const auto& value = *res;
@@ -56,8 +56,7 @@ TEST_CASE("-2")
 {
 	INTERPRETER_TEST_CASE_BUILD_AST(ale::parser::parse_arithmetic_expression);
 
-	const auto& main = p.get_program_node();
-	const auto res = p.interpret_node(main);
+	const auto res = intlib::ast::interpret_node(n, ctx);
 	CHECK(res);
 
 	const auto& value = *res;
@@ -69,8 +68,7 @@ TEST_CASE("2.3")
 {
 	INTERPRETER_TEST_CASE_BUILD_AST(ale::parser::parse_arithmetic_expression);
 
-	const auto& main = p.get_program_node();
-	const auto res = p.interpret_node(main);
+	const auto res = intlib::ast::interpret_node(n, ctx);
 	CHECK(res);
 
 	const auto& value = *res;
@@ -82,8 +80,7 @@ TEST_CASE("-2.3")
 {
 	INTERPRETER_TEST_CASE_BUILD_AST(ale::parser::parse_arithmetic_expression);
 
-	const auto& main = p.get_program_node();
-	const auto res = p.interpret_node(main);
+	const auto res = intlib::ast::interpret_node(n, ctx);
 	CHECK(res);
 
 	const auto& value = *res;

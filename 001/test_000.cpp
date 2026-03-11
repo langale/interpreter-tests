@@ -43,16 +43,19 @@ TEST_CASE("let a: u64 = 5;")
 		build_ast_test("let a: u64 = 5;", ale::parser::parse_declaration);
 	CHECK(res.has_value());
 
-	intlib::Program p = std::move(*res);
-	const auto eval = p.interpret_node(p.get_program_node());
+	auto n = std::move(*res);
+	intlib::memory::Memory mem;
+	mem.initialize();
+	intlib::ast::EvaluationContext ctx{.memory = mem};
+
+	const auto eval = intlib::ast::interpret_node(n, ctx);
 	CHECK(eval.has_value());
 
 	CHECK(intlib::detail::is_type<void>(*eval));
 
-	const auto& memory = p.get_memory();
-	CHECK(memory.is_current_scope_global());
+	CHECK(mem.is_current_scope_global());
 
-	const auto& global_scope = memory.get_global_scope();
+	const auto& global_scope = mem.get_global_scope();
 	CHECK(global_scope.variable_exists("a"));
 
 	const auto var_a_w = global_scope.get_variable("a");
@@ -71,16 +74,19 @@ TEST_CASE("let a: u32 = 5;")
 		build_ast_test("let a: u32 = 5;", ale::parser::parse_declaration);
 	CHECK(res.has_value());
 
-	intlib::Program p = std::move(*res);
-	const auto eval = p.interpret_node(p.get_program_node());
+	auto n = std::move(*res);
+	intlib::memory::Memory mem;
+	mem.initialize();
+	intlib::ast::EvaluationContext ctx{.memory = mem};
+
+	const auto eval = intlib::ast::interpret_node(n, ctx);
 	CHECK(eval.has_value());
 
 	CHECK(intlib::detail::is_type<void>(*eval));
 
-	const auto& memory = p.get_memory();
-	CHECK(memory.is_current_scope_global());
+	CHECK(mem.is_current_scope_global());
 
-	const auto& global_scope = memory.get_global_scope();
+	const auto& global_scope = mem.get_global_scope();
 	CHECK(global_scope.variable_exists("a"));
 
 	const auto var_a_w = global_scope.get_variable("a");
@@ -99,16 +105,19 @@ TEST_CASE("let a: i64 = -5;")
 		build_ast_test("let a: i64 = -5;", ale::parser::parse_declaration);
 	CHECK(res.has_value());
 
-	intlib::Program p = std::move(*res);
-	const auto eval = p.interpret_node(p.get_program_node());
+	auto n = std::move(*res);
+	intlib::memory::Memory mem;
+	mem.initialize();
+	intlib::ast::EvaluationContext ctx{.memory = mem};
+
+	const auto eval = intlib::ast::interpret_node(n, ctx);
 	CHECK(eval.has_value());
 
 	CHECK(intlib::detail::is_type<void>(*eval));
 
-	const auto& memory = p.get_memory();
-	CHECK(memory.is_current_scope_global());
+	CHECK(mem.is_current_scope_global());
 
-	const auto& global_scope = memory.get_global_scope();
+	const auto& global_scope = mem.get_global_scope();
 	CHECK(global_scope.variable_exists("a"));
 
 	const auto var_a_w = global_scope.get_variable("a");
@@ -127,16 +136,19 @@ TEST_CASE("let a: i32 = -5;")
 		build_ast_test("let a: i32 = -5;", ale::parser::parse_declaration);
 	CHECK(res.has_value());
 
-	intlib::Program p = std::move(*res);
-	const auto eval = p.interpret_node(p.get_program_node());
+	auto n = std::move(*res);
+	intlib::memory::Memory mem;
+	mem.initialize();
+	intlib::ast::EvaluationContext ctx{.memory = mem};
+
+	const auto eval = intlib::ast::interpret_node(n, ctx);
 	CHECK(eval.has_value());
 
 	CHECK(intlib::detail::is_type<void>(*eval));
 
-	const auto& memory = p.get_memory();
-	CHECK(memory.is_current_scope_global());
+	CHECK(mem.is_current_scope_global());
 
-	const auto& global_scope = memory.get_global_scope();
+	const auto& global_scope = mem.get_global_scope();
 	CHECK(global_scope.variable_exists("a"));
 
 	const auto var_a_w = global_scope.get_variable("a");

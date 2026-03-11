@@ -68,16 +68,21 @@
 #include <ale/lexer/TokenVector.hpp>
 #include <ale/parser/utils/ParseResult.hpp>
 
-#include <intlib/Program.hpp>
+#include <intlib/memory/Memory.hpp>
+#include <intlib/ast/EvaluationContext.hpp>
+#include <intlib/ast/interpretation.hpp>
 #include <tests/build_error_enum.hpp>
 
-std::expected<intlib::Program, build_error_e> build_ast_test(
+std::expected<std::unique_ptr<ale::ast::Node>, build_error_e> build_ast_test(
 	const std::string& s,
 	ale::parser::ParseResult (*parse_func)(ale::lexer::TokenVector&, size_t)
 );
 
-#define INTERPRETER_TEST_CASE_BUILD_AST(func)                                          \
+#define INTERPRETER_TEST_CASE_BUILD_AST(func)                                  \
 	const auto test_name_m = doctest::detail::g_cs->currentTest->m_name;       \
 	auto res_m = build_ast_test(test_name_m, func);                            \
 	CHECK(res_m.has_value());                                                  \
-	auto p = std::move(*res_m);
+	auto n = std::move(*res_m);                                                \
+	intlib::memory::Memory mem;                                                \
+	mem.initialize();                                                          \
+	intlib::ast::EvaluationContext ctx{.memory = mem};

@@ -46,7 +46,7 @@ using TokenType = ale::lexer::TokenType;
 using Token = ale::lexer::Token;
 namespace log = ale::logger;
 
-std::expected<intlib::Program, build_error_e> build_ast_test(
+std::expected<std::unique_ptr<ale::ast::Node>, build_error_e> build_ast_test(
 	const std::string& s,
 	ale::parser::ParseResult (*parse_func)(ale::lexer::TokenVector&, size_t)
 )
@@ -101,8 +101,5 @@ std::expected<intlib::Program, build_error_e> build_ast_test(
 
 	auto m = std::move(std::get<ale::parser::MatchedRule>(parse_res));
 
-	intlib::Program p;
-	p.set_program_node(std::move(m.node));
-
-	return p;
+	return std::move(m.node);
 }
