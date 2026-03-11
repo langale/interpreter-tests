@@ -48,7 +48,7 @@ TEST_CASE("declare a: u64;")
 	mem.initialize();
 	intlib::ast::EvaluationContext ctx{.memory = mem};
 
-	const auto eval = intlib::ast::interpret_node(n, ctx);
+	const auto eval = intlib::ast::interpret_node(ctx, n);
 	CHECK(eval.has_value());
 
 	CHECK(intlib::detail::is_type<void>(*eval));
@@ -77,7 +77,7 @@ TEST_CASE("declare a: u32;")
 	mem.initialize();
 	intlib::ast::EvaluationContext ctx{.memory = mem};
 
-	const auto eval = intlib::ast::interpret_node(n, ctx);
+	const auto eval = intlib::ast::interpret_node(ctx, n);
 	CHECK(eval.has_value());
 
 	CHECK(intlib::detail::is_type<void>(*eval));
@@ -106,7 +106,7 @@ TEST_CASE("declare a: i64;")
 	mem.initialize();
 	intlib::ast::EvaluationContext ctx{.memory = mem};
 
-	const auto eval = intlib::ast::interpret_node(n, ctx);
+	const auto eval = intlib::ast::interpret_node(ctx, n);
 	CHECK(eval.has_value());
 
 	CHECK(intlib::detail::is_type<void>(*eval));
@@ -135,7 +135,7 @@ TEST_CASE("declare a: i32;")
 	mem.initialize();
 	intlib::ast::EvaluationContext ctx{.memory = mem};
 
-	const auto eval = intlib::ast::interpret_node(n, ctx);
+	const auto eval = intlib::ast::interpret_node(ctx, n);
 	CHECK(eval.has_value());
 
 	CHECK(intlib::detail::is_type<void>(*eval));
