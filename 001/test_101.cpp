@@ -31,15 +31,685 @@
  *
  ********************************************************************/
 
-#include <ale/parser/arithmetic_expression.hpp>
+#include <ale/parser/declaration.hpp>
 
 #include <intlib/detail/any_type.hpp>
 
 #include <tests/lib/utils.hpp>
 
-TEST_CASE("let a: u32 = 5;")
+TEST_CASE("declare a, b: u64;")
 {
+	auto res =
+		build_ast_test("declare a, b: u64;", ale::parser::parse_declaration);
+	CHECK(res.has_value());
 
+	auto n = std::move(*res);
+	intlib::memory::Memory mem;
+	mem.initialize();
+	intlib::ast::EvaluationContext ctx{.memory = mem};
+
+	const auto eval = intlib::ast::interpret_node(ctx, n);
+	CHECK(eval.has_value());
+
+	CHECK(intlib::detail::is_type<void>(*eval));
+
+	CHECK(mem.is_current_scope_global());
+
+	const auto& global_scope = mem.get_global_scope();
+	CHECK(global_scope.variable_exists("a"));
+	CHECK(global_scope.variable_exists("b"));
+
+	{
+		const auto var_w = global_scope.get_variable("a");
+		CHECK(var_w.has_value());
+		const auto& var = *var_w;
+		CHECK(not var.is_constant);
+		CHECK_EQ(var.type, "u64");
+	}
+	{
+		const auto var_w = global_scope.get_variable("b");
+		CHECK(var_w.has_value());
+		const auto& var = *var_w;
+		CHECK(not var.is_constant);
+		CHECK_EQ(var.type, "u64");
+	}
+}
+
+TEST_CASE("declare a, b: u32;")
+{
+	auto res =
+		build_ast_test("declare a, b: u32;", ale::parser::parse_declaration);
+	CHECK(res.has_value());
+
+	auto n = std::move(*res);
+	intlib::memory::Memory mem;
+	mem.initialize();
+	intlib::ast::EvaluationContext ctx{.memory = mem};
+
+	const auto eval = intlib::ast::interpret_node(ctx, n);
+	CHECK(eval.has_value());
+
+	CHECK(intlib::detail::is_type<void>(*eval));
+
+	CHECK(mem.is_current_scope_global());
+
+	const auto& global_scope = mem.get_global_scope();
+	CHECK(global_scope.variable_exists("a"));
+	CHECK(global_scope.variable_exists("b"));
+
+	{
+		const auto var_w = global_scope.get_variable("a");
+		CHECK(var_w.has_value());
+		const auto& var = *var_w;
+		CHECK(not var.is_constant);
+		CHECK_EQ(var.type, "u32");
+	}
+	{
+		const auto var_w = global_scope.get_variable("b");
+		CHECK(var_w.has_value());
+		const auto& var = *var_w;
+		CHECK(not var.is_constant);
+		CHECK_EQ(var.type, "u32");
+	}
+}
+
+TEST_CASE("declare a, b: u16;")
+{
+	auto res =
+		build_ast_test("declare a, b: u16;", ale::parser::parse_declaration);
+	CHECK(res.has_value());
+
+	auto n = std::move(*res);
+	intlib::memory::Memory mem;
+	mem.initialize();
+	intlib::ast::EvaluationContext ctx{.memory = mem};
+
+	const auto eval = intlib::ast::interpret_node(ctx, n);
+	CHECK(eval.has_value());
+
+	CHECK(intlib::detail::is_type<void>(*eval));
+
+	CHECK(mem.is_current_scope_global());
+
+	const auto& global_scope = mem.get_global_scope();
+	CHECK(global_scope.variable_exists("a"));
+	CHECK(global_scope.variable_exists("b"));
+
+	{
+		const auto var_w = global_scope.get_variable("a");
+		CHECK(var_w.has_value());
+		const auto& var = *var_w;
+		CHECK(not var.is_constant);
+		CHECK_EQ(var.type, "u16");
+	}
+	{
+		const auto var_w = global_scope.get_variable("b");
+		CHECK(var_w.has_value());
+		const auto& var = *var_w;
+		CHECK(not var.is_constant);
+		CHECK_EQ(var.type, "u16");
+	}
+}
+
+TEST_CASE("declare a, b: u8;")
+{
+	auto res =
+		build_ast_test("declare a, b: u8;", ale::parser::parse_declaration);
+	CHECK(res.has_value());
+
+	auto n = std::move(*res);
+	intlib::memory::Memory mem;
+	mem.initialize();
+	intlib::ast::EvaluationContext ctx{.memory = mem};
+
+	const auto eval = intlib::ast::interpret_node(ctx, n);
+	CHECK(eval.has_value());
+
+	CHECK(intlib::detail::is_type<void>(*eval));
+
+	CHECK(mem.is_current_scope_global());
+
+	const auto& global_scope = mem.get_global_scope();
+	CHECK(global_scope.variable_exists("a"));
+	CHECK(global_scope.variable_exists("b"));
+
+	{
+		const auto var_w = global_scope.get_variable("a");
+		CHECK(var_w.has_value());
+		const auto& var = *var_w;
+		CHECK(not var.is_constant);
+		CHECK_EQ(var.type, "u8");
+	}
+	{
+		const auto var_w = global_scope.get_variable("b");
+		CHECK(var_w.has_value());
+		const auto& var = *var_w;
+		CHECK(not var.is_constant);
+		CHECK_EQ(var.type, "u8");
+	}
+}
+
+TEST_CASE("declare a, b, c: u64;")
+{
+	auto res =
+		build_ast_test("declare a, b, c: u64;", ale::parser::parse_declaration);
+	CHECK(res.has_value());
+
+	auto n = std::move(*res);
+	intlib::memory::Memory mem;
+	mem.initialize();
+	intlib::ast::EvaluationContext ctx{.memory = mem};
+
+	const auto eval = intlib::ast::interpret_node(ctx, n);
+	CHECK(eval.has_value());
+
+	CHECK(intlib::detail::is_type<void>(*eval));
+
+	CHECK(mem.is_current_scope_global());
+
+	const auto& global_scope = mem.get_global_scope();
+	CHECK(global_scope.variable_exists("a"));
+	CHECK(global_scope.variable_exists("b"));
+	CHECK(global_scope.variable_exists("c"));
+
+	{
+		const auto var_w = global_scope.get_variable("a");
+		CHECK(var_w.has_value());
+		const auto& var = *var_w;
+		CHECK(not var.is_constant);
+		CHECK_EQ(var.type, "u64");
+	}
+	{
+		const auto var_w = global_scope.get_variable("b");
+		CHECK(var_w.has_value());
+		const auto& var = *var_w;
+		CHECK(not var.is_constant);
+		CHECK_EQ(var.type, "u64");
+	}
+	{
+		const auto var_w = global_scope.get_variable("c");
+		CHECK(var_w.has_value());
+		const auto& var = *var_w;
+		CHECK(not var.is_constant);
+		CHECK_EQ(var.type, "u64");
+	}
+}
+
+TEST_CASE("declare a, b, c: u32;")
+{
+	auto res =
+		build_ast_test("declare a, b, c: u32;", ale::parser::parse_declaration);
+	CHECK(res.has_value());
+
+	auto n = std::move(*res);
+	intlib::memory::Memory mem;
+	mem.initialize();
+	intlib::ast::EvaluationContext ctx{.memory = mem};
+
+	const auto eval = intlib::ast::interpret_node(ctx, n);
+	CHECK(eval.has_value());
+
+	CHECK(intlib::detail::is_type<void>(*eval));
+
+	CHECK(mem.is_current_scope_global());
+
+	const auto& global_scope = mem.get_global_scope();
+	CHECK(global_scope.variable_exists("a"));
+	CHECK(global_scope.variable_exists("b"));
+	CHECK(global_scope.variable_exists("c"));
+
+	{
+		const auto var_w = global_scope.get_variable("a");
+		CHECK(var_w.has_value());
+		const auto& var = *var_w;
+		CHECK(not var.is_constant);
+		CHECK_EQ(var.type, "u32");
+	}
+	{
+		const auto var_w = global_scope.get_variable("b");
+		CHECK(var_w.has_value());
+		const auto& var = *var_w;
+		CHECK(not var.is_constant);
+		CHECK_EQ(var.type, "u32");
+	}
+	{
+		const auto var_w = global_scope.get_variable("c");
+		CHECK(var_w.has_value());
+		const auto& var = *var_w;
+		CHECK(not var.is_constant);
+		CHECK_EQ(var.type, "u32");
+	}
+}
+
+TEST_CASE("declare a, b, c: u16;")
+{
+	auto res =
+		build_ast_test("declare a, b, c: u16;", ale::parser::parse_declaration);
+	CHECK(res.has_value());
+
+	auto n = std::move(*res);
+	intlib::memory::Memory mem;
+	mem.initialize();
+	intlib::ast::EvaluationContext ctx{.memory = mem};
+
+	const auto eval = intlib::ast::interpret_node(ctx, n);
+	CHECK(eval.has_value());
+
+	CHECK(intlib::detail::is_type<void>(*eval));
+
+	CHECK(mem.is_current_scope_global());
+
+	const auto& global_scope = mem.get_global_scope();
+	CHECK(global_scope.variable_exists("a"));
+	CHECK(global_scope.variable_exists("b"));
+	CHECK(global_scope.variable_exists("c"));
+
+	{
+		const auto var_w = global_scope.get_variable("a");
+		CHECK(var_w.has_value());
+		const auto& var = *var_w;
+		CHECK(not var.is_constant);
+		CHECK_EQ(var.type, "u16");
+	}
+	{
+		const auto var_w = global_scope.get_variable("b");
+		CHECK(var_w.has_value());
+		const auto& var = *var_w;
+		CHECK(not var.is_constant);
+		CHECK_EQ(var.type, "u16");
+	}
+	{
+		const auto var_w = global_scope.get_variable("c");
+		CHECK(var_w.has_value());
+		const auto& var = *var_w;
+		CHECK(not var.is_constant);
+		CHECK_EQ(var.type, "u16");
+	}
+}
+
+TEST_CASE("declare a, b, c: u8;")
+{
+	auto res =
+		build_ast_test("declare a, b, c: u8;", ale::parser::parse_declaration);
+	CHECK(res.has_value());
+
+	auto n = std::move(*res);
+	intlib::memory::Memory mem;
+	mem.initialize();
+	intlib::ast::EvaluationContext ctx{.memory = mem};
+
+	const auto eval = intlib::ast::interpret_node(ctx, n);
+	CHECK(eval.has_value());
+
+	CHECK(intlib::detail::is_type<void>(*eval));
+
+	CHECK(mem.is_current_scope_global());
+
+	const auto& global_scope = mem.get_global_scope();
+	CHECK(global_scope.variable_exists("a"));
+	CHECK(global_scope.variable_exists("b"));
+	CHECK(global_scope.variable_exists("c"));
+
+	{
+		const auto var_w = global_scope.get_variable("a");
+		CHECK(var_w.has_value());
+		const auto& var = *var_w;
+		CHECK(not var.is_constant);
+		CHECK_EQ(var.type, "u8");
+	}
+	{
+		const auto var_w = global_scope.get_variable("b");
+		CHECK(var_w.has_value());
+		const auto& var = *var_w;
+		CHECK(not var.is_constant);
+		CHECK_EQ(var.type, "u8");
+	}
+	{
+		const auto var_w = global_scope.get_variable("c");
+		CHECK(var_w.has_value());
+		const auto& var = *var_w;
+		CHECK(not var.is_constant);
+		CHECK_EQ(var.type, "u8");
+	}
+}
+
+TEST_CASE("declare a, b: i64;")
+{
+	auto res =
+		build_ast_test("declare a, b: i64;", ale::parser::parse_declaration);
+	CHECK(res.has_value());
+
+	auto n = std::move(*res);
+	intlib::memory::Memory mem;
+	mem.initialize();
+	intlib::ast::EvaluationContext ctx{.memory = mem};
+
+	const auto eval = intlib::ast::interpret_node(ctx, n);
+	CHECK(eval.has_value());
+
+	CHECK(intlib::detail::is_type<void>(*eval));
+
+	CHECK(mem.is_current_scope_global());
+
+	const auto& global_scope = mem.get_global_scope();
+	CHECK(global_scope.variable_exists("a"));
+	CHECK(global_scope.variable_exists("b"));
+
+	{
+		const auto var_w = global_scope.get_variable("a");
+		CHECK(var_w.has_value());
+		const auto& var = *var_w;
+		CHECK(not var.is_constant);
+		CHECK_EQ(var.type, "i64");
+	}
+	{
+		const auto var_w = global_scope.get_variable("b");
+		CHECK(var_w.has_value());
+		const auto& var = *var_w;
+		CHECK(not var.is_constant);
+		CHECK_EQ(var.type, "i64");
+	}
+}
+
+TEST_CASE("declare a, b: i32;")
+{
+	auto res =
+		build_ast_test("declare a, b: i32;", ale::parser::parse_declaration);
+	CHECK(res.has_value());
+
+	auto n = std::move(*res);
+	intlib::memory::Memory mem;
+	mem.initialize();
+	intlib::ast::EvaluationContext ctx{.memory = mem};
+
+	const auto eval = intlib::ast::interpret_node(ctx, n);
+	CHECK(eval.has_value());
+
+	CHECK(intlib::detail::is_type<void>(*eval));
+
+	CHECK(mem.is_current_scope_global());
+
+	const auto& global_scope = mem.get_global_scope();
+	CHECK(global_scope.variable_exists("a"));
+	CHECK(global_scope.variable_exists("b"));
+
+	{
+		const auto var_w = global_scope.get_variable("a");
+		CHECK(var_w.has_value());
+		const auto& var = *var_w;
+		CHECK(not var.is_constant);
+		CHECK_EQ(var.type, "i32");
+	}
+	{
+		const auto var_w = global_scope.get_variable("b");
+		CHECK(var_w.has_value());
+		const auto& var = *var_w;
+		CHECK(not var.is_constant);
+		CHECK_EQ(var.type, "i32");
+	}
+}
+
+TEST_CASE("declare a, b: i16;")
+{
+	auto res =
+		build_ast_test("declare a, b: i16;", ale::parser::parse_declaration);
+	CHECK(res.has_value());
+
+	auto n = std::move(*res);
+	intlib::memory::Memory mem;
+	mem.initialize();
+	intlib::ast::EvaluationContext ctx{.memory = mem};
+
+	const auto eval = intlib::ast::interpret_node(ctx, n);
+	CHECK(eval.has_value());
+
+	CHECK(intlib::detail::is_type<void>(*eval));
+
+	CHECK(mem.is_current_scope_global());
+
+	const auto& global_scope = mem.get_global_scope();
+	CHECK(global_scope.variable_exists("a"));
+	CHECK(global_scope.variable_exists("b"));
+
+	{
+		const auto var_w = global_scope.get_variable("a");
+		CHECK(var_w.has_value());
+		const auto& var = *var_w;
+		CHECK(not var.is_constant);
+		CHECK_EQ(var.type, "i16");
+	}
+	{
+		const auto var_w = global_scope.get_variable("b");
+		CHECK(var_w.has_value());
+		const auto& var = *var_w;
+		CHECK(not var.is_constant);
+		CHECK_EQ(var.type, "i16");
+	}
+}
+
+TEST_CASE("declare a, b: i8;")
+{
+	auto res =
+		build_ast_test("declare a, b: i8;", ale::parser::parse_declaration);
+	CHECK(res.has_value());
+
+	auto n = std::move(*res);
+	intlib::memory::Memory mem;
+	mem.initialize();
+	intlib::ast::EvaluationContext ctx{.memory = mem};
+
+	const auto eval = intlib::ast::interpret_node(ctx, n);
+	CHECK(eval.has_value());
+
+	CHECK(intlib::detail::is_type<void>(*eval));
+
+	CHECK(mem.is_current_scope_global());
+
+	const auto& global_scope = mem.get_global_scope();
+	CHECK(global_scope.variable_exists("a"));
+	CHECK(global_scope.variable_exists("b"));
+
+	{
+		const auto var_w = global_scope.get_variable("a");
+		CHECK(var_w.has_value());
+		const auto& var = *var_w;
+		CHECK(not var.is_constant);
+		CHECK_EQ(var.type, "i8");
+	}
+	{
+		const auto var_w = global_scope.get_variable("b");
+		CHECK(var_w.has_value());
+		const auto& var = *var_w;
+		CHECK(not var.is_constant);
+		CHECK_EQ(var.type, "i8");
+	}
+}
+
+TEST_CASE("declare a, b, c: i64;")
+{
+	auto res = build_ast_test(
+		"declare a, b, c: i64;", ale::parser::parse_declaration
+	);
+	CHECK(res.has_value());
+
+	auto n = std::move(*res);
+	intlib::memory::Memory mem;
+	mem.initialize();
+	intlib::ast::EvaluationContext ctx{.memory = mem};
+
+	const auto eval = intlib::ast::interpret_node(ctx, n);
+	CHECK(eval.has_value());
+
+	CHECK(intlib::detail::is_type<void>(*eval));
+
+	CHECK(mem.is_current_scope_global());
+
+	const auto& global_scope = mem.get_global_scope();
+	CHECK(global_scope.variable_exists("a"));
+	CHECK(global_scope.variable_exists("b"));
+	CHECK(global_scope.variable_exists("c"));
+
+	{
+		const auto var_w = global_scope.get_variable("a");
+		CHECK(var_w.has_value());
+		const auto& var = *var_w;
+		CHECK(not var.is_constant);
+		CHECK_EQ(var.type, "i64");
+	}
+	{
+		const auto var_w = global_scope.get_variable("b");
+		CHECK(var_w.has_value());
+		const auto& var = *var_w;
+		CHECK(not var.is_constant);
+		CHECK_EQ(var.type, "i64");
+	}
+	{
+		const auto var_w = global_scope.get_variable("c");
+		CHECK(var_w.has_value());
+		const auto& var = *var_w;
+		CHECK(not var.is_constant);
+		CHECK_EQ(var.type, "i64");
+	}
+}
+
+TEST_CASE("declare a, b, c: i32;")
+{
+	auto res = build_ast_test(
+		"declare a, b, c: i32;", ale::parser::parse_declaration
+	);
+	CHECK(res.has_value());
+
+	auto n = std::move(*res);
+	intlib::memory::Memory mem;
+	mem.initialize();
+	intlib::ast::EvaluationContext ctx{.memory = mem};
+
+	const auto eval = intlib::ast::interpret_node(ctx, n);
+	CHECK(eval.has_value());
+
+	CHECK(intlib::detail::is_type<void>(*eval));
+
+	CHECK(mem.is_current_scope_global());
+
+	const auto& global_scope = mem.get_global_scope();
+	CHECK(global_scope.variable_exists("a"));
+	CHECK(global_scope.variable_exists("b"));
+	CHECK(global_scope.variable_exists("c"));
+
+	{
+		const auto var_w = global_scope.get_variable("a");
+		CHECK(var_w.has_value());
+		const auto& var = *var_w;
+		CHECK(not var.is_constant);
+		CHECK_EQ(var.type, "i32");
+	}
+	{
+		const auto var_w = global_scope.get_variable("b");
+		CHECK(var_w.has_value());
+		const auto& var = *var_w;
+		CHECK(not var.is_constant);
+		CHECK_EQ(var.type, "i32");
+	}
+	{
+		const auto var_w = global_scope.get_variable("c");
+		CHECK(var_w.has_value());
+		const auto& var = *var_w;
+		CHECK(not var.is_constant);
+		CHECK_EQ(var.type, "i32");
+	}
+}
+
+TEST_CASE("declare a, b, c: i16;")
+{
+	auto res = build_ast_test(
+		"declare a, b, c: i16;", ale::parser::parse_declaration
+	);
+	CHECK(res.has_value());
+
+	auto n = std::move(*res);
+	intlib::memory::Memory mem;
+	mem.initialize();
+	intlib::ast::EvaluationContext ctx{.memory = mem};
+
+	const auto eval = intlib::ast::interpret_node(ctx, n);
+	CHECK(eval.has_value());
+
+	CHECK(intlib::detail::is_type<void>(*eval));
+
+	CHECK(mem.is_current_scope_global());
+
+	const auto& global_scope = mem.get_global_scope();
+	CHECK(global_scope.variable_exists("a"));
+	CHECK(global_scope.variable_exists("b"));
+	CHECK(global_scope.variable_exists("c"));
+
+	{
+		const auto var_w = global_scope.get_variable("a");
+		CHECK(var_w.has_value());
+		const auto& var = *var_w;
+		CHECK(not var.is_constant);
+		CHECK_EQ(var.type, "i16");
+	}
+	{
+		const auto var_w = global_scope.get_variable("b");
+		CHECK(var_w.has_value());
+		const auto& var = *var_w;
+		CHECK(not var.is_constant);
+		CHECK_EQ(var.type, "i16");
+	}
+	{
+		const auto var_w = global_scope.get_variable("c");
+		CHECK(var_w.has_value());
+		const auto& var = *var_w;
+		CHECK(not var.is_constant);
+		CHECK_EQ(var.type, "i16");
+	}
+}
+
+TEST_CASE("declare a, b, c: i8;")
+{
+	auto res =
+		build_ast_test("declare a, b, c: i8;", ale::parser::parse_declaration);
+	CHECK(res.has_value());
+
+	auto n = std::move(*res);
+	intlib::memory::Memory mem;
+	mem.initialize();
+	intlib::ast::EvaluationContext ctx{.memory = mem};
+
+	const auto eval = intlib::ast::interpret_node(ctx, n);
+	CHECK(eval.has_value());
+
+	CHECK(intlib::detail::is_type<void>(*eval));
+
+	CHECK(mem.is_current_scope_global());
+
+	const auto& global_scope = mem.get_global_scope();
+	CHECK(global_scope.variable_exists("a"));
+	CHECK(global_scope.variable_exists("b"));
+	CHECK(global_scope.variable_exists("c"));
+
+	{
+		const auto var_w = global_scope.get_variable("a");
+		CHECK(var_w.has_value());
+		const auto& var = *var_w;
+		CHECK(not var.is_constant);
+		CHECK_EQ(var.type, "i8");
+	}
+	{
+		const auto var_w = global_scope.get_variable("b");
+		CHECK(var_w.has_value());
+		const auto& var = *var_w;
+		CHECK(not var.is_constant);
+		CHECK_EQ(var.type, "i8");
+	}
+	{
+		const auto var_w = global_scope.get_variable("c");
+		CHECK(var_w.has_value());
+		const auto& var = *var_w;
+		CHECK(not var.is_constant);
+		CHECK_EQ(var.type, "i8");
+	}
 }
 
 MAIN_TESTS;
