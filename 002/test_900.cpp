@@ -50,11 +50,12 @@ TEST_CASE("const a: u64 = 5; a = 4;")
 	auto declaration =
 		build_ast_test("const a: u64 = 5;", ale::parser::parse_declaration);
 	CHECK(declaration.has_value());
-	auto decl_node = std::move(*declaration);
+	auto declaration_node = std::move(*declaration);
 
-	const auto eval_decl = intlib::ast::interpret_node(ctx, decl_node);
-	CHECK(eval_decl.has_value());
-	CHECK(intlib::detail::is_type<void>(*eval_decl));
+	const auto eval_declaration =
+		intlib::ast::interpret_node(ctx, declaration_node);
+	CHECK(eval_declaration.has_value());
+	CHECK(intlib::detail::is_type<void>(*eval_declaration));
 
 	const auto& global_scope = mem.get_global_scope();
 	CHECK(global_scope.variable_exists("a"));
@@ -75,10 +76,11 @@ TEST_CASE("const a: u64 = 5; a = 4;")
 	CHECK(assignation.has_value());
 	auto assignation_node = std::move(*assignation);
 
-	const auto eval_ass = intlib::ast::interpret_node(ctx, decl_node);
-	CHECK(not eval_ass.has_value());
+	const auto eval_assignation =
+		intlib::ast::interpret_node(ctx, assignation_node);
+	CHECK(not eval_assignation.has_value());
 
-	const auto& err = eval_ass.error();
+	const auto& err = eval_assignation.error();
 	CHECK_EQ(
 		err.error.at(0),
 		intlib::ast::evaluation_error_e::
@@ -98,11 +100,12 @@ TEST_CASE("const a: u32 = 5; a = 4;")
 	auto declaration =
 		build_ast_test("const a: u32 = 5;", ale::parser::parse_declaration);
 	CHECK(declaration.has_value());
-	auto decl_node = std::move(*declaration);
+	auto declaration_node = std::move(*declaration);
 
-	const auto eval_decl = intlib::ast::interpret_node(ctx, decl_node);
-	CHECK(eval_decl.has_value());
-	CHECK(intlib::detail::is_type<void>(*eval_decl));
+	const auto eval_declaration =
+		intlib::ast::interpret_node(ctx, declaration_node);
+	CHECK(eval_declaration.has_value());
+	CHECK(intlib::detail::is_type<void>(*eval_declaration));
 
 	const auto& global_scope = mem.get_global_scope();
 	CHECK(global_scope.variable_exists("a"));
@@ -123,10 +126,11 @@ TEST_CASE("const a: u32 = 5; a = 4;")
 	CHECK(assignation.has_value());
 	auto assignation_node = std::move(*assignation);
 
-	const auto eval_ass = intlib::ast::interpret_node(ctx, decl_node);
-	CHECK(not eval_ass.has_value());
+	const auto eval_assignation =
+		intlib::ast::interpret_node(ctx, assignation_node);
+	CHECK(not eval_assignation.has_value());
 
-	const auto& err = eval_ass.error();
+	const auto& err = eval_assignation.error();
 	CHECK_EQ(
 		err.error.at(0),
 		intlib::ast::evaluation_error_e::
@@ -146,11 +150,12 @@ TEST_CASE("const a: u16 = 5; a = 4;")
 	auto declaration =
 		build_ast_test("const a: u16 = 5;", ale::parser::parse_declaration);
 	CHECK(declaration.has_value());
-	auto decl_node = std::move(*declaration);
+	auto declaration_node = std::move(*declaration);
 
-	const auto eval_decl = intlib::ast::interpret_node(ctx, decl_node);
-	CHECK(eval_decl.has_value());
-	CHECK(intlib::detail::is_type<void>(*eval_decl));
+	const auto eval_declaration =
+		intlib::ast::interpret_node(ctx, declaration_node);
+	CHECK(eval_declaration.has_value());
+	CHECK(intlib::detail::is_type<void>(*eval_declaration));
 
 	const auto& global_scope = mem.get_global_scope();
 	CHECK(global_scope.variable_exists("a"));
@@ -171,10 +176,11 @@ TEST_CASE("const a: u16 = 5; a = 4;")
 	CHECK(assignation.has_value());
 	auto assignation_node = std::move(*assignation);
 
-	const auto eval_ass = intlib::ast::interpret_node(ctx, decl_node);
-	CHECK(not eval_ass.has_value());
+	const auto eval_assignation =
+		intlib::ast::interpret_node(ctx, assignation_node);
+	CHECK(not eval_assignation.has_value());
 
-	const auto& err = eval_ass.error();
+	const auto& err = eval_assignation.error();
 	CHECK_EQ(
 		err.error.at(0),
 		intlib::ast::evaluation_error_e::
@@ -194,11 +200,12 @@ TEST_CASE("const a: u8 = 5; a = 4;")
 	auto declaration =
 		build_ast_test("const a: u8 = 5;", ale::parser::parse_declaration);
 	CHECK(declaration.has_value());
-	auto decl_node = std::move(*declaration);
+	auto declaration_node = std::move(*declaration);
 
-	const auto eval_decl = intlib::ast::interpret_node(ctx, decl_node);
-	CHECK(eval_decl.has_value());
-	CHECK(intlib::detail::is_type<void>(*eval_decl));
+	const auto eval_declaration =
+		intlib::ast::interpret_node(ctx, declaration_node);
+	CHECK(eval_declaration.has_value());
+	CHECK(intlib::detail::is_type<void>(*eval_declaration));
 
 	const auto& global_scope = mem.get_global_scope();
 	CHECK(global_scope.variable_exists("a"));
@@ -219,10 +226,11 @@ TEST_CASE("const a: u8 = 5; a = 4;")
 	CHECK(assignation.has_value());
 	auto assignation_node = std::move(*assignation);
 
-	const auto eval_ass = intlib::ast::interpret_node(ctx, decl_node);
-	CHECK(not eval_ass.has_value());
+	const auto eval_assignation =
+		intlib::ast::interpret_node(ctx, assignation_node);
+	CHECK(not eval_assignation.has_value());
 
-	const auto& err = eval_ass.error();
+	const auto& err = eval_assignation.error();
 	CHECK_EQ(
 		err.error.at(0),
 		intlib::ast::evaluation_error_e::
@@ -242,11 +250,12 @@ TEST_CASE("const a: i64 = -5; a = -4;")
 	auto declaration =
 		build_ast_test("const a: i64 = -5;", ale::parser::parse_declaration);
 	CHECK(declaration.has_value());
-	auto decl_node = std::move(*declaration);
+	auto declaration_node = std::move(*declaration);
 
-	const auto eval_decl = intlib::ast::interpret_node(ctx, decl_node);
-	CHECK(eval_decl.has_value());
-	CHECK(intlib::detail::is_type<void>(*eval_decl));
+	const auto eval_declaration =
+		intlib::ast::interpret_node(ctx, declaration_node);
+	CHECK(eval_declaration.has_value());
+	CHECK(intlib::detail::is_type<void>(*eval_declaration));
 
 	const auto& global_scope = mem.get_global_scope();
 	CHECK(global_scope.variable_exists("a"));
@@ -268,10 +277,11 @@ TEST_CASE("const a: i64 = -5; a = -4;")
 	CHECK(assignation.has_value());
 	auto assignation_node = std::move(*assignation);
 
-	const auto eval_ass = intlib::ast::interpret_node(ctx, decl_node);
-	CHECK(not eval_ass.has_value());
+	const auto eval_assignation =
+		intlib::ast::interpret_node(ctx, assignation_node);
+	CHECK(not eval_assignation.has_value());
 
-	const auto& err = eval_ass.error();
+	const auto& err = eval_assignation.error();
 	CHECK_EQ(
 		err.error.at(0),
 		intlib::ast::evaluation_error_e::
@@ -291,11 +301,12 @@ TEST_CASE("const a: i32 = -5; a = -4;")
 	auto declaration =
 		build_ast_test("const a: i32 = -5;", ale::parser::parse_declaration);
 	CHECK(declaration.has_value());
-	auto decl_node = std::move(*declaration);
+	auto declaration_node = std::move(*declaration);
 
-	const auto eval_decl = intlib::ast::interpret_node(ctx, decl_node);
-	CHECK(eval_decl.has_value());
-	CHECK(intlib::detail::is_type<void>(*eval_decl));
+	const auto eval_declaration =
+		intlib::ast::interpret_node(ctx, declaration_node);
+	CHECK(eval_declaration.has_value());
+	CHECK(intlib::detail::is_type<void>(*eval_declaration));
 
 	const auto& global_scope = mem.get_global_scope();
 	CHECK(global_scope.variable_exists("a"));
@@ -317,10 +328,11 @@ TEST_CASE("const a: i32 = -5; a = -4;")
 	CHECK(assignation.has_value());
 	auto assignation_node = std::move(*assignation);
 
-	const auto eval_ass = intlib::ast::interpret_node(ctx, decl_node);
-	CHECK(not eval_ass.has_value());
+	const auto eval_assignation =
+		intlib::ast::interpret_node(ctx, assignation_node);
+	CHECK(not eval_assignation.has_value());
 
-	const auto& err = eval_ass.error();
+	const auto& err = eval_assignation.error();
 	CHECK_EQ(
 		err.error.at(0),
 		intlib::ast::evaluation_error_e::
@@ -340,11 +352,12 @@ TEST_CASE("const a: i16 = -5; a = -4;")
 	auto declaration =
 		build_ast_test("const a: i16 = -5;", ale::parser::parse_declaration);
 	CHECK(declaration.has_value());
-	auto decl_node = std::move(*declaration);
+	auto declaration_node = std::move(*declaration);
 
-	const auto eval_decl = intlib::ast::interpret_node(ctx, decl_node);
-	CHECK(eval_decl.has_value());
-	CHECK(intlib::detail::is_type<void>(*eval_decl));
+	const auto eval_declaration =
+		intlib::ast::interpret_node(ctx, declaration_node);
+	CHECK(eval_declaration.has_value());
+	CHECK(intlib::detail::is_type<void>(*eval_declaration));
 
 	const auto& global_scope = mem.get_global_scope();
 	CHECK(global_scope.variable_exists("a"));
@@ -366,10 +379,11 @@ TEST_CASE("const a: i16 = -5; a = -4;")
 	CHECK(assignation.has_value());
 	auto assignation_node = std::move(*assignation);
 
-	const auto eval_ass = intlib::ast::interpret_node(ctx, decl_node);
-	CHECK(not eval_ass.has_value());
+	const auto eval_assignation =
+		intlib::ast::interpret_node(ctx, assignation_node);
+	CHECK(not eval_assignation.has_value());
 
-	const auto& err = eval_ass.error();
+	const auto& err = eval_assignation.error();
 	CHECK_EQ(
 		err.error.at(0),
 		intlib::ast::evaluation_error_e::
@@ -389,11 +403,12 @@ TEST_CASE("const a: i8 = -5; a = -4;")
 	auto declaration =
 		build_ast_test("const a: i8 = -5;", ale::parser::parse_declaration);
 	CHECK(declaration.has_value());
-	auto decl_node = std::move(*declaration);
+	auto declaration_node = std::move(*declaration);
 
-	const auto eval_decl = intlib::ast::interpret_node(ctx, decl_node);
-	CHECK(eval_decl.has_value());
-	CHECK(intlib::detail::is_type<void>(*eval_decl));
+	const auto eval_declaration =
+		intlib::ast::interpret_node(ctx, declaration_node);
+	CHECK(eval_declaration.has_value());
+	CHECK(intlib::detail::is_type<void>(*eval_declaration));
 
 	const auto& global_scope = mem.get_global_scope();
 	CHECK(global_scope.variable_exists("a"));
@@ -415,10 +430,11 @@ TEST_CASE("const a: i8 = -5; a = -4;")
 	CHECK(assignation.has_value());
 	auto assignation_node = std::move(*assignation);
 
-	const auto eval_ass = intlib::ast::interpret_node(ctx, decl_node);
-	CHECK(not eval_ass.has_value());
+	const auto eval_assignation =
+		intlib::ast::interpret_node(ctx, assignation_node);
+	CHECK(not eval_assignation.has_value());
 
-	const auto& err = eval_ass.error();
+	const auto& err = eval_assignation.error();
 	CHECK_EQ(
 		err.error.at(0),
 		intlib::ast::evaluation_error_e::

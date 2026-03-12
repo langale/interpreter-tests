@@ -73,7 +73,7 @@ TEST_CASE("declare a: u64; a = 4;")
 	CHECK(assignation.has_value());
 	auto assignation_node = std::move(*assignation);
 
-	const auto eval_ass = intlib::ast::interpret_node(ctx, decl_node);
+	const auto eval_ass = intlib::ast::interpret_node(ctx, assignation_node);
 	CHECK(eval_ass.has_value());
 	CHECK(intlib::detail::is_type<void>(*eval_ass));
 
@@ -123,7 +123,7 @@ TEST_CASE("declare a: u32; a = 4;")
 	CHECK(assignation.has_value());
 	auto assignation_node = std::move(*assignation);
 
-	const auto eval_ass = intlib::ast::interpret_node(ctx, decl_node);
+	const auto eval_ass = intlib::ast::interpret_node(ctx, assignation_node);
 	CHECK(eval_ass.has_value());
 	CHECK(intlib::detail::is_type<void>(*eval_ass));
 
@@ -173,7 +173,7 @@ TEST_CASE("declare a: u16; a = 4;")
 	CHECK(assignation.has_value());
 	auto assignation_node = std::move(*assignation);
 
-	const auto eval_ass = intlib::ast::interpret_node(ctx, decl_node);
+	const auto eval_ass = intlib::ast::interpret_node(ctx, assignation_node);
 	CHECK(eval_ass.has_value());
 	CHECK(intlib::detail::is_type<void>(*eval_ass));
 
@@ -223,7 +223,7 @@ TEST_CASE("declare a: u8; a = 4;")
 	CHECK(assignation.has_value());
 	auto assignation_node = std::move(*assignation);
 
-	const auto eval_ass = intlib::ast::interpret_node(ctx, decl_node);
+	const auto eval_ass = intlib::ast::interpret_node(ctx, assignation_node);
 	CHECK(eval_ass.has_value());
 	CHECK(intlib::detail::is_type<void>(*eval_ass));
 
@@ -274,7 +274,7 @@ TEST_CASE("declare a: i64; a = -4;")
 	CHECK(assignation.has_value());
 	auto assignation_node = std::move(*assignation);
 
-	const auto eval_ass = intlib::ast::interpret_node(ctx, decl_node);
+	const auto eval_ass = intlib::ast::interpret_node(ctx, assignation_node);
 	CHECK(eval_ass.has_value());
 	CHECK(intlib::detail::is_type<void>(*eval_ass));
 
@@ -325,7 +325,7 @@ TEST_CASE("declare a: i32; a = -4;")
 	CHECK(assignation.has_value());
 	auto assignation_node = std::move(*assignation);
 
-	const auto eval_ass = intlib::ast::interpret_node(ctx, decl_node);
+	const auto eval_ass = intlib::ast::interpret_node(ctx, assignation_node);
 	CHECK(eval_ass.has_value());
 	CHECK(intlib::detail::is_type<void>(*eval_ass));
 
@@ -376,7 +376,7 @@ TEST_CASE("declare a: i16; a = -4;")
 	CHECK(assignation.has_value());
 	auto assignation_node = std::move(*assignation);
 
-	const auto eval_ass = intlib::ast::interpret_node(ctx, decl_node);
+	const auto eval_ass = intlib::ast::interpret_node(ctx, assignation_node);
 	CHECK(eval_ass.has_value());
 	CHECK(intlib::detail::is_type<void>(*eval_ass));
 
@@ -427,7 +427,7 @@ TEST_CASE("declare a: i8; a = -4;")
 	CHECK(assignation.has_value());
 	auto assignation_node = std::move(*assignation);
 
-	const auto eval_ass = intlib::ast::interpret_node(ctx, decl_node);
+	const auto eval_ass = intlib::ast::interpret_node(ctx, assignation_node);
 	CHECK(eval_ass.has_value());
 	CHECK(intlib::detail::is_type<void>(*eval_ass));
 

@@ -38,7 +38,7 @@
 
 #include <tests/lib/utils.hpp>
 
-TEST_CASE("declare a, b: u64 = 5; a = 4; b = 3;")
+TEST_CASE("declare a, b: u64; a = 4; b = 3;")
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
@@ -47,9 +47,8 @@ TEST_CASE("declare a, b: u64 = 5; a = 4; b = 3;")
 
 	// declaration
 
-	auto declaration = build_ast_test(
-		"declare a, b: u64 = 5;", ale::parser::parse_declaration
-	);
+	auto declaration =
+		build_ast_test("declare a, b: u64;", ale::parser::parse_declaration);
 	CHECK(declaration.has_value());
 	auto decl_node = std::move(*declaration);
 
@@ -141,7 +140,7 @@ TEST_CASE("declare a, b: u64 = 5; a = 4; b = 3;")
 	}
 }
 
-TEST_CASE("declare a, b: u32 = 5; a = 4; b = 3;")
+TEST_CASE("declare a, b: u32; a = 4; b = 3;")
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
@@ -150,9 +149,8 @@ TEST_CASE("declare a, b: u32 = 5; a = 4; b = 3;")
 
 	// declaration
 
-	auto declaration = build_ast_test(
-		"declare a, b: u32 = 5;", ale::parser::parse_declaration
-	);
+	auto declaration =
+		build_ast_test("declare a, b: u32;", ale::parser::parse_declaration);
 	CHECK(declaration.has_value());
 	auto decl_node = std::move(*declaration);
 
@@ -244,7 +242,7 @@ TEST_CASE("declare a, b: u32 = 5; a = 4; b = 3;")
 	}
 }
 
-TEST_CASE("declare a, b: u16 = 5; a = 4; b = 3;")
+TEST_CASE("declare a, b: u16; a = 4; b = 3;")
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
@@ -253,9 +251,8 @@ TEST_CASE("declare a, b: u16 = 5; a = 4; b = 3;")
 
 	// declaration
 
-	auto declaration = build_ast_test(
-		"declare a, b: u16 = 5;", ale::parser::parse_declaration
-	);
+	auto declaration =
+		build_ast_test("declare a, b: u16;", ale::parser::parse_declaration);
 	CHECK(declaration.has_value());
 	auto decl_node = std::move(*declaration);
 
@@ -347,7 +344,7 @@ TEST_CASE("declare a, b: u16 = 5; a = 4; b = 3;")
 	}
 }
 
-TEST_CASE("declare a, b: u8 = 5; a = 4; b = 3;")
+TEST_CASE("declare a, b: u8; a = 4; b = 3;")
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
@@ -357,7 +354,7 @@ TEST_CASE("declare a, b: u8 = 5; a = 4; b = 3;")
 	// declaration
 
 	auto declaration =
-		build_ast_test("declare a, b: u8 = 5;", ale::parser::parse_declaration);
+		build_ast_test("declare a, b: u8;", ale::parser::parse_declaration);
 	CHECK(declaration.has_value());
 	auto decl_node = std::move(*declaration);
 

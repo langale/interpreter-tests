@@ -978,7 +978,7 @@ TEST_CASE("declare a_{1}_{10}: u8; a_{1}_{10} = 4; a_1_10 = 3;")
 	}
 }
 
-TEST_CASE("declare a_{1}_{10}: i64 = -5; a_{1}_{10} = -4; a_1_10 = -3;")
+TEST_CASE("declare a_{1}_{10}: i64; a_{1}_{10} = -4; a_1_10 = -3;")
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
@@ -988,7 +988,7 @@ TEST_CASE("declare a_{1}_{10}: i64 = -5; a_{1}_{10} = -4; a_1_10 = -3;")
 	// declaration
 
 	auto declaration = build_ast_test(
-		"declare a_{1}_{10}: i64 = -5;", ale::parser::parse_declaration
+		"declare a_{1}_{10}: i64;", ale::parser::parse_declaration
 	);
 	CHECK(declaration.has_value());
 	auto decl_node = std::move(*declaration);
@@ -1006,8 +1006,6 @@ TEST_CASE("declare a_{1}_{10}: i64 = -5; a_{1}_{10} = -4; a_1_10 = -3;")
 		const auto& var = *var_w;
 		CHECK(not var.is_constant);
 		CHECK_EQ(var.type, "i64");
-		CHECK(intlib::detail::is_type<int64_t>(var.value));
-		CHECK_EQ(std::any_cast<int64_t>(var.value), -5);
 	}
 
 	// assignation of a_{1}_{10}
@@ -1059,7 +1057,7 @@ TEST_CASE("declare a_{1}_{10}: i64 = -5; a_{1}_{10} = -4; a_1_10 = -3;")
 	}
 }
 
-TEST_CASE("declare a_{1}_{10}: i32 = -5; a_{1}_{10} = -4; a_1_10 = -3;")
+TEST_CASE("declare a_{1}_{10}: i32; a_{1}_{10} = -4; a_1_10 = -3;")
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
@@ -1069,7 +1067,7 @@ TEST_CASE("declare a_{1}_{10}: i32 = -5; a_{1}_{10} = -4; a_1_10 = -3;")
 	// declaration
 
 	auto declaration = build_ast_test(
-		"declare a_{1}_{10}: i32 = -5;", ale::parser::parse_declaration
+		"declare a_{1}_{10}: i32;", ale::parser::parse_declaration
 	);
 	CHECK(declaration.has_value());
 	auto decl_node = std::move(*declaration);
@@ -1087,8 +1085,6 @@ TEST_CASE("declare a_{1}_{10}: i32 = -5; a_{1}_{10} = -4; a_1_10 = -3;")
 		const auto& var = *var_w;
 		CHECK(not var.is_constant);
 		CHECK_EQ(var.type, "i32");
-		CHECK(intlib::detail::is_type<int32_t>(var.value));
-		CHECK_EQ(std::any_cast<int32_t>(var.value), -5);
 	}
 
 	// assignation of a_{1}_{10}
@@ -1140,7 +1136,7 @@ TEST_CASE("declare a_{1}_{10}: i32 = -5; a_{1}_{10} = -4; a_1_10 = -3;")
 	}
 }
 
-TEST_CASE("declare a_{1}_{10}: i16 = -5; a_{1}_{10} = -4; a_1_10 = -3;")
+TEST_CASE("declare a_{1}_{10}: i16; a_{1}_{10} = -4; a_1_10 = -3;")
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
@@ -1150,7 +1146,7 @@ TEST_CASE("declare a_{1}_{10}: i16 = -5; a_{1}_{10} = -4; a_1_10 = -3;")
 	// declaration
 
 	auto declaration = build_ast_test(
-		"declare a_{1}_{10}: i16 = -5;", ale::parser::parse_declaration
+		"declare a_{1}_{10}: i16;", ale::parser::parse_declaration
 	);
 	CHECK(declaration.has_value());
 	auto decl_node = std::move(*declaration);
@@ -1168,8 +1164,6 @@ TEST_CASE("declare a_{1}_{10}: i16 = -5; a_{1}_{10} = -4; a_1_10 = -3;")
 		const auto& var = *var_w;
 		CHECK(not var.is_constant);
 		CHECK_EQ(var.type, "i16");
-		CHECK(intlib::detail::is_type<int16_t>(var.value));
-		CHECK_EQ(std::any_cast<int16_t>(var.value), -5);
 	}
 
 	// assignation of a_{1}_{10}
@@ -1221,7 +1215,7 @@ TEST_CASE("declare a_{1}_{10}: i16 = -5; a_{1}_{10} = -4; a_1_10 = -3;")
 	}
 }
 
-TEST_CASE("declare a_{1}_{10}: i8 = -5; a_{1}_{10} = -4; a_1_10 = -3;")
+TEST_CASE("declare a_{1}_{10}: i8; a_{1}_{10} = -4; a_1_10 = -3;")
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
@@ -1231,7 +1225,7 @@ TEST_CASE("declare a_{1}_{10}: i8 = -5; a_{1}_{10} = -4; a_1_10 = -3;")
 	// declaration
 
 	auto declaration = build_ast_test(
-		"declare a_{1}_{10}: i8 = -5;", ale::parser::parse_declaration
+		"declare a_{1}_{10}: i8;", ale::parser::parse_declaration
 	);
 	CHECK(declaration.has_value());
 	auto decl_node = std::move(*declaration);
@@ -1249,8 +1243,6 @@ TEST_CASE("declare a_{1}_{10}: i8 = -5; a_{1}_{10} = -4; a_1_10 = -3;")
 		const auto& var = *var_w;
 		CHECK(not var.is_constant);
 		CHECK_EQ(var.type, "i8");
-		CHECK(intlib::detail::is_type<int8_t>(var.value));
-		CHECK_EQ(std::any_cast<int8_t>(var.value), -5);
 	}
 
 	// assignation of a_{1}_{10}
@@ -1425,7 +1417,7 @@ TEST_CASE(
 			CHECK(not var.is_constant);
 			CHECK_EQ(var.type, "u64");
 			CHECK(intlib::detail::is_type<uint64_t>(var.value));
-			CHECK_EQ(std::any_cast<uint64_t>(var.value), 4);
+			CHECK_EQ(std::any_cast<uint64_t>(var.value), 3);
 		}
 		{
 			const auto var_w = global_scope.get_variable("b_9");
@@ -1593,7 +1585,7 @@ TEST_CASE(
 			CHECK(not var.is_constant);
 			CHECK_EQ(var.type, "u32");
 			CHECK(intlib::detail::is_type<uint32_t>(var.value));
-			CHECK_EQ(std::any_cast<uint32_t>(var.value), 4);
+			CHECK_EQ(std::any_cast<uint32_t>(var.value), 3);
 		}
 		{
 			const auto var_w = global_scope.get_variable("b_9");
@@ -1761,7 +1753,7 @@ TEST_CASE(
 			CHECK(not var.is_constant);
 			CHECK_EQ(var.type, "u16");
 			CHECK(intlib::detail::is_type<uint16_t>(var.value));
-			CHECK_EQ(std::any_cast<uint16_t>(var.value), 4);
+			CHECK_EQ(std::any_cast<uint16_t>(var.value), 3);
 		}
 		{
 			const auto var_w = global_scope.get_variable("b_9");
@@ -1929,7 +1921,7 @@ TEST_CASE(
 			CHECK(not var.is_constant);
 			CHECK_EQ(var.type, "u8");
 			CHECK(intlib::detail::is_type<uint8_t>(var.value));
-			CHECK_EQ(std::any_cast<uint8_t>(var.value), 4);
+			CHECK_EQ(std::any_cast<uint8_t>(var.value), 3);
 		}
 		{
 			const auto var_w = global_scope.get_variable("b_9");
@@ -2097,7 +2089,7 @@ TEST_CASE(
 			CHECK(not var.is_constant);
 			CHECK_EQ(var.type, "i64");
 			CHECK(intlib::detail::is_type<int64_t>(var.value));
-			CHECK_EQ(std::any_cast<int64_t>(var.value), 4);
+			CHECK_EQ(std::any_cast<int64_t>(var.value), 3);
 		}
 		{
 			const auto var_w = global_scope.get_variable("b_9");
@@ -2265,7 +2257,7 @@ TEST_CASE(
 			CHECK(not var.is_constant);
 			CHECK_EQ(var.type, "i32");
 			CHECK(intlib::detail::is_type<int32_t>(var.value));
-			CHECK_EQ(std::any_cast<int32_t>(var.value), 4);
+			CHECK_EQ(std::any_cast<int32_t>(var.value), 3);
 		}
 		{
 			const auto var_w = global_scope.get_variable("b_9");
@@ -2433,7 +2425,7 @@ TEST_CASE(
 			CHECK(not var.is_constant);
 			CHECK_EQ(var.type, "i16");
 			CHECK(intlib::detail::is_type<int16_t>(var.value));
-			CHECK_EQ(std::any_cast<int16_t>(var.value), 4);
+			CHECK_EQ(std::any_cast<int16_t>(var.value), 3);
 		}
 		{
 			const auto var_w = global_scope.get_variable("b_9");
@@ -2601,7 +2593,7 @@ TEST_CASE(
 			CHECK(not var.is_constant);
 			CHECK_EQ(var.type, "i8");
 			CHECK(intlib::detail::is_type<int8_t>(var.value));
-			CHECK_EQ(std::any_cast<int8_t>(var.value), 4);
+			CHECK_EQ(std::any_cast<int8_t>(var.value), 3);
 		}
 		{
 			const auto var_w = global_scope.get_variable("b_9");
@@ -2770,7 +2762,7 @@ TEST_CASE(
 			CHECK(not var.is_constant);
 			CHECK_EQ(var.type, "u64");
 			CHECK(intlib::detail::is_type<uint64_t>(var.value));
-			CHECK_EQ(std::any_cast<uint64_t>(var.value), 4);
+			CHECK_EQ(std::any_cast<uint64_t>(var.value), 3);
 		}
 		{
 			const auto var_w = global_scope.get_variable("b_9");
@@ -2939,7 +2931,7 @@ TEST_CASE(
 			CHECK(not var.is_constant);
 			CHECK_EQ(var.type, "u32");
 			CHECK(intlib::detail::is_type<uint32_t>(var.value));
-			CHECK_EQ(std::any_cast<uint32_t>(var.value), 4);
+			CHECK_EQ(std::any_cast<uint32_t>(var.value), 3);
 		}
 		{
 			const auto var_w = global_scope.get_variable("b_9");
@@ -3108,7 +3100,7 @@ TEST_CASE(
 			CHECK(not var.is_constant);
 			CHECK_EQ(var.type, "u16");
 			CHECK(intlib::detail::is_type<uint16_t>(var.value));
-			CHECK_EQ(std::any_cast<uint16_t>(var.value), 4);
+			CHECK_EQ(std::any_cast<uint16_t>(var.value), 3);
 		}
 		{
 			const auto var_w = global_scope.get_variable("b_9");
@@ -3277,7 +3269,7 @@ TEST_CASE(
 			CHECK(not var.is_constant);
 			CHECK_EQ(var.type, "u8");
 			CHECK(intlib::detail::is_type<uint8_t>(var.value));
-			CHECK_EQ(std::any_cast<uint8_t>(var.value), 4);
+			CHECK_EQ(std::any_cast<uint8_t>(var.value), 3);
 		}
 		{
 			const auto var_w = global_scope.get_variable("b_9");
@@ -3446,7 +3438,7 @@ TEST_CASE(
 			CHECK(not var.is_constant);
 			CHECK_EQ(var.type, "i64");
 			CHECK(intlib::detail::is_type<int64_t>(var.value));
-			CHECK_EQ(std::any_cast<int64_t>(var.value), 4);
+			CHECK_EQ(std::any_cast<int64_t>(var.value), 3);
 		}
 		{
 			const auto var_w = global_scope.get_variable("b_9");
@@ -3615,7 +3607,7 @@ TEST_CASE(
 			CHECK(not var.is_constant);
 			CHECK_EQ(var.type, "i32");
 			CHECK(intlib::detail::is_type<int32_t>(var.value));
-			CHECK_EQ(std::any_cast<int32_t>(var.value), 4);
+			CHECK_EQ(std::any_cast<int32_t>(var.value), 3);
 		}
 		{
 			const auto var_w = global_scope.get_variable("b_9");
@@ -3784,7 +3776,7 @@ TEST_CASE(
 			CHECK(not var.is_constant);
 			CHECK_EQ(var.type, "i16");
 			CHECK(intlib::detail::is_type<int16_t>(var.value));
-			CHECK_EQ(std::any_cast<int16_t>(var.value), 4);
+			CHECK_EQ(std::any_cast<int16_t>(var.value), 3);
 		}
 		{
 			const auto var_w = global_scope.get_variable("b_9");
@@ -3953,7 +3945,7 @@ TEST_CASE(
 			CHECK(not var.is_constant);
 			CHECK_EQ(var.type, "i8");
 			CHECK(intlib::detail::is_type<int8_t>(var.value));
-			CHECK_EQ(std::any_cast<int8_t>(var.value), 4);
+			CHECK_EQ(std::any_cast<int8_t>(var.value), 3);
 		}
 		{
 			const auto var_w = global_scope.get_variable("b_9");
