@@ -58,12 +58,12 @@ TEST_CASE("declare a: u64;")
 	const auto& global_scope = mem.get_global_scope();
 	CHECK(global_scope.variable_exists("a"));
 
-	const auto var_a_w = global_scope.get_variable("a");
-	CHECK(var_a_w.has_value());
+	const auto var_w = global_scope.get_variable("a");
+	CHECK(var_w.has_value());
 
-	const auto& var_a = *var_a_w;
-	CHECK(not var_a.is_constant);
-	CHECK_EQ(var_a.type, "u64");
+	const auto& var = *var_w;
+	CHECK(not var.is_constant);
+	CHECK_EQ(var.type, "u64");
 }
 
 TEST_CASE("declare a: u32;")
@@ -87,12 +87,12 @@ TEST_CASE("declare a: u32;")
 	const auto& global_scope = mem.get_global_scope();
 	CHECK(global_scope.variable_exists("a"));
 
-	const auto var_a_w = global_scope.get_variable("a");
-	CHECK(var_a_w.has_value());
+	const auto var_w = global_scope.get_variable("a");
+	CHECK(var_w.has_value());
 
-	const auto& var_a = *var_a_w;
-	CHECK(not var_a.is_constant);
-	CHECK_EQ(var_a.type, "u32");
+	const auto& var = *var_w;
+	CHECK(not var.is_constant);
+	CHECK_EQ(var.type, "u32");
 }
 
 TEST_CASE("declare a: u16;")
@@ -116,12 +116,12 @@ TEST_CASE("declare a: u16;")
 	const auto& global_scope = mem.get_global_scope();
 	CHECK(global_scope.variable_exists("a"));
 
-	const auto var_a_w = global_scope.get_variable("a");
-	CHECK(var_a_w.has_value());
+	const auto var_w = global_scope.get_variable("a");
+	CHECK(var_w.has_value());
 
-	const auto& var_a = *var_a_w;
-	CHECK(not var_a.is_constant);
-	CHECK_EQ(var_a.type, "u16");
+	const auto& var = *var_w;
+	CHECK(not var.is_constant);
+	CHECK_EQ(var.type, "u16");
 }
 
 TEST_CASE("declare a: u8;")
@@ -145,12 +145,12 @@ TEST_CASE("declare a: u8;")
 	const auto& global_scope = mem.get_global_scope();
 	CHECK(global_scope.variable_exists("a"));
 
-	const auto var_a_w = global_scope.get_variable("a");
-	CHECK(var_a_w.has_value());
+	const auto var_w = global_scope.get_variable("a");
+	CHECK(var_w.has_value());
 
-	const auto& var_a = *var_a_w;
-	CHECK(not var_a.is_constant);
-	CHECK_EQ(var_a.type, "u8");
+	const auto& var = *var_w;
+	CHECK(not var.is_constant);
+	CHECK_EQ(var.type, "u8");
 }
 
 TEST_CASE("declare a: i64;")
@@ -174,12 +174,12 @@ TEST_CASE("declare a: i64;")
 	const auto& global_scope = mem.get_global_scope();
 	CHECK(global_scope.variable_exists("a"));
 
-	const auto var_a_w = global_scope.get_variable("a");
-	CHECK(var_a_w.has_value());
+	const auto var_w = global_scope.get_variable("a");
+	CHECK(var_w.has_value());
 
-	const auto& var_a = *var_a_w;
-	CHECK(not var_a.is_constant);
-	CHECK_EQ(var_a.type, "i64");
+	const auto& var = *var_w;
+	CHECK(not var.is_constant);
+	CHECK_EQ(var.type, "i64");
 }
 
 TEST_CASE("declare a: i32;")
@@ -203,12 +203,12 @@ TEST_CASE("declare a: i32;")
 	const auto& global_scope = mem.get_global_scope();
 	CHECK(global_scope.variable_exists("a"));
 
-	const auto var_a_w = global_scope.get_variable("a");
-	CHECK(var_a_w.has_value());
+	const auto var_w = global_scope.get_variable("a");
+	CHECK(var_w.has_value());
 
-	const auto& var_a = *var_a_w;
-	CHECK(not var_a.is_constant);
-	CHECK_EQ(var_a.type, "i32");
+	const auto& var = *var_w;
+	CHECK(not var.is_constant);
+	CHECK_EQ(var.type, "i32");
 }
 
 TEST_CASE("declare a: i16;")
@@ -232,12 +232,12 @@ TEST_CASE("declare a: i16;")
 	const auto& global_scope = mem.get_global_scope();
 	CHECK(global_scope.variable_exists("a"));
 
-	const auto var_a_w = global_scope.get_variable("a");
-	CHECK(var_a_w.has_value());
+	const auto var_w = global_scope.get_variable("a");
+	CHECK(var_w.has_value());
 
-	const auto& var_a = *var_a_w;
-	CHECK(not var_a.is_constant);
-	CHECK_EQ(var_a.type, "i16");
+	const auto& var = *var_w;
+	CHECK(not var.is_constant);
+	CHECK_EQ(var.type, "i16");
 }
 
 TEST_CASE("declare a: i8;")
@@ -261,12 +261,12 @@ TEST_CASE("declare a: i8;")
 	const auto& global_scope = mem.get_global_scope();
 	CHECK(global_scope.variable_exists("a"));
 
-	const auto var_a_w = global_scope.get_variable("a");
-	CHECK(var_a_w.has_value());
+	const auto var_w = global_scope.get_variable("a");
+	CHECK(var_w.has_value());
 
-	const auto& var_a = *var_a_w;
-	CHECK(not var_a.is_constant);
-	CHECK_EQ(var_a.type, "i8");
+	const auto& var = *var_w;
+	CHECK(not var.is_constant);
+	CHECK_EQ(var.type, "i8");
 }
 
 MAIN_TESTS;

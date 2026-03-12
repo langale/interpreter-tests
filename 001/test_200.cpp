@@ -58,14 +58,14 @@ TEST_CASE("const a: u64 = 5;")
 	const auto& global_scope = mem.get_global_scope();
 	CHECK(global_scope.variable_exists("a"));
 
-	const auto var_a_w = global_scope.get_variable("a");
-	CHECK(var_a_w.has_value());
+	const auto var_w = global_scope.get_variable("a");
+	CHECK(var_w.has_value());
 
-	const auto& var_a = *var_a_w;
-	CHECK(var_a.is_constant);
-	CHECK_EQ(var_a.type, "u64");
-	CHECK(intlib::detail::is_type<uint64_t>(var_a.value));
-	CHECK_EQ(std::any_cast<uint64_t>(var_a.value), 5);
+	const auto& var = *var_w;
+	CHECK(var.is_constant);
+	CHECK_EQ(var.type, "u64");
+	CHECK(intlib::detail::is_type<uint64_t>(var.value));
+	CHECK_EQ(std::any_cast<uint64_t>(var.value), 5);
 }
 
 TEST_CASE("const a: u32 = 5;")
@@ -89,14 +89,14 @@ TEST_CASE("const a: u32 = 5;")
 	const auto& global_scope = mem.get_global_scope();
 	CHECK(global_scope.variable_exists("a"));
 
-	const auto var_a_w = global_scope.get_variable("a");
-	CHECK(var_a_w.has_value());
+	const auto var_w = global_scope.get_variable("a");
+	CHECK(var_w.has_value());
 
-	const auto& var_a = *var_a_w;
-	CHECK(var_a.is_constant);
-	CHECK_EQ(var_a.type, "u32");
-	CHECK(intlib::detail::is_type<uint32_t>(var_a.value));
-	CHECK_EQ(std::any_cast<uint32_t>(var_a.value), 5);
+	const auto& var = *var_w;
+	CHECK(var.is_constant);
+	CHECK_EQ(var.type, "u32");
+	CHECK(intlib::detail::is_type<uint32_t>(var.value));
+	CHECK_EQ(std::any_cast<uint32_t>(var.value), 5);
 }
 
 TEST_CASE("const a: u16 = 5;")
@@ -120,12 +120,12 @@ TEST_CASE("const a: u16 = 5;")
 	const auto& global_scope = mem.get_global_scope();
 	CHECK(global_scope.variable_exists("a"));
 
-	const auto var_a_w = global_scope.get_variable("a");
-	CHECK(var_a_w.has_value());
+	const auto var_w = global_scope.get_variable("a");
+	CHECK(var_w.has_value());
 
-	const auto& var_a = *var_a_w;
-	CHECK(var_a.is_constant);
-	CHECK_EQ(var_a.type, "u16");
+	const auto& var = *var_w;
+	CHECK(var.is_constant);
+	CHECK_EQ(var.type, "u16");
 }
 
 TEST_CASE("const a: u8 = 5;")
@@ -149,12 +149,12 @@ TEST_CASE("const a: u8 = 5;")
 	const auto& global_scope = mem.get_global_scope();
 	CHECK(global_scope.variable_exists("a"));
 
-	const auto var_a_w = global_scope.get_variable("a");
-	CHECK(var_a_w.has_value());
+	const auto var_w = global_scope.get_variable("a");
+	CHECK(var_w.has_value());
 
-	const auto& var_a = *var_a_w;
-	CHECK(var_a.is_constant);
-	CHECK_EQ(var_a.type, "u8");
+	const auto& var = *var_w;
+	CHECK(var.is_constant);
+	CHECK_EQ(var.type, "u8");
 }
 
 TEST_CASE("const a: i64 = -5;")
@@ -178,12 +178,12 @@ TEST_CASE("const a: i64 = -5;")
 	const auto& global_scope = mem.get_global_scope();
 	CHECK(global_scope.variable_exists("a"));
 
-	const auto var_a_w = global_scope.get_variable("a");
-	CHECK(var_a_w.has_value());
+	const auto var_w = global_scope.get_variable("a");
+	CHECK(var_w.has_value());
 
-	const auto& var_a = *var_a_w;
-	CHECK(var_a.is_constant);
-	CHECK_EQ(var_a.type, "i64");
+	const auto& var = *var_w;
+	CHECK(var.is_constant);
+	CHECK_EQ(var.type, "i64");
 }
 
 TEST_CASE("const a: i32 = -5;")
@@ -207,12 +207,12 @@ TEST_CASE("const a: i32 = -5;")
 	const auto& global_scope = mem.get_global_scope();
 	CHECK(global_scope.variable_exists("a"));
 
-	const auto var_a_w = global_scope.get_variable("a");
-	CHECK(var_a_w.has_value());
+	const auto var_w = global_scope.get_variable("a");
+	CHECK(var_w.has_value());
 
-	const auto& var_a = *var_a_w;
-	CHECK(var_a.is_constant);
-	CHECK_EQ(var_a.type, "i32");
+	const auto& var = *var_w;
+	CHECK(var.is_constant);
+	CHECK_EQ(var.type, "i32");
 }
 
 TEST_CASE("const a: i16 = -5;")
@@ -236,14 +236,14 @@ TEST_CASE("const a: i16 = -5;")
 	const auto& global_scope = mem.get_global_scope();
 	CHECK(global_scope.variable_exists("a"));
 
-	const auto var_a_w = global_scope.get_variable("a");
-	CHECK(var_a_w.has_value());
+	const auto var_w = global_scope.get_variable("a");
+	CHECK(var_w.has_value());
 
-	const auto& var_a = *var_a_w;
-	CHECK(var_a.is_constant);
-	CHECK_EQ(var_a.type, "i16");
-	CHECK(intlib::detail::is_type<int16_t>(var_a.value));
-	CHECK_EQ(std::any_cast<int16_t>(var_a.value), -5);
+	const auto& var = *var_w;
+	CHECK(var.is_constant);
+	CHECK_EQ(var.type, "i16");
+	CHECK(intlib::detail::is_type<int16_t>(var.value));
+	CHECK_EQ(std::any_cast<int16_t>(var.value), -5);
 }
 
 TEST_CASE("const a: i8 = -5;")
@@ -267,14 +267,14 @@ TEST_CASE("const a: i8 = -5;")
 	const auto& global_scope = mem.get_global_scope();
 	CHECK(global_scope.variable_exists("a"));
 
-	const auto var_a_w = global_scope.get_variable("a");
-	CHECK(var_a_w.has_value());
+	const auto var_w = global_scope.get_variable("a");
+	CHECK(var_w.has_value());
 
-	const auto& var_a = *var_a_w;
-	CHECK(var_a.is_constant);
-	CHECK_EQ(var_a.type, "i8");
-	CHECK(intlib::detail::is_type<int8_t>(var_a.value));
-	CHECK_EQ(std::any_cast<int8_t>(var_a.value), -5);
+	const auto& var = *var_w;
+	CHECK(var.is_constant);
+	CHECK_EQ(var.type, "i8");
+	CHECK(intlib::detail::is_type<int8_t>(var.value));
+	CHECK_EQ(std::any_cast<int8_t>(var.value), -5);
 }
 
 MAIN_TESTS;
