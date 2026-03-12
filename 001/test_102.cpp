@@ -37,10 +37,10 @@
 
 #include <tests/lib/utils.hpp>
 
-TEST_CASE("declare a_{1}: u64 = 5;")
+TEST_CASE("declare a_{1}: u64;")
 {
 	auto res =
-		build_ast_test("declare a_{1}: u64 = 5;", ale::parser::parse_declaration);
+		build_ast_test("declare a_{1}: u64;", ale::parser::parse_declaration);
 	CHECK(res.has_value());
 
 	auto n = std::move(*res);
@@ -64,14 +64,12 @@ TEST_CASE("declare a_{1}: u64 = 5;")
 	const auto& var_a = *var_a_w;
 	CHECK(not var_a.is_constant);
 	CHECK_EQ(var_a.type, "u64");
-	CHECK(intlib::detail::is_type<uint64_t>(var_a.value));
-	CHECK_EQ(std::any_cast<uint64_t>(var_a.value), 5);
 }
 
-TEST_CASE("declare a_{1}: u32 = 5;")
+TEST_CASE("declare a_{1}: u32;")
 {
 	auto res =
-		build_ast_test("declare a_{1}: u32 = 5;", ale::parser::parse_declaration);
+		build_ast_test("declare a_{1}: u32;", ale::parser::parse_declaration);
 	CHECK(res.has_value());
 
 	auto n = std::move(*res);
@@ -95,14 +93,12 @@ TEST_CASE("declare a_{1}: u32 = 5;")
 	const auto& var_a = *var_a_w;
 	CHECK(not var_a.is_constant);
 	CHECK_EQ(var_a.type, "u32");
-	CHECK(intlib::detail::is_type<uint32_t>(var_a.value));
-	CHECK_EQ(std::any_cast<uint32_t>(var_a.value), 5);
 }
 
-TEST_CASE("declare a_{1}: u16 = 5;")
+TEST_CASE("declare a_{1}: u16;")
 {
 	auto res =
-		build_ast_test("declare a_{1}: u16 = 5;", ale::parser::parse_declaration);
+		build_ast_test("declare a_{1}: u16;", ale::parser::parse_declaration);
 	CHECK(res.has_value());
 
 	auto n = std::move(*res);
@@ -128,10 +124,10 @@ TEST_CASE("declare a_{1}: u16 = 5;")
 	CHECK_EQ(var_a.type, "u16");
 }
 
-TEST_CASE("declare a_{1}: u8 = 5;")
+TEST_CASE("declare a_{1}: u8;")
 {
 	auto res =
-		build_ast_test("declare a_{1}: u8 = 5;", ale::parser::parse_declaration);
+		build_ast_test("declare a_{1}: u8;", ale::parser::parse_declaration);
 	CHECK(res.has_value());
 
 	auto n = std::move(*res);
@@ -242,8 +238,6 @@ TEST_CASE("declare a_{1}: i16;")
 	const auto& var_a = *var_a_w;
 	CHECK(not var_a.is_constant);
 	CHECK_EQ(var_a.type, "i16");
-	CHECK(intlib::detail::is_type<int16_t>(var_a.value));
-	CHECK_EQ(std::any_cast<int16_t>(var_a.value), -5);
 }
 
 TEST_CASE("declare a_{1}: i8;")
@@ -273,14 +267,12 @@ TEST_CASE("declare a_{1}: i8;")
 	const auto& var_a = *var_a_w;
 	CHECK(not var_a.is_constant);
 	CHECK_EQ(var_a.type, "i8");
-	CHECK(intlib::detail::is_type<int8_t>(var_a.value));
-	CHECK_EQ(std::any_cast<int8_t>(var_a.value), -5);
 }
 
-TEST_CASE("declare a_{1}_{2}: u64 = 5;")
+TEST_CASE("declare a_{1}_{2}: u64;")
 {
 	auto res = build_ast_test(
-		"declare a_{1}_{2}: u64 = 5;", ale::parser::parse_declaration
+		"declare a_{1}_{2}: u64;", ale::parser::parse_declaration
 	);
 	CHECK(res.has_value());
 
@@ -305,14 +297,12 @@ TEST_CASE("declare a_{1}_{2}: u64 = 5;")
 	const auto& var_a = *var_a_w;
 	CHECK(not var_a.is_constant);
 	CHECK_EQ(var_a.type, "u64");
-	CHECK(intlib::detail::is_type<uint64_t>(var_a.value));
-	CHECK_EQ(std::any_cast<uint64_t>(var_a.value), 5);
 }
 
-TEST_CASE("declare a_{1}_{2}: u32 = 5;")
+TEST_CASE("declare a_{1}_{2}: u32;")
 {
 	auto res = build_ast_test(
-		"declare a_{1}_{2}: u32 = 5;", ale::parser::parse_declaration
+		"declare a_{1}_{2}: u32;", ale::parser::parse_declaration
 	);
 	CHECK(res.has_value());
 
@@ -337,14 +327,12 @@ TEST_CASE("declare a_{1}_{2}: u32 = 5;")
 	const auto& var_a = *var_a_w;
 	CHECK(not var_a.is_constant);
 	CHECK_EQ(var_a.type, "u32");
-	CHECK(intlib::detail::is_type<uint32_t>(var_a.value));
-	CHECK_EQ(std::any_cast<uint32_t>(var_a.value), 5);
 }
 
-TEST_CASE("declare a_{1}_{2}: u16 = 5;")
+TEST_CASE("declare a_{1}_{2}: u16;")
 {
 	auto res = build_ast_test(
-		"declare a_{1}_{2}: u16 = 5;", ale::parser::parse_declaration
+		"declare a_{1}_{2}: u16;", ale::parser::parse_declaration
 	);
 	CHECK(res.has_value());
 
@@ -371,10 +359,10 @@ TEST_CASE("declare a_{1}_{2}: u16 = 5;")
 	CHECK_EQ(var_a.type, "u16");
 }
 
-TEST_CASE("declare a_{1}_{2}: u8 = 5;")
+TEST_CASE("declare a_{1}_{2}: u8;")
 {
 	auto res = build_ast_test(
-		"declare a_{1}_{2}: u8 = 5;", ale::parser::parse_declaration
+		"declare a_{1}_{2}: u8;", ale::parser::parse_declaration
 	);
 	CHECK(res.has_value());
 
@@ -489,8 +477,6 @@ TEST_CASE("declare a_{1}_{2}: i16;")
 	const auto& var_a = *var_a_w;
 	CHECK(not var_a.is_constant);
 	CHECK_EQ(var_a.type, "i16");
-	CHECK(intlib::detail::is_type<int16_t>(var_a.value));
-	CHECK_EQ(std::any_cast<int16_t>(var_a.value), -5);
 }
 
 TEST_CASE("declare a_{1}_{2}: i8;")
@@ -521,14 +507,12 @@ TEST_CASE("declare a_{1}_{2}: i8;")
 	const auto& var_a = *var_a_w;
 	CHECK(not var_a.is_constant);
 	CHECK_EQ(var_a.type, "i8");
-	CHECK(intlib::detail::is_type<int8_t>(var_a.value));
-	CHECK_EQ(std::any_cast<int8_t>(var_a.value), -5);
 }
 
-TEST_CASE("declare a_{1}, b_{9}: u64 = 5;")
+TEST_CASE("declare a_{1}, b_{9}: u64;")
 {
 	auto res = build_ast_test(
-		"declare a_{1}, b_{9}: u64 = 5;", ale::parser::parse_declaration
+		"declare a_{1}, b_{9}: u64;", ale::parser::parse_declaration
 	);
 	CHECK(res.has_value());
 
@@ -564,10 +548,10 @@ TEST_CASE("declare a_{1}, b_{9}: u64 = 5;")
 	}
 }
 
-TEST_CASE("declare a_{1}, b_{9}: u32 = 5;")
+TEST_CASE("declare a_{1}, b_{9}: u32;")
 {
 	auto res = build_ast_test(
-		"declare a_{1}, b_{9}: u32 = 5;", ale::parser::parse_declaration
+		"declare a_{1}, b_{9}: u32;", ale::parser::parse_declaration
 	);
 	CHECK(res.has_value());
 
@@ -603,10 +587,10 @@ TEST_CASE("declare a_{1}, b_{9}: u32 = 5;")
 	}
 }
 
-TEST_CASE("declare a_{1}, b_{9}: u16 = 5;")
+TEST_CASE("declare a_{1}, b_{9}: u16;")
 {
 	auto res = build_ast_test(
-		"declare a_{1}, b_{9}: u16 = 5;", ale::parser::parse_declaration
+		"declare a_{1}, b_{9}: u16;", ale::parser::parse_declaration
 	);
 	CHECK(res.has_value());
 
@@ -638,14 +622,14 @@ TEST_CASE("declare a_{1}, b_{9}: u16 = 5;")
 		CHECK(var_w.has_value());
 		const auto& var = *var_w;
 		CHECK(not var.is_constant);
-		CHECK_EQ(var.type, "u64");
+		CHECK_EQ(var.type, "u16");
 	}
 }
 
-TEST_CASE("declare a_{1}, b_{9}: u8 = 5;")
+TEST_CASE("declare a_{1}, b_{9}: u8;")
 {
 	auto res = build_ast_test(
-		"declare a_{1}, b_{9}: u8 = 5;", ale::parser::parse_declaration
+		"declare a_{1}, b_{9}: u8;", ale::parser::parse_declaration
 	);
 	CHECK(res.has_value());
 
@@ -794,7 +778,7 @@ TEST_CASE("declare a_{1}, b_{9}: i16;")
 		CHECK(var_w.has_value());
 		const auto& var = *var_w;
 		CHECK(not var.is_constant);
-		CHECK_EQ(var.type, "i64");
+		CHECK_EQ(var.type, "i16");
 	}
 }
 
@@ -837,10 +821,10 @@ TEST_CASE("declare a_{1}, b_{9}: i8;")
 	}
 }
 
-TEST_CASE("declare a_{1}_{10}, b_{9}: u64 = 5;")
+TEST_CASE("declare a_{1}_{10}, b_{9}: u64;")
 {
 	auto res = build_ast_test(
-		"declare a_{1}_{10}, b_{9}: u64 = 5;", ale::parser::parse_declaration
+		"declare a_{1}_{10}, b_{9}: u64;", ale::parser::parse_declaration
 	);
 	CHECK(res.has_value());
 
@@ -876,10 +860,10 @@ TEST_CASE("declare a_{1}_{10}, b_{9}: u64 = 5;")
 	}
 }
 
-TEST_CASE("declare a_{1}_{10}, b_{9}: u32 = 5;")
+TEST_CASE("declare a_{1}_{10}, b_{9}: u32;")
 {
 	auto res = build_ast_test(
-		"declare a_{1}_{10}, b_{9}: u32 = 5;", ale::parser::parse_declaration
+		"declare a_{1}_{10}, b_{9}: u32;", ale::parser::parse_declaration
 	);
 	CHECK(res.has_value());
 
@@ -915,10 +899,10 @@ TEST_CASE("declare a_{1}_{10}, b_{9}: u32 = 5;")
 	}
 }
 
-TEST_CASE("declare a_{1}_{10}, b_{9}: u16 = 5;")
+TEST_CASE("declare a_{1}_{10}, b_{9}: u16;")
 {
 	auto res = build_ast_test(
-		"declare a_{1}_{10}, b_{9}: u16 = 5;", ale::parser::parse_declaration
+		"declare a_{1}_{10}, b_{9}: u16;", ale::parser::parse_declaration
 	);
 	CHECK(res.has_value());
 
@@ -950,14 +934,14 @@ TEST_CASE("declare a_{1}_{10}, b_{9}: u16 = 5;")
 		CHECK(var_w.has_value());
 		const auto& var = *var_w;
 		CHECK(not var.is_constant);
-		CHECK_EQ(var.type, "u64");
+		CHECK_EQ(var.type, "u16");
 	}
 }
 
-TEST_CASE("declare a_{1}_{10}, b_{9}: u8 = 5;")
+TEST_CASE("declare a_{1}_{10}, b_{9}: u8;")
 {
 	auto res = build_ast_test(
-		"declare a_{1}_{10}, b_{9}: u8 = 5;", ale::parser::parse_declaration
+		"declare a_{1}_{10}, b_{9}: u8;", ale::parser::parse_declaration
 	);
 	CHECK(res.has_value());
 
@@ -1106,7 +1090,7 @@ TEST_CASE("declare a_{1}_{10}, b_{9}: i16;")
 		CHECK(var_w.has_value());
 		const auto& var = *var_w;
 		CHECK(not var.is_constant);
-		CHECK_EQ(var.type, "i64");
+		CHECK_EQ(var.type, "i16");
 	}
 }
 

@@ -62,7 +62,7 @@ TEST_CASE("const a_{1}: u64 = 5;")
 	CHECK(var_a_w.has_value());
 
 	const auto& var_a = *var_a_w;
-	CHECK(not var_a.is_constant);
+	CHECK(var_a.is_constant);
 	CHECK_EQ(var_a.type, "u64");
 	CHECK(intlib::detail::is_type<uint64_t>(var_a.value));
 	CHECK_EQ(std::any_cast<uint64_t>(var_a.value), 5);
@@ -93,7 +93,7 @@ TEST_CASE("const a_{1}: u32 = 5;")
 	CHECK(var_a_w.has_value());
 
 	const auto& var_a = *var_a_w;
-	CHECK(not var_a.is_constant);
+	CHECK(var_a.is_constant);
 	CHECK_EQ(var_a.type, "u32");
 	CHECK(intlib::detail::is_type<uint32_t>(var_a.value));
 	CHECK_EQ(std::any_cast<uint32_t>(var_a.value), 5);
@@ -124,7 +124,7 @@ TEST_CASE("const a_{1}: u16 = 5;")
 	CHECK(var_a_w.has_value());
 
 	const auto& var_a = *var_a_w;
-	CHECK(not var_a.is_constant);
+	CHECK(var_a.is_constant);
 	CHECK_EQ(var_a.type, "u16");
 }
 
@@ -153,7 +153,7 @@ TEST_CASE("const a_{1}: u8 = 5;")
 	CHECK(var_a_w.has_value());
 
 	const auto& var_a = *var_a_w;
-	CHECK(not var_a.is_constant);
+	CHECK(var_a.is_constant);
 	CHECK_EQ(var_a.type, "u8");
 }
 
@@ -182,7 +182,7 @@ TEST_CASE("const a_{1}: i64 = -5;")
 	CHECK(var_a_w.has_value());
 
 	const auto& var_a = *var_a_w;
-	CHECK(not var_a.is_constant);
+	CHECK(var_a.is_constant);
 	CHECK_EQ(var_a.type, "i64");
 }
 
@@ -211,7 +211,7 @@ TEST_CASE("const a_{1}: i32 = -5;")
 	CHECK(var_a_w.has_value());
 
 	const auto& var_a = *var_a_w;
-	CHECK(not var_a.is_constant);
+	CHECK(var_a.is_constant);
 	CHECK_EQ(var_a.type, "i32");
 }
 
@@ -240,7 +240,7 @@ TEST_CASE("const a_{1}: i16 = -5;")
 	CHECK(var_a_w.has_value());
 
 	const auto& var_a = *var_a_w;
-	CHECK(not var_a.is_constant);
+	CHECK(var_a.is_constant);
 	CHECK_EQ(var_a.type, "i16");
 	CHECK(intlib::detail::is_type<int16_t>(var_a.value));
 	CHECK_EQ(std::any_cast<int16_t>(var_a.value), -5);
@@ -271,7 +271,7 @@ TEST_CASE("const a_{1}: i8 = -5;")
 	CHECK(var_a_w.has_value());
 
 	const auto& var_a = *var_a_w;
-	CHECK(not var_a.is_constant);
+	CHECK(var_a.is_constant);
 	CHECK_EQ(var_a.type, "i8");
 	CHECK(intlib::detail::is_type<int8_t>(var_a.value));
 	CHECK_EQ(std::any_cast<int8_t>(var_a.value), -5);
@@ -303,7 +303,7 @@ TEST_CASE("const a_{1}_{2}: u64 = 5;")
 	CHECK(var_a_w.has_value());
 
 	const auto& var_a = *var_a_w;
-	CHECK(not var_a.is_constant);
+	CHECK(var_a.is_constant);
 	CHECK_EQ(var_a.type, "u64");
 	CHECK(intlib::detail::is_type<uint64_t>(var_a.value));
 	CHECK_EQ(std::any_cast<uint64_t>(var_a.value), 5);
@@ -335,7 +335,7 @@ TEST_CASE("const a_{1}_{2}: u32 = 5;")
 	CHECK(var_a_w.has_value());
 
 	const auto& var_a = *var_a_w;
-	CHECK(not var_a.is_constant);
+	CHECK(var_a.is_constant);
 	CHECK_EQ(var_a.type, "u32");
 	CHECK(intlib::detail::is_type<uint32_t>(var_a.value));
 	CHECK_EQ(std::any_cast<uint32_t>(var_a.value), 5);
@@ -367,7 +367,7 @@ TEST_CASE("const a_{1}_{2}: u16 = 5;")
 	CHECK(var_a_w.has_value());
 
 	const auto& var_a = *var_a_w;
-	CHECK(not var_a.is_constant);
+	CHECK(var_a.is_constant);
 	CHECK_EQ(var_a.type, "u16");
 }
 
@@ -397,7 +397,7 @@ TEST_CASE("const a_{1}_{2}: u8 = 5;")
 	CHECK(var_a_w.has_value());
 
 	const auto& var_a = *var_a_w;
-	CHECK(not var_a.is_constant);
+	CHECK(var_a.is_constant);
 	CHECK_EQ(var_a.type, "u8");
 }
 
@@ -427,7 +427,7 @@ TEST_CASE("const a_{1}_{2}: i64 = -5;")
 	CHECK(var_a_w.has_value());
 
 	const auto& var_a = *var_a_w;
-	CHECK(not var_a.is_constant);
+	CHECK(var_a.is_constant);
 	CHECK_EQ(var_a.type, "i64");
 }
 
@@ -457,7 +457,7 @@ TEST_CASE("const a_{1}_{2}: i32 = -5;")
 	CHECK(var_a_w.has_value());
 
 	const auto& var_a = *var_a_w;
-	CHECK(not var_a.is_constant);
+	CHECK(var_a.is_constant);
 	CHECK_EQ(var_a.type, "i32");
 }
 
@@ -487,7 +487,7 @@ TEST_CASE("const a_{1}_{2}: i16 = -5;")
 	CHECK(var_a_w.has_value());
 
 	const auto& var_a = *var_a_w;
-	CHECK(not var_a.is_constant);
+	CHECK(var_a.is_constant);
 	CHECK_EQ(var_a.type, "i16");
 	CHECK(intlib::detail::is_type<int16_t>(var_a.value));
 	CHECK_EQ(std::any_cast<int16_t>(var_a.value), -5);
@@ -519,7 +519,7 @@ TEST_CASE("const a_{1}_{2}: i8 = -5;")
 	CHECK(var_a_w.has_value());
 
 	const auto& var_a = *var_a_w;
-	CHECK(not var_a.is_constant);
+	CHECK(var_a.is_constant);
 	CHECK_EQ(var_a.type, "i8");
 	CHECK(intlib::detail::is_type<int8_t>(var_a.value));
 	CHECK_EQ(std::any_cast<int8_t>(var_a.value), -5);
@@ -648,7 +648,7 @@ TEST_CASE("const a_{1}, b_{9}: u16 = 5;")
 		CHECK(var_w.has_value());
 		const auto& var = *var_w;
 		CHECK(var.is_constant);
-		CHECK_EQ(var.type, "u64");
+		CHECK_EQ(var.type, "u16");
 		CHECK(intlib::detail::is_type<uint16_t>(var.value));
 		CHECK_EQ(std::any_cast<uint16_t>(var.value), 5);
 	}
@@ -820,7 +820,7 @@ TEST_CASE("const a_{1}, b_{9}: i16 = -5;")
 		CHECK(var_w.has_value());
 		const auto& var = *var_w;
 		CHECK(var.is_constant);
-		CHECK_EQ(var.type, "i64");
+		CHECK_EQ(var.type, "i16");
 		CHECK(intlib::detail::is_type<int16_t>(var.value));
 		CHECK_EQ(std::any_cast<int16_t>(var.value), -5);
 	}
@@ -992,7 +992,7 @@ TEST_CASE("const a_{1}_{10}, b_{9}: u16 = 5;")
 		CHECK(var_w.has_value());
 		const auto& var = *var_w;
 		CHECK(var.is_constant);
-		CHECK_EQ(var.type, "u64");
+		CHECK_EQ(var.type, "u16");
 		CHECK(intlib::detail::is_type<uint16_t>(var.value));
 		CHECK_EQ(std::any_cast<uint16_t>(var.value), 5);
 	}
@@ -1164,7 +1164,7 @@ TEST_CASE("const a_{1}_{10}, b_{9}: i16 = -5;")
 		CHECK(var_w.has_value());
 		const auto& var = *var_w;
 		CHECK(var.is_constant);
-		CHECK_EQ(var.type, "i64");
+		CHECK_EQ(var.type, "i16");
 		CHECK(intlib::detail::is_type<int16_t>(var.value));
 		CHECK_EQ(std::any_cast<int16_t>(var.value), -5);
 	}
