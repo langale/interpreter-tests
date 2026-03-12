@@ -10,7 +10,7 @@ function(add_sub_test test_id)
     add_test(NAME ${test_name} COMMAND ${test_name})
 endfunction(add_sub_test)
 
-message(STATUS "Tests for declaration and assignation of variables")
+message(STATUS "Tests for declaration of variables")
 
 add_sub_test(000)
 add_sub_test(001)
