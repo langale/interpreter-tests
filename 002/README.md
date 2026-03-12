@@ -2,15 +2,19 @@
 
 ## `let` statements
 
-- `000`: single variables
-- `001`: comma-separated variables
-- `002`: subscripted variables
+Single-variable assignations
+
+- `000`: declaration: single variable
+- `001`: declaration: comma-separated variable
+- `002`: declaration: subscripted variables
 
 ## `declare` statements
 
-- `100`: single variables
-- `101`: comma-separated variables
-- `102`: subscripted variables
+Single-variable assignations
+
+- `100`: declaration: single variables
+- `101`: declaration: comma-separated variables
+- `102`: declaration: subscripted variables
 
 ## Errors
 
