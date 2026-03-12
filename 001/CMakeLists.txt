@@ -14,9 +14,12 @@ message(STATUS "Tests for declaration and assignation of variables")
 
 add_sub_test(000)
 add_sub_test(001)
+add_sub_test(002)
 
 add_sub_test(100)
 add_sub_test(101)
+add_sub_test(102)
 
 add_sub_test(200)
 add_sub_test(201)
+add_sub_test(202)
