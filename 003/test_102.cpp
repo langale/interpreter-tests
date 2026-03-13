@@ -67,14 +67,11 @@ TEST_CASE("declare a_{1}, ..., a_{10}: u64; a_{1} = 4; a_1 = 3;")
 	CHECK(eval_decl.has_value());
 	CHECK(intlib::detail::is_type<void>(*eval_decl));
 
-	const auto& global_scope = mem.get_global_scope();
 	for (int i = 1; i <= 10; ++i) {
 		const std::string name = make_variable_name("a", {i});
 		
-		CHECK(global_scope.variable_exists(name));
-		const auto var_w = global_scope.get_variable(name);
-		CHECK(var_w.has_value());
-		const auto& var = *var_w;
+		CHECK(mem.variable_exists(name));
+		const auto& var = mem.get_variable(name);
 		CHECK(not var.is_constant);
 		CHECK_EQ(var.type, "u64");
 	}
@@ -93,9 +90,7 @@ TEST_CASE("declare a_{1}, ..., a_{10}: u64; a_{1} = 4; a_1 = 3;")
 		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		{
-			const auto var_w = global_scope.get_variable("a_1");
-			CHECK(var_w.has_value());
-			const auto& var = *var_w;
+			const auto& var = mem.get_variable("a_1");
 			CHECK(not var.is_constant);
 			CHECK_EQ(var.type, "u64");
 			CHECK(intlib::detail::is_type<uint64_t>(var.value));
@@ -105,10 +100,8 @@ TEST_CASE("declare a_{1}, ..., a_{10}: u64; a_{1} = 4; a_1 = 3;")
 		for (int i = 2; i <= 10; ++i) {
 			const std::string name = make_variable_name("a", {i});
 			
-			CHECK(global_scope.variable_exists(name));
-			const auto var_w = global_scope.get_variable(name);
-			CHECK(var_w.has_value());
-			const auto& var = *var_w;
+			CHECK(mem.variable_exists(name));
+			const auto& var = mem.get_variable(name);
 			CHECK(not var.is_constant);
 			CHECK_EQ(var.type, "u64");
 		}
@@ -128,9 +121,7 @@ TEST_CASE("declare a_{1}, ..., a_{10}: u64; a_{1} = 4; a_1 = 3;")
 		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		{
-			const auto var_w = global_scope.get_variable("a_1");
-			CHECK(var_w.has_value());
-			const auto& var = *var_w;
+			const auto& var = mem.get_variable("a_1");
 			CHECK(not var.is_constant);
 			CHECK_EQ(var.type, "u64");
 			CHECK(intlib::detail::is_type<uint64_t>(var.value));
@@ -140,10 +131,8 @@ TEST_CASE("declare a_{1}, ..., a_{10}: u64; a_{1} = 4; a_1 = 3;")
 		for (int i = 2; i <= 10; ++i) {
 			const std::string name = make_variable_name("a", {i});
 			
-			CHECK(global_scope.variable_exists(name));
-			const auto var_w = global_scope.get_variable(name);
-			CHECK(var_w.has_value());
-			const auto& var = *var_w;
+			CHECK(mem.variable_exists(name));
+			const auto& var = mem.get_variable(name);
 			CHECK(not var.is_constant);
 			CHECK_EQ(var.type, "u64");
 		}
@@ -168,14 +157,11 @@ TEST_CASE("declare a_{1}, ..., a_{10}: u32; a_{1} = 4; a_1 = 3;")
 	CHECK(eval_decl.has_value());
 	CHECK(intlib::detail::is_type<void>(*eval_decl));
 
-	const auto& global_scope = mem.get_global_scope();
 	for (int i = 1; i <= 10; ++i) {
 		const std::string name = make_variable_name("a", {i});
 		
-		CHECK(global_scope.variable_exists(name));
-		const auto var_w = global_scope.get_variable(name);
-		CHECK(var_w.has_value());
-		const auto& var = *var_w;
+		CHECK(mem.variable_exists(name));
+		const auto& var = mem.get_variable(name);
 		CHECK(not var.is_constant);
 		CHECK_EQ(var.type, "u32");
 	}
@@ -194,9 +180,7 @@ TEST_CASE("declare a_{1}, ..., a_{10}: u32; a_{1} = 4; a_1 = 3;")
 		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		{
-			const auto var_w = global_scope.get_variable("a_1");
-			CHECK(var_w.has_value());
-			const auto& var = *var_w;
+			const auto& var = mem.get_variable("a_1");
 			CHECK(not var.is_constant);
 			CHECK_EQ(var.type, "u32");
 			CHECK(intlib::detail::is_type<uint32_t>(var.value));
@@ -206,10 +190,8 @@ TEST_CASE("declare a_{1}, ..., a_{10}: u32; a_{1} = 4; a_1 = 3;")
 		for (int i = 2; i <= 10; ++i) {
 			const std::string name = make_variable_name("a", {i});
 			
-			CHECK(global_scope.variable_exists(name));
-			const auto var_w = global_scope.get_variable(name);
-			CHECK(var_w.has_value());
-			const auto& var = *var_w;
+			CHECK(mem.variable_exists(name));
+			const auto& var = mem.get_variable(name);
 			CHECK(not var.is_constant);
 			CHECK_EQ(var.type, "u32");
 		}
@@ -229,9 +211,7 @@ TEST_CASE("declare a_{1}, ..., a_{10}: u32; a_{1} = 4; a_1 = 3;")
 		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		{
-			const auto var_w = global_scope.get_variable("a_1");
-			CHECK(var_w.has_value());
-			const auto& var = *var_w;
+			const auto& var = mem.get_variable("a_1");
 			CHECK(not var.is_constant);
 			CHECK_EQ(var.type, "u32");
 			CHECK(intlib::detail::is_type<uint32_t>(var.value));
@@ -241,10 +221,8 @@ TEST_CASE("declare a_{1}, ..., a_{10}: u32; a_{1} = 4; a_1 = 3;")
 		for (int i = 2; i <= 10; ++i) {
 			const std::string name = make_variable_name("a", {i});
 			
-			CHECK(global_scope.variable_exists(name));
-			const auto var_w = global_scope.get_variable(name);
-			CHECK(var_w.has_value());
-			const auto& var = *var_w;
+			CHECK(mem.variable_exists(name));
+			const auto& var = mem.get_variable(name);
 			CHECK(not var.is_constant);
 			CHECK_EQ(var.type, "u32");
 		}
@@ -269,14 +247,11 @@ TEST_CASE("declare a_{1}, ..., a_{10}: u16; a_{1} = 4; a_1 = 3;")
 	CHECK(eval_decl.has_value());
 	CHECK(intlib::detail::is_type<void>(*eval_decl));
 
-	const auto& global_scope = mem.get_global_scope();
 	for (int i = 1; i <= 10; ++i) {
 		const std::string name = make_variable_name("a", {i});
 		
-		CHECK(global_scope.variable_exists(name));
-		const auto var_w = global_scope.get_variable(name);
-		CHECK(var_w.has_value());
-		const auto& var = *var_w;
+		CHECK(mem.variable_exists(name));
+		const auto& var = mem.get_variable(name);
 		CHECK(not var.is_constant);
 		CHECK_EQ(var.type, "u16");
 	}
@@ -295,9 +270,7 @@ TEST_CASE("declare a_{1}, ..., a_{10}: u16; a_{1} = 4; a_1 = 3;")
 		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		{
-			const auto var_w = global_scope.get_variable("a_1");
-			CHECK(var_w.has_value());
-			const auto& var = *var_w;
+			const auto& var = mem.get_variable("a_1");
 			CHECK(not var.is_constant);
 			CHECK_EQ(var.type, "u16");
 			CHECK(intlib::detail::is_type<uint16_t>(var.value));
@@ -307,10 +280,8 @@ TEST_CASE("declare a_{1}, ..., a_{10}: u16; a_{1} = 4; a_1 = 3;")
 		for (int i = 2; i <= 10; ++i) {
 			const std::string name = make_variable_name("a", {i});
 			
-			CHECK(global_scope.variable_exists(name));
-			const auto var_w = global_scope.get_variable(name);
-			CHECK(var_w.has_value());
-			const auto& var = *var_w;
+			CHECK(mem.variable_exists(name));
+			const auto& var = mem.get_variable(name);
 			CHECK(not var.is_constant);
 			CHECK_EQ(var.type, "u16");
 		}
@@ -330,9 +301,7 @@ TEST_CASE("declare a_{1}, ..., a_{10}: u16; a_{1} = 4; a_1 = 3;")
 		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		{
-			const auto var_w = global_scope.get_variable("a_1");
-			CHECK(var_w.has_value());
-			const auto& var = *var_w;
+			const auto& var = mem.get_variable("a_1");
 			CHECK(not var.is_constant);
 			CHECK_EQ(var.type, "u16");
 			CHECK(intlib::detail::is_type<uint16_t>(var.value));
@@ -342,10 +311,8 @@ TEST_CASE("declare a_{1}, ..., a_{10}: u16; a_{1} = 4; a_1 = 3;")
 		for (int i = 2; i <= 10; ++i) {
 			const std::string name = make_variable_name("a", {i});
 			
-			CHECK(global_scope.variable_exists(name));
-			const auto var_w = global_scope.get_variable(name);
-			CHECK(var_w.has_value());
-			const auto& var = *var_w;
+			CHECK(mem.variable_exists(name));
+			const auto& var = mem.get_variable(name);
 			CHECK(not var.is_constant);
 			CHECK_EQ(var.type, "u16");
 		}
@@ -370,14 +337,11 @@ TEST_CASE("declare a_{1}, ..., a_{10}: u8; a_{1} = 4; a_1 = 3;")
 	CHECK(eval_decl.has_value());
 	CHECK(intlib::detail::is_type<void>(*eval_decl));
 
-	const auto& global_scope = mem.get_global_scope();
 	for (int i = 1; i <= 10; ++i) {
 		const std::string name = make_variable_name("a", {i});
 		
-		CHECK(global_scope.variable_exists(name));
-		const auto var_w = global_scope.get_variable(name);
-		CHECK(var_w.has_value());
-		const auto& var = *var_w;
+		CHECK(mem.variable_exists(name));
+		const auto& var = mem.get_variable(name);
 		CHECK(not var.is_constant);
 		CHECK_EQ(var.type, "u8");
 	}
@@ -396,9 +360,7 @@ TEST_CASE("declare a_{1}, ..., a_{10}: u8; a_{1} = 4; a_1 = 3;")
 		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		{
-			const auto var_w = global_scope.get_variable("a_1");
-			CHECK(var_w.has_value());
-			const auto& var = *var_w;
+			const auto& var = mem.get_variable("a_1");
 			CHECK(not var.is_constant);
 			CHECK_EQ(var.type, "u8");
 			CHECK(intlib::detail::is_type<uint8_t>(var.value));
@@ -408,10 +370,8 @@ TEST_CASE("declare a_{1}, ..., a_{10}: u8; a_{1} = 4; a_1 = 3;")
 		for (int i = 2; i <= 10; ++i) {
 			const std::string name = make_variable_name("a", {i});
 			
-			CHECK(global_scope.variable_exists(name));
-			const auto var_w = global_scope.get_variable(name);
-			CHECK(var_w.has_value());
-			const auto& var = *var_w;
+			CHECK(mem.variable_exists(name));
+			const auto& var = mem.get_variable(name);
 			CHECK(not var.is_constant);
 			CHECK_EQ(var.type, "u8");
 		}
@@ -431,9 +391,7 @@ TEST_CASE("declare a_{1}, ..., a_{10}: u8; a_{1} = 4; a_1 = 3;")
 		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		{
-			const auto var_w = global_scope.get_variable("a_1");
-			CHECK(var_w.has_value());
-			const auto& var = *var_w;
+			const auto& var = mem.get_variable("a_1");
 			CHECK(not var.is_constant);
 			CHECK_EQ(var.type, "u8");
 			CHECK(intlib::detail::is_type<uint8_t>(var.value));
@@ -443,10 +401,8 @@ TEST_CASE("declare a_{1}, ..., a_{10}: u8; a_{1} = 4; a_1 = 3;")
 		for (int i = 2; i <= 10; ++i) {
 			const std::string name = make_variable_name("a", {i});
 			
-			CHECK(global_scope.variable_exists(name));
-			const auto var_w = global_scope.get_variable(name);
-			CHECK(var_w.has_value());
-			const auto& var = *var_w;
+			CHECK(mem.variable_exists(name));
+			const auto& var = mem.get_variable(name);
 			CHECK(not var.is_constant);
 			CHECK_EQ(var.type, "u8");
 		}
@@ -471,14 +427,11 @@ TEST_CASE("declare a_{1}, ..., a_{10}: i64; a_{1} = -4; a_1 = -3;")
 	CHECK(eval_decl.has_value());
 	CHECK(intlib::detail::is_type<void>(*eval_decl));
 
-	const auto& global_scope = mem.get_global_scope();
 	for (int i = 1; i <= 10; ++i) {
 		const std::string name = make_variable_name("a", {i});
 		
-		CHECK(global_scope.variable_exists(name));
-		const auto var_w = global_scope.get_variable(name);
-		CHECK(var_w.has_value());
-		const auto& var = *var_w;
+		CHECK(mem.variable_exists(name));
+		const auto& var = mem.get_variable(name);
 		CHECK(not var.is_constant);
 		CHECK_EQ(var.type, "i64");
 	}
@@ -497,9 +450,7 @@ TEST_CASE("declare a_{1}, ..., a_{10}: i64; a_{1} = -4; a_1 = -3;")
 		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		{
-			const auto var_w = global_scope.get_variable("a_1");
-			CHECK(var_w.has_value());
-			const auto& var = *var_w;
+			const auto& var = mem.get_variable("a_1");
 			CHECK(not var.is_constant);
 			CHECK_EQ(var.type, "i64");
 			CHECK(intlib::detail::is_type<int64_t>(var.value));
@@ -509,10 +460,8 @@ TEST_CASE("declare a_{1}, ..., a_{10}: i64; a_{1} = -4; a_1 = -3;")
 		for (int i = 2; i <= 10; ++i) {
 			const std::string name = make_variable_name("a", {i});
 			
-			CHECK(global_scope.variable_exists(name));
-			const auto var_w = global_scope.get_variable(name);
-			CHECK(var_w.has_value());
-			const auto& var = *var_w;
+			CHECK(mem.variable_exists(name));
+			const auto& var = mem.get_variable(name);
 			CHECK(not var.is_constant);
 			CHECK_EQ(var.type, "i64");
 		}
@@ -532,9 +481,7 @@ TEST_CASE("declare a_{1}, ..., a_{10}: i64; a_{1} = -4; a_1 = -3;")
 		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		{
-			const auto var_w = global_scope.get_variable("a_1");
-			CHECK(var_w.has_value());
-			const auto& var = *var_w;
+			const auto& var = mem.get_variable("a_1");
 			CHECK(not var.is_constant);
 			CHECK_EQ(var.type, "i64");
 			CHECK(intlib::detail::is_type<int64_t>(var.value));
@@ -544,10 +491,8 @@ TEST_CASE("declare a_{1}, ..., a_{10}: i64; a_{1} = -4; a_1 = -3;")
 		for (int i = 2; i <= 10; ++i) {
 			const std::string name = make_variable_name("a", {i});
 			
-			CHECK(global_scope.variable_exists(name));
-			const auto var_w = global_scope.get_variable(name);
-			CHECK(var_w.has_value());
-			const auto& var = *var_w;
+			CHECK(mem.variable_exists(name));
+			const auto& var = mem.get_variable(name);
 			CHECK(not var.is_constant);
 			CHECK_EQ(var.type, "i64");
 		}
@@ -572,14 +517,11 @@ TEST_CASE("declare a_{1}, ..., a_{10}: i32; a_{1} = -4; a_1 = -3;")
 	CHECK(eval_decl.has_value());
 	CHECK(intlib::detail::is_type<void>(*eval_decl));
 
-	const auto& global_scope = mem.get_global_scope();
 	for (int i = 1; i <= 10; ++i) {
 		const std::string name = make_variable_name("a", {i});
 		
-		CHECK(global_scope.variable_exists(name));
-		const auto var_w = global_scope.get_variable(name);
-		CHECK(var_w.has_value());
-		const auto& var = *var_w;
+		CHECK(mem.variable_exists(name));
+		const auto& var = mem.get_variable(name);
 		CHECK(not var.is_constant);
 		CHECK_EQ(var.type, "i32");
 	}
@@ -598,9 +540,7 @@ TEST_CASE("declare a_{1}, ..., a_{10}: i32; a_{1} = -4; a_1 = -3;")
 		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		{
-			const auto var_w = global_scope.get_variable("a_1");
-			CHECK(var_w.has_value());
-			const auto& var = *var_w;
+			const auto& var = mem.get_variable("a_1");
 			CHECK(not var.is_constant);
 			CHECK_EQ(var.type, "i32");
 			CHECK(intlib::detail::is_type<int32_t>(var.value));
@@ -610,10 +550,8 @@ TEST_CASE("declare a_{1}, ..., a_{10}: i32; a_{1} = -4; a_1 = -3;")
 		for (int i = 2; i <= 10; ++i) {
 			const std::string name = make_variable_name("a", {i});
 			
-			CHECK(global_scope.variable_exists(name));
-			const auto var_w = global_scope.get_variable(name);
-			CHECK(var_w.has_value());
-			const auto& var = *var_w;
+			CHECK(mem.variable_exists(name));
+			const auto& var = mem.get_variable(name);
 			CHECK(not var.is_constant);
 			CHECK_EQ(var.type, "i32");
 		}
@@ -633,9 +571,7 @@ TEST_CASE("declare a_{1}, ..., a_{10}: i32; a_{1} = -4; a_1 = -3;")
 		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		{
-			const auto var_w = global_scope.get_variable("a_1");
-			CHECK(var_w.has_value());
-			const auto& var = *var_w;
+			const auto& var = mem.get_variable("a_1");
 			CHECK(not var.is_constant);
 			CHECK_EQ(var.type, "i32");
 			CHECK(intlib::detail::is_type<int32_t>(var.value));
@@ -645,10 +581,8 @@ TEST_CASE("declare a_{1}, ..., a_{10}: i32; a_{1} = -4; a_1 = -3;")
 		for (int i = 2; i <= 10; ++i) {
 			const std::string name = make_variable_name("a", {i});
 			
-			CHECK(global_scope.variable_exists(name));
-			const auto var_w = global_scope.get_variable(name);
-			CHECK(var_w.has_value());
-			const auto& var = *var_w;
+			CHECK(mem.variable_exists(name));
+			const auto& var = mem.get_variable(name);
 			CHECK(not var.is_constant);
 			CHECK_EQ(var.type, "i32");
 		}
@@ -673,14 +607,11 @@ TEST_CASE("declare a_{1}, ..., a_{10}: i16; a_{1} = -4; a_1 = -3;")
 	CHECK(eval_decl.has_value());
 	CHECK(intlib::detail::is_type<void>(*eval_decl));
 
-	const auto& global_scope = mem.get_global_scope();
 	for (int i = 1; i <= 10; ++i) {
 		const std::string name = make_variable_name("a", {i});
 		
-		CHECK(global_scope.variable_exists(name));
-		const auto var_w = global_scope.get_variable(name);
-		CHECK(var_w.has_value());
-		const auto& var = *var_w;
+		CHECK(mem.variable_exists(name));
+		const auto& var = mem.get_variable(name);
 		CHECK(not var.is_constant);
 		CHECK_EQ(var.type, "i16");
 	}
@@ -699,9 +630,7 @@ TEST_CASE("declare a_{1}, ..., a_{10}: i16; a_{1} = -4; a_1 = -3;")
 		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		{
-			const auto var_w = global_scope.get_variable("a_1");
-			CHECK(var_w.has_value());
-			const auto& var = *var_w;
+			const auto& var = mem.get_variable("a_1");
 			CHECK(not var.is_constant);
 			CHECK_EQ(var.type, "i16");
 			CHECK(intlib::detail::is_type<int16_t>(var.value));
@@ -711,10 +640,8 @@ TEST_CASE("declare a_{1}, ..., a_{10}: i16; a_{1} = -4; a_1 = -3;")
 		for (int i = 2; i <= 10; ++i) {
 			const std::string name = make_variable_name("a", {i});
 			
-			CHECK(global_scope.variable_exists(name));
-			const auto var_w = global_scope.get_variable(name);
-			CHECK(var_w.has_value());
-			const auto& var = *var_w;
+			CHECK(mem.variable_exists(name));
+			const auto& var = mem.get_variable(name);
 			CHECK(not var.is_constant);
 			CHECK_EQ(var.type, "i16");
 		}
@@ -734,9 +661,7 @@ TEST_CASE("declare a_{1}, ..., a_{10}: i16; a_{1} = -4; a_1 = -3;")
 		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		{
-			const auto var_w = global_scope.get_variable("a_1");
-			CHECK(var_w.has_value());
-			const auto& var = *var_w;
+			const auto& var = mem.get_variable("a_1");
 			CHECK(not var.is_constant);
 			CHECK_EQ(var.type, "i16");
 			CHECK(intlib::detail::is_type<int16_t>(var.value));
@@ -746,10 +671,8 @@ TEST_CASE("declare a_{1}, ..., a_{10}: i16; a_{1} = -4; a_1 = -3;")
 		for (int i = 2; i <= 10; ++i) {
 			const std::string name = make_variable_name("a", {i});
 			
-			CHECK(global_scope.variable_exists(name));
-			const auto var_w = global_scope.get_variable(name);
-			CHECK(var_w.has_value());
-			const auto& var = *var_w;
+			CHECK(mem.variable_exists(name));
+			const auto& var = mem.get_variable(name);
 			CHECK(not var.is_constant);
 			CHECK_EQ(var.type, "i16");
 		}
@@ -774,14 +697,11 @@ TEST_CASE("declare a_{1}, ..., a_{10}: i8; a_{1} = -4; a_1 = -3;")
 	CHECK(eval_decl.has_value());
 	CHECK(intlib::detail::is_type<void>(*eval_decl));
 
-	const auto& global_scope = mem.get_global_scope();
 	for (int i = 1; i <= 10; ++i) {
 		const std::string name = make_variable_name("a", {i});
 		
-		CHECK(global_scope.variable_exists(name));
-		const auto var_w = global_scope.get_variable(name);
-		CHECK(var_w.has_value());
-		const auto& var = *var_w;
+		CHECK(mem.variable_exists(name));
+		const auto& var = mem.get_variable(name);
 		CHECK(not var.is_constant);
 		CHECK_EQ(var.type, "i8");
 	}
@@ -800,9 +720,7 @@ TEST_CASE("declare a_{1}, ..., a_{10}: i8; a_{1} = -4; a_1 = -3;")
 		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		{
-			const auto var_w = global_scope.get_variable("a_1");
-			CHECK(var_w.has_value());
-			const auto& var = *var_w;
+			const auto& var = mem.get_variable("a_1");
 			CHECK(not var.is_constant);
 			CHECK_EQ(var.type, "i8");
 			CHECK(intlib::detail::is_type<int8_t>(var.value));
@@ -812,10 +730,8 @@ TEST_CASE("declare a_{1}, ..., a_{10}: i8; a_{1} = -4; a_1 = -3;")
 		for (int i = 2; i <= 10; ++i) {
 			const std::string name = make_variable_name("a", {i});
 			
-			CHECK(global_scope.variable_exists(name));
-			const auto var_w = global_scope.get_variable(name);
-			CHECK(var_w.has_value());
-			const auto& var = *var_w;
+			CHECK(mem.variable_exists(name));
+			const auto& var = mem.get_variable(name);
 			CHECK(not var.is_constant);
 			CHECK_EQ(var.type, "i8");
 		}
@@ -835,9 +751,7 @@ TEST_CASE("declare a_{1}, ..., a_{10}: i8; a_{1} = -4; a_1 = -3;")
 		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		{
-			const auto var_w = global_scope.get_variable("a_1");
-			CHECK(var_w.has_value());
-			const auto& var = *var_w;
+			const auto& var = mem.get_variable("a_1");
 			CHECK(not var.is_constant);
 			CHECK_EQ(var.type, "i8");
 			CHECK(intlib::detail::is_type<int8_t>(var.value));
@@ -847,10 +761,8 @@ TEST_CASE("declare a_{1}, ..., a_{10}: i8; a_{1} = -4; a_1 = -3;")
 		for (int i = 2; i <= 10; ++i) {
 			const std::string name = make_variable_name("a", {i});
 			
-			CHECK(global_scope.variable_exists(name));
-			const auto var_w = global_scope.get_variable(name);
-			CHECK(var_w.has_value());
-			const auto& var = *var_w;
+			CHECK(mem.variable_exists(name));
+			const auto& var = mem.get_variable(name);
 			CHECK(not var.is_constant);
 			CHECK_EQ(var.type, "i8");
 		}
