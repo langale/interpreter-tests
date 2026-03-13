@@ -31,8 +31,6 @@
  *
  ********************************************************************/
 
-#include <print>
-
 #include <ale/parser/arithmetic_expression.hpp>
 
 #include <intlib/detail/any_type.hpp>
