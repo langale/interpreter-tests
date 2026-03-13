@@ -11,3 +11,15 @@ function(add_sub_test test_id)
 endfunction(add_sub_test)
 
 message(STATUS "Tests for boolean expressions")
+
+add_sub_test(000)
+add_sub_test(001)
+add_sub_test(002)
+add_sub_test(003)
+
+add_sub_test(010)
+add_sub_test(011)
+add_sub_test(012)
+add_sub_test(013)
+add_sub_test(014)
+add_sub_test(015)
