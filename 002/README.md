@@ -1,37 +1,27 @@
-# Tests for the evaluation of variable assignations
+# Tests for the evaluation of variable declaration and assignation
 
 ## `let` statements
 
-Single-variable assignations
-
-- `000`: declaration: single variable
-- `001`: declaration: subscripted variables
-- `002`: declaration: variable sequences
-- `003`: declaration: comma-separated variable
-
-Multi-variable assignations
-
-- `010`: declaration: single variable
-- `011`: declaration: subscripted variables
-- `012`: declaration: variable sequences
-- `013`: declaration: comma-separated variable
+- `000`: single variables
+- `001`: subscripted variables
+- `002`: variable sequences
+- `003`: comma-separated variables
 
 ## `declare` statements
 
-Single-variable assignations
+- `100`: single variables
+- `101`: subscripted variables
+- `102`: variable sequences
+- `103`: comma-separated variables
 
-- `100`: declaration: single variables
-- `101`: declaration: subscripted variables
-- `102`: declaration: variable sequences
-- `103`: declaration: comma-separated variables
+## `const` statements
 
-Multi-variable assignations
-
-- `110`: declaration: single variable
-- `111`: declaration: subscripted variables
-- `112`: declaration: variable sequences
-- `113`: declaration: comma-separated variable
+- `200`: single variables
+- `201`: subscripted variables
+- `202`: variable sequences
+- `203`: comma-separated variables
 
 ## Errors
 
-- `900`: assignation to constant variables
+- `900`: declarations of variable sequences with a mismatch in number of indices
+- `901`: declarations of variable sequences with a mismatch in the variables
