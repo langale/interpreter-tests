@@ -4,7 +4,6 @@ SET(test_set_id 000)
 
 function(add_sub_test test_id)
     SET(test_name test_${test_set_id}_${test_id})
-    message(STATUS "    Add test '${test_name}'")
     add_executable(${test_name} test_${test_id}.cpp)
     configure_test_executable(${test_name})
     add_test(NAME ${test_name} COMMAND ${test_name})
