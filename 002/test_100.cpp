@@ -41,7 +41,7 @@ TEST_CASE("declare a: u64;")
 {
 	auto res =
 		build_ast_test("declare a: u64;", ale::parser::parse_declaration);
-	CHECK(res.has_value());
+	REQUIRE(res.has_value());
 
 	auto n = std::move(*res);
 	intlib::memory::Memory mem;
@@ -55,18 +55,14 @@ TEST_CASE("declare a: u64;")
 
 	CHECK(mem.is_current_scope_global());
 
-	CHECK(mem.variable_exists("a"));
-	const auto& var = mem.get_variable("a");
-	CHECK(not var.is_constant);
-	CHECK_EQ(var.type, "u64");
-	CHECK(intlib::detail::is_type<void>(var.value_w));
+	CHECK_VALUELESS_VARIABLE("a", false, "u64", uint64_t);
 }
 
 TEST_CASE("declare a: u32;")
 {
 	auto res =
 		build_ast_test("declare a: u32;", ale::parser::parse_declaration);
-	CHECK(res.has_value());
+	REQUIRE(res.has_value());
 
 	auto n = std::move(*res);
 	intlib::memory::Memory mem;
@@ -80,18 +76,14 @@ TEST_CASE("declare a: u32;")
 
 	CHECK(mem.is_current_scope_global());
 
-	CHECK(mem.variable_exists("a"));
-	const auto& var = mem.get_variable("a");
-	CHECK(not var.is_constant);
-	CHECK_EQ(var.type, "u32");
-	CHECK(intlib::detail::is_type<void>(var.value_w));
+	CHECK_VALUELESS_VARIABLE("a", false, "u32", uint32_t);
 }
 
 TEST_CASE("declare a: u16;")
 {
 	auto res =
 		build_ast_test("declare a: u16;", ale::parser::parse_declaration);
-	CHECK(res.has_value());
+	REQUIRE(res.has_value());
 
 	auto n = std::move(*res);
 	intlib::memory::Memory mem;
@@ -105,18 +97,14 @@ TEST_CASE("declare a: u16;")
 
 	CHECK(mem.is_current_scope_global());
 
-	CHECK(mem.variable_exists("a"));
-	const auto& var = mem.get_variable("a");
-	CHECK(not var.is_constant);
-	CHECK_EQ(var.type, "u16");
-	CHECK(intlib::detail::is_type<void>(var.value_w));
+	CHECK_VALUELESS_VARIABLE("a", false, "u16", uint16_t);
 }
 
 TEST_CASE("declare a: u8;")
 {
 	auto res =
 		build_ast_test("declare a: u8;", ale::parser::parse_declaration);
-	CHECK(res.has_value());
+	REQUIRE(res.has_value());
 
 	auto n = std::move(*res);
 	intlib::memory::Memory mem;
@@ -130,18 +118,14 @@ TEST_CASE("declare a: u8;")
 
 	CHECK(mem.is_current_scope_global());
 
-	CHECK(mem.variable_exists("a"));
-	const auto& var = mem.get_variable("a");
-	CHECK(not var.is_constant);
-	CHECK_EQ(var.type, "u8");
-	CHECK(intlib::detail::is_type<void>(var.value_w));
+	CHECK_VALUELESS_VARIABLE("a", false, "u8", uint8_t);
 }
 
 TEST_CASE("declare a: i64;")
 {
 	auto res =
 		build_ast_test("declare a: i64;", ale::parser::parse_declaration);
-	CHECK(res.has_value());
+	REQUIRE(res.has_value());
 
 	auto n = std::move(*res);
 	intlib::memory::Memory mem;
@@ -155,18 +139,14 @@ TEST_CASE("declare a: i64;")
 
 	CHECK(mem.is_current_scope_global());
 
-	CHECK(mem.variable_exists("a"));
-	const auto& var = mem.get_variable("a");
-	CHECK(not var.is_constant);
-	CHECK_EQ(var.type, "i64");
-	CHECK(intlib::detail::is_type<void>(var.value_w));
+	CHECK_VALUELESS_VARIABLE("a", false, "i64", int64_t);
 }
 
 TEST_CASE("declare a: i32;")
 {
 	auto res =
 		build_ast_test("declare a: i32;", ale::parser::parse_declaration);
-	CHECK(res.has_value());
+	REQUIRE(res.has_value());
 
 	auto n = std::move(*res);
 	intlib::memory::Memory mem;
@@ -180,18 +160,14 @@ TEST_CASE("declare a: i32;")
 
 	CHECK(mem.is_current_scope_global());
 
-	CHECK(mem.variable_exists("a"));
-	const auto& var = mem.get_variable("a");
-	CHECK(not var.is_constant);
-	CHECK_EQ(var.type, "i32");
-	CHECK(intlib::detail::is_type<void>(var.value_w));
+	CHECK_VALUELESS_VARIABLE("a", false, "i32", int32_t);
 }
 
 TEST_CASE("declare a: i16;")
 {
 	auto res =
 		build_ast_test("declare a: i16;", ale::parser::parse_declaration);
-	CHECK(res.has_value());
+	REQUIRE(res.has_value());
 
 	auto n = std::move(*res);
 	intlib::memory::Memory mem;
@@ -205,18 +181,14 @@ TEST_CASE("declare a: i16;")
 
 	CHECK(mem.is_current_scope_global());
 
-	CHECK(mem.variable_exists("a"));
-	const auto& var = mem.get_variable("a");
-	CHECK(not var.is_constant);
-	CHECK_EQ(var.type, "i16");
-	CHECK(intlib::detail::is_type<void>(var.value_w));
+	CHECK_VALUELESS_VARIABLE("a", false, "i16", int16_t);
 }
 
 TEST_CASE("declare a: i8;")
 {
 	auto res =
 		build_ast_test("declare a: i8;", ale::parser::parse_declaration);
-	CHECK(res.has_value());
+	REQUIRE(res.has_value());
 
 	auto n = std::move(*res);
 	intlib::memory::Memory mem;
@@ -230,11 +202,7 @@ TEST_CASE("declare a: i8;")
 
 	CHECK(mem.is_current_scope_global());
 
-	CHECK(mem.variable_exists("a"));
-	const auto& var = mem.get_variable("a");
-	CHECK(not var.is_constant);
-	CHECK_EQ(var.type, "i8");
-	CHECK(intlib::detail::is_type<void>(var.value_w));
+	CHECK_VALUELESS_VARIABLE("a", false, "i8", int8_t);
 }
 
 MAIN_TESTS;
