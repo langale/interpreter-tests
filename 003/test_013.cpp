@@ -65,15 +65,15 @@ TEST_CASE("let a, b: u64 = 5; a, b = 3;")
 		const auto& var = mem.get_variable("a");
 		CHECK(not var.is_constant);
 		CHECK_EQ(var.type, "u64");
-		CHECK(intlib::detail::is_type<uint64_t>(var.value));
-		CHECK_EQ(std::any_cast<uint64_t>(var.value), 5);
+		CHECK(intlib::detail::is_type<uint64_t>(var.value_w));
+		CHECK_EQ(std::any_cast<uint64_t>(var.value_w), 5);
 	}
 	{
 		const auto& var = mem.get_variable("b");
 		CHECK(not var.is_constant);
 		CHECK_EQ(var.type, "u64");
-		CHECK(intlib::detail::is_type<uint64_t>(var.value));
-		CHECK_EQ(std::any_cast<uint64_t>(var.value), 5);
+		CHECK(intlib::detail::is_type<uint64_t>(var.value_w));
+		CHECK_EQ(std::any_cast<uint64_t>(var.value_w), 5);
 	}
 
 	// assignation of a, b
@@ -91,15 +91,15 @@ TEST_CASE("let a, b: u64 = 5; a, b = 3;")
 			const auto& var = mem.get_variable("a");
 			CHECK(not var.is_constant);
 			CHECK_EQ(var.type, "u64");
-			CHECK(intlib::detail::is_type<uint64_t>(var.value));
-			CHECK_EQ(std::any_cast<uint64_t>(var.value), 3);
+			CHECK(intlib::detail::is_type<uint64_t>(var.value_w));
+			CHECK_EQ(std::any_cast<uint64_t>(var.value_w), 3);
 		}
 		{
 			const auto& var = mem.get_variable("b");
 			CHECK(not var.is_constant);
 			CHECK_EQ(var.type, "u64");
-			CHECK(intlib::detail::is_type<uint64_t>(var.value));
-			CHECK_EQ(std::any_cast<uint64_t>(var.value), 3);
+			CHECK(intlib::detail::is_type<uint64_t>(var.value_w));
+			CHECK_EQ(std::any_cast<uint64_t>(var.value_w), 3);
 		}
 	}
 }
@@ -131,15 +131,15 @@ TEST_CASE("let a, b: u32 = 5; a, b = 3;")
 		const auto& var = mem.get_variable("a");
 		CHECK(not var.is_constant);
 		CHECK_EQ(var.type, "u32");
-		CHECK(intlib::detail::is_type<uint32_t>(var.value));
-		CHECK_EQ(std::any_cast<uint32_t>(var.value), 5);
+		CHECK(intlib::detail::is_type<uint32_t>(var.value_w));
+		CHECK_EQ(std::any_cast<uint32_t>(var.value_w), 5);
 	}
 	{
 		const auto& var = mem.get_variable("b");
 		CHECK(not var.is_constant);
 		CHECK_EQ(var.type, "u32");
-		CHECK(intlib::detail::is_type<uint32_t>(var.value));
-		CHECK_EQ(std::any_cast<uint32_t>(var.value), 5);
+		CHECK(intlib::detail::is_type<uint32_t>(var.value_w));
+		CHECK_EQ(std::any_cast<uint32_t>(var.value_w), 5);
 	}
 
 	// assignation of a, b
@@ -157,15 +157,15 @@ TEST_CASE("let a, b: u32 = 5; a, b = 3;")
 			const auto& var = mem.get_variable("a");
 			CHECK(not var.is_constant);
 			CHECK_EQ(var.type, "u32");
-			CHECK(intlib::detail::is_type<uint32_t>(var.value));
-			CHECK_EQ(std::any_cast<uint32_t>(var.value), 3);
+			CHECK(intlib::detail::is_type<uint32_t>(var.value_w));
+			CHECK_EQ(std::any_cast<uint32_t>(var.value_w), 3);
 		}
 		{
 			const auto& var = mem.get_variable("b");
 			CHECK(not var.is_constant);
 			CHECK_EQ(var.type, "u32");
-			CHECK(intlib::detail::is_type<uint32_t>(var.value));
-			CHECK_EQ(std::any_cast<uint32_t>(var.value), 3);
+			CHECK(intlib::detail::is_type<uint32_t>(var.value_w));
+			CHECK_EQ(std::any_cast<uint32_t>(var.value_w), 3);
 		}
 	}
 }
@@ -197,15 +197,15 @@ TEST_CASE("let a, b: u16 = 5; a, b = 3;")
 		const auto& var = mem.get_variable("a");
 		CHECK(not var.is_constant);
 		CHECK_EQ(var.type, "u16");
-		CHECK(intlib::detail::is_type<uint16_t>(var.value));
-		CHECK_EQ(std::any_cast<uint16_t>(var.value), 5);
+		CHECK(intlib::detail::is_type<uint16_t>(var.value_w));
+		CHECK_EQ(std::any_cast<uint16_t>(var.value_w), 5);
 	}
 	{
 		const auto& var = mem.get_variable("b");
 		CHECK(not var.is_constant);
 		CHECK_EQ(var.type, "u16");
-		CHECK(intlib::detail::is_type<uint16_t>(var.value));
-		CHECK_EQ(std::any_cast<uint16_t>(var.value), 5);
+		CHECK(intlib::detail::is_type<uint16_t>(var.value_w));
+		CHECK_EQ(std::any_cast<uint16_t>(var.value_w), 5);
 	}
 
 	// assignation of a, b
@@ -223,15 +223,15 @@ TEST_CASE("let a, b: u16 = 5; a, b = 3;")
 			const auto& var = mem.get_variable("a");
 			CHECK(not var.is_constant);
 			CHECK_EQ(var.type, "u16");
-			CHECK(intlib::detail::is_type<uint16_t>(var.value));
-			CHECK_EQ(std::any_cast<uint16_t>(var.value), 3);
+			CHECK(intlib::detail::is_type<uint16_t>(var.value_w));
+			CHECK_EQ(std::any_cast<uint16_t>(var.value_w), 3);
 		}
 		{
 			const auto& var = mem.get_variable("b");
 			CHECK(not var.is_constant);
 			CHECK_EQ(var.type, "u16");
-			CHECK(intlib::detail::is_type<uint16_t>(var.value));
-			CHECK_EQ(std::any_cast<uint16_t>(var.value), 3);
+			CHECK(intlib::detail::is_type<uint16_t>(var.value_w));
+			CHECK_EQ(std::any_cast<uint16_t>(var.value_w), 3);
 		}
 	}
 }
@@ -263,15 +263,15 @@ TEST_CASE("let a, b: u8 = 5; a, b = 3;")
 		const auto& var = mem.get_variable("a");
 		CHECK(not var.is_constant);
 		CHECK_EQ(var.type, "u8");
-		CHECK(intlib::detail::is_type<uint8_t>(var.value));
-		CHECK_EQ(std::any_cast<uint8_t>(var.value), 5);
+		CHECK(intlib::detail::is_type<uint8_t>(var.value_w));
+		CHECK_EQ(std::any_cast<uint8_t>(var.value_w), 5);
 	}
 	{
 		const auto& var = mem.get_variable("b");
 		CHECK(not var.is_constant);
 		CHECK_EQ(var.type, "u8");
-		CHECK(intlib::detail::is_type<uint8_t>(var.value));
-		CHECK_EQ(std::any_cast<uint8_t>(var.value), 5);
+		CHECK(intlib::detail::is_type<uint8_t>(var.value_w));
+		CHECK_EQ(std::any_cast<uint8_t>(var.value_w), 5);
 	}
 
 	// assignation of a, b
@@ -289,15 +289,15 @@ TEST_CASE("let a, b: u8 = 5; a, b = 3;")
 			const auto& var = mem.get_variable("a");
 			CHECK(not var.is_constant);
 			CHECK_EQ(var.type, "u8");
-			CHECK(intlib::detail::is_type<uint8_t>(var.value));
-			CHECK_EQ(std::any_cast<uint8_t>(var.value), 3);
+			CHECK(intlib::detail::is_type<uint8_t>(var.value_w));
+			CHECK_EQ(std::any_cast<uint8_t>(var.value_w), 3);
 		}
 		{
 			const auto& var = mem.get_variable("b");
 			CHECK(not var.is_constant);
 			CHECK_EQ(var.type, "u8");
-			CHECK(intlib::detail::is_type<uint8_t>(var.value));
-			CHECK_EQ(std::any_cast<uint8_t>(var.value), 3);
+			CHECK(intlib::detail::is_type<uint8_t>(var.value_w));
+			CHECK_EQ(std::any_cast<uint8_t>(var.value_w), 3);
 		}
 	}
 }
@@ -329,15 +329,15 @@ TEST_CASE("let a, b: i64 = 5; a, b = 3;")
 		const auto& var = mem.get_variable("a");
 		CHECK(not var.is_constant);
 		CHECK_EQ(var.type, "i64");
-		CHECK(intlib::detail::is_type<int64_t>(var.value));
-		CHECK_EQ(std::any_cast<int64_t>(var.value), 5);
+		CHECK(intlib::detail::is_type<int64_t>(var.value_w));
+		CHECK_EQ(std::any_cast<int64_t>(var.value_w), 5);
 	}
 	{
 		const auto& var = mem.get_variable("b");
 		CHECK(not var.is_constant);
 		CHECK_EQ(var.type, "i64");
-		CHECK(intlib::detail::is_type<int64_t>(var.value));
-		CHECK_EQ(std::any_cast<int64_t>(var.value), 5);
+		CHECK(intlib::detail::is_type<int64_t>(var.value_w));
+		CHECK_EQ(std::any_cast<int64_t>(var.value_w), 5);
 	}
 
 	// assignation of a, b
@@ -355,15 +355,15 @@ TEST_CASE("let a, b: i64 = 5; a, b = 3;")
 			const auto& var = mem.get_variable("a");
 			CHECK(not var.is_constant);
 			CHECK_EQ(var.type, "i64");
-			CHECK(intlib::detail::is_type<int64_t>(var.value));
-			CHECK_EQ(std::any_cast<int64_t>(var.value), 3);
+			CHECK(intlib::detail::is_type<int64_t>(var.value_w));
+			CHECK_EQ(std::any_cast<int64_t>(var.value_w), 3);
 		}
 		{
 			const auto& var = mem.get_variable("b");
 			CHECK(not var.is_constant);
 			CHECK_EQ(var.type, "i64");
-			CHECK(intlib::detail::is_type<int64_t>(var.value));
-			CHECK_EQ(std::any_cast<int64_t>(var.value), 3);
+			CHECK(intlib::detail::is_type<int64_t>(var.value_w));
+			CHECK_EQ(std::any_cast<int64_t>(var.value_w), 3);
 		}
 	}
 }
@@ -395,15 +395,15 @@ TEST_CASE("let a, b: i32 = 5; a, b = 3;")
 		const auto& var = mem.get_variable("a");
 		CHECK(not var.is_constant);
 		CHECK_EQ(var.type, "i32");
-		CHECK(intlib::detail::is_type<int32_t>(var.value));
-		CHECK_EQ(std::any_cast<int32_t>(var.value), 5);
+		CHECK(intlib::detail::is_type<int32_t>(var.value_w));
+		CHECK_EQ(std::any_cast<int32_t>(var.value_w), 5);
 	}
 	{
 		const auto& var = mem.get_variable("b");
 		CHECK(not var.is_constant);
 		CHECK_EQ(var.type, "i32");
-		CHECK(intlib::detail::is_type<int32_t>(var.value));
-		CHECK_EQ(std::any_cast<int32_t>(var.value), 5);
+		CHECK(intlib::detail::is_type<int32_t>(var.value_w));
+		CHECK_EQ(std::any_cast<int32_t>(var.value_w), 5);
 	}
 
 	// assignation of a, b
@@ -421,15 +421,15 @@ TEST_CASE("let a, b: i32 = 5; a, b = 3;")
 			const auto& var = mem.get_variable("a");
 			CHECK(not var.is_constant);
 			CHECK_EQ(var.type, "i32");
-			CHECK(intlib::detail::is_type<int32_t>(var.value));
-			CHECK_EQ(std::any_cast<int32_t>(var.value), 3);
+			CHECK(intlib::detail::is_type<int32_t>(var.value_w));
+			CHECK_EQ(std::any_cast<int32_t>(var.value_w), 3);
 		}
 		{
 			const auto& var = mem.get_variable("b");
 			CHECK(not var.is_constant);
 			CHECK_EQ(var.type, "i32");
-			CHECK(intlib::detail::is_type<int32_t>(var.value));
-			CHECK_EQ(std::any_cast<int32_t>(var.value), 3);
+			CHECK(intlib::detail::is_type<int32_t>(var.value_w));
+			CHECK_EQ(std::any_cast<int32_t>(var.value_w), 3);
 		}
 	}
 }
@@ -461,15 +461,15 @@ TEST_CASE("let a, b: i16 = 5; a, b = 3;")
 		const auto& var = mem.get_variable("a");
 		CHECK(not var.is_constant);
 		CHECK_EQ(var.type, "i16");
-		CHECK(intlib::detail::is_type<int16_t>(var.value));
-		CHECK_EQ(std::any_cast<int16_t>(var.value), 5);
+		CHECK(intlib::detail::is_type<int16_t>(var.value_w));
+		CHECK_EQ(std::any_cast<int16_t>(var.value_w), 5);
 	}
 	{
 		const auto& var = mem.get_variable("b");
 		CHECK(not var.is_constant);
 		CHECK_EQ(var.type, "i16");
-		CHECK(intlib::detail::is_type<int16_t>(var.value));
-		CHECK_EQ(std::any_cast<int16_t>(var.value), 5);
+		CHECK(intlib::detail::is_type<int16_t>(var.value_w));
+		CHECK_EQ(std::any_cast<int16_t>(var.value_w), 5);
 	}
 
 	// assignation of a, b
@@ -487,15 +487,15 @@ TEST_CASE("let a, b: i16 = 5; a, b = 3;")
 			const auto& var = mem.get_variable("a");
 			CHECK(not var.is_constant);
 			CHECK_EQ(var.type, "i16");
-			CHECK(intlib::detail::is_type<int16_t>(var.value));
-			CHECK_EQ(std::any_cast<int16_t>(var.value), 3);
+			CHECK(intlib::detail::is_type<int16_t>(var.value_w));
+			CHECK_EQ(std::any_cast<int16_t>(var.value_w), 3);
 		}
 		{
 			const auto& var = mem.get_variable("b");
 			CHECK(not var.is_constant);
 			CHECK_EQ(var.type, "i16");
-			CHECK(intlib::detail::is_type<int16_t>(var.value));
-			CHECK_EQ(std::any_cast<int16_t>(var.value), 3);
+			CHECK(intlib::detail::is_type<int16_t>(var.value_w));
+			CHECK_EQ(std::any_cast<int16_t>(var.value_w), 3);
 		}
 	}
 }
@@ -527,15 +527,15 @@ TEST_CASE("let a, b: i8 = 5; a, b = 3;")
 		const auto& var = mem.get_variable("a");
 		CHECK(not var.is_constant);
 		CHECK_EQ(var.type, "i8");
-		CHECK(intlib::detail::is_type<int8_t>(var.value));
-		CHECK_EQ(std::any_cast<int8_t>(var.value), 5);
+		CHECK(intlib::detail::is_type<int8_t>(var.value_w));
+		CHECK_EQ(std::any_cast<int8_t>(var.value_w), 5);
 	}
 	{
 		const auto& var = mem.get_variable("b");
 		CHECK(not var.is_constant);
 		CHECK_EQ(var.type, "i8");
-		CHECK(intlib::detail::is_type<int8_t>(var.value));
-		CHECK_EQ(std::any_cast<int8_t>(var.value), 5);
+		CHECK(intlib::detail::is_type<int8_t>(var.value_w));
+		CHECK_EQ(std::any_cast<int8_t>(var.value_w), 5);
 	}
 
 	// assignation of a, b
@@ -553,15 +553,15 @@ TEST_CASE("let a, b: i8 = 5; a, b = 3;")
 			const auto& var = mem.get_variable("a");
 			CHECK(not var.is_constant);
 			CHECK_EQ(var.type, "i8");
-			CHECK(intlib::detail::is_type<int8_t>(var.value));
-			CHECK_EQ(std::any_cast<int8_t>(var.value), 3);
+			CHECK(intlib::detail::is_type<int8_t>(var.value_w));
+			CHECK_EQ(std::any_cast<int8_t>(var.value_w), 3);
 		}
 		{
 			const auto& var = mem.get_variable("b");
 			CHECK(not var.is_constant);
 			CHECK_EQ(var.type, "i8");
-			CHECK(intlib::detail::is_type<int8_t>(var.value));
-			CHECK_EQ(std::any_cast<int8_t>(var.value), 3);
+			CHECK(intlib::detail::is_type<int8_t>(var.value_w));
+			CHECK_EQ(std::any_cast<int8_t>(var.value_w), 3);
 		}
 	}
 }
@@ -594,22 +594,22 @@ TEST_CASE("let a, b, c: u64 = 5; a, b, c = 3;")
 		const auto& var = mem.get_variable("a");
 		CHECK(not var.is_constant);
 		CHECK_EQ(var.type, "u64");
-		CHECK(intlib::detail::is_type<uint64_t>(var.value));
-		CHECK_EQ(std::any_cast<uint64_t>(var.value), 5);
+		CHECK(intlib::detail::is_type<uint64_t>(var.value_w));
+		CHECK_EQ(std::any_cast<uint64_t>(var.value_w), 5);
 	}
 	{
 		const auto& var = mem.get_variable("b");
 		CHECK(not var.is_constant);
 		CHECK_EQ(var.type, "u64");
-		CHECK(intlib::detail::is_type<uint64_t>(var.value));
-		CHECK_EQ(std::any_cast<uint64_t>(var.value), 5);
+		CHECK(intlib::detail::is_type<uint64_t>(var.value_w));
+		CHECK_EQ(std::any_cast<uint64_t>(var.value_w), 5);
 	}
 	{
 		const auto& var = mem.get_variable("c");
 		CHECK(not var.is_constant);
 		CHECK_EQ(var.type, "u64");
-		CHECK(intlib::detail::is_type<uint64_t>(var.value));
-		CHECK_EQ(std::any_cast<uint64_t>(var.value), 5);
+		CHECK(intlib::detail::is_type<uint64_t>(var.value_w));
+		CHECK_EQ(std::any_cast<uint64_t>(var.value_w), 5);
 	}
 
 	// assignation of a, b, c
@@ -627,22 +627,22 @@ TEST_CASE("let a, b, c: u64 = 5; a, b, c = 3;")
 			const auto& var = mem.get_variable("a");
 			CHECK(not var.is_constant);
 			CHECK_EQ(var.type, "u64");
-			CHECK(intlib::detail::is_type<uint64_t>(var.value));
-			CHECK_EQ(std::any_cast<uint64_t>(var.value), 3);
+			CHECK(intlib::detail::is_type<uint64_t>(var.value_w));
+			CHECK_EQ(std::any_cast<uint64_t>(var.value_w), 3);
 		}
 		{
 			const auto& var = mem.get_variable("b");
 			CHECK(not var.is_constant);
 			CHECK_EQ(var.type, "u64");
-			CHECK(intlib::detail::is_type<uint64_t>(var.value));
-			CHECK_EQ(std::any_cast<uint64_t>(var.value), 3);
+			CHECK(intlib::detail::is_type<uint64_t>(var.value_w));
+			CHECK_EQ(std::any_cast<uint64_t>(var.value_w), 3);
 		}
 		{
 			const auto& var = mem.get_variable("c");
 			CHECK(not var.is_constant);
 			CHECK_EQ(var.type, "u64");
-			CHECK(intlib::detail::is_type<uint64_t>(var.value));
-			CHECK_EQ(std::any_cast<uint64_t>(var.value), 3);
+			CHECK(intlib::detail::is_type<uint64_t>(var.value_w));
+			CHECK_EQ(std::any_cast<uint64_t>(var.value_w), 3);
 		}
 	}
 }
@@ -673,22 +673,22 @@ TEST_CASE("let a, b, c_{1}: u64 = 5; a, b, c_{1} = 2;")
 		const auto& var = mem.get_variable("a");
 		CHECK(not var.is_constant);
 		CHECK_EQ(var.type, "u64");
-		CHECK(intlib::detail::is_type<uint64_t>(var.value));
-		CHECK_EQ(std::any_cast<uint64_t>(var.value), 5);
+		CHECK(intlib::detail::is_type<uint64_t>(var.value_w));
+		CHECK_EQ(std::any_cast<uint64_t>(var.value_w), 5);
 	}
 	{
 		const auto& var = mem.get_variable("b");
 		CHECK(not var.is_constant);
 		CHECK_EQ(var.type, "u64");
-		CHECK(intlib::detail::is_type<uint64_t>(var.value));
-		CHECK_EQ(std::any_cast<uint64_t>(var.value), 5);
+		CHECK(intlib::detail::is_type<uint64_t>(var.value_w));
+		CHECK_EQ(std::any_cast<uint64_t>(var.value_w), 5);
 	}
 	{
 		const auto& var = mem.get_variable("c_1");
 		CHECK(not var.is_constant);
 		CHECK_EQ(var.type, "u64");
-		CHECK(intlib::detail::is_type<uint64_t>(var.value));
-		CHECK_EQ(std::any_cast<uint64_t>(var.value), 5);
+		CHECK(intlib::detail::is_type<uint64_t>(var.value_w));
+		CHECK_EQ(std::any_cast<uint64_t>(var.value_w), 5);
 	}
 
 	// assignation of a, b, c_{1}
@@ -706,22 +706,22 @@ TEST_CASE("let a, b, c_{1}: u64 = 5; a, b, c_{1} = 2;")
 			const auto& var = mem.get_variable("a");
 			CHECK(not var.is_constant);
 			CHECK_EQ(var.type, "u64");
-			CHECK(intlib::detail::is_type<uint64_t>(var.value));
-			CHECK_EQ(std::any_cast<uint64_t>(var.value), 2);
+			CHECK(intlib::detail::is_type<uint64_t>(var.value_w));
+			CHECK_EQ(std::any_cast<uint64_t>(var.value_w), 2);
 		}
 		{
 			const auto& var = mem.get_variable("b");
 			CHECK(not var.is_constant);
 			CHECK_EQ(var.type, "u64");
-			CHECK(intlib::detail::is_type<uint64_t>(var.value));
-			CHECK_EQ(std::any_cast<uint64_t>(var.value), 2);
+			CHECK(intlib::detail::is_type<uint64_t>(var.value_w));
+			CHECK_EQ(std::any_cast<uint64_t>(var.value_w), 2);
 		}
 		{
 			const auto& var = mem.get_variable("c_1");
 			CHECK(not var.is_constant);
 			CHECK_EQ(var.type, "u64");
-			CHECK(intlib::detail::is_type<uint64_t>(var.value));
-			CHECK_EQ(std::any_cast<uint64_t>(var.value), 2);
+			CHECK(intlib::detail::is_type<uint64_t>(var.value_w));
+			CHECK_EQ(std::any_cast<uint64_t>(var.value_w), 2);
 		}
 	}
 }
@@ -752,22 +752,22 @@ TEST_CASE("let a, b, c_{1}: i8 = -5; a, b, c_{1} = -2;")
 		const auto& var = mem.get_variable("a");
 		CHECK(not var.is_constant);
 		CHECK_EQ(var.type, "i8");
-		CHECK(intlib::detail::is_type<int8_t>(var.value));
-		CHECK_EQ(std::any_cast<int8_t>(var.value), -5);
+		CHECK(intlib::detail::is_type<int8_t>(var.value_w));
+		CHECK_EQ(std::any_cast<int8_t>(var.value_w), -5);
 	}
 	{
 		const auto& var = mem.get_variable("b");
 		CHECK(not var.is_constant);
 		CHECK_EQ(var.type, "i8");
-		CHECK(intlib::detail::is_type<int8_t>(var.value));
-		CHECK_EQ(std::any_cast<int8_t>(var.value), -5);
+		CHECK(intlib::detail::is_type<int8_t>(var.value_w));
+		CHECK_EQ(std::any_cast<int8_t>(var.value_w), -5);
 	}
 	{
 		const auto& var = mem.get_variable("c_1");
 		CHECK(not var.is_constant);
 		CHECK_EQ(var.type, "i8");
-		CHECK(intlib::detail::is_type<int8_t>(var.value));
-		CHECK_EQ(std::any_cast<int8_t>(var.value), -5);
+		CHECK(intlib::detail::is_type<int8_t>(var.value_w));
+		CHECK_EQ(std::any_cast<int8_t>(var.value_w), -5);
 	}
 
 	// assignation of a, b, c_{1}
@@ -785,22 +785,22 @@ TEST_CASE("let a, b, c_{1}: i8 = -5; a, b, c_{1} = -2;")
 			const auto& var = mem.get_variable("a");
 			CHECK(not var.is_constant);
 			CHECK_EQ(var.type, "i8");
-			CHECK(intlib::detail::is_type<int8_t>(var.value));
-			CHECK_EQ(std::any_cast<int8_t>(var.value), -2);
+			CHECK(intlib::detail::is_type<int8_t>(var.value_w));
+			CHECK_EQ(std::any_cast<int8_t>(var.value_w), -2);
 		}
 		{
 			const auto& var = mem.get_variable("b");
 			CHECK(not var.is_constant);
 			CHECK_EQ(var.type, "i8");
-			CHECK(intlib::detail::is_type<int8_t>(var.value));
-			CHECK_EQ(std::any_cast<int8_t>(var.value), -2);
+			CHECK(intlib::detail::is_type<int8_t>(var.value_w));
+			CHECK_EQ(std::any_cast<int8_t>(var.value_w), -2);
 		}
 		{
 			const auto& var = mem.get_variable("c_1");
 			CHECK(not var.is_constant);
 			CHECK_EQ(var.type, "i8");
-			CHECK(intlib::detail::is_type<int8_t>(var.value));
-			CHECK_EQ(std::any_cast<int8_t>(var.value), -2);
+			CHECK(intlib::detail::is_type<int8_t>(var.value_w));
+			CHECK_EQ(std::any_cast<int8_t>(var.value_w), -2);
 		}
 	}
 }

@@ -73,7 +73,7 @@ TEST_CASE("declare a_{1}, ..., a_{10}: u64;")
 		const auto& var = mem.get_variable(name);
 		CHECK(not var.is_constant);
 		CHECK_EQ(var.type, "u64");
-		CHECK(intlib::detail::is_type<void>(var.value));
+		CHECK(intlib::detail::is_type<void>(var.value_w));
 	}
 }
 
@@ -102,7 +102,7 @@ TEST_CASE("declare a_{1}, ..., a_{10}: u32;")
 		const auto& var = mem.get_variable(name);
 		CHECK(not var.is_constant);
 		CHECK_EQ(var.type, "u32");
-		CHECK(intlib::detail::is_type<void>(var.value));
+		CHECK(intlib::detail::is_type<void>(var.value_w));
 	}
 }
 
@@ -131,7 +131,7 @@ TEST_CASE("declare a_{1}, ..., a_{10}: u16;")
 		const auto& var = mem.get_variable(name);
 		CHECK(not var.is_constant);
 		CHECK_EQ(var.type, "u16");
-		CHECK(intlib::detail::is_type<void>(var.value));
+		CHECK(intlib::detail::is_type<void>(var.value_w));
 	}
 }
 
@@ -160,7 +160,7 @@ TEST_CASE("declare a_{1}, ..., a_{10}: u8;")
 		const auto& var = mem.get_variable(name);
 		CHECK(not var.is_constant);
 		CHECK_EQ(var.type, "u8");
-		CHECK(intlib::detail::is_type<void>(var.value));
+		CHECK(intlib::detail::is_type<void>(var.value_w));
 	}
 }
 
@@ -189,7 +189,7 @@ TEST_CASE("declare a_{1}, ..., a_{10}: i64;")
 		const auto& var = mem.get_variable(name);
 		CHECK(not var.is_constant);
 		CHECK_EQ(var.type, "i64");
-		CHECK(intlib::detail::is_type<void>(var.value));
+		CHECK(intlib::detail::is_type<void>(var.value_w));
 	}
 }
 
@@ -218,7 +218,7 @@ TEST_CASE("declare a_{1}, ..., a_{10}: i32;")
 		const auto& var = mem.get_variable(name);
 		CHECK(not var.is_constant);
 		CHECK_EQ(var.type, "i32");
-		CHECK(intlib::detail::is_type<void>(var.value));
+		CHECK(intlib::detail::is_type<void>(var.value_w));
 	}
 }
 
@@ -247,7 +247,7 @@ TEST_CASE("declare a_{1}, ..., a_{10}: i16;")
 		const auto& var = mem.get_variable(name);
 		CHECK(not var.is_constant);
 		CHECK_EQ(var.type, "i16");
-		CHECK(intlib::detail::is_type<void>(var.value));
+		CHECK(intlib::detail::is_type<void>(var.value_w));
 	}
 }
 
@@ -276,7 +276,7 @@ TEST_CASE("declare a_{1}, ..., a_{10}: i8;")
 		const auto& var = mem.get_variable(name);
 		CHECK(not var.is_constant);
 		CHECK_EQ(var.type, "i8");
-		CHECK(intlib::detail::is_type<void>(var.value));
+		CHECK(intlib::detail::is_type<void>(var.value_w));
 	}
 }
 
