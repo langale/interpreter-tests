@@ -36,7 +36,7 @@
 
 #include <intlib/detail/any_type.hpp>
 
-#include <tests/lib/utils.hpp>
+#include "lib/utils.hpp"
 
 TEST_CASE("const a: u64 = 5; a = 4;")
 {

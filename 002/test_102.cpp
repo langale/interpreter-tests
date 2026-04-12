@@ -35,7 +35,7 @@
 
 #include <intlib/detail/any_type.hpp>
 
-#include <tests/lib/utils.hpp>
+#include "lib/utils.hpp"
 
 [[nodiscard]] std::string
 make_variable_name(std::string_view name, const std::vector<int>& v)

@@ -35,7 +35,7 @@
 
 #include <intlib/detail/any_type.hpp>
 
-#include <tests/lib/utils.hpp>
+#include "lib/utils.hpp"
 TEST_CASE("2 * 3 ^ 2")
 {
 	INTERPRETER_TEST_CASE_BUILD_AST(ale::parser::parse_arithmetic_expression);

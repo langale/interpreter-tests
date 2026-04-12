@@ -44,7 +44,8 @@
 #include <ale/logger/Logger.hpp>
 
 #include <intlib/Program.hpp>
-#include <tests/build_error_enum.hpp>
+
+#include "build_error_enum.hpp"
 
 using TokenType = ale::lexer::TokenType;
 using Token = ale::lexer::Token;

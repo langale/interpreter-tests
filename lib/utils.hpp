@@ -71,7 +71,8 @@
 #include <intlib/memory/Memory.hpp>
 #include <intlib/ast/EvaluationContext.hpp>
 #include <intlib/ast/interpretation.hpp>
-#include <tests/build_error_enum.hpp>
+
+#include "build_error_enum.hpp"
 
 std::expected<std::unique_ptr<ale::ast::Node>, build_error_e> build_ast_test(
 	const std::string& s,

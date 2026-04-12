@@ -35,7 +35,7 @@
 
 #include <intlib/detail/any_type.hpp>
 
-#include <tests/lib/utils.hpp>
+#include "lib/utils.hpp"
 
 TEST_CASE("3 * 5 % 4")
 {

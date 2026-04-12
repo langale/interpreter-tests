@@ -36,7 +36,7 @@
 #include <intlib/detail/any_type.hpp>
 #include <intlib/ast/interpretation.hpp>
 
-#include <tests/lib/utils.hpp>
+#include "lib/utils.hpp"
 
 TEST_CASE("(1 <= 2)")
 {
