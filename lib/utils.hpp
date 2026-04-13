@@ -67,6 +67,7 @@
 
 #include <ale/lexer/TokenVector.hpp>
 #include <ale/parser/utils/ParseResult.hpp>
+#include <ale/parser/Parser.hpp>
 
 #include <intlib/memory/Memory.hpp>
 #include <intlib/ast/EvaluationContext.hpp>
@@ -76,7 +77,7 @@
 
 std::expected<std::unique_ptr<ale::ast::Node>, build_error_e> build_ast_test(
 	const std::string& s,
-	ale::parser::ParseResult (*parse_func)(ale::lexer::TokenVector&, size_t)
+	ale::parser::ParseResult (ale::parser::Parser::*)(ale::parser::ParseParams)
 );
 
 #define INTERPRETER_TEST_CASE_BUILD_AST(func)                                  \
@@ -100,13 +101,11 @@ std::expected<std::unique_ptr<ale::ast::Node>, build_error_e> build_ast_test(
 		CHECK_EQ(std::any_cast<type_>(var.value_w), value_);                   \
 	}
 
-#define CHECK_VALUELESS_VARIABLE(                                                 \
-	var_name_, is_constant_, type_str_, type_                          \
-)                                                                              \
+#define CHECK_VALUELESS_VARIABLE(var_name_, is_constant_, type_str_, type_)    \
 	{                                                                          \
 		REQUIRE(mem.variable_exists(var_name_));                               \
 		const auto& var = mem.get_variable(var_name_);                         \
 		CHECK_EQ(var.is_constant, is_constant_);                               \
 		CHECK_EQ(var.type, type_str_);                                         \
-		CHECK(intlib::detail::is_type<void>(var.value_w));                    \
+		CHECK(intlib::detail::is_type<void>(var.value_w));                     \
 	}

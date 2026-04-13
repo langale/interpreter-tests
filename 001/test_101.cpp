@@ -31,7 +31,7 @@
  *
  ********************************************************************/
 
-#include <ale/parser/boolean_expression.hpp>
+#include <ale/parser/Parser.hpp>
 
 #include <intlib/detail/any_type.hpp>
 #include <intlib/ast/interpretation.hpp>
@@ -40,7 +40,7 @@
 
 TEST_CASE("(true or false)")
 {
-	INTERPRETER_TEST_CASE_BUILD_AST(ale::parser::parse_boolean_expression);
+	INTERPRETER_TEST_CASE_BUILD_AST(&ale::parser::Parser::parse_boolean_expression);
 
 	const auto res = intlib::ast::interpret_node(ctx, n);
 	CHECK(res);
@@ -52,7 +52,7 @@ TEST_CASE("(true or false)")
 
 TEST_CASE("(true or false or true)")
 {
-	INTERPRETER_TEST_CASE_BUILD_AST(ale::parser::parse_boolean_expression);
+	INTERPRETER_TEST_CASE_BUILD_AST(&ale::parser::Parser::parse_boolean_expression);
 
 	const auto res = intlib::ast::interpret_node(ctx, n);
 	CHECK(res);
@@ -64,7 +64,7 @@ TEST_CASE("(true or false or true)")
 
 TEST_CASE("(true or false or true or false)")
 {
-	INTERPRETER_TEST_CASE_BUILD_AST(ale::parser::parse_boolean_expression);
+	INTERPRETER_TEST_CASE_BUILD_AST(&ale::parser::Parser::parse_boolean_expression);
 
 	const auto res = intlib::ast::interpret_node(ctx, n);
 	CHECK(res);
@@ -76,7 +76,7 @@ TEST_CASE("(true or false or true or false)")
 
 TEST_CASE("(true or false) or (true or false)")
 {
-	INTERPRETER_TEST_CASE_BUILD_AST(ale::parser::parse_boolean_expression);
+	INTERPRETER_TEST_CASE_BUILD_AST(&ale::parser::Parser::parse_boolean_expression);
 
 	const auto res = intlib::ast::interpret_node(ctx, n);
 	CHECK(res);

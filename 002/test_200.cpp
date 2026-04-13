@@ -31,7 +31,7 @@
  *
  ********************************************************************/
 
-#include <ale/parser/declaration.hpp>
+#include <ale/parser/Parser.hpp>
 
 #include <intlib/detail/any_type.hpp>
 
@@ -40,7 +40,7 @@
 TEST_CASE("const a: u64 = 5;")
 {
 	auto res =
-		build_ast_test("const a: u64 = 5;", ale::parser::parse_declaration);
+		build_ast_test("const a: u64 = 5;", &ale::parser::Parser::parse_declaration);
 	REQUIRE(res.has_value());
 
 	auto n = std::move(*res);
@@ -61,7 +61,7 @@ TEST_CASE("const a: u64 = 5;")
 TEST_CASE("const a: u32 = 5;")
 {
 	auto res =
-		build_ast_test("const a: u32 = 5;", ale::parser::parse_declaration);
+		build_ast_test("const a: u32 = 5;", &ale::parser::Parser::parse_declaration);
 	REQUIRE(res.has_value());
 
 	auto n = std::move(*res);
@@ -82,7 +82,7 @@ TEST_CASE("const a: u32 = 5;")
 TEST_CASE("const a: u16 = 5;")
 {
 	auto res =
-		build_ast_test("const a: u16 = 5;", ale::parser::parse_declaration);
+		build_ast_test("const a: u16 = 5;", &ale::parser::Parser::parse_declaration);
 	REQUIRE(res.has_value());
 
 	auto n = std::move(*res);
@@ -103,7 +103,7 @@ TEST_CASE("const a: u16 = 5;")
 TEST_CASE("const a: u8 = 5;")
 {
 	auto res =
-		build_ast_test("const a: u8 = 5;", ale::parser::parse_declaration);
+		build_ast_test("const a: u8 = 5;", &ale::parser::Parser::parse_declaration);
 	REQUIRE(res.has_value());
 
 	auto n = std::move(*res);
@@ -124,7 +124,7 @@ TEST_CASE("const a: u8 = 5;")
 TEST_CASE("const a: i64 = -5;")
 {
 	auto res =
-		build_ast_test("const a: i64 = -5;", ale::parser::parse_declaration);
+		build_ast_test("const a: i64 = -5;", &ale::parser::Parser::parse_declaration);
 	REQUIRE(res.has_value());
 
 	auto n = std::move(*res);
@@ -145,7 +145,7 @@ TEST_CASE("const a: i64 = -5;")
 TEST_CASE("const a: i32 = -5;")
 {
 	auto res =
-		build_ast_test("const a: i32 = -5;", ale::parser::parse_declaration);
+		build_ast_test("const a: i32 = -5;", &ale::parser::Parser::parse_declaration);
 	REQUIRE(res.has_value());
 
 	auto n = std::move(*res);
@@ -166,7 +166,7 @@ TEST_CASE("const a: i32 = -5;")
 TEST_CASE("const a: i16 = -5;")
 {
 	auto res =
-		build_ast_test("const a: i16 = -5;", ale::parser::parse_declaration);
+		build_ast_test("const a: i16 = -5;", &ale::parser::Parser::parse_declaration);
 	REQUIRE(res.has_value());
 
 	auto n = std::move(*res);
@@ -187,7 +187,7 @@ TEST_CASE("const a: i16 = -5;")
 TEST_CASE("const a: i8 = -5;")
 {
 	auto res =
-		build_ast_test("const a: i8 = -5;", ale::parser::parse_declaration);
+		build_ast_test("const a: i8 = -5;", &ale::parser::Parser::parse_declaration);
 	REQUIRE(res.has_value());
 
 	auto n = std::move(*res);

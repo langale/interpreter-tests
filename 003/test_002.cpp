@@ -31,8 +31,7 @@
  *
  ********************************************************************/
 
-#include <ale/parser/declaration.hpp>
-#include <ale/parser/assignation.hpp>
+#include <ale/parser/Parser.hpp>
 
 #include <intlib/detail/any_type.hpp>
 
@@ -59,7 +58,7 @@ TEST_CASE("let a_{1}, ..., a_{10}: u64 = 5; a_{1} = 4; a_1 = 3;")
 	// declaration
 
 	auto declaration =
-		build_ast_test("let a_{1}, ..., a_{10}: u64 = 5;", ale::parser::parse_declaration);
+		build_ast_test("let a_{1}, ..., a_{10}: u64 = 5;", &ale::parser::Parser::parse_declaration);
 	REQUIRE(declaration.has_value());
 	auto decl_node = std::move(*declaration);
 
@@ -76,7 +75,7 @@ TEST_CASE("let a_{1}, ..., a_{10}: u64 = 5; a_{1} = 4; a_1 = 3;")
 
 	{
 		auto assignation =
-			build_ast_test("a_{1} = 4;", ale::parser::parse_assignation);
+			build_ast_test("a_{1} = 4;", &ale::parser::Parser::parse_assignation);
 		REQUIRE(assignation.has_value());
 		auto assignation_node = std::move(*assignation);
 
@@ -97,7 +96,7 @@ TEST_CASE("let a_{1}, ..., a_{10}: u64 = 5; a_{1} = 4; a_1 = 3;")
 
 	{
 		auto assignation =
-			build_ast_test("a_1 = 3;", ale::parser::parse_assignation);
+			build_ast_test("a_1 = 3;", &ale::parser::Parser::parse_assignation);
 		REQUIRE(assignation.has_value());
 		auto assignation_node = std::move(*assignation);
 
@@ -125,7 +124,7 @@ TEST_CASE("let a_{1}, ..., a_{10}: u32 = 5; a_{1} = 4; a_1 = 3;")
 	// declaration
 
 	auto declaration =
-		build_ast_test("let a_{1}, ..., a_{10}: u32 = 5;", ale::parser::parse_declaration);
+		build_ast_test("let a_{1}, ..., a_{10}: u32 = 5;", &ale::parser::Parser::parse_declaration);
 	REQUIRE(declaration.has_value());
 	auto decl_node = std::move(*declaration);
 
@@ -142,7 +141,7 @@ TEST_CASE("let a_{1}, ..., a_{10}: u32 = 5; a_{1} = 4; a_1 = 3;")
 
 	{
 		auto assignation =
-			build_ast_test("a_{1} = 4;", ale::parser::parse_assignation);
+			build_ast_test("a_{1} = 4;", &ale::parser::Parser::parse_assignation);
 		REQUIRE(assignation.has_value());
 		auto assignation_node = std::move(*assignation);
 
@@ -163,7 +162,7 @@ TEST_CASE("let a_{1}, ..., a_{10}: u32 = 5; a_{1} = 4; a_1 = 3;")
 
 	{
 		auto assignation =
-			build_ast_test("a_1 = 3;", ale::parser::parse_assignation);
+			build_ast_test("a_1 = 3;", &ale::parser::Parser::parse_assignation);
 		REQUIRE(assignation.has_value());
 		auto assignation_node = std::move(*assignation);
 
@@ -191,7 +190,7 @@ TEST_CASE("let a_{1}, ..., a_{10}: u16 = 5; a_{1} = 4; a_1 = 3;")
 	// declaration
 
 	auto declaration =
-		build_ast_test("let a_{1}, ..., a_{10}: u16 = 5;", ale::parser::parse_declaration);
+		build_ast_test("let a_{1}, ..., a_{10}: u16 = 5;", &ale::parser::Parser::parse_declaration);
 	REQUIRE(declaration.has_value());
 	auto decl_node = std::move(*declaration);
 
@@ -208,7 +207,7 @@ TEST_CASE("let a_{1}, ..., a_{10}: u16 = 5; a_{1} = 4; a_1 = 3;")
 
 	{
 		auto assignation =
-			build_ast_test("a_{1} = 4;", ale::parser::parse_assignation);
+			build_ast_test("a_{1} = 4;", &ale::parser::Parser::parse_assignation);
 		REQUIRE(assignation.has_value());
 		auto assignation_node = std::move(*assignation);
 
@@ -229,7 +228,7 @@ TEST_CASE("let a_{1}, ..., a_{10}: u16 = 5; a_{1} = 4; a_1 = 3;")
 
 	{
 		auto assignation =
-			build_ast_test("a_1 = 3;", ale::parser::parse_assignation);
+			build_ast_test("a_1 = 3;", &ale::parser::Parser::parse_assignation);
 		REQUIRE(assignation.has_value());
 		auto assignation_node = std::move(*assignation);
 
@@ -257,7 +256,7 @@ TEST_CASE("let a_{1}, ..., a_{10}: u8 = 5; a_{1} = 4; a_1 = 3;")
 	// declaration
 
 	auto declaration =
-		build_ast_test("let a_{1}, ..., a_{10}: u8 = 5;", ale::parser::parse_declaration);
+		build_ast_test("let a_{1}, ..., a_{10}: u8 = 5;", &ale::parser::Parser::parse_declaration);
 	REQUIRE(declaration.has_value());
 	auto decl_node = std::move(*declaration);
 
@@ -274,7 +273,7 @@ TEST_CASE("let a_{1}, ..., a_{10}: u8 = 5; a_{1} = 4; a_1 = 3;")
 
 	{
 		auto assignation =
-			build_ast_test("a_{1} = 4;", ale::parser::parse_assignation);
+			build_ast_test("a_{1} = 4;", &ale::parser::Parser::parse_assignation);
 		REQUIRE(assignation.has_value());
 		auto assignation_node = std::move(*assignation);
 
@@ -295,7 +294,7 @@ TEST_CASE("let a_{1}, ..., a_{10}: u8 = 5; a_{1} = 4; a_1 = 3;")
 
 	{
 		auto assignation =
-			build_ast_test("a_1 = 3;", ale::parser::parse_assignation);
+			build_ast_test("a_1 = 3;", &ale::parser::Parser::parse_assignation);
 		REQUIRE(assignation.has_value());
 		auto assignation_node = std::move(*assignation);
 
@@ -323,7 +322,7 @@ TEST_CASE("let a_{1}, ..., a_{10}: i64 = -5; a_{1} = -4; a_1 = -3;")
 	// declaration
 
 	auto declaration =
-		build_ast_test("let a_{1}, ..., a_{10}: i64 = -5;", ale::parser::parse_declaration);
+		build_ast_test("let a_{1}, ..., a_{10}: i64 = -5;", &ale::parser::Parser::parse_declaration);
 	REQUIRE(declaration.has_value());
 	auto decl_node = std::move(*declaration);
 
@@ -340,7 +339,7 @@ TEST_CASE("let a_{1}, ..., a_{10}: i64 = -5; a_{1} = -4; a_1 = -3;")
 
 	{
 		auto assignation =
-			build_ast_test("a_{1} = -4;", ale::parser::parse_assignation);
+			build_ast_test("a_{1} = -4;", &ale::parser::Parser::parse_assignation);
 		REQUIRE(assignation.has_value());
 		auto assignation_node = std::move(*assignation);
 
@@ -361,7 +360,7 @@ TEST_CASE("let a_{1}, ..., a_{10}: i64 = -5; a_{1} = -4; a_1 = -3;")
 
 	{
 		auto assignation =
-			build_ast_test("a_1 = -3;", ale::parser::parse_assignation);
+			build_ast_test("a_1 = -3;", &ale::parser::Parser::parse_assignation);
 		REQUIRE(assignation.has_value());
 		auto assignation_node = std::move(*assignation);
 
@@ -389,7 +388,7 @@ TEST_CASE("let a_{1}, ..., a_{10}: i32 = -5; a_{1} = -4; a_1 = -3;")
 	// declaration
 
 	auto declaration =
-		build_ast_test("let a_{1}, ..., a_{10}: i32 = -5;", ale::parser::parse_declaration);
+		build_ast_test("let a_{1}, ..., a_{10}: i32 = -5;", &ale::parser::Parser::parse_declaration);
 	REQUIRE(declaration.has_value());
 	auto decl_node = std::move(*declaration);
 
@@ -406,7 +405,7 @@ TEST_CASE("let a_{1}, ..., a_{10}: i32 = -5; a_{1} = -4; a_1 = -3;")
 
 	{
 		auto assignation =
-			build_ast_test("a_{1} = -4;", ale::parser::parse_assignation);
+			build_ast_test("a_{1} = -4;", &ale::parser::Parser::parse_assignation);
 		REQUIRE(assignation.has_value());
 		auto assignation_node = std::move(*assignation);
 
@@ -427,7 +426,7 @@ TEST_CASE("let a_{1}, ..., a_{10}: i32 = -5; a_{1} = -4; a_1 = -3;")
 
 	{
 		auto assignation =
-			build_ast_test("a_1 = -3;", ale::parser::parse_assignation);
+			build_ast_test("a_1 = -3;", &ale::parser::Parser::parse_assignation);
 		REQUIRE(assignation.has_value());
 		auto assignation_node = std::move(*assignation);
 
@@ -455,7 +454,7 @@ TEST_CASE("let a_{1}, ..., a_{10}: i16 = -5; a_{1} = -4; a_1 = -3;")
 	// declaration
 
 	auto declaration =
-		build_ast_test("let a_{1}, ..., a_{10}: i16 = -5;", ale::parser::parse_declaration);
+		build_ast_test("let a_{1}, ..., a_{10}: i16 = -5;", &ale::parser::Parser::parse_declaration);
 	REQUIRE(declaration.has_value());
 	auto decl_node = std::move(*declaration);
 
@@ -472,7 +471,7 @@ TEST_CASE("let a_{1}, ..., a_{10}: i16 = -5; a_{1} = -4; a_1 = -3;")
 
 	{
 		auto assignation =
-			build_ast_test("a_{1} = -4;", ale::parser::parse_assignation);
+			build_ast_test("a_{1} = -4;", &ale::parser::Parser::parse_assignation);
 		REQUIRE(assignation.has_value());
 		auto assignation_node = std::move(*assignation);
 
@@ -493,7 +492,7 @@ TEST_CASE("let a_{1}, ..., a_{10}: i16 = -5; a_{1} = -4; a_1 = -3;")
 
 	{
 		auto assignation =
-			build_ast_test("a_1 = -3;", ale::parser::parse_assignation);
+			build_ast_test("a_1 = -3;", &ale::parser::Parser::parse_assignation);
 		REQUIRE(assignation.has_value());
 		auto assignation_node = std::move(*assignation);
 
@@ -521,7 +520,7 @@ TEST_CASE("let a_{1}, ..., a_{10}: i8 = -5; a_{1} = -4; a_1 = -3;")
 	// declaration
 
 	auto declaration =
-		build_ast_test("let a_{1}, ..., a_{10}: i8 = -5;", ale::parser::parse_declaration);
+		build_ast_test("let a_{1}, ..., a_{10}: i8 = -5;", &ale::parser::Parser::parse_declaration);
 	REQUIRE(declaration.has_value());
 	auto decl_node = std::move(*declaration);
 
@@ -538,7 +537,7 @@ TEST_CASE("let a_{1}, ..., a_{10}: i8 = -5; a_{1} = -4; a_1 = -3;")
 
 	{
 		auto assignation =
-			build_ast_test("a_{1} = -4;", ale::parser::parse_assignation);
+			build_ast_test("a_{1} = -4;", &ale::parser::Parser::parse_assignation);
 		REQUIRE(assignation.has_value());
 		auto assignation_node = std::move(*assignation);
 
@@ -559,7 +558,7 @@ TEST_CASE("let a_{1}, ..., a_{10}: i8 = -5; a_{1} = -4; a_1 = -3;")
 
 	{
 		auto assignation =
-			build_ast_test("a_1 = -3;", ale::parser::parse_assignation);
+			build_ast_test("a_1 = -3;", &ale::parser::Parser::parse_assignation);
 		REQUIRE(assignation.has_value());
 		auto assignation_node = std::move(*assignation);
 

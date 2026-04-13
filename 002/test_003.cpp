@@ -31,7 +31,7 @@
  *
  ********************************************************************/
 
-#include <ale/parser/declaration.hpp>
+#include <ale/parser/Parser.hpp>
 
 #include <intlib/detail/any_type.hpp>
 
@@ -40,7 +40,7 @@
 TEST_CASE("let a, b: u64 = 5;")
 {
 	auto res =
-		build_ast_test("let a, b: u64 = 5;", ale::parser::parse_declaration);
+		build_ast_test("let a, b: u64 = 5;", &ale::parser::Parser::parse_declaration);
 	REQUIRE(res.has_value());
 
 	auto n = std::move(*res);
@@ -62,7 +62,7 @@ TEST_CASE("let a, b: u64 = 5;")
 TEST_CASE("let a, b: u32 = 5;")
 {
 	auto res =
-		build_ast_test("let a, b: u32 = 5;", ale::parser::parse_declaration);
+		build_ast_test("let a, b: u32 = 5;", &ale::parser::Parser::parse_declaration);
 	REQUIRE(res.has_value());
 
 	auto n = std::move(*res);
@@ -84,7 +84,7 @@ TEST_CASE("let a, b: u32 = 5;")
 TEST_CASE("let a, b: u16 = 5;")
 {
 	auto res =
-		build_ast_test("let a, b: u16 = 5;", ale::parser::parse_declaration);
+		build_ast_test("let a, b: u16 = 5;", &ale::parser::Parser::parse_declaration);
 	REQUIRE(res.has_value());
 
 	auto n = std::move(*res);
@@ -106,7 +106,7 @@ TEST_CASE("let a, b: u16 = 5;")
 TEST_CASE("let a, b: u8 = 5;")
 {
 	auto res =
-		build_ast_test("let a, b: u8 = 5;", ale::parser::parse_declaration);
+		build_ast_test("let a, b: u8 = 5;", &ale::parser::Parser::parse_declaration);
 	REQUIRE(res.has_value());
 
 	auto n = std::move(*res);
@@ -128,7 +128,7 @@ TEST_CASE("let a, b: u8 = 5;")
 TEST_CASE("let a, b, c: u64 = 5;")
 {
 	auto res =
-		build_ast_test("let a, b, c: u64 = 5;", ale::parser::parse_declaration);
+		build_ast_test("let a, b, c: u64 = 5;", &ale::parser::Parser::parse_declaration);
 	REQUIRE(res.has_value());
 
 	auto n = std::move(*res);
@@ -151,7 +151,7 @@ TEST_CASE("let a, b, c: u64 = 5;")
 TEST_CASE("let a, b, c: u32 = 5;")
 {
 	auto res =
-		build_ast_test("let a, b, c: u32 = 5;", ale::parser::parse_declaration);
+		build_ast_test("let a, b, c: u32 = 5;", &ale::parser::Parser::parse_declaration);
 	REQUIRE(res.has_value());
 
 	auto n = std::move(*res);
@@ -174,7 +174,7 @@ TEST_CASE("let a, b, c: u32 = 5;")
 TEST_CASE("let a, b, c: u16 = 5;")
 {
 	auto res =
-		build_ast_test("let a, b, c: u16 = 5;", ale::parser::parse_declaration);
+		build_ast_test("let a, b, c: u16 = 5;", &ale::parser::Parser::parse_declaration);
 	REQUIRE(res.has_value());
 
 	auto n = std::move(*res);
@@ -197,7 +197,7 @@ TEST_CASE("let a, b, c: u16 = 5;")
 TEST_CASE("let a, b, c: u8 = 5;")
 {
 	auto res =
-		build_ast_test("let a, b, c: u8 = 5;", ale::parser::parse_declaration);
+		build_ast_test("let a, b, c: u8 = 5;", &ale::parser::Parser::parse_declaration);
 	REQUIRE(res.has_value());
 
 	auto n = std::move(*res);
@@ -220,7 +220,7 @@ TEST_CASE("let a, b, c: u8 = 5;")
 TEST_CASE("let a, b: i64 = -5;")
 {
 	auto res =
-		build_ast_test("let a, b: i64 = -5;", ale::parser::parse_declaration);
+		build_ast_test("let a, b: i64 = -5;", &ale::parser::Parser::parse_declaration);
 	REQUIRE(res.has_value());
 
 	auto n = std::move(*res);
@@ -242,7 +242,7 @@ TEST_CASE("let a, b: i64 = -5;")
 TEST_CASE("let a, b: i32 = -5;")
 {
 	auto res =
-		build_ast_test("let a, b: i32 = -5;", ale::parser::parse_declaration);
+		build_ast_test("let a, b: i32 = -5;", &ale::parser::Parser::parse_declaration);
 	REQUIRE(res.has_value());
 
 	auto n = std::move(*res);
@@ -264,7 +264,7 @@ TEST_CASE("let a, b: i32 = -5;")
 TEST_CASE("let a, b: i16 = -5;")
 {
 	auto res =
-		build_ast_test("let a, b: i16 = -5;", ale::parser::parse_declaration);
+		build_ast_test("let a, b: i16 = -5;", &ale::parser::Parser::parse_declaration);
 	REQUIRE(res.has_value());
 
 	auto n = std::move(*res);
@@ -286,7 +286,7 @@ TEST_CASE("let a, b: i16 = -5;")
 TEST_CASE("let a, b: i8 = -5;")
 {
 	auto res =
-		build_ast_test("let a, b: i8 = -5;", ale::parser::parse_declaration);
+		build_ast_test("let a, b: i8 = -5;", &ale::parser::Parser::parse_declaration);
 	REQUIRE(res.has_value());
 
 	auto n = std::move(*res);
@@ -308,7 +308,7 @@ TEST_CASE("let a, b: i8 = -5;")
 TEST_CASE("let a, b, c: i64 = -5;")
 {
 	auto res = build_ast_test(
-		"let a, b, c: i64 = -5;", ale::parser::parse_declaration
+		"let a, b, c: i64 = -5;", &ale::parser::Parser::parse_declaration
 	);
 	REQUIRE(res.has_value());
 
@@ -332,7 +332,7 @@ TEST_CASE("let a, b, c: i64 = -5;")
 TEST_CASE("let a, b, c: i32 = -5;")
 {
 	auto res = build_ast_test(
-		"let a, b, c: i32 = -5;", ale::parser::parse_declaration
+		"let a, b, c: i32 = -5;", &ale::parser::Parser::parse_declaration
 	);
 	REQUIRE(res.has_value());
 
@@ -356,7 +356,7 @@ TEST_CASE("let a, b, c: i32 = -5;")
 TEST_CASE("let a, b, c: i16 = -5;")
 {
 	auto res = build_ast_test(
-		"let a, b, c: i16 = -5;", ale::parser::parse_declaration
+		"let a, b, c: i16 = -5;", &ale::parser::Parser::parse_declaration
 	);
 	REQUIRE(res.has_value());
 
@@ -380,7 +380,7 @@ TEST_CASE("let a, b, c: i16 = -5;")
 TEST_CASE("let a, b, c: i8 = -5;")
 {
 	auto res =
-		build_ast_test("let a, b, c: i8 = -5;", ale::parser::parse_declaration);
+		build_ast_test("let a, b, c: i8 = -5;", &ale::parser::Parser::parse_declaration);
 	REQUIRE(res.has_value());
 
 	auto n = std::move(*res);
@@ -403,7 +403,7 @@ TEST_CASE("let a, b, c: i8 = -5;")
 TEST_CASE("let a_{1}, b_{9}: u64 = 5;")
 {
 	auto res = build_ast_test(
-		"let a_{1}, b_{9}: u64 = 5;", ale::parser::parse_declaration
+		"let a_{1}, b_{9}: u64 = 5;", &ale::parser::Parser::parse_declaration
 	);
 	REQUIRE(res.has_value());
 
@@ -426,7 +426,7 @@ TEST_CASE("let a_{1}, b_{9}: u64 = 5;")
 TEST_CASE("let a_{1}, b_{9}: u32 = 5;")
 {
 	auto res = build_ast_test(
-		"let a_{1}, b_{9}: u32 = 5;", ale::parser::parse_declaration
+		"let a_{1}, b_{9}: u32 = 5;", &ale::parser::Parser::parse_declaration
 	);
 	REQUIRE(res.has_value());
 
@@ -449,7 +449,7 @@ TEST_CASE("let a_{1}, b_{9}: u32 = 5;")
 TEST_CASE("let a_{1}, b_{9}: u16 = 5;")
 {
 	auto res = build_ast_test(
-		"let a_{1}, b_{9}: u16 = 5;", ale::parser::parse_declaration
+		"let a_{1}, b_{9}: u16 = 5;", &ale::parser::Parser::parse_declaration
 	);
 	REQUIRE(res.has_value());
 
@@ -472,7 +472,7 @@ TEST_CASE("let a_{1}, b_{9}: u16 = 5;")
 TEST_CASE("let a_{1}, b_{9}: u8 = 5;")
 {
 	auto res = build_ast_test(
-		"let a_{1}, b_{9}: u8 = 5;", ale::parser::parse_declaration
+		"let a_{1}, b_{9}: u8 = 5;", &ale::parser::Parser::parse_declaration
 	);
 	REQUIRE(res.has_value());
 
@@ -495,7 +495,7 @@ TEST_CASE("let a_{1}, b_{9}: u8 = 5;")
 TEST_CASE("let a_{1}, b_{9}: i64 = -5;")
 {
 	auto res = build_ast_test(
-		"let a_{1}, b_{9}: i64 = -5;", ale::parser::parse_declaration
+		"let a_{1}, b_{9}: i64 = -5;", &ale::parser::Parser::parse_declaration
 	);
 	REQUIRE(res.has_value());
 
@@ -518,7 +518,7 @@ TEST_CASE("let a_{1}, b_{9}: i64 = -5;")
 TEST_CASE("let a_{1}, b_{9}: i32 = -5;")
 {
 	auto res = build_ast_test(
-		"let a_{1}, b_{9}: i32 = -5;", ale::parser::parse_declaration
+		"let a_{1}, b_{9}: i32 = -5;", &ale::parser::Parser::parse_declaration
 	);
 	REQUIRE(res.has_value());
 
@@ -541,7 +541,7 @@ TEST_CASE("let a_{1}, b_{9}: i32 = -5;")
 TEST_CASE("let a_{1}, b_{9}: i16 = -5;")
 {
 	auto res = build_ast_test(
-		"let a_{1}, b_{9}: i16 = -5;", ale::parser::parse_declaration
+		"let a_{1}, b_{9}: i16 = -5;", &ale::parser::Parser::parse_declaration
 	);
 	REQUIRE(res.has_value());
 
@@ -564,7 +564,7 @@ TEST_CASE("let a_{1}, b_{9}: i16 = -5;")
 TEST_CASE("let a_{1}, b_{9}: i8 = -5;")
 {
 	auto res = build_ast_test(
-		"let a_{1}, b_{9}: i8 = -5;", ale::parser::parse_declaration
+		"let a_{1}, b_{9}: i8 = -5;", &ale::parser::Parser::parse_declaration
 	);
 	REQUIRE(res.has_value());
 
@@ -587,7 +587,7 @@ TEST_CASE("let a_{1}, b_{9}: i8 = -5;")
 TEST_CASE("let a_{1}_{10}, b_{9}: u64 = 5;")
 {
 	auto res = build_ast_test(
-		"let a_{1}_{10}, b_{9}: u64 = 5;", ale::parser::parse_declaration
+		"let a_{1}_{10}, b_{9}: u64 = 5;", &ale::parser::Parser::parse_declaration
 	);
 	REQUIRE(res.has_value());
 
@@ -610,7 +610,7 @@ TEST_CASE("let a_{1}_{10}, b_{9}: u64 = 5;")
 TEST_CASE("let a_{1}_{10}, b_{9}: u32 = 5;")
 {
 	auto res = build_ast_test(
-		"let a_{1}_{10}, b_{9}: u32 = 5;", ale::parser::parse_declaration
+		"let a_{1}_{10}, b_{9}: u32 = 5;", &ale::parser::Parser::parse_declaration
 	);
 	REQUIRE(res.has_value());
 
@@ -633,7 +633,7 @@ TEST_CASE("let a_{1}_{10}, b_{9}: u32 = 5;")
 TEST_CASE("let a_{1}_{10}, b_{9}: u16 = 5;")
 {
 	auto res = build_ast_test(
-		"let a_{1}_{10}, b_{9}: u16 = 5;", ale::parser::parse_declaration
+		"let a_{1}_{10}, b_{9}: u16 = 5;", &ale::parser::Parser::parse_declaration
 	);
 	REQUIRE(res.has_value());
 
@@ -656,7 +656,7 @@ TEST_CASE("let a_{1}_{10}, b_{9}: u16 = 5;")
 TEST_CASE("let a_{1}_{10}, b_{9}: u8 = 5;")
 {
 	auto res = build_ast_test(
-		"let a_{1}_{10}, b_{9}: u8 = 5;", ale::parser::parse_declaration
+		"let a_{1}_{10}, b_{9}: u8 = 5;", &ale::parser::Parser::parse_declaration
 	);
 	REQUIRE(res.has_value());
 
@@ -679,7 +679,7 @@ TEST_CASE("let a_{1}_{10}, b_{9}: u8 = 5;")
 TEST_CASE("let a_{1}_{10}, b_{9}: i64 = -5;")
 {
 	auto res = build_ast_test(
-		"let a_{1}_{10}, b_{9}: i64 = -5;", ale::parser::parse_declaration
+		"let a_{1}_{10}, b_{9}: i64 = -5;", &ale::parser::Parser::parse_declaration
 	);
 	REQUIRE(res.has_value());
 
@@ -702,7 +702,7 @@ TEST_CASE("let a_{1}_{10}, b_{9}: i64 = -5;")
 TEST_CASE("let a_{1}_{10}, b_{9}: i32 = -5;")
 {
 	auto res = build_ast_test(
-		"let a_{1}_{10}, b_{9}: i32 = -5;", ale::parser::parse_declaration
+		"let a_{1}_{10}, b_{9}: i32 = -5;", &ale::parser::Parser::parse_declaration
 	);
 	REQUIRE(res.has_value());
 
@@ -725,7 +725,7 @@ TEST_CASE("let a_{1}_{10}, b_{9}: i32 = -5;")
 TEST_CASE("let a_{1}_{10}, b_{9}: i16 = -5;")
 {
 	auto res = build_ast_test(
-		"let a_{1}_{10}, b_{9}: i16 = -5;", ale::parser::parse_declaration
+		"let a_{1}_{10}, b_{9}: i16 = -5;", &ale::parser::Parser::parse_declaration
 	);
 	REQUIRE(res.has_value());
 
@@ -748,7 +748,7 @@ TEST_CASE("let a_{1}_{10}, b_{9}: i16 = -5;")
 TEST_CASE("let a_{1}_{10}, b_{9}: i8 = -5;")
 {
 	auto res = build_ast_test(
-		"let a_{1}_{10}, b_{9}: i8 = -5;", ale::parser::parse_declaration
+		"let a_{1}_{10}, b_{9}: i8 = -5;", &ale::parser::Parser::parse_declaration
 	);
 	REQUIRE(res.has_value());
 

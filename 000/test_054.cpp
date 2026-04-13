@@ -31,7 +31,7 @@
  *
  ********************************************************************/
 
-#include <ale/parser/arithmetic_expression.hpp>
+#include <ale/parser/Parser.hpp>
 
 #include <intlib/detail/any_type.hpp>
 
@@ -39,7 +39,7 @@
 
 TEST_CASE("3 ^ 4 % 5")
 {
-	INTERPRETER_TEST_CASE_BUILD_AST(ale::parser::parse_arithmetic_expression);
+	INTERPRETER_TEST_CASE_BUILD_AST(&ale::parser::Parser::parse_arithmetic_expression);
 	
 	const auto res = intlib::ast::interpret_node(ctx, n);
 	CHECK(res);
@@ -51,7 +51,7 @@ TEST_CASE("3 ^ 4 % 5")
 
 TEST_CASE("2 ^ 5 % 7")
 {
-	INTERPRETER_TEST_CASE_BUILD_AST(ale::parser::parse_arithmetic_expression);
+	INTERPRETER_TEST_CASE_BUILD_AST(&ale::parser::Parser::parse_arithmetic_expression);
 	
 	const auto res = intlib::ast::interpret_node(ctx, n);
 	CHECK(res);
@@ -63,7 +63,7 @@ TEST_CASE("2 ^ 5 % 7")
 
 TEST_CASE("5 ^ 2 % 3")
 {
-	INTERPRETER_TEST_CASE_BUILD_AST(ale::parser::parse_arithmetic_expression);
+	INTERPRETER_TEST_CASE_BUILD_AST(&ale::parser::Parser::parse_arithmetic_expression);
 	
 	const auto res = intlib::ast::interpret_node(ctx, n);
 	CHECK(res);
@@ -75,7 +75,7 @@ TEST_CASE("5 ^ 2 % 3")
 
 TEST_CASE("4 ^ 3 % 6")
 {
-	INTERPRETER_TEST_CASE_BUILD_AST(ale::parser::parse_arithmetic_expression);
+	INTERPRETER_TEST_CASE_BUILD_AST(&ale::parser::Parser::parse_arithmetic_expression);
 	
 	const auto res = intlib::ast::interpret_node(ctx, n);
 	CHECK(res);
@@ -87,7 +87,7 @@ TEST_CASE("4 ^ 3 % 6")
 
 TEST_CASE("(3 ^ 4) % 5")
 {
-	INTERPRETER_TEST_CASE_BUILD_AST(ale::parser::parse_arithmetic_expression);
+	INTERPRETER_TEST_CASE_BUILD_AST(&ale::parser::Parser::parse_arithmetic_expression);
 	
 	const auto res = intlib::ast::interpret_node(ctx, n);
 	CHECK(res);
@@ -99,7 +99,7 @@ TEST_CASE("(3 ^ 4) % 5")
 
 TEST_CASE("3 ^ (4 % 5)")
 {
-	INTERPRETER_TEST_CASE_BUILD_AST(ale::parser::parse_arithmetic_expression);
+	INTERPRETER_TEST_CASE_BUILD_AST(&ale::parser::Parser::parse_arithmetic_expression);
 	
 	const auto res = intlib::ast::interpret_node(ctx, n);
 	CHECK(res);
@@ -111,7 +111,7 @@ TEST_CASE("3 ^ (4 % 5)")
 
 TEST_CASE("(2 ^ 5) % 7")
 {
-	INTERPRETER_TEST_CASE_BUILD_AST(ale::parser::parse_arithmetic_expression);
+	INTERPRETER_TEST_CASE_BUILD_AST(&ale::parser::Parser::parse_arithmetic_expression);
 	
 	const auto res = intlib::ast::interpret_node(ctx, n);
 	CHECK(res);
@@ -123,7 +123,7 @@ TEST_CASE("(2 ^ 5) % 7")
 
 TEST_CASE("2 ^ (5 % 7)")
 {
-	INTERPRETER_TEST_CASE_BUILD_AST(ale::parser::parse_arithmetic_expression);
+	INTERPRETER_TEST_CASE_BUILD_AST(&ale::parser::Parser::parse_arithmetic_expression);
 	
 	const auto res = intlib::ast::interpret_node(ctx, n);
 	CHECK(res);
@@ -137,7 +137,7 @@ TEST_CASE("2 ^ (5 % 7)")
 
 TEST_CASE("2 ^ (5.8 % 7)")
 {
-	INTERPRETER_TEST_CASE_BUILD_AST(ale::parser::parse_arithmetic_expression);
+	INTERPRETER_TEST_CASE_BUILD_AST(&ale::parser::Parser::parse_arithmetic_expression);
 
 	const auto res = intlib::ast::interpret_node(ctx, n);
 	CHECK(res);
@@ -149,7 +149,7 @@ TEST_CASE("2 ^ (5.8 % 7)")
 
 TEST_CASE("2 ^ (5 % 7.0)")
 {
-	INTERPRETER_TEST_CASE_BUILD_AST(ale::parser::parse_arithmetic_expression);
+	INTERPRETER_TEST_CASE_BUILD_AST(&ale::parser::Parser::parse_arithmetic_expression);
 
 	const auto res = intlib::ast::interpret_node(ctx, n);
 	CHECK(res);

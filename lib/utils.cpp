@@ -41,6 +41,7 @@
 #include <ale/parser/utils/ParseResult.hpp>
 #include <ale/parser/utils/error_to_string.hpp>
 #include <ale/parser/utils/rule_to_string.hpp>
+#include <ale/parser/Parser.hpp>
 #include <ale/logger/Logger.hpp>
 
 #include <intlib/Program.hpp>
@@ -54,7 +55,9 @@ namespace log = ale::logger;
 
 std::expected<std::unique_ptr<ale::ast::Node>, build_error_e> build_ast_test(
 	const std::string& s,
-	ale::parser::ParseResult (*parse_func)(ale::lexer::TokenVector&, size_t)
+	ale::parser::ParseResult (ale::parser::Parser::*parse_func)(
+		ale::parser::ParseParams
+	)
 )
 {
 	auto& l = ale::logger::get_instance();
@@ -85,7 +88,8 @@ std::expected<std::unique_ptr<ale::ast::Node>, build_error_e> build_ast_test(
 	}
 
 	ale::lexer::TokenVector tokvec = std::move(*tokenize_res);
-	ale::parser::ParseResult parse_res = parse_func(tokvec, 0);
+	ale::parser::Parser p(tokvec);
+	ale::parser::ParseResult parse_res = (p.*parse_func)({.i = 0});
 
 	if (ale::parser::result_is_match_error(parse_res)) {
 		const auto& [rules, errors, messages, program_token_numbers] =

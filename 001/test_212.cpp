@@ -31,7 +31,7 @@
  *
  ********************************************************************/
 
-#include <ale/parser/boolean_expression.hpp>
+#include <ale/parser/Parser.hpp>
 
 #include <intlib/detail/any_type.hpp>
 #include <intlib/ast/interpretation.hpp>
@@ -40,7 +40,7 @@
 
 TEST_CASE("9 < 4 or 3 < 7")
 {
-	INTERPRETER_TEST_CASE_BUILD_AST(ale::parser::parse_boolean_expression);
+	INTERPRETER_TEST_CASE_BUILD_AST(&ale::parser::Parser::parse_boolean_expression);
 
 	const auto res = intlib::ast::interpret_node(ctx, n);
 	CHECK(res);
@@ -52,7 +52,7 @@ TEST_CASE("9 < 4 or 3 < 7")
 
 TEST_CASE("(9 < 4) or 3 < 7")
 {
-	INTERPRETER_TEST_CASE_BUILD_AST(ale::parser::parse_boolean_expression);
+	INTERPRETER_TEST_CASE_BUILD_AST(&ale::parser::Parser::parse_boolean_expression);
 
 	const auto res = intlib::ast::interpret_node(ctx, n);
 	CHECK(res);
@@ -64,7 +64,7 @@ TEST_CASE("(9 < 4) or 3 < 7")
 
 TEST_CASE("9 < 4 or (3 < 7)")
 {
-	INTERPRETER_TEST_CASE_BUILD_AST(ale::parser::parse_boolean_expression);
+	INTERPRETER_TEST_CASE_BUILD_AST(&ale::parser::Parser::parse_boolean_expression);
 
 	const auto res = intlib::ast::interpret_node(ctx, n);
 	CHECK(res);
@@ -76,7 +76,7 @@ TEST_CASE("9 < 4 or (3 < 7)")
 
 TEST_CASE("(9 < 4) or (3 < 7)")
 {
-	INTERPRETER_TEST_CASE_BUILD_AST(ale::parser::parse_boolean_expression);
+	INTERPRETER_TEST_CASE_BUILD_AST(&ale::parser::Parser::parse_boolean_expression);
 
 	const auto res = intlib::ast::interpret_node(ctx, n);
 	CHECK(res);
@@ -90,7 +90,7 @@ TEST_CASE("(9 < 4) or (3 < 7)")
 
 TEST_CASE("9 > 4 or 3 < 7")
 {
-	INTERPRETER_TEST_CASE_BUILD_AST(ale::parser::parse_boolean_expression);
+	INTERPRETER_TEST_CASE_BUILD_AST(&ale::parser::Parser::parse_boolean_expression);
 
 	const auto res = intlib::ast::interpret_node(ctx, n);
 	CHECK(res);
@@ -102,7 +102,7 @@ TEST_CASE("9 > 4 or 3 < 7")
 
 TEST_CASE("(9 > 4) or 3 < 7")
 {
-	INTERPRETER_TEST_CASE_BUILD_AST(ale::parser::parse_boolean_expression);
+	INTERPRETER_TEST_CASE_BUILD_AST(&ale::parser::Parser::parse_boolean_expression);
 
 	const auto res = intlib::ast::interpret_node(ctx, n);
 	CHECK(res);
@@ -114,7 +114,7 @@ TEST_CASE("(9 > 4) or 3 < 7")
 
 TEST_CASE("9 > 4 or (3 < 7)")
 {
-	INTERPRETER_TEST_CASE_BUILD_AST(ale::parser::parse_boolean_expression);
+	INTERPRETER_TEST_CASE_BUILD_AST(&ale::parser::Parser::parse_boolean_expression);
 
 	const auto res = intlib::ast::interpret_node(ctx, n);
 	CHECK(res);
@@ -126,7 +126,7 @@ TEST_CASE("9 > 4 or (3 < 7)")
 
 TEST_CASE("(9 > 4) or (3 < 7)")
 {
-	INTERPRETER_TEST_CASE_BUILD_AST(ale::parser::parse_boolean_expression);
+	INTERPRETER_TEST_CASE_BUILD_AST(&ale::parser::Parser::parse_boolean_expression);
 
 	const auto res = intlib::ast::interpret_node(ctx, n);
 	CHECK(res);

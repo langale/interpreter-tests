@@ -31,7 +31,7 @@
  *
  ********************************************************************/
 
-#include <ale/parser/declaration.hpp>
+#include <ale/parser/Parser.hpp>
 
 #include <intlib/detail/any_type.hpp>
 
@@ -51,7 +51,7 @@ make_variable_name(std::string_view name, const std::vector<int>& v)
 TEST_CASE("let a_{1}, ..., a_{10}: u64 = 5;")
 {
 	auto res = build_ast_test(
-		"let a_{1}, ..., a_{10}: u64 = 5;", ale::parser::parse_declaration
+		"let a_{1}, ..., a_{10}: u64 = 5;", &ale::parser::Parser::parse_declaration
 	);
 	REQUIRE(res.has_value());
 
@@ -76,7 +76,7 @@ TEST_CASE("let a_{1}, ..., a_{10}: u64 = 5;")
 TEST_CASE("let a_{1}, ..., a_{10}: u32 = 5;")
 {
 	auto res = build_ast_test(
-		"let a_{1}, ..., a_{10}: u32 = 5;", ale::parser::parse_declaration
+		"let a_{1}, ..., a_{10}: u32 = 5;", &ale::parser::Parser::parse_declaration
 	);
 	REQUIRE(res.has_value());
 
@@ -101,7 +101,7 @@ TEST_CASE("let a_{1}, ..., a_{10}: u32 = 5;")
 TEST_CASE("let a_{1}, ..., a_{10}: u16 = 5;")
 {
 	auto res = build_ast_test(
-		"let a_{1}, ..., a_{10}: u16 = 5;", ale::parser::parse_declaration
+		"let a_{1}, ..., a_{10}: u16 = 5;", &ale::parser::Parser::parse_declaration
 	);
 	REQUIRE(res.has_value());
 
@@ -126,7 +126,7 @@ TEST_CASE("let a_{1}, ..., a_{10}: u16 = 5;")
 TEST_CASE("let a_{1}, ..., a_{10}: u8 = 5;")
 {
 	auto res = build_ast_test(
-		"let a_{1}, ..., a_{10}: u8 = 5;", ale::parser::parse_declaration
+		"let a_{1}, ..., a_{10}: u8 = 5;", &ale::parser::Parser::parse_declaration
 	);
 	REQUIRE(res.has_value());
 
@@ -151,7 +151,7 @@ TEST_CASE("let a_{1}, ..., a_{10}: u8 = 5;")
 TEST_CASE("let a_{1}, ..., a_{10}: i64 = -5;")
 {
 	auto res = build_ast_test(
-		"let a_{1}, ..., a_{10}: i64 = -5;", ale::parser::parse_declaration
+		"let a_{1}, ..., a_{10}: i64 = -5;", &ale::parser::Parser::parse_declaration
 	);
 	REQUIRE(res.has_value());
 
@@ -176,7 +176,7 @@ TEST_CASE("let a_{1}, ..., a_{10}: i64 = -5;")
 TEST_CASE("let a_{1}, ..., a_{10}: i32 = -5;")
 {
 	auto res = build_ast_test(
-		"let a_{1}, ..., a_{10}: i32 = -5;", ale::parser::parse_declaration
+		"let a_{1}, ..., a_{10}: i32 = -5;", &ale::parser::Parser::parse_declaration
 	);
 	REQUIRE(res.has_value());
 
@@ -201,7 +201,7 @@ TEST_CASE("let a_{1}, ..., a_{10}: i32 = -5;")
 TEST_CASE("let a_{1}, ..., a_{10}: i16 = -5;")
 {
 	auto res = build_ast_test(
-		"let a_{1}, ..., a_{10}: i16 = -5;", ale::parser::parse_declaration
+		"let a_{1}, ..., a_{10}: i16 = -5;", &ale::parser::Parser::parse_declaration
 	);
 	REQUIRE(res.has_value());
 
@@ -226,7 +226,7 @@ TEST_CASE("let a_{1}, ..., a_{10}: i16 = -5;")
 TEST_CASE("let a_{1}, ..., a_{10}: i8 = -5;")
 {
 	auto res = build_ast_test(
-		"let a_{1}, ..., a_{10}: i8 = -5;", ale::parser::parse_declaration
+		"let a_{1}, ..., a_{10}: i8 = -5;", &ale::parser::Parser::parse_declaration
 	);
 	REQUIRE(res.has_value());
 
