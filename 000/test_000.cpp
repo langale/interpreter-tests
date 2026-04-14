@@ -41,7 +41,7 @@
 TEST_CASE("2")
 {
 	INTERPRETER_TEST_CASE_BUILD_AST(
-		&ale::parser::Parser::parse_arithmetic_expression
+		ale::parser::rule_e::Parse_Expression_Arithmetic
 	);
 
 	const auto res = intlib::ast::interpret_node(ctx, n);
@@ -55,7 +55,7 @@ TEST_CASE("2")
 TEST_CASE("-2")
 {
 	INTERPRETER_TEST_CASE_BUILD_AST(
-		&ale::parser::Parser::parse_arithmetic_expression
+		ale::parser::rule_e::Parse_Expression_Arithmetic
 	);
 
 	const auto res = intlib::ast::interpret_node(ctx, n);
@@ -69,7 +69,7 @@ TEST_CASE("-2")
 TEST_CASE("2.3")
 {
 	INTERPRETER_TEST_CASE_BUILD_AST(
-		&ale::parser::Parser::parse_arithmetic_expression
+		ale::parser::rule_e::Parse_Expression_Arithmetic
 	);
 
 	const auto res = intlib::ast::interpret_node(ctx, n);
@@ -83,7 +83,7 @@ TEST_CASE("2.3")
 TEST_CASE("-2.3")
 {
 	INTERPRETER_TEST_CASE_BUILD_AST(
-		&ale::parser::Parser::parse_arithmetic_expression
+		ale::parser::rule_e::Parse_Expression_Arithmetic
 	);
 
 	const auto res = intlib::ast::interpret_node(ctx, n);

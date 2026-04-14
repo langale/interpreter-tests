@@ -40,7 +40,7 @@
 
 TEST_CASE("(true and false)")
 {
-	INTERPRETER_TEST_CASE_BUILD_AST(&ale::parser::Parser::parse_boolean_expression);
+	INTERPRETER_TEST_CASE_BUILD_AST(ale::parser::rule_e::Parse_Expression_Boolean);
 
 	const auto res = intlib::ast::interpret_node(ctx, n);
 	CHECK(res);
@@ -52,7 +52,7 @@ TEST_CASE("(true and false)")
 
 TEST_CASE("(true and false and true)")
 {
-	INTERPRETER_TEST_CASE_BUILD_AST(&ale::parser::Parser::parse_boolean_expression);
+	INTERPRETER_TEST_CASE_BUILD_AST(ale::parser::rule_e::Parse_Expression_Boolean);
 
 	const auto res = intlib::ast::interpret_node(ctx, n);
 	CHECK(res);
@@ -64,7 +64,7 @@ TEST_CASE("(true and false and true)")
 
 TEST_CASE("(true and false and true and false)")
 {
-	INTERPRETER_TEST_CASE_BUILD_AST(&ale::parser::Parser::parse_boolean_expression);
+	INTERPRETER_TEST_CASE_BUILD_AST(ale::parser::rule_e::Parse_Expression_Boolean);
 
 	const auto res = intlib::ast::interpret_node(ctx, n);
 	CHECK(res);
@@ -76,7 +76,7 @@ TEST_CASE("(true and false and true and false)")
 
 TEST_CASE("(true and false) and (true and false)")
 {
-	INTERPRETER_TEST_CASE_BUILD_AST(&ale::parser::Parser::parse_boolean_expression);
+	INTERPRETER_TEST_CASE_BUILD_AST(ale::parser::rule_e::Parse_Expression_Boolean);
 
 	const auto res = intlib::ast::interpret_node(ctx, n);
 	CHECK(res);
@@ -88,7 +88,7 @@ TEST_CASE("(true and false) and (true and false)")
 
 TEST_CASE("(true and true) and (true and true)")
 {
-	INTERPRETER_TEST_CASE_BUILD_AST(&ale::parser::Parser::parse_boolean_expression);
+	INTERPRETER_TEST_CASE_BUILD_AST(ale::parser::rule_e::Parse_Expression_Boolean);
 
 	const auto res = intlib::ast::interpret_node(ctx, n);
 	CHECK(res);
@@ -100,7 +100,7 @@ TEST_CASE("(true and true) and (true and true)")
 
 TEST_CASE("(false and false) and (false and false)")
 {
-	INTERPRETER_TEST_CASE_BUILD_AST(&ale::parser::Parser::parse_boolean_expression);
+	INTERPRETER_TEST_CASE_BUILD_AST(ale::parser::rule_e::Parse_Expression_Boolean);
 
 	const auto res = intlib::ast::interpret_node(ctx, n);
 	CHECK(res);

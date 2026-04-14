@@ -75,10 +75,8 @@
 
 #include "build_error_enum.hpp"
 
-std::expected<std::unique_ptr<ale::ast::Node>, build_error_e> build_ast_test(
-	const std::string& s,
-	ale::parser::ParseResult (ale::parser::Parser::*)(ale::parser::ParseParams)
-);
+[[nodiscard]] std::expected<std::unique_ptr<ale::ast::Node>, build_error_e>
+build_ast_test(const std::string& s, ale::parser::rule_e rule);
 
 #define INTERPRETER_TEST_CASE_BUILD_AST(func)                                  \
 	const auto test_name_m = doctest::detail::g_cs->currentTest->m_name;       \

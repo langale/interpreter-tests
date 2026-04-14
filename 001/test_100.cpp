@@ -40,7 +40,7 @@
 
 TEST_CASE("(true)")
 {
-	INTERPRETER_TEST_CASE_BUILD_AST(&ale::parser::Parser::parse_boolean_expression);
+	INTERPRETER_TEST_CASE_BUILD_AST(ale::parser::rule_e::Parse_Expression_Boolean);
 
 	const auto res = intlib::ast::interpret_node(ctx, n);
 	CHECK(res);
@@ -52,7 +52,7 @@ TEST_CASE("(true)")
 
 TEST_CASE("(false)")
 {
-	INTERPRETER_TEST_CASE_BUILD_AST(&ale::parser::Parser::parse_boolean_expression);
+	INTERPRETER_TEST_CASE_BUILD_AST(ale::parser::rule_e::Parse_Expression_Boolean);
 
 	const auto res = intlib::ast::interpret_node(ctx, n);
 	CHECK(res);

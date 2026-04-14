@@ -53,12 +53,8 @@ using Token = ale::lexer::Token;
 using LineNum = ale::lexer::LineNum;
 namespace log = ale::logger;
 
-std::expected<std::unique_ptr<ale::ast::Node>, build_error_e> build_ast_test(
-	const std::string& s,
-	ale::parser::ParseResult (ale::parser::Parser::*parse_func)(
-		ale::parser::ParseParams
-	)
-)
+std::expected<std::unique_ptr<ale::ast::Node>, build_error_e>
+build_ast_test(const std::string& s, const ale::parser::rule_e func_name)
 {
 	auto& l = ale::logger::get_instance();
 
@@ -89,6 +85,8 @@ std::expected<std::unique_ptr<ale::ast::Node>, build_error_e> build_ast_test(
 
 	ale::lexer::TokenVector tokvec = std::move(*tokenize_res);
 	ale::parser::Parser p(tokvec);
+
+	auto parse_func = ale::parser::make_parsing_function(func_name);
 	ale::parser::ParseResult parse_res = (p.*parse_func)({.i = 0});
 
 	if (ale::parser::result_is_match_error(parse_res)) {

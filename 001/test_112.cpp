@@ -40,7 +40,7 @@
 
 TEST_CASE("(1 > 2)")
 {
-	INTERPRETER_TEST_CASE_BUILD_AST(&ale::parser::Parser::parse_boolean_expression);
+	INTERPRETER_TEST_CASE_BUILD_AST(ale::parser::rule_e::Parse_Expression_Boolean);
 
 	const auto res = intlib::ast::interpret_node(ctx, n);
 	CHECK(res);
@@ -52,7 +52,7 @@ TEST_CASE("(1 > 2)")
 
 TEST_CASE("(1 > 2 > 3)")
 {
-	INTERPRETER_TEST_CASE_BUILD_AST(&ale::parser::Parser::parse_boolean_expression);
+	INTERPRETER_TEST_CASE_BUILD_AST(ale::parser::rule_e::Parse_Expression_Boolean);
 
 	const auto res = intlib::ast::interpret_node(ctx, n);
 	CHECK(res);
@@ -64,7 +64,7 @@ TEST_CASE("(1 > 2 > 3)")
 
 TEST_CASE("(1 > 2) > 3")
 {
-	INTERPRETER_TEST_CASE_BUILD_AST(&ale::parser::Parser::parse_boolean_expression);
+	INTERPRETER_TEST_CASE_BUILD_AST(ale::parser::rule_e::Parse_Expression_Boolean);
 
 	const auto res = intlib::ast::interpret_node(ctx, n);
 	CHECK(res);
@@ -76,7 +76,7 @@ TEST_CASE("(1 > 2) > 3")
 
 TEST_CASE("(1 > 2) > 3 > 4")
 {
-	INTERPRETER_TEST_CASE_BUILD_AST(&ale::parser::Parser::parse_boolean_expression);
+	INTERPRETER_TEST_CASE_BUILD_AST(ale::parser::rule_e::Parse_Expression_Boolean);
 
 	const auto res = intlib::ast::interpret_node(ctx, n);
 	CHECK(res);
@@ -88,7 +88,7 @@ TEST_CASE("(1 > 2) > 3 > 4")
 
 TEST_CASE("(1 > 2) > (3 > 4)")
 {
-	INTERPRETER_TEST_CASE_BUILD_AST(&ale::parser::Parser::parse_boolean_expression);
+	INTERPRETER_TEST_CASE_BUILD_AST(ale::parser::rule_e::Parse_Expression_Boolean);
 
 	const auto res = intlib::ast::interpret_node(ctx, n);
 	CHECK(res);
@@ -100,7 +100,7 @@ TEST_CASE("(1 > 2) > (3 > 4)")
 
 TEST_CASE("1 > (2 > 3) > 4")
 {
-	INTERPRETER_TEST_CASE_BUILD_AST(&ale::parser::Parser::parse_boolean_expression);
+	INTERPRETER_TEST_CASE_BUILD_AST(ale::parser::rule_e::Parse_Expression_Boolean);
 
 	const auto res = intlib::ast::interpret_node(ctx, n);
 	CHECK(res);
@@ -112,7 +112,7 @@ TEST_CASE("1 > (2 > 3) > 4")
 
 TEST_CASE("1 > ((2 > 3) > 4)")
 {
-	INTERPRETER_TEST_CASE_BUILD_AST(&ale::parser::Parser::parse_boolean_expression);
+	INTERPRETER_TEST_CASE_BUILD_AST(ale::parser::rule_e::Parse_Expression_Boolean);
 
 	const auto res = intlib::ast::interpret_node(ctx, n);
 	CHECK(res);
