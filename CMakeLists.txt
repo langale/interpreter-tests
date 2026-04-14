@@ -47,6 +47,8 @@ function(configure_object thing)
 
 	# Definitions
 
+	define_symbol(${thing} -DPROJECT_DIRECTORY="${INTERPRETER_TESTS_DIR}")
+
 	# Warning flags
 
 	add_compile_flag(${thing} -Wall)
