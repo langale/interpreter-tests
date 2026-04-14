@@ -65,15 +65,13 @@
 
 #endif
 
-#include <ale/lexer/TokenVector.hpp>
-#include <ale/parser/utils/ParseResult.hpp>
-#include <ale/parser/Parser.hpp>
+#include <ale/parser/utils/rule_enum.hpp>
 
 #include <intlib/memory/Memory.hpp>
 #include <intlib/ast/EvaluationContext.hpp>
 #include <intlib/ast/interpretation.hpp>
 
-#include "build_error_enum.hpp"
+#include "lib/build_error_enum.hpp"
 
 [[nodiscard]] std::expected<std::unique_ptr<ale::ast::Node>, build_error_e>
 build_ast_test(const std::string& s, ale::parser::rule_e rule);

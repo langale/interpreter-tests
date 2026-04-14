@@ -46,7 +46,7 @@
 
 #include <intlib/Program.hpp>
 
-#include "build_error_enum.hpp"
+#include "lib/build_error_enum.hpp"
 
 using TokenType = ale::lexer::TokenType;
 using Token = ale::lexer::Token;

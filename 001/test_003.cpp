@@ -31,8 +31,6 @@
  *
  ********************************************************************/
 
-#include <ale/parser/Parser.hpp>
-
 #include <intlib/detail/any_type.hpp>
 #include <intlib/ast/interpretation.hpp>
 
