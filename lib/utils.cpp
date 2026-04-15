@@ -51,7 +51,8 @@
 using TokenType = ale::lexer::TokenType;
 using Token = ale::lexer::Token;
 using LineNum = ale::lexer::LineNum;
-namespace log = ale::logger;
+
+#define log(...) ale::logger::println(__VA_ARGS__)
 
 std::expected<std::unique_ptr<ale::ast::Node>, build_error_e>
 build_ast_test(const std::string& s, const ale::parser::rule_e func_name)
@@ -61,7 +62,7 @@ build_ast_test(const std::string& s, const ale::parser::rule_e func_name)
 	ale::lexer::ReadResult read_res = ale::lexer::read_chars(s);
 	if (not read_res) {
 		l.force_flush();
-		log::println("Program could not be read.");
+		log("Program could not be read.");
 		return std::unexpected{build_error_e::read_program};
 	}
 
@@ -73,13 +74,13 @@ build_ast_test(const std::string& s, const ale::parser::rule_e func_name)
 			tokenize_res.error();
 
 		l.force_flush();
-		log::println("Program could not be tokenized.");
-		log::println("    Error:          {}", error);
-		log::println("    At line:        {}", line);
-		log::println("    At character:   {}", character);
-		log::println("    Next substring: {}", unmatched_text);
-		log::println("Program:");
-		log::println("{}", s);
+		log("Program could not be tokenized.");
+		log("    Error:          {}", error);
+		log("    At line:        {}", line);
+		log("    At character:   {}", character);
+		log("    Next substring: {}", unmatched_text);
+		log("Program:");
+		log("{}", s);
 		return std::unexpected{build_error_e::tokenize};
 	}
 
@@ -94,27 +95,27 @@ build_ast_test(const std::string& s, const ale::parser::rule_e func_name)
 			std::get<ale::parser::MatchError>(parse_res);
 
 		l.force_flush();
-		log::println("Program could not be parsed.");
+		log("Program could not be parsed.");
 
 		size_t num_errors = errors.size();
 		for (size_t i = 0; i < num_errors; ++i) {
-			log::println("Error #{}", i);
-			log::println("    Type: {}", errors[i]);
-			log::println("    Message: {}", messages[i]);
-			log::println("    At rule: {}", rules[i]);
-			log::println("    At token number: {}", program_token_numbers[i]);
-			log::println("        Which is token:  {}", tokvec[TokenType{i}]);
-			log::println("        Whose string is: {}", tokvec[Token{i}]);
+			log("Error #{}", i);
+			log("    Type: {}", errors[i]);
+			log("    Message: {}", messages[i]);
+			log("    At rule: {}", rules[i]);
+			log("    At token number: {}", program_token_numbers[i]);
+			log("        Which is token:  {}", tokvec[TokenType{i}]);
+			log("        Whose string is: {}", tokvec[Token{i}]);
 		}
 
-		log::println("Program:");
-		log::println("{}", s);
-		log::println("Of tokens:");
+		log("Program:");
+		log("{}", s);
+		log("Of tokens:");
 		for (size_t i = 0; i < tokvec.size(); ++i) {
-			log::println("Token #{}", i);
-			log::println("    Token type: {}", tokvec[TokenType{i}]);
-			log::println("    Token: {}", tokvec[Token{i}]);
-			log::println("    Line number: {}", tokvec[LineNum{i}]);
+			log("Token #{}", i);
+			log("    Token type: {}", tokvec[TokenType{i}]);
+			log("    Token: {}", tokvec[Token{i}]);
+			log("    Line number: {}", tokvec[LineNum{i}]);
 		}
 		return std::unexpected{build_error_e::parse};
 	}
