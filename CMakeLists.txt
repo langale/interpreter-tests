@@ -48,7 +48,7 @@ function(configure_object thing)
 
 	# Definitions
 
-	define_symbol(${thing} -DPROJECT_DIRECTORY="${INTERPRETER_TESTS_DIR}")
+	define_symbol(${thing} -DINTERPRETER_TESTS_PROJECT_DIRECTORY="${INTERPRETER_TESTS_DIR}")
 
 	# Warning flags
 
