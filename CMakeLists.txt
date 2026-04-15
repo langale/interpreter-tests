@@ -16,6 +16,7 @@ message(STATUS "INTERPRETER_TESTS_DIR: ${INTERPRETER_TESTS_DIR}")
 
 include(CheckCXXCompilerFlag)
 include(GNUInstallDirs)
+include(CTest)
 
 function(add_compile_flag thing flag)
 	check_cxx_compiler_flag(${flag} CXX_HAS_FLAG_${flag})
