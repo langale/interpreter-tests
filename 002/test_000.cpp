@@ -37,8 +37,9 @@
 
 TEST_CASE("let a: u64 = 5;")
 {
-	auto res =
-		build_ast_test("let a: u64 = 5;", ale::parser::rule_e::Parse_Declaration);
+	auto res = build_ast_test(
+		"let a: u64 = 5;", ale::parser::rule_e::Parse_Declaration
+	);
 	REQUIRE(res.has_value());
 
 	auto n = std::move(*res);
@@ -58,8 +59,9 @@ TEST_CASE("let a: u64 = 5;")
 
 TEST_CASE("let a: u32 = 5;")
 {
-	auto res =
-		build_ast_test("let a: u32 = 5;", ale::parser::rule_e::Parse_Declaration);
+	auto res = build_ast_test(
+		"let a: u32 = 5;", ale::parser::rule_e::Parse_Declaration
+	);
 	REQUIRE(res.has_value());
 
 	auto n = std::move(*res);
@@ -79,8 +81,9 @@ TEST_CASE("let a: u32 = 5;")
 
 TEST_CASE("let a: u16 = 5;")
 {
-	auto res =
-		build_ast_test("let a: u16 = 5;", ale::parser::rule_e::Parse_Declaration);
+	auto res = build_ast_test(
+		"let a: u16 = 5;", ale::parser::rule_e::Parse_Declaration
+	);
 	REQUIRE(res.has_value());
 
 	auto n = std::move(*res);
@@ -100,8 +103,9 @@ TEST_CASE("let a: u16 = 5;")
 
 TEST_CASE("let a: u8 = 5;")
 {
-	auto res =
-		build_ast_test("let a: u8 = 5;", ale::parser::rule_e::Parse_Declaration);
+	auto res = build_ast_test(
+		"let a: u8 = 5;", ale::parser::rule_e::Parse_Declaration
+	);
 	REQUIRE(res.has_value());
 
 	auto n = std::move(*res);
@@ -121,8 +125,9 @@ TEST_CASE("let a: u8 = 5;")
 
 TEST_CASE("let a: i64 = -5;")
 {
-	auto res =
-		build_ast_test("let a: i64 = -5;", ale::parser::rule_e::Parse_Declaration);
+	auto res = build_ast_test(
+		"let a: i64 = -5;", ale::parser::rule_e::Parse_Declaration
+	);
 	REQUIRE(res.has_value());
 
 	auto n = std::move(*res);
@@ -142,8 +147,9 @@ TEST_CASE("let a: i64 = -5;")
 
 TEST_CASE("let a: i32 = -5;")
 {
-	auto res =
-		build_ast_test("let a: i32 = -5;", ale::parser::rule_e::Parse_Declaration);
+	auto res = build_ast_test(
+		"let a: i32 = -5;", ale::parser::rule_e::Parse_Declaration
+	);
 	REQUIRE(res.has_value());
 
 	auto n = std::move(*res);
@@ -163,8 +169,9 @@ TEST_CASE("let a: i32 = -5;")
 
 TEST_CASE("let a: i16 = -5;")
 {
-	auto res =
-		build_ast_test("let a: i16 = -5;", ale::parser::rule_e::Parse_Declaration);
+	auto res = build_ast_test(
+		"let a: i16 = -5;", ale::parser::rule_e::Parse_Declaration
+	);
 	REQUIRE(res.has_value());
 
 	auto n = std::move(*res);
@@ -184,8 +191,9 @@ TEST_CASE("let a: i16 = -5;")
 
 TEST_CASE("let a: i8 = -5;")
 {
-	auto res =
-		build_ast_test("let a: i8 = -5;", ale::parser::rule_e::Parse_Declaration);
+	auto res = build_ast_test(
+		"let a: i8 = -5;", ale::parser::rule_e::Parse_Declaration
+	);
 	REQUIRE(res.has_value());
 
 	auto n = std::move(*res);

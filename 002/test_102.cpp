@@ -49,7 +49,8 @@ make_variable_name(std::string_view name, const std::vector<int>& v)
 TEST_CASE("declare a_{1}, ..., a_{10}: u64;")
 {
 	auto res = build_ast_test(
-		"declare a_{1}, ..., a_{10}: u64;", ale::parser::rule_e::Parse_Declaration
+		"declare a_{1}, ..., a_{10}: u64;",
+		ale::parser::rule_e::Parse_Declaration
 	);
 	REQUIRE(res.has_value());
 
@@ -74,7 +75,8 @@ TEST_CASE("declare a_{1}, ..., a_{10}: u64;")
 TEST_CASE("declare a_{1}, ..., a_{10}: u32;")
 {
 	auto res = build_ast_test(
-		"declare a_{1}, ..., a_{10}: u32;", ale::parser::rule_e::Parse_Declaration
+		"declare a_{1}, ..., a_{10}: u32;",
+		ale::parser::rule_e::Parse_Declaration
 	);
 	REQUIRE(res.has_value());
 
@@ -99,7 +101,8 @@ TEST_CASE("declare a_{1}, ..., a_{10}: u32;")
 TEST_CASE("declare a_{1}, ..., a_{10}: u16;")
 {
 	auto res = build_ast_test(
-		"declare a_{1}, ..., a_{10}: u16;", ale::parser::rule_e::Parse_Declaration
+		"declare a_{1}, ..., a_{10}: u16;",
+		ale::parser::rule_e::Parse_Declaration
 	);
 	REQUIRE(res.has_value());
 
@@ -124,7 +127,8 @@ TEST_CASE("declare a_{1}, ..., a_{10}: u16;")
 TEST_CASE("declare a_{1}, ..., a_{10}: u8;")
 {
 	auto res = build_ast_test(
-		"declare a_{1}, ..., a_{10}: u8;", ale::parser::rule_e::Parse_Declaration
+		"declare a_{1}, ..., a_{10}: u8;",
+		ale::parser::rule_e::Parse_Declaration
 	);
 	REQUIRE(res.has_value());
 
@@ -149,7 +153,8 @@ TEST_CASE("declare a_{1}, ..., a_{10}: u8;")
 TEST_CASE("declare a_{1}, ..., a_{10}: i64;")
 {
 	auto res = build_ast_test(
-		"declare a_{1}, ..., a_{10}: i64;", ale::parser::rule_e::Parse_Declaration
+		"declare a_{1}, ..., a_{10}: i64;",
+		ale::parser::rule_e::Parse_Declaration
 	);
 	REQUIRE(res.has_value());
 
@@ -174,7 +179,8 @@ TEST_CASE("declare a_{1}, ..., a_{10}: i64;")
 TEST_CASE("declare a_{1}, ..., a_{10}: i32;")
 {
 	auto res = build_ast_test(
-		"declare a_{1}, ..., a_{10}: i32;", ale::parser::rule_e::Parse_Declaration
+		"declare a_{1}, ..., a_{10}: i32;",
+		ale::parser::rule_e::Parse_Declaration
 	);
 	REQUIRE(res.has_value());
 
@@ -199,7 +205,8 @@ TEST_CASE("declare a_{1}, ..., a_{10}: i32;")
 TEST_CASE("declare a_{1}, ..., a_{10}: i16;")
 {
 	auto res = build_ast_test(
-		"declare a_{1}, ..., a_{10}: i16;", ale::parser::rule_e::Parse_Declaration
+		"declare a_{1}, ..., a_{10}: i16;",
+		ale::parser::rule_e::Parse_Declaration
 	);
 	REQUIRE(res.has_value());
 
@@ -224,7 +231,8 @@ TEST_CASE("declare a_{1}, ..., a_{10}: i16;")
 TEST_CASE("declare a_{1}, ..., a_{10}: i8;")
 {
 	auto res = build_ast_test(
-		"declare a_{1}, ..., a_{10}: i8;", ale::parser::rule_e::Parse_Declaration
+		"declare a_{1}, ..., a_{10}: i8;",
+		ale::parser::rule_e::Parse_Declaration
 	);
 	REQUIRE(res.has_value());
 
