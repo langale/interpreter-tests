@@ -2,10 +2,17 @@
 
 ## `let` statements
 
+Right hand side: single values
+
 - `000`: single variables
 - `001`: subscripted variables
 - `002`: variable sequences
 - `003`: comma-separated variables
+
+Right hand side: comma-separated values
+
+- `004`: variable sequences
+- `005`: comma-separated variables
 
 ## `declare` statements
 
