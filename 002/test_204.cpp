@@ -60,7 +60,7 @@ TEST_CASE("const a_{1}, ..., a_{10}: u64 = 1,2,3,4,5,6,7,8,9,10;")
 	intlib::ast::EvaluationContext ctx{.memory = mem};
 
 	const auto eval = intlib::ast::interpret_node(ctx, n);
-	CHECK(eval.has_value());
+	REQUIRE(eval.has_value());
 
 	CHECK(intlib::detail::is_type<void>(*eval));
 
@@ -86,7 +86,7 @@ TEST_CASE("const a_{1}, ..., a_{10}: u32 = 1,2,3,4,5,6,7,8,9,10;")
 	intlib::ast::EvaluationContext ctx{.memory = mem};
 
 	const auto eval = intlib::ast::interpret_node(ctx, n);
-	CHECK(eval.has_value());
+	REQUIRE(eval.has_value());
 
 	CHECK(intlib::detail::is_type<void>(*eval));
 
@@ -112,7 +112,7 @@ TEST_CASE("const a_{1}, ..., a_{10}: u16 = 1,2,3,4,5,6,7,8,9,10;")
 	intlib::ast::EvaluationContext ctx{.memory = mem};
 
 	const auto eval = intlib::ast::interpret_node(ctx, n);
-	CHECK(eval.has_value());
+	REQUIRE(eval.has_value());
 
 	CHECK(intlib::detail::is_type<void>(*eval));
 
@@ -138,7 +138,7 @@ TEST_CASE("const a_{1}, ..., a_{10}: u8 = 1,2,3,4,5,6,7,8,9,10;")
 	intlib::ast::EvaluationContext ctx{.memory = mem};
 
 	const auto eval = intlib::ast::interpret_node(ctx, n);
-	CHECK(eval.has_value());
+	REQUIRE(eval.has_value());
 
 	CHECK(intlib::detail::is_type<void>(*eval));
 
@@ -164,7 +164,7 @@ TEST_CASE("const a_{1}, ..., a_{10}: i64 = -10,-9,-8,-7,-6,-5,-4,-3,-2,-1;")
 	intlib::ast::EvaluationContext ctx{.memory = mem};
 
 	const auto eval = intlib::ast::interpret_node(ctx, n);
-	CHECK(eval.has_value());
+	REQUIRE(eval.has_value());
 
 	CHECK(intlib::detail::is_type<void>(*eval));
 
@@ -190,7 +190,7 @@ TEST_CASE("const a_{1}, ..., a_{10}: i32 = -10,-9,-8,-7,-6,-5,-4,-3,-2,-1;")
 	intlib::ast::EvaluationContext ctx{.memory = mem};
 
 	const auto eval = intlib::ast::interpret_node(ctx, n);
-	CHECK(eval.has_value());
+	REQUIRE(eval.has_value());
 
 	CHECK(intlib::detail::is_type<void>(*eval));
 
@@ -216,7 +216,7 @@ TEST_CASE("const a_{1}, ..., a_{10}: i16 = -10,-9,-8,-7,-6,-5,-4,-3,-2,-1;")
 	intlib::ast::EvaluationContext ctx{.memory = mem};
 
 	const auto eval = intlib::ast::interpret_node(ctx, n);
-	CHECK(eval.has_value());
+	REQUIRE(eval.has_value());
 
 	CHECK(intlib::detail::is_type<void>(*eval));
 
@@ -242,7 +242,7 @@ TEST_CASE("const a_{1}, ..., a_{10}: i8 = -10,-9,-8,-7,-6,-5,-4,-3,-2,-1;")
 	intlib::ast::EvaluationContext ctx{.memory = mem};
 
 	const auto eval = intlib::ast::interpret_node(ctx, n);
-	CHECK(eval.has_value());
+	REQUIRE(eval.has_value());
 
 	CHECK(intlib::detail::is_type<void>(*eval));
 

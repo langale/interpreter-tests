@@ -48,7 +48,7 @@ TEST_CASE("declare a: u64;")
 	intlib::ast::EvaluationContext ctx{.memory = mem};
 
 	const auto eval = intlib::ast::interpret_node(ctx, n);
-	CHECK(eval.has_value());
+	REQUIRE(eval.has_value());
 
 	CHECK(intlib::detail::is_type<void>(*eval));
 
@@ -70,7 +70,7 @@ TEST_CASE("declare a: u32;")
 	intlib::ast::EvaluationContext ctx{.memory = mem};
 
 	const auto eval = intlib::ast::interpret_node(ctx, n);
-	CHECK(eval.has_value());
+	REQUIRE(eval.has_value());
 
 	CHECK(intlib::detail::is_type<void>(*eval));
 
@@ -92,7 +92,7 @@ TEST_CASE("declare a: u16;")
 	intlib::ast::EvaluationContext ctx{.memory = mem};
 
 	const auto eval = intlib::ast::interpret_node(ctx, n);
-	CHECK(eval.has_value());
+	REQUIRE(eval.has_value());
 
 	CHECK(intlib::detail::is_type<void>(*eval));
 
@@ -114,7 +114,7 @@ TEST_CASE("declare a: u8;")
 	intlib::ast::EvaluationContext ctx{.memory = mem};
 
 	const auto eval = intlib::ast::interpret_node(ctx, n);
-	CHECK(eval.has_value());
+	REQUIRE(eval.has_value());
 
 	CHECK(intlib::detail::is_type<void>(*eval));
 
@@ -136,7 +136,7 @@ TEST_CASE("declare a: i64;")
 	intlib::ast::EvaluationContext ctx{.memory = mem};
 
 	const auto eval = intlib::ast::interpret_node(ctx, n);
-	CHECK(eval.has_value());
+	REQUIRE(eval.has_value());
 
 	CHECK(intlib::detail::is_type<void>(*eval));
 
@@ -158,7 +158,7 @@ TEST_CASE("declare a: i32;")
 	intlib::ast::EvaluationContext ctx{.memory = mem};
 
 	const auto eval = intlib::ast::interpret_node(ctx, n);
-	CHECK(eval.has_value());
+	REQUIRE(eval.has_value());
 
 	CHECK(intlib::detail::is_type<void>(*eval));
 
@@ -180,7 +180,7 @@ TEST_CASE("declare a: i16;")
 	intlib::ast::EvaluationContext ctx{.memory = mem};
 
 	const auto eval = intlib::ast::interpret_node(ctx, n);
-	CHECK(eval.has_value());
+	REQUIRE(eval.has_value());
 
 	CHECK(intlib::detail::is_type<void>(*eval));
 
@@ -202,7 +202,7 @@ TEST_CASE("declare a: i8;")
 	intlib::ast::EvaluationContext ctx{.memory = mem};
 
 	const auto eval = intlib::ast::interpret_node(ctx, n);
-	CHECK(eval.has_value());
+	REQUIRE(eval.has_value());
 
 	CHECK(intlib::detail::is_type<void>(*eval));
 

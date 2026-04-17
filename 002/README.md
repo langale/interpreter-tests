@@ -1,4 +1,4 @@
-# Tests for the evaluation of variable declaration and assignation
+# Tests for the evaluation of variable declaration
 
 ## `let` statements
 
