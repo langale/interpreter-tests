@@ -12,7 +12,9 @@ def generate_test_case(f, type_name, cpp_type, init_a, init_b, assign_value, a_s
     a_var = "a_1"
     b_var = "b_1"
 
-    test_case = f'''TEST_CASE("let {a_decl}: {type_name} = {init_a}; let {b_decl}: {type_name} = {init_b}; {a_use}, {b_use} = {assign_value};")
+    test_case = f"""// clang-format off
+TEST_CASE("let {a_decl}: {type_name} = {init_a}; let {b_decl}: {type_name} = {init_b}; {a_use}, {b_use} = {assign_value};")
+// clang-format on
 {{
 	intlib::memory::Memory mem;
 	mem.initialize();
@@ -56,7 +58,7 @@ def generate_test_case(f, type_name, cpp_type, init_a, init_b, assign_value, a_s
 	}}
 }}
 
-'''
+"""
 
     f.write(test_case)
 
@@ -108,4 +110,3 @@ subscript_variations = [
 ]
 
 write_test_file("test_011.cpp", types, subscript_variations)
-

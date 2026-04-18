@@ -12,8 +12,9 @@ def make_variable_name(name, indices):
 
 def generate_test_case(f, type_name, cpp_type, initial_value, assign1_value, assign2_value):
 
-    test_case = f"""TEST_CASE("let a_{{1}}, ..., a_{{10}}: {type_name} = {initial_value}; a_{{1}} = {assign1_value}; a_1 = {assign2_value};")
-    
+    test_case = f"""// clang-format off
+TEST_CASE("let a_{{1}}, ..., a_{{10}}: {type_name} = {initial_value}; a_{{1}} = {assign1_value}; a_1 = {assign2_value};")
+// clang-format on    
 {{
 	intlib::memory::Memory mem;
 	mem.initialize();

@@ -6,7 +6,9 @@ from gen_utils.utils import *
 
 def generate_test_case(f, type_name, cpp_type, init_a, init_b, assign_value):
 
-    test_case = f'''TEST_CASE("let a: {type_name} = {init_a}; let b: {type_name} = {init_b}; a, b = {assign_value};")
+    test_case = f"""// clang-format off
+TEST_CASE("let a: {type_name} = {init_a}; let b: {type_name} = {init_b}; a, b = {assign_value};")
+// clang-format on
 {{
 	intlib::memory::Memory mem;
 	mem.initialize();
@@ -50,7 +52,7 @@ def generate_test_case(f, type_name, cpp_type, init_a, init_b, assign_value):
 	}}
 }}
 
-'''
+"""
 
     f.write(test_case)
 

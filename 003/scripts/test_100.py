@@ -7,7 +7,9 @@ def generate_test_case(f, ale_type, cpp_type, assign_value):
     decl_code = f"declare a: {ale_type};"
     assign_code = f"a = {assign_value};"
 
-    test_case = f"""TEST_CASE("declare a: {ale_type}; a = {assign_value};")
+    test_case = f"""// clang-format off
+TEST_CASE("declare a: {ale_type}; a = {assign_value};")
+// clang-format on
 {{
 	intlib::memory::Memory mem;
 	mem.initialize();

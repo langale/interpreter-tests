@@ -13,7 +13,9 @@ def generate_test_case(f, subscripts, ale_type, cpp_type, assign_value1, assign_
     assign_code2 = f"a_{sub_str} = {assign_value2};"
 
     f.write(
-        f"""TEST_CASE("declare a_{sub_braces}: {ale_type}; a_{sub_braces} = {assign_value1}; a_{sub_str} = {assign_value2};")
+        f"""// clang-format off
+TEST_CASE("declare a_{sub_braces}: {ale_type}; a_{sub_braces} = {assign_value1}; a_{sub_str} = {assign_value2};")
+// clang-format on
 {{
 	intlib::memory::Memory mem;
 	mem.initialize();

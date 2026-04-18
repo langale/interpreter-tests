@@ -12,7 +12,9 @@ def generate_test_case(f, type_name, cpp_type, assign_value, a_subscript, b_subs
     a_var = "a_1"
     b_var = "b_1"
 
-    test_case = f"""TEST_CASE("declare {a_decl}: {type_name}; declare {b_decl}: {type_name}; {a_use}, {b_use} = {assign_value};")
+    test_case = f"""// clang-format off
+TEST_CASE("declare {a_decl}: {type_name}; declare {b_decl}: {type_name}; {a_use}, {b_use} = {assign_value};")
+// clang-format on
 {{
 	intlib::memory::Memory mem;
 	mem.initialize();

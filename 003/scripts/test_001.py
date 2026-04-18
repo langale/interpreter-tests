@@ -12,8 +12,9 @@ def generate_test_case(f, subscripts, ale_type, cpp_type, init_value, assign_val
     assign_code1 = f"a_{sub_braces} = {assign_value1};"
     assign_code2 = f"a_{sub_str} = {assign_value2};"
 
-    f.write(
-        f"""TEST_CASE("let a_{sub_braces}: {ale_type} = {init_value}; a_{sub_braces} = {assign_value1}; a_{sub_str} = {assign_value2};")
+    f.write(f"""// clang-format off
+TEST_CASE("let a_{sub_braces}: {ale_type} = {init_value}; a_{sub_braces} = {assign_value1}; a_{sub_str} = {assign_value2};")
+// clang-format on
 {{
 	intlib::memory::Memory mem;
 	mem.initialize();
@@ -75,7 +76,9 @@ def generate_multi_var_test_case(f, var_definitions, ale_type, cpp_type, init_va
         braced_val, unbraced_val = var_assign_values[var_idx]
         test_case_line += f" {var_name}_{sub_braces} = {braced_val}; {var_name}_{sub_str} = {unbraced_val};"
 
-    f.write(f'''TEST_CASE("{test_case_line}")
+    f.write(f"""// clang-format off
+TEST_CASE("{test_case_line}")
+// clang-format on
 {{
 	intlib::memory::Memory mem;
 	mem.initialize();
@@ -92,7 +95,8 @@ def generate_multi_var_test_case(f, var_definitions, ale_type, cpp_type, init_va
 	CHECK(eval_decl.has_value());
 	CHECK(intlib::detail::is_type<void>(*eval_decl));
 
-''')
+"""
+    )
 
     for var_name, subscripts, sub_braces, sub_str in var_names:
         f.write(f'\tCHECK_VALUED_VARIABLE("{var_name}_{sub_str}", false, "{ale_type}", {cpp_type}, {init_value});\n')
@@ -142,7 +146,7 @@ def generate_multi_var_test_case(f, var_definitions, ale_type, cpp_type, init_va
 			intlib::ast::interpret_node(ctx, assignation_node);
 		REQUIRE(eval_ass.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_ass));
-
+        
 ''')
         # Check all variables - after unbraced assignment, all should have their final values
         for check_idx, (check_var_name, check_subscripts, check_sub_braces, check_sub_str) in enumerate(var_names):

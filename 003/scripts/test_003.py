@@ -8,7 +8,9 @@ def generate_test_case(
     f, type_name, cpp_type, initial_value, assign_a_value, assign_b_value
 ):
 
-    test_case = f'''TEST_CASE("let a, b: {type_name} = {initial_value}; a = {assign_a_value}; b = {assign_b_value};")
+    test_case = f"""// clang-format off
+TEST_CASE("let a, b: {type_name} = {initial_value}; a = {assign_a_value}; b = {assign_b_value};")
+// clang-format on
 {{
 	intlib::memory::Memory mem;
 	mem.initialize();
@@ -53,7 +55,7 @@ def generate_test_case(
 	}}
 }}
 
-'''
+"""
 
     f.write(test_case)
 

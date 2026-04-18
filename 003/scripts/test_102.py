@@ -12,15 +12,16 @@ def make_variable_name(name, indices):
 
 def generate_test_case(f, type_name, cpp_type, assign1_value, assign2_value):
 
-    test_case = f"""TEST_CASE("declare a_{{1}}, ..., a_{{10}}: {type_name}; a_{{1}} = {assign1_value}; a_1 = {assign2_value};")
+    test_case = f"""// clang-format off
+TEST_CASE("declare a_{{1}}, ..., a_{{10}}: {type_name}; a_{{1}} = {assign1_value}; a_1 = {assign2_value};")
+// clang-format on
 {{
 	intlib::memory::Memory mem;
 	mem.initialize();
 	CHECK(mem.is_current_scope_global());
 	intlib::ast::EvaluationContext ctx{{.memory = mem}};
 
-	auto declaration =
-		build_ast_test("declare a_{{1}}, ..., a_{{10}}: {type_name};", ale::parser::rule_e::Parse_Declaration);
+	auto declaration = build_ast_test("declare a_{{1}}, ..., a_{{10}}: {type_name};", ale::parser::rule_e::Parse_Declaration);
 	REQUIRE(declaration.has_value());
 	auto decl_node = std::move(*declaration);
 
@@ -114,4 +115,4 @@ test_params_list = [
     ("i8", "int8_t", "-5", "-4", "-3"),
 ]
 
-write_test_file("test_102.cpp", "declare", test_params_list)
+write_test_file("test_102.cpp", test_params_list)
