@@ -32,38 +32,39 @@
  ********************************************************************/
 
 #include <intlib/detail/any_type.hpp>
-
 #include "lib/utils.hpp"
 
+// clang-format off
 TEST_CASE("declare a_{1}: u64; declare b_{1}: u64; a_{1}, b_{1} = 3;")
+// clang-format on
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
 	CHECK(mem.is_current_scope_global());
 	intlib::ast::EvaluationContext ctx{.memory = mem};
 
-	// declaration a
-
 	{
-		auto declaration =
-			build_ast_test("declare a_{1}: u64;", ale::parser::rule_e::Parse_Declaration);
+		auto declaration = build_ast_test(
+			"declare a_{1}: u64;", ale::parser::rule_e::Parse_Declaration
+		);
 		REQUIRE(declaration.has_value());
 		auto declaration_node = std::move(*declaration);
 
-		const auto eval_declaration = intlib::ast::interpret_node(ctx, declaration_node);
+		const auto eval_declaration =
+			intlib::ast::interpret_node(ctx, declaration_node);
 		CHECK(eval_declaration.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_declaration));
 	}
 
-	// declaration b
-
 	{
-		auto declaration =
-			build_ast_test("declare b_{1}: u64;", ale::parser::rule_e::Parse_Declaration);
+		auto declaration = build_ast_test(
+			"declare b_{1}: u64;", ale::parser::rule_e::Parse_Declaration
+		);
 		REQUIRE(declaration.has_value());
 		auto declaration_node = std::move(*declaration);
 
-		const auto eval_declaration = intlib::ast::interpret_node(ctx, declaration_node);
+		const auto eval_declaration =
+			intlib::ast::interpret_node(ctx, declaration_node);
 		CHECK(eval_declaration.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_declaration));
 	}
@@ -71,14 +72,15 @@ TEST_CASE("declare a_{1}: u64; declare b_{1}: u64; a_{1}, b_{1} = 3;")
 	CHECK_VALUELESS_VARIABLE("a_1", false, "u64", uint64_t);
 	CHECK_VALUELESS_VARIABLE("b_1", false, "u64", uint64_t);
 
-	// assignation of a_{1}, b_{1}
-
 	{
-		auto assignation = build_ast_test("a_{1}, b_{1} = 3;", ale::parser::rule_e::Parse_Assignation);
+		auto assignation = build_ast_test(
+			"a_{1}, b_{1} = 3;", ale::parser::rule_e::Parse_Assignation
+		);
 		REQUIRE(assignation.has_value());
 		auto assignation_node = std::move(*assignation);
 
-		const auto eval_ass_a = intlib::ast::interpret_node(ctx, assignation_node);
+		const auto eval_ass_a =
+			intlib::ast::interpret_node(ctx, assignation_node);
 		CHECK(eval_ass_a.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_ass_a));
 
@@ -87,35 +89,37 @@ TEST_CASE("declare a_{1}: u64; declare b_{1}: u64; a_{1}, b_{1} = 3;")
 	}
 }
 
+// clang-format off
 TEST_CASE("declare a_{1}: u64; declare b_{1}: u64; a_1, b_{1} = 3;")
+// clang-format on
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
 	CHECK(mem.is_current_scope_global());
 	intlib::ast::EvaluationContext ctx{.memory = mem};
 
-	// declaration a
-
 	{
-		auto declaration =
-			build_ast_test("declare a_{1}: u64;", ale::parser::rule_e::Parse_Declaration);
+		auto declaration = build_ast_test(
+			"declare a_{1}: u64;", ale::parser::rule_e::Parse_Declaration
+		);
 		REQUIRE(declaration.has_value());
 		auto declaration_node = std::move(*declaration);
 
-		const auto eval_declaration = intlib::ast::interpret_node(ctx, declaration_node);
+		const auto eval_declaration =
+			intlib::ast::interpret_node(ctx, declaration_node);
 		CHECK(eval_declaration.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_declaration));
 	}
 
-	// declaration b
-
 	{
-		auto declaration =
-			build_ast_test("declare b_{1}: u64;", ale::parser::rule_e::Parse_Declaration);
+		auto declaration = build_ast_test(
+			"declare b_{1}: u64;", ale::parser::rule_e::Parse_Declaration
+		);
 		REQUIRE(declaration.has_value());
 		auto declaration_node = std::move(*declaration);
 
-		const auto eval_declaration = intlib::ast::interpret_node(ctx, declaration_node);
+		const auto eval_declaration =
+			intlib::ast::interpret_node(ctx, declaration_node);
 		CHECK(eval_declaration.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_declaration));
 	}
@@ -123,14 +127,15 @@ TEST_CASE("declare a_{1}: u64; declare b_{1}: u64; a_1, b_{1} = 3;")
 	CHECK_VALUELESS_VARIABLE("a_1", false, "u64", uint64_t);
 	CHECK_VALUELESS_VARIABLE("b_1", false, "u64", uint64_t);
 
-	// assignation of a_1, b_{1}
-
 	{
-		auto assignation = build_ast_test("a_1, b_{1} = 3;", ale::parser::rule_e::Parse_Assignation);
+		auto assignation = build_ast_test(
+			"a_1, b_{1} = 3;", ale::parser::rule_e::Parse_Assignation
+		);
 		REQUIRE(assignation.has_value());
 		auto assignation_node = std::move(*assignation);
 
-		const auto eval_ass_a = intlib::ast::interpret_node(ctx, assignation_node);
+		const auto eval_ass_a =
+			intlib::ast::interpret_node(ctx, assignation_node);
 		CHECK(eval_ass_a.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_ass_a));
 
@@ -139,35 +144,37 @@ TEST_CASE("declare a_{1}: u64; declare b_{1}: u64; a_1, b_{1} = 3;")
 	}
 }
 
+// clang-format off
 TEST_CASE("declare a_{1}: u64; declare b_{1}: u64; a_{1}, b_1 = 3;")
+// clang-format on
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
 	CHECK(mem.is_current_scope_global());
 	intlib::ast::EvaluationContext ctx{.memory = mem};
 
-	// declaration a
-
 	{
-		auto declaration =
-			build_ast_test("declare a_{1}: u64;", ale::parser::rule_e::Parse_Declaration);
+		auto declaration = build_ast_test(
+			"declare a_{1}: u64;", ale::parser::rule_e::Parse_Declaration
+		);
 		REQUIRE(declaration.has_value());
 		auto declaration_node = std::move(*declaration);
 
-		const auto eval_declaration = intlib::ast::interpret_node(ctx, declaration_node);
+		const auto eval_declaration =
+			intlib::ast::interpret_node(ctx, declaration_node);
 		CHECK(eval_declaration.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_declaration));
 	}
 
-	// declaration b
-
 	{
-		auto declaration =
-			build_ast_test("declare b_{1}: u64;", ale::parser::rule_e::Parse_Declaration);
+		auto declaration = build_ast_test(
+			"declare b_{1}: u64;", ale::parser::rule_e::Parse_Declaration
+		);
 		REQUIRE(declaration.has_value());
 		auto declaration_node = std::move(*declaration);
 
-		const auto eval_declaration = intlib::ast::interpret_node(ctx, declaration_node);
+		const auto eval_declaration =
+			intlib::ast::interpret_node(ctx, declaration_node);
 		CHECK(eval_declaration.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_declaration));
 	}
@@ -175,14 +182,15 @@ TEST_CASE("declare a_{1}: u64; declare b_{1}: u64; a_{1}, b_1 = 3;")
 	CHECK_VALUELESS_VARIABLE("a_1", false, "u64", uint64_t);
 	CHECK_VALUELESS_VARIABLE("b_1", false, "u64", uint64_t);
 
-	// assignation of a_{1}, b_1
-
 	{
-		auto assignation = build_ast_test("a_{1}, b_1 = 3;", ale::parser::rule_e::Parse_Assignation);
+		auto assignation = build_ast_test(
+			"a_{1}, b_1 = 3;", ale::parser::rule_e::Parse_Assignation
+		);
 		REQUIRE(assignation.has_value());
 		auto assignation_node = std::move(*assignation);
 
-		const auto eval_ass_a = intlib::ast::interpret_node(ctx, assignation_node);
+		const auto eval_ass_a =
+			intlib::ast::interpret_node(ctx, assignation_node);
 		CHECK(eval_ass_a.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_ass_a));
 
@@ -191,35 +199,37 @@ TEST_CASE("declare a_{1}: u64; declare b_{1}: u64; a_{1}, b_1 = 3;")
 	}
 }
 
+// clang-format off
 TEST_CASE("declare a_{1}: u64; declare b_{1}: u64; a_1, b_1 = 3;")
+// clang-format on
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
 	CHECK(mem.is_current_scope_global());
 	intlib::ast::EvaluationContext ctx{.memory = mem};
 
-	// declaration a
-
 	{
-		auto declaration =
-			build_ast_test("declare a_{1}: u64;", ale::parser::rule_e::Parse_Declaration);
+		auto declaration = build_ast_test(
+			"declare a_{1}: u64;", ale::parser::rule_e::Parse_Declaration
+		);
 		REQUIRE(declaration.has_value());
 		auto declaration_node = std::move(*declaration);
 
-		const auto eval_declaration = intlib::ast::interpret_node(ctx, declaration_node);
+		const auto eval_declaration =
+			intlib::ast::interpret_node(ctx, declaration_node);
 		CHECK(eval_declaration.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_declaration));
 	}
 
-	// declaration b
-
 	{
-		auto declaration =
-			build_ast_test("declare b_{1}: u64;", ale::parser::rule_e::Parse_Declaration);
+		auto declaration = build_ast_test(
+			"declare b_{1}: u64;", ale::parser::rule_e::Parse_Declaration
+		);
 		REQUIRE(declaration.has_value());
 		auto declaration_node = std::move(*declaration);
 
-		const auto eval_declaration = intlib::ast::interpret_node(ctx, declaration_node);
+		const auto eval_declaration =
+			intlib::ast::interpret_node(ctx, declaration_node);
 		CHECK(eval_declaration.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_declaration));
 	}
@@ -227,14 +237,15 @@ TEST_CASE("declare a_{1}: u64; declare b_{1}: u64; a_1, b_1 = 3;")
 	CHECK_VALUELESS_VARIABLE("a_1", false, "u64", uint64_t);
 	CHECK_VALUELESS_VARIABLE("b_1", false, "u64", uint64_t);
 
-	// assignation of a_1, b_1
-
 	{
-		auto assignation = build_ast_test("a_1, b_1 = 3;", ale::parser::rule_e::Parse_Assignation);
+		auto assignation = build_ast_test(
+			"a_1, b_1 = 3;", ale::parser::rule_e::Parse_Assignation
+		);
 		REQUIRE(assignation.has_value());
 		auto assignation_node = std::move(*assignation);
 
-		const auto eval_ass_a = intlib::ast::interpret_node(ctx, assignation_node);
+		const auto eval_ass_a =
+			intlib::ast::interpret_node(ctx, assignation_node);
 		CHECK(eval_ass_a.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_ass_a));
 
@@ -243,35 +254,37 @@ TEST_CASE("declare a_{1}: u64; declare b_{1}: u64; a_1, b_1 = 3;")
 	}
 }
 
+// clang-format off
 TEST_CASE("declare a_{1}: u32; declare b_{1}: u32; a_{1}, b_{1} = 3;")
+// clang-format on
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
 	CHECK(mem.is_current_scope_global());
 	intlib::ast::EvaluationContext ctx{.memory = mem};
 
-	// declaration a
-
 	{
-		auto declaration =
-			build_ast_test("declare a_{1}: u32;", ale::parser::rule_e::Parse_Declaration);
+		auto declaration = build_ast_test(
+			"declare a_{1}: u32;", ale::parser::rule_e::Parse_Declaration
+		);
 		REQUIRE(declaration.has_value());
 		auto declaration_node = std::move(*declaration);
 
-		const auto eval_declaration = intlib::ast::interpret_node(ctx, declaration_node);
+		const auto eval_declaration =
+			intlib::ast::interpret_node(ctx, declaration_node);
 		CHECK(eval_declaration.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_declaration));
 	}
 
-	// declaration b
-
 	{
-		auto declaration =
-			build_ast_test("declare b_{1}: u32;", ale::parser::rule_e::Parse_Declaration);
+		auto declaration = build_ast_test(
+			"declare b_{1}: u32;", ale::parser::rule_e::Parse_Declaration
+		);
 		REQUIRE(declaration.has_value());
 		auto declaration_node = std::move(*declaration);
 
-		const auto eval_declaration = intlib::ast::interpret_node(ctx, declaration_node);
+		const auto eval_declaration =
+			intlib::ast::interpret_node(ctx, declaration_node);
 		CHECK(eval_declaration.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_declaration));
 	}
@@ -279,14 +292,15 @@ TEST_CASE("declare a_{1}: u32; declare b_{1}: u32; a_{1}, b_{1} = 3;")
 	CHECK_VALUELESS_VARIABLE("a_1", false, "u32", uint32_t);
 	CHECK_VALUELESS_VARIABLE("b_1", false, "u32", uint32_t);
 
-	// assignation of a_{1}, b_{1}
-
 	{
-		auto assignation = build_ast_test("a_{1}, b_{1} = 3;", ale::parser::rule_e::Parse_Assignation);
+		auto assignation = build_ast_test(
+			"a_{1}, b_{1} = 3;", ale::parser::rule_e::Parse_Assignation
+		);
 		REQUIRE(assignation.has_value());
 		auto assignation_node = std::move(*assignation);
 
-		const auto eval_ass_a = intlib::ast::interpret_node(ctx, assignation_node);
+		const auto eval_ass_a =
+			intlib::ast::interpret_node(ctx, assignation_node);
 		CHECK(eval_ass_a.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_ass_a));
 
@@ -295,35 +309,37 @@ TEST_CASE("declare a_{1}: u32; declare b_{1}: u32; a_{1}, b_{1} = 3;")
 	}
 }
 
+// clang-format off
 TEST_CASE("declare a_{1}: u32; declare b_{1}: u32; a_1, b_{1} = 3;")
+// clang-format on
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
 	CHECK(mem.is_current_scope_global());
 	intlib::ast::EvaluationContext ctx{.memory = mem};
 
-	// declaration a
-
 	{
-		auto declaration =
-			build_ast_test("declare a_{1}: u32;", ale::parser::rule_e::Parse_Declaration);
+		auto declaration = build_ast_test(
+			"declare a_{1}: u32;", ale::parser::rule_e::Parse_Declaration
+		);
 		REQUIRE(declaration.has_value());
 		auto declaration_node = std::move(*declaration);
 
-		const auto eval_declaration = intlib::ast::interpret_node(ctx, declaration_node);
+		const auto eval_declaration =
+			intlib::ast::interpret_node(ctx, declaration_node);
 		CHECK(eval_declaration.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_declaration));
 	}
 
-	// declaration b
-
 	{
-		auto declaration =
-			build_ast_test("declare b_{1}: u32;", ale::parser::rule_e::Parse_Declaration);
+		auto declaration = build_ast_test(
+			"declare b_{1}: u32;", ale::parser::rule_e::Parse_Declaration
+		);
 		REQUIRE(declaration.has_value());
 		auto declaration_node = std::move(*declaration);
 
-		const auto eval_declaration = intlib::ast::interpret_node(ctx, declaration_node);
+		const auto eval_declaration =
+			intlib::ast::interpret_node(ctx, declaration_node);
 		CHECK(eval_declaration.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_declaration));
 	}
@@ -331,14 +347,15 @@ TEST_CASE("declare a_{1}: u32; declare b_{1}: u32; a_1, b_{1} = 3;")
 	CHECK_VALUELESS_VARIABLE("a_1", false, "u32", uint32_t);
 	CHECK_VALUELESS_VARIABLE("b_1", false, "u32", uint32_t);
 
-	// assignation of a_1, b_{1}
-
 	{
-		auto assignation = build_ast_test("a_1, b_{1} = 3;", ale::parser::rule_e::Parse_Assignation);
+		auto assignation = build_ast_test(
+			"a_1, b_{1} = 3;", ale::parser::rule_e::Parse_Assignation
+		);
 		REQUIRE(assignation.has_value());
 		auto assignation_node = std::move(*assignation);
 
-		const auto eval_ass_a = intlib::ast::interpret_node(ctx, assignation_node);
+		const auto eval_ass_a =
+			intlib::ast::interpret_node(ctx, assignation_node);
 		CHECK(eval_ass_a.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_ass_a));
 
@@ -347,35 +364,37 @@ TEST_CASE("declare a_{1}: u32; declare b_{1}: u32; a_1, b_{1} = 3;")
 	}
 }
 
+// clang-format off
 TEST_CASE("declare a_{1}: u32; declare b_{1}: u32; a_{1}, b_1 = 3;")
+// clang-format on
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
 	CHECK(mem.is_current_scope_global());
 	intlib::ast::EvaluationContext ctx{.memory = mem};
 
-	// declaration a
-
 	{
-		auto declaration =
-			build_ast_test("declare a_{1}: u32;", ale::parser::rule_e::Parse_Declaration);
+		auto declaration = build_ast_test(
+			"declare a_{1}: u32;", ale::parser::rule_e::Parse_Declaration
+		);
 		REQUIRE(declaration.has_value());
 		auto declaration_node = std::move(*declaration);
 
-		const auto eval_declaration = intlib::ast::interpret_node(ctx, declaration_node);
+		const auto eval_declaration =
+			intlib::ast::interpret_node(ctx, declaration_node);
 		CHECK(eval_declaration.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_declaration));
 	}
 
-	// declaration b
-
 	{
-		auto declaration =
-			build_ast_test("declare b_{1}: u32;", ale::parser::rule_e::Parse_Declaration);
+		auto declaration = build_ast_test(
+			"declare b_{1}: u32;", ale::parser::rule_e::Parse_Declaration
+		);
 		REQUIRE(declaration.has_value());
 		auto declaration_node = std::move(*declaration);
 
-		const auto eval_declaration = intlib::ast::interpret_node(ctx, declaration_node);
+		const auto eval_declaration =
+			intlib::ast::interpret_node(ctx, declaration_node);
 		CHECK(eval_declaration.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_declaration));
 	}
@@ -383,14 +402,15 @@ TEST_CASE("declare a_{1}: u32; declare b_{1}: u32; a_{1}, b_1 = 3;")
 	CHECK_VALUELESS_VARIABLE("a_1", false, "u32", uint32_t);
 	CHECK_VALUELESS_VARIABLE("b_1", false, "u32", uint32_t);
 
-	// assignation of a_{1}, b_1
-
 	{
-		auto assignation = build_ast_test("a_{1}, b_1 = 3;", ale::parser::rule_e::Parse_Assignation);
+		auto assignation = build_ast_test(
+			"a_{1}, b_1 = 3;", ale::parser::rule_e::Parse_Assignation
+		);
 		REQUIRE(assignation.has_value());
 		auto assignation_node = std::move(*assignation);
 
-		const auto eval_ass_a = intlib::ast::interpret_node(ctx, assignation_node);
+		const auto eval_ass_a =
+			intlib::ast::interpret_node(ctx, assignation_node);
 		CHECK(eval_ass_a.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_ass_a));
 
@@ -399,35 +419,37 @@ TEST_CASE("declare a_{1}: u32; declare b_{1}: u32; a_{1}, b_1 = 3;")
 	}
 }
 
+// clang-format off
 TEST_CASE("declare a_{1}: u32; declare b_{1}: u32; a_1, b_1 = 3;")
+// clang-format on
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
 	CHECK(mem.is_current_scope_global());
 	intlib::ast::EvaluationContext ctx{.memory = mem};
 
-	// declaration a
-
 	{
-		auto declaration =
-			build_ast_test("declare a_{1}: u32;", ale::parser::rule_e::Parse_Declaration);
+		auto declaration = build_ast_test(
+			"declare a_{1}: u32;", ale::parser::rule_e::Parse_Declaration
+		);
 		REQUIRE(declaration.has_value());
 		auto declaration_node = std::move(*declaration);
 
-		const auto eval_declaration = intlib::ast::interpret_node(ctx, declaration_node);
+		const auto eval_declaration =
+			intlib::ast::interpret_node(ctx, declaration_node);
 		CHECK(eval_declaration.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_declaration));
 	}
 
-	// declaration b
-
 	{
-		auto declaration =
-			build_ast_test("declare b_{1}: u32;", ale::parser::rule_e::Parse_Declaration);
+		auto declaration = build_ast_test(
+			"declare b_{1}: u32;", ale::parser::rule_e::Parse_Declaration
+		);
 		REQUIRE(declaration.has_value());
 		auto declaration_node = std::move(*declaration);
 
-		const auto eval_declaration = intlib::ast::interpret_node(ctx, declaration_node);
+		const auto eval_declaration =
+			intlib::ast::interpret_node(ctx, declaration_node);
 		CHECK(eval_declaration.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_declaration));
 	}
@@ -435,14 +457,15 @@ TEST_CASE("declare a_{1}: u32; declare b_{1}: u32; a_1, b_1 = 3;")
 	CHECK_VALUELESS_VARIABLE("a_1", false, "u32", uint32_t);
 	CHECK_VALUELESS_VARIABLE("b_1", false, "u32", uint32_t);
 
-	// assignation of a_1, b_1
-
 	{
-		auto assignation = build_ast_test("a_1, b_1 = 3;", ale::parser::rule_e::Parse_Assignation);
+		auto assignation = build_ast_test(
+			"a_1, b_1 = 3;", ale::parser::rule_e::Parse_Assignation
+		);
 		REQUIRE(assignation.has_value());
 		auto assignation_node = std::move(*assignation);
 
-		const auto eval_ass_a = intlib::ast::interpret_node(ctx, assignation_node);
+		const auto eval_ass_a =
+			intlib::ast::interpret_node(ctx, assignation_node);
 		CHECK(eval_ass_a.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_ass_a));
 
@@ -451,35 +474,37 @@ TEST_CASE("declare a_{1}: u32; declare b_{1}: u32; a_1, b_1 = 3;")
 	}
 }
 
+// clang-format off
 TEST_CASE("declare a_{1}: u16; declare b_{1}: u16; a_{1}, b_{1} = 3;")
+// clang-format on
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
 	CHECK(mem.is_current_scope_global());
 	intlib::ast::EvaluationContext ctx{.memory = mem};
 
-	// declaration a
-
 	{
-		auto declaration =
-			build_ast_test("declare a_{1}: u16;", ale::parser::rule_e::Parse_Declaration);
+		auto declaration = build_ast_test(
+			"declare a_{1}: u16;", ale::parser::rule_e::Parse_Declaration
+		);
 		REQUIRE(declaration.has_value());
 		auto declaration_node = std::move(*declaration);
 
-		const auto eval_declaration = intlib::ast::interpret_node(ctx, declaration_node);
+		const auto eval_declaration =
+			intlib::ast::interpret_node(ctx, declaration_node);
 		CHECK(eval_declaration.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_declaration));
 	}
 
-	// declaration b
-
 	{
-		auto declaration =
-			build_ast_test("declare b_{1}: u16;", ale::parser::rule_e::Parse_Declaration);
+		auto declaration = build_ast_test(
+			"declare b_{1}: u16;", ale::parser::rule_e::Parse_Declaration
+		);
 		REQUIRE(declaration.has_value());
 		auto declaration_node = std::move(*declaration);
 
-		const auto eval_declaration = intlib::ast::interpret_node(ctx, declaration_node);
+		const auto eval_declaration =
+			intlib::ast::interpret_node(ctx, declaration_node);
 		CHECK(eval_declaration.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_declaration));
 	}
@@ -487,14 +512,15 @@ TEST_CASE("declare a_{1}: u16; declare b_{1}: u16; a_{1}, b_{1} = 3;")
 	CHECK_VALUELESS_VARIABLE("a_1", false, "u16", uint16_t);
 	CHECK_VALUELESS_VARIABLE("b_1", false, "u16", uint16_t);
 
-	// assignation of a_{1}, b_{1}
-
 	{
-		auto assignation = build_ast_test("a_{1}, b_{1} = 3;", ale::parser::rule_e::Parse_Assignation);
+		auto assignation = build_ast_test(
+			"a_{1}, b_{1} = 3;", ale::parser::rule_e::Parse_Assignation
+		);
 		REQUIRE(assignation.has_value());
 		auto assignation_node = std::move(*assignation);
 
-		const auto eval_ass_a = intlib::ast::interpret_node(ctx, assignation_node);
+		const auto eval_ass_a =
+			intlib::ast::interpret_node(ctx, assignation_node);
 		CHECK(eval_ass_a.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_ass_a));
 
@@ -503,35 +529,37 @@ TEST_CASE("declare a_{1}: u16; declare b_{1}: u16; a_{1}, b_{1} = 3;")
 	}
 }
 
+// clang-format off
 TEST_CASE("declare a_{1}: u16; declare b_{1}: u16; a_1, b_{1} = 3;")
+// clang-format on
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
 	CHECK(mem.is_current_scope_global());
 	intlib::ast::EvaluationContext ctx{.memory = mem};
 
-	// declaration a
-
 	{
-		auto declaration =
-			build_ast_test("declare a_{1}: u16;", ale::parser::rule_e::Parse_Declaration);
+		auto declaration = build_ast_test(
+			"declare a_{1}: u16;", ale::parser::rule_e::Parse_Declaration
+		);
 		REQUIRE(declaration.has_value());
 		auto declaration_node = std::move(*declaration);
 
-		const auto eval_declaration = intlib::ast::interpret_node(ctx, declaration_node);
+		const auto eval_declaration =
+			intlib::ast::interpret_node(ctx, declaration_node);
 		CHECK(eval_declaration.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_declaration));
 	}
 
-	// declaration b
-
 	{
-		auto declaration =
-			build_ast_test("declare b_{1}: u16;", ale::parser::rule_e::Parse_Declaration);
+		auto declaration = build_ast_test(
+			"declare b_{1}: u16;", ale::parser::rule_e::Parse_Declaration
+		);
 		REQUIRE(declaration.has_value());
 		auto declaration_node = std::move(*declaration);
 
-		const auto eval_declaration = intlib::ast::interpret_node(ctx, declaration_node);
+		const auto eval_declaration =
+			intlib::ast::interpret_node(ctx, declaration_node);
 		CHECK(eval_declaration.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_declaration));
 	}
@@ -539,14 +567,15 @@ TEST_CASE("declare a_{1}: u16; declare b_{1}: u16; a_1, b_{1} = 3;")
 	CHECK_VALUELESS_VARIABLE("a_1", false, "u16", uint16_t);
 	CHECK_VALUELESS_VARIABLE("b_1", false, "u16", uint16_t);
 
-	// assignation of a_1, b_{1}
-
 	{
-		auto assignation = build_ast_test("a_1, b_{1} = 3;", ale::parser::rule_e::Parse_Assignation);
+		auto assignation = build_ast_test(
+			"a_1, b_{1} = 3;", ale::parser::rule_e::Parse_Assignation
+		);
 		REQUIRE(assignation.has_value());
 		auto assignation_node = std::move(*assignation);
 
-		const auto eval_ass_a = intlib::ast::interpret_node(ctx, assignation_node);
+		const auto eval_ass_a =
+			intlib::ast::interpret_node(ctx, assignation_node);
 		CHECK(eval_ass_a.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_ass_a));
 
@@ -555,35 +584,37 @@ TEST_CASE("declare a_{1}: u16; declare b_{1}: u16; a_1, b_{1} = 3;")
 	}
 }
 
+// clang-format off
 TEST_CASE("declare a_{1}: u16; declare b_{1}: u16; a_{1}, b_1 = 3;")
+// clang-format on
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
 	CHECK(mem.is_current_scope_global());
 	intlib::ast::EvaluationContext ctx{.memory = mem};
 
-	// declaration a
-
 	{
-		auto declaration =
-			build_ast_test("declare a_{1}: u16;", ale::parser::rule_e::Parse_Declaration);
+		auto declaration = build_ast_test(
+			"declare a_{1}: u16;", ale::parser::rule_e::Parse_Declaration
+		);
 		REQUIRE(declaration.has_value());
 		auto declaration_node = std::move(*declaration);
 
-		const auto eval_declaration = intlib::ast::interpret_node(ctx, declaration_node);
+		const auto eval_declaration =
+			intlib::ast::interpret_node(ctx, declaration_node);
 		CHECK(eval_declaration.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_declaration));
 	}
 
-	// declaration b
-
 	{
-		auto declaration =
-			build_ast_test("declare b_{1}: u16;", ale::parser::rule_e::Parse_Declaration);
+		auto declaration = build_ast_test(
+			"declare b_{1}: u16;", ale::parser::rule_e::Parse_Declaration
+		);
 		REQUIRE(declaration.has_value());
 		auto declaration_node = std::move(*declaration);
 
-		const auto eval_declaration = intlib::ast::interpret_node(ctx, declaration_node);
+		const auto eval_declaration =
+			intlib::ast::interpret_node(ctx, declaration_node);
 		CHECK(eval_declaration.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_declaration));
 	}
@@ -591,14 +622,15 @@ TEST_CASE("declare a_{1}: u16; declare b_{1}: u16; a_{1}, b_1 = 3;")
 	CHECK_VALUELESS_VARIABLE("a_1", false, "u16", uint16_t);
 	CHECK_VALUELESS_VARIABLE("b_1", false, "u16", uint16_t);
 
-	// assignation of a_{1}, b_1
-
 	{
-		auto assignation = build_ast_test("a_{1}, b_1 = 3;", ale::parser::rule_e::Parse_Assignation);
+		auto assignation = build_ast_test(
+			"a_{1}, b_1 = 3;", ale::parser::rule_e::Parse_Assignation
+		);
 		REQUIRE(assignation.has_value());
 		auto assignation_node = std::move(*assignation);
 
-		const auto eval_ass_a = intlib::ast::interpret_node(ctx, assignation_node);
+		const auto eval_ass_a =
+			intlib::ast::interpret_node(ctx, assignation_node);
 		CHECK(eval_ass_a.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_ass_a));
 
@@ -607,35 +639,37 @@ TEST_CASE("declare a_{1}: u16; declare b_{1}: u16; a_{1}, b_1 = 3;")
 	}
 }
 
+// clang-format off
 TEST_CASE("declare a_{1}: u16; declare b_{1}: u16; a_1, b_1 = 3;")
+// clang-format on
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
 	CHECK(mem.is_current_scope_global());
 	intlib::ast::EvaluationContext ctx{.memory = mem};
 
-	// declaration a
-
 	{
-		auto declaration =
-			build_ast_test("declare a_{1}: u16;", ale::parser::rule_e::Parse_Declaration);
+		auto declaration = build_ast_test(
+			"declare a_{1}: u16;", ale::parser::rule_e::Parse_Declaration
+		);
 		REQUIRE(declaration.has_value());
 		auto declaration_node = std::move(*declaration);
 
-		const auto eval_declaration = intlib::ast::interpret_node(ctx, declaration_node);
+		const auto eval_declaration =
+			intlib::ast::interpret_node(ctx, declaration_node);
 		CHECK(eval_declaration.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_declaration));
 	}
 
-	// declaration b
-
 	{
-		auto declaration =
-			build_ast_test("declare b_{1}: u16;", ale::parser::rule_e::Parse_Declaration);
+		auto declaration = build_ast_test(
+			"declare b_{1}: u16;", ale::parser::rule_e::Parse_Declaration
+		);
 		REQUIRE(declaration.has_value());
 		auto declaration_node = std::move(*declaration);
 
-		const auto eval_declaration = intlib::ast::interpret_node(ctx, declaration_node);
+		const auto eval_declaration =
+			intlib::ast::interpret_node(ctx, declaration_node);
 		CHECK(eval_declaration.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_declaration));
 	}
@@ -643,14 +677,15 @@ TEST_CASE("declare a_{1}: u16; declare b_{1}: u16; a_1, b_1 = 3;")
 	CHECK_VALUELESS_VARIABLE("a_1", false, "u16", uint16_t);
 	CHECK_VALUELESS_VARIABLE("b_1", false, "u16", uint16_t);
 
-	// assignation of a_1, b_1
-
 	{
-		auto assignation = build_ast_test("a_1, b_1 = 3;", ale::parser::rule_e::Parse_Assignation);
+		auto assignation = build_ast_test(
+			"a_1, b_1 = 3;", ale::parser::rule_e::Parse_Assignation
+		);
 		REQUIRE(assignation.has_value());
 		auto assignation_node = std::move(*assignation);
 
-		const auto eval_ass_a = intlib::ast::interpret_node(ctx, assignation_node);
+		const auto eval_ass_a =
+			intlib::ast::interpret_node(ctx, assignation_node);
 		CHECK(eval_ass_a.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_ass_a));
 
@@ -659,35 +694,37 @@ TEST_CASE("declare a_{1}: u16; declare b_{1}: u16; a_1, b_1 = 3;")
 	}
 }
 
+// clang-format off
 TEST_CASE("declare a_{1}: u8; declare b_{1}: u8; a_{1}, b_{1} = 3;")
+// clang-format on
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
 	CHECK(mem.is_current_scope_global());
 	intlib::ast::EvaluationContext ctx{.memory = mem};
 
-	// declaration a
-
 	{
-		auto declaration =
-			build_ast_test("declare a_{1}: u8;", ale::parser::rule_e::Parse_Declaration);
+		auto declaration = build_ast_test(
+			"declare a_{1}: u8;", ale::parser::rule_e::Parse_Declaration
+		);
 		REQUIRE(declaration.has_value());
 		auto declaration_node = std::move(*declaration);
 
-		const auto eval_declaration = intlib::ast::interpret_node(ctx, declaration_node);
+		const auto eval_declaration =
+			intlib::ast::interpret_node(ctx, declaration_node);
 		CHECK(eval_declaration.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_declaration));
 	}
 
-	// declaration b
-
 	{
-		auto declaration =
-			build_ast_test("declare b_{1}: u8;", ale::parser::rule_e::Parse_Declaration);
+		auto declaration = build_ast_test(
+			"declare b_{1}: u8;", ale::parser::rule_e::Parse_Declaration
+		);
 		REQUIRE(declaration.has_value());
 		auto declaration_node = std::move(*declaration);
 
-		const auto eval_declaration = intlib::ast::interpret_node(ctx, declaration_node);
+		const auto eval_declaration =
+			intlib::ast::interpret_node(ctx, declaration_node);
 		CHECK(eval_declaration.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_declaration));
 	}
@@ -695,14 +732,15 @@ TEST_CASE("declare a_{1}: u8; declare b_{1}: u8; a_{1}, b_{1} = 3;")
 	CHECK_VALUELESS_VARIABLE("a_1", false, "u8", uint8_t);
 	CHECK_VALUELESS_VARIABLE("b_1", false, "u8", uint8_t);
 
-	// assignation of a_{1}, b_{1}
-
 	{
-		auto assignation = build_ast_test("a_{1}, b_{1} = 3;", ale::parser::rule_e::Parse_Assignation);
+		auto assignation = build_ast_test(
+			"a_{1}, b_{1} = 3;", ale::parser::rule_e::Parse_Assignation
+		);
 		REQUIRE(assignation.has_value());
 		auto assignation_node = std::move(*assignation);
 
-		const auto eval_ass_a = intlib::ast::interpret_node(ctx, assignation_node);
+		const auto eval_ass_a =
+			intlib::ast::interpret_node(ctx, assignation_node);
 		CHECK(eval_ass_a.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_ass_a));
 
@@ -711,35 +749,37 @@ TEST_CASE("declare a_{1}: u8; declare b_{1}: u8; a_{1}, b_{1} = 3;")
 	}
 }
 
+// clang-format off
 TEST_CASE("declare a_{1}: u8; declare b_{1}: u8; a_1, b_{1} = 3;")
+// clang-format on
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
 	CHECK(mem.is_current_scope_global());
 	intlib::ast::EvaluationContext ctx{.memory = mem};
 
-	// declaration a
-
 	{
-		auto declaration =
-			build_ast_test("declare a_{1}: u8;", ale::parser::rule_e::Parse_Declaration);
+		auto declaration = build_ast_test(
+			"declare a_{1}: u8;", ale::parser::rule_e::Parse_Declaration
+		);
 		REQUIRE(declaration.has_value());
 		auto declaration_node = std::move(*declaration);
 
-		const auto eval_declaration = intlib::ast::interpret_node(ctx, declaration_node);
+		const auto eval_declaration =
+			intlib::ast::interpret_node(ctx, declaration_node);
 		CHECK(eval_declaration.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_declaration));
 	}
 
-	// declaration b
-
 	{
-		auto declaration =
-			build_ast_test("declare b_{1}: u8;", ale::parser::rule_e::Parse_Declaration);
+		auto declaration = build_ast_test(
+			"declare b_{1}: u8;", ale::parser::rule_e::Parse_Declaration
+		);
 		REQUIRE(declaration.has_value());
 		auto declaration_node = std::move(*declaration);
 
-		const auto eval_declaration = intlib::ast::interpret_node(ctx, declaration_node);
+		const auto eval_declaration =
+			intlib::ast::interpret_node(ctx, declaration_node);
 		CHECK(eval_declaration.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_declaration));
 	}
@@ -747,14 +787,15 @@ TEST_CASE("declare a_{1}: u8; declare b_{1}: u8; a_1, b_{1} = 3;")
 	CHECK_VALUELESS_VARIABLE("a_1", false, "u8", uint8_t);
 	CHECK_VALUELESS_VARIABLE("b_1", false, "u8", uint8_t);
 
-	// assignation of a_1, b_{1}
-
 	{
-		auto assignation = build_ast_test("a_1, b_{1} = 3;", ale::parser::rule_e::Parse_Assignation);
+		auto assignation = build_ast_test(
+			"a_1, b_{1} = 3;", ale::parser::rule_e::Parse_Assignation
+		);
 		REQUIRE(assignation.has_value());
 		auto assignation_node = std::move(*assignation);
 
-		const auto eval_ass_a = intlib::ast::interpret_node(ctx, assignation_node);
+		const auto eval_ass_a =
+			intlib::ast::interpret_node(ctx, assignation_node);
 		CHECK(eval_ass_a.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_ass_a));
 
@@ -763,35 +804,37 @@ TEST_CASE("declare a_{1}: u8; declare b_{1}: u8; a_1, b_{1} = 3;")
 	}
 }
 
+// clang-format off
 TEST_CASE("declare a_{1}: u8; declare b_{1}: u8; a_{1}, b_1 = 3;")
+// clang-format on
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
 	CHECK(mem.is_current_scope_global());
 	intlib::ast::EvaluationContext ctx{.memory = mem};
 
-	// declaration a
-
 	{
-		auto declaration =
-			build_ast_test("declare a_{1}: u8;", ale::parser::rule_e::Parse_Declaration);
+		auto declaration = build_ast_test(
+			"declare a_{1}: u8;", ale::parser::rule_e::Parse_Declaration
+		);
 		REQUIRE(declaration.has_value());
 		auto declaration_node = std::move(*declaration);
 
-		const auto eval_declaration = intlib::ast::interpret_node(ctx, declaration_node);
+		const auto eval_declaration =
+			intlib::ast::interpret_node(ctx, declaration_node);
 		CHECK(eval_declaration.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_declaration));
 	}
 
-	// declaration b
-
 	{
-		auto declaration =
-			build_ast_test("declare b_{1}: u8;", ale::parser::rule_e::Parse_Declaration);
+		auto declaration = build_ast_test(
+			"declare b_{1}: u8;", ale::parser::rule_e::Parse_Declaration
+		);
 		REQUIRE(declaration.has_value());
 		auto declaration_node = std::move(*declaration);
 
-		const auto eval_declaration = intlib::ast::interpret_node(ctx, declaration_node);
+		const auto eval_declaration =
+			intlib::ast::interpret_node(ctx, declaration_node);
 		CHECK(eval_declaration.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_declaration));
 	}
@@ -799,14 +842,15 @@ TEST_CASE("declare a_{1}: u8; declare b_{1}: u8; a_{1}, b_1 = 3;")
 	CHECK_VALUELESS_VARIABLE("a_1", false, "u8", uint8_t);
 	CHECK_VALUELESS_VARIABLE("b_1", false, "u8", uint8_t);
 
-	// assignation of a_{1}, b_1
-
 	{
-		auto assignation = build_ast_test("a_{1}, b_1 = 3;", ale::parser::rule_e::Parse_Assignation);
+		auto assignation = build_ast_test(
+			"a_{1}, b_1 = 3;", ale::parser::rule_e::Parse_Assignation
+		);
 		REQUIRE(assignation.has_value());
 		auto assignation_node = std::move(*assignation);
 
-		const auto eval_ass_a = intlib::ast::interpret_node(ctx, assignation_node);
+		const auto eval_ass_a =
+			intlib::ast::interpret_node(ctx, assignation_node);
 		CHECK(eval_ass_a.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_ass_a));
 
@@ -815,35 +859,37 @@ TEST_CASE("declare a_{1}: u8; declare b_{1}: u8; a_{1}, b_1 = 3;")
 	}
 }
 
+// clang-format off
 TEST_CASE("declare a_{1}: u8; declare b_{1}: u8; a_1, b_1 = 3;")
+// clang-format on
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
 	CHECK(mem.is_current_scope_global());
 	intlib::ast::EvaluationContext ctx{.memory = mem};
 
-	// declaration a
-
 	{
-		auto declaration =
-			build_ast_test("declare a_{1}: u8;", ale::parser::rule_e::Parse_Declaration);
+		auto declaration = build_ast_test(
+			"declare a_{1}: u8;", ale::parser::rule_e::Parse_Declaration
+		);
 		REQUIRE(declaration.has_value());
 		auto declaration_node = std::move(*declaration);
 
-		const auto eval_declaration = intlib::ast::interpret_node(ctx, declaration_node);
+		const auto eval_declaration =
+			intlib::ast::interpret_node(ctx, declaration_node);
 		CHECK(eval_declaration.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_declaration));
 	}
 
-	// declaration b
-
 	{
-		auto declaration =
-			build_ast_test("declare b_{1}: u8;", ale::parser::rule_e::Parse_Declaration);
+		auto declaration = build_ast_test(
+			"declare b_{1}: u8;", ale::parser::rule_e::Parse_Declaration
+		);
 		REQUIRE(declaration.has_value());
 		auto declaration_node = std::move(*declaration);
 
-		const auto eval_declaration = intlib::ast::interpret_node(ctx, declaration_node);
+		const auto eval_declaration =
+			intlib::ast::interpret_node(ctx, declaration_node);
 		CHECK(eval_declaration.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_declaration));
 	}
@@ -851,14 +897,15 @@ TEST_CASE("declare a_{1}: u8; declare b_{1}: u8; a_1, b_1 = 3;")
 	CHECK_VALUELESS_VARIABLE("a_1", false, "u8", uint8_t);
 	CHECK_VALUELESS_VARIABLE("b_1", false, "u8", uint8_t);
 
-	// assignation of a_1, b_1
-
 	{
-		auto assignation = build_ast_test("a_1, b_1 = 3;", ale::parser::rule_e::Parse_Assignation);
+		auto assignation = build_ast_test(
+			"a_1, b_1 = 3;", ale::parser::rule_e::Parse_Assignation
+		);
 		REQUIRE(assignation.has_value());
 		auto assignation_node = std::move(*assignation);
 
-		const auto eval_ass_a = intlib::ast::interpret_node(ctx, assignation_node);
+		const auto eval_ass_a =
+			intlib::ast::interpret_node(ctx, assignation_node);
 		CHECK(eval_ass_a.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_ass_a));
 
@@ -867,35 +914,37 @@ TEST_CASE("declare a_{1}: u8; declare b_{1}: u8; a_1, b_1 = 3;")
 	}
 }
 
+// clang-format off
 TEST_CASE("declare a_{1}: i64; declare b_{1}: i64; a_{1}, b_{1} = -3;")
+// clang-format on
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
 	CHECK(mem.is_current_scope_global());
 	intlib::ast::EvaluationContext ctx{.memory = mem};
 
-	// declaration a
-
 	{
-		auto declaration =
-			build_ast_test("declare a_{1}: i64;", ale::parser::rule_e::Parse_Declaration);
+		auto declaration = build_ast_test(
+			"declare a_{1}: i64;", ale::parser::rule_e::Parse_Declaration
+		);
 		REQUIRE(declaration.has_value());
 		auto declaration_node = std::move(*declaration);
 
-		const auto eval_declaration = intlib::ast::interpret_node(ctx, declaration_node);
+		const auto eval_declaration =
+			intlib::ast::interpret_node(ctx, declaration_node);
 		CHECK(eval_declaration.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_declaration));
 	}
 
-	// declaration b
-
 	{
-		auto declaration =
-			build_ast_test("declare b_{1}: i64;", ale::parser::rule_e::Parse_Declaration);
+		auto declaration = build_ast_test(
+			"declare b_{1}: i64;", ale::parser::rule_e::Parse_Declaration
+		);
 		REQUIRE(declaration.has_value());
 		auto declaration_node = std::move(*declaration);
 
-		const auto eval_declaration = intlib::ast::interpret_node(ctx, declaration_node);
+		const auto eval_declaration =
+			intlib::ast::interpret_node(ctx, declaration_node);
 		CHECK(eval_declaration.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_declaration));
 	}
@@ -903,14 +952,15 @@ TEST_CASE("declare a_{1}: i64; declare b_{1}: i64; a_{1}, b_{1} = -3;")
 	CHECK_VALUELESS_VARIABLE("a_1", false, "i64", int64_t);
 	CHECK_VALUELESS_VARIABLE("b_1", false, "i64", int64_t);
 
-	// assignation of a_{1}, b_{1}
-
 	{
-		auto assignation = build_ast_test("a_{1}, b_{1} = -3;", ale::parser::rule_e::Parse_Assignation);
+		auto assignation = build_ast_test(
+			"a_{1}, b_{1} = -3;", ale::parser::rule_e::Parse_Assignation
+		);
 		REQUIRE(assignation.has_value());
 		auto assignation_node = std::move(*assignation);
 
-		const auto eval_ass_a = intlib::ast::interpret_node(ctx, assignation_node);
+		const auto eval_ass_a =
+			intlib::ast::interpret_node(ctx, assignation_node);
 		CHECK(eval_ass_a.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_ass_a));
 
@@ -919,35 +969,37 @@ TEST_CASE("declare a_{1}: i64; declare b_{1}: i64; a_{1}, b_{1} = -3;")
 	}
 }
 
+// clang-format off
 TEST_CASE("declare a_{1}: i64; declare b_{1}: i64; a_1, b_{1} = -3;")
+// clang-format on
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
 	CHECK(mem.is_current_scope_global());
 	intlib::ast::EvaluationContext ctx{.memory = mem};
 
-	// declaration a
-
 	{
-		auto declaration =
-			build_ast_test("declare a_{1}: i64;", ale::parser::rule_e::Parse_Declaration);
+		auto declaration = build_ast_test(
+			"declare a_{1}: i64;", ale::parser::rule_e::Parse_Declaration
+		);
 		REQUIRE(declaration.has_value());
 		auto declaration_node = std::move(*declaration);
 
-		const auto eval_declaration = intlib::ast::interpret_node(ctx, declaration_node);
+		const auto eval_declaration =
+			intlib::ast::interpret_node(ctx, declaration_node);
 		CHECK(eval_declaration.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_declaration));
 	}
 
-	// declaration b
-
 	{
-		auto declaration =
-			build_ast_test("declare b_{1}: i64;", ale::parser::rule_e::Parse_Declaration);
+		auto declaration = build_ast_test(
+			"declare b_{1}: i64;", ale::parser::rule_e::Parse_Declaration
+		);
 		REQUIRE(declaration.has_value());
 		auto declaration_node = std::move(*declaration);
 
-		const auto eval_declaration = intlib::ast::interpret_node(ctx, declaration_node);
+		const auto eval_declaration =
+			intlib::ast::interpret_node(ctx, declaration_node);
 		CHECK(eval_declaration.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_declaration));
 	}
@@ -955,14 +1007,15 @@ TEST_CASE("declare a_{1}: i64; declare b_{1}: i64; a_1, b_{1} = -3;")
 	CHECK_VALUELESS_VARIABLE("a_1", false, "i64", int64_t);
 	CHECK_VALUELESS_VARIABLE("b_1", false, "i64", int64_t);
 
-	// assignation of a_1, b_{1}
-
 	{
-		auto assignation = build_ast_test("a_1, b_{1} = -3;", ale::parser::rule_e::Parse_Assignation);
+		auto assignation = build_ast_test(
+			"a_1, b_{1} = -3;", ale::parser::rule_e::Parse_Assignation
+		);
 		REQUIRE(assignation.has_value());
 		auto assignation_node = std::move(*assignation);
 
-		const auto eval_ass_a = intlib::ast::interpret_node(ctx, assignation_node);
+		const auto eval_ass_a =
+			intlib::ast::interpret_node(ctx, assignation_node);
 		CHECK(eval_ass_a.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_ass_a));
 
@@ -971,35 +1024,37 @@ TEST_CASE("declare a_{1}: i64; declare b_{1}: i64; a_1, b_{1} = -3;")
 	}
 }
 
+// clang-format off
 TEST_CASE("declare a_{1}: i64; declare b_{1}: i64; a_{1}, b_1 = -3;")
+// clang-format on
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
 	CHECK(mem.is_current_scope_global());
 	intlib::ast::EvaluationContext ctx{.memory = mem};
 
-	// declaration a
-
 	{
-		auto declaration =
-			build_ast_test("declare a_{1}: i64;", ale::parser::rule_e::Parse_Declaration);
+		auto declaration = build_ast_test(
+			"declare a_{1}: i64;", ale::parser::rule_e::Parse_Declaration
+		);
 		REQUIRE(declaration.has_value());
 		auto declaration_node = std::move(*declaration);
 
-		const auto eval_declaration = intlib::ast::interpret_node(ctx, declaration_node);
+		const auto eval_declaration =
+			intlib::ast::interpret_node(ctx, declaration_node);
 		CHECK(eval_declaration.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_declaration));
 	}
 
-	// declaration b
-
 	{
-		auto declaration =
-			build_ast_test("declare b_{1}: i64;", ale::parser::rule_e::Parse_Declaration);
+		auto declaration = build_ast_test(
+			"declare b_{1}: i64;", ale::parser::rule_e::Parse_Declaration
+		);
 		REQUIRE(declaration.has_value());
 		auto declaration_node = std::move(*declaration);
 
-		const auto eval_declaration = intlib::ast::interpret_node(ctx, declaration_node);
+		const auto eval_declaration =
+			intlib::ast::interpret_node(ctx, declaration_node);
 		CHECK(eval_declaration.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_declaration));
 	}
@@ -1007,14 +1062,15 @@ TEST_CASE("declare a_{1}: i64; declare b_{1}: i64; a_{1}, b_1 = -3;")
 	CHECK_VALUELESS_VARIABLE("a_1", false, "i64", int64_t);
 	CHECK_VALUELESS_VARIABLE("b_1", false, "i64", int64_t);
 
-	// assignation of a_{1}, b_1
-
 	{
-		auto assignation = build_ast_test("a_{1}, b_1 = -3;", ale::parser::rule_e::Parse_Assignation);
+		auto assignation = build_ast_test(
+			"a_{1}, b_1 = -3;", ale::parser::rule_e::Parse_Assignation
+		);
 		REQUIRE(assignation.has_value());
 		auto assignation_node = std::move(*assignation);
 
-		const auto eval_ass_a = intlib::ast::interpret_node(ctx, assignation_node);
+		const auto eval_ass_a =
+			intlib::ast::interpret_node(ctx, assignation_node);
 		CHECK(eval_ass_a.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_ass_a));
 
@@ -1023,35 +1079,37 @@ TEST_CASE("declare a_{1}: i64; declare b_{1}: i64; a_{1}, b_1 = -3;")
 	}
 }
 
+// clang-format off
 TEST_CASE("declare a_{1}: i64; declare b_{1}: i64; a_1, b_1 = -3;")
+// clang-format on
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
 	CHECK(mem.is_current_scope_global());
 	intlib::ast::EvaluationContext ctx{.memory = mem};
 
-	// declaration a
-
 	{
-		auto declaration =
-			build_ast_test("declare a_{1}: i64;", ale::parser::rule_e::Parse_Declaration);
+		auto declaration = build_ast_test(
+			"declare a_{1}: i64;", ale::parser::rule_e::Parse_Declaration
+		);
 		REQUIRE(declaration.has_value());
 		auto declaration_node = std::move(*declaration);
 
-		const auto eval_declaration = intlib::ast::interpret_node(ctx, declaration_node);
+		const auto eval_declaration =
+			intlib::ast::interpret_node(ctx, declaration_node);
 		CHECK(eval_declaration.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_declaration));
 	}
 
-	// declaration b
-
 	{
-		auto declaration =
-			build_ast_test("declare b_{1}: i64;", ale::parser::rule_e::Parse_Declaration);
+		auto declaration = build_ast_test(
+			"declare b_{1}: i64;", ale::parser::rule_e::Parse_Declaration
+		);
 		REQUIRE(declaration.has_value());
 		auto declaration_node = std::move(*declaration);
 
-		const auto eval_declaration = intlib::ast::interpret_node(ctx, declaration_node);
+		const auto eval_declaration =
+			intlib::ast::interpret_node(ctx, declaration_node);
 		CHECK(eval_declaration.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_declaration));
 	}
@@ -1059,14 +1117,15 @@ TEST_CASE("declare a_{1}: i64; declare b_{1}: i64; a_1, b_1 = -3;")
 	CHECK_VALUELESS_VARIABLE("a_1", false, "i64", int64_t);
 	CHECK_VALUELESS_VARIABLE("b_1", false, "i64", int64_t);
 
-	// assignation of a_1, b_1
-
 	{
-		auto assignation = build_ast_test("a_1, b_1 = -3;", ale::parser::rule_e::Parse_Assignation);
+		auto assignation = build_ast_test(
+			"a_1, b_1 = -3;", ale::parser::rule_e::Parse_Assignation
+		);
 		REQUIRE(assignation.has_value());
 		auto assignation_node = std::move(*assignation);
 
-		const auto eval_ass_a = intlib::ast::interpret_node(ctx, assignation_node);
+		const auto eval_ass_a =
+			intlib::ast::interpret_node(ctx, assignation_node);
 		CHECK(eval_ass_a.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_ass_a));
 
@@ -1075,35 +1134,37 @@ TEST_CASE("declare a_{1}: i64; declare b_{1}: i64; a_1, b_1 = -3;")
 	}
 }
 
+// clang-format off
 TEST_CASE("declare a_{1}: i32; declare b_{1}: i32; a_{1}, b_{1} = -3;")
+// clang-format on
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
 	CHECK(mem.is_current_scope_global());
 	intlib::ast::EvaluationContext ctx{.memory = mem};
 
-	// declaration a
-
 	{
-		auto declaration =
-			build_ast_test("declare a_{1}: i32;", ale::parser::rule_e::Parse_Declaration);
+		auto declaration = build_ast_test(
+			"declare a_{1}: i32;", ale::parser::rule_e::Parse_Declaration
+		);
 		REQUIRE(declaration.has_value());
 		auto declaration_node = std::move(*declaration);
 
-		const auto eval_declaration = intlib::ast::interpret_node(ctx, declaration_node);
+		const auto eval_declaration =
+			intlib::ast::interpret_node(ctx, declaration_node);
 		CHECK(eval_declaration.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_declaration));
 	}
 
-	// declaration b
-
 	{
-		auto declaration =
-			build_ast_test("declare b_{1}: i32;", ale::parser::rule_e::Parse_Declaration);
+		auto declaration = build_ast_test(
+			"declare b_{1}: i32;", ale::parser::rule_e::Parse_Declaration
+		);
 		REQUIRE(declaration.has_value());
 		auto declaration_node = std::move(*declaration);
 
-		const auto eval_declaration = intlib::ast::interpret_node(ctx, declaration_node);
+		const auto eval_declaration =
+			intlib::ast::interpret_node(ctx, declaration_node);
 		CHECK(eval_declaration.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_declaration));
 	}
@@ -1111,14 +1172,15 @@ TEST_CASE("declare a_{1}: i32; declare b_{1}: i32; a_{1}, b_{1} = -3;")
 	CHECK_VALUELESS_VARIABLE("a_1", false, "i32", int32_t);
 	CHECK_VALUELESS_VARIABLE("b_1", false, "i32", int32_t);
 
-	// assignation of a_{1}, b_{1}
-
 	{
-		auto assignation = build_ast_test("a_{1}, b_{1} = -3;", ale::parser::rule_e::Parse_Assignation);
+		auto assignation = build_ast_test(
+			"a_{1}, b_{1} = -3;", ale::parser::rule_e::Parse_Assignation
+		);
 		REQUIRE(assignation.has_value());
 		auto assignation_node = std::move(*assignation);
 
-		const auto eval_ass_a = intlib::ast::interpret_node(ctx, assignation_node);
+		const auto eval_ass_a =
+			intlib::ast::interpret_node(ctx, assignation_node);
 		CHECK(eval_ass_a.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_ass_a));
 
@@ -1127,35 +1189,37 @@ TEST_CASE("declare a_{1}: i32; declare b_{1}: i32; a_{1}, b_{1} = -3;")
 	}
 }
 
+// clang-format off
 TEST_CASE("declare a_{1}: i32; declare b_{1}: i32; a_1, b_{1} = -3;")
+// clang-format on
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
 	CHECK(mem.is_current_scope_global());
 	intlib::ast::EvaluationContext ctx{.memory = mem};
 
-	// declaration a
-
 	{
-		auto declaration =
-			build_ast_test("declare a_{1}: i32;", ale::parser::rule_e::Parse_Declaration);
+		auto declaration = build_ast_test(
+			"declare a_{1}: i32;", ale::parser::rule_e::Parse_Declaration
+		);
 		REQUIRE(declaration.has_value());
 		auto declaration_node = std::move(*declaration);
 
-		const auto eval_declaration = intlib::ast::interpret_node(ctx, declaration_node);
+		const auto eval_declaration =
+			intlib::ast::interpret_node(ctx, declaration_node);
 		CHECK(eval_declaration.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_declaration));
 	}
 
-	// declaration b
-
 	{
-		auto declaration =
-			build_ast_test("declare b_{1}: i32;", ale::parser::rule_e::Parse_Declaration);
+		auto declaration = build_ast_test(
+			"declare b_{1}: i32;", ale::parser::rule_e::Parse_Declaration
+		);
 		REQUIRE(declaration.has_value());
 		auto declaration_node = std::move(*declaration);
 
-		const auto eval_declaration = intlib::ast::interpret_node(ctx, declaration_node);
+		const auto eval_declaration =
+			intlib::ast::interpret_node(ctx, declaration_node);
 		CHECK(eval_declaration.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_declaration));
 	}
@@ -1163,14 +1227,15 @@ TEST_CASE("declare a_{1}: i32; declare b_{1}: i32; a_1, b_{1} = -3;")
 	CHECK_VALUELESS_VARIABLE("a_1", false, "i32", int32_t);
 	CHECK_VALUELESS_VARIABLE("b_1", false, "i32", int32_t);
 
-	// assignation of a_1, b_{1}
-
 	{
-		auto assignation = build_ast_test("a_1, b_{1} = -3;", ale::parser::rule_e::Parse_Assignation);
+		auto assignation = build_ast_test(
+			"a_1, b_{1} = -3;", ale::parser::rule_e::Parse_Assignation
+		);
 		REQUIRE(assignation.has_value());
 		auto assignation_node = std::move(*assignation);
 
-		const auto eval_ass_a = intlib::ast::interpret_node(ctx, assignation_node);
+		const auto eval_ass_a =
+			intlib::ast::interpret_node(ctx, assignation_node);
 		CHECK(eval_ass_a.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_ass_a));
 
@@ -1179,35 +1244,37 @@ TEST_CASE("declare a_{1}: i32; declare b_{1}: i32; a_1, b_{1} = -3;")
 	}
 }
 
+// clang-format off
 TEST_CASE("declare a_{1}: i32; declare b_{1}: i32; a_{1}, b_1 = -3;")
+// clang-format on
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
 	CHECK(mem.is_current_scope_global());
 	intlib::ast::EvaluationContext ctx{.memory = mem};
 
-	// declaration a
-
 	{
-		auto declaration =
-			build_ast_test("declare a_{1}: i32;", ale::parser::rule_e::Parse_Declaration);
+		auto declaration = build_ast_test(
+			"declare a_{1}: i32;", ale::parser::rule_e::Parse_Declaration
+		);
 		REQUIRE(declaration.has_value());
 		auto declaration_node = std::move(*declaration);
 
-		const auto eval_declaration = intlib::ast::interpret_node(ctx, declaration_node);
+		const auto eval_declaration =
+			intlib::ast::interpret_node(ctx, declaration_node);
 		CHECK(eval_declaration.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_declaration));
 	}
 
-	// declaration b
-
 	{
-		auto declaration =
-			build_ast_test("declare b_{1}: i32;", ale::parser::rule_e::Parse_Declaration);
+		auto declaration = build_ast_test(
+			"declare b_{1}: i32;", ale::parser::rule_e::Parse_Declaration
+		);
 		REQUIRE(declaration.has_value());
 		auto declaration_node = std::move(*declaration);
 
-		const auto eval_declaration = intlib::ast::interpret_node(ctx, declaration_node);
+		const auto eval_declaration =
+			intlib::ast::interpret_node(ctx, declaration_node);
 		CHECK(eval_declaration.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_declaration));
 	}
@@ -1215,14 +1282,15 @@ TEST_CASE("declare a_{1}: i32; declare b_{1}: i32; a_{1}, b_1 = -3;")
 	CHECK_VALUELESS_VARIABLE("a_1", false, "i32", int32_t);
 	CHECK_VALUELESS_VARIABLE("b_1", false, "i32", int32_t);
 
-	// assignation of a_{1}, b_1
-
 	{
-		auto assignation = build_ast_test("a_{1}, b_1 = -3;", ale::parser::rule_e::Parse_Assignation);
+		auto assignation = build_ast_test(
+			"a_{1}, b_1 = -3;", ale::parser::rule_e::Parse_Assignation
+		);
 		REQUIRE(assignation.has_value());
 		auto assignation_node = std::move(*assignation);
 
-		const auto eval_ass_a = intlib::ast::interpret_node(ctx, assignation_node);
+		const auto eval_ass_a =
+			intlib::ast::interpret_node(ctx, assignation_node);
 		CHECK(eval_ass_a.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_ass_a));
 
@@ -1231,35 +1299,37 @@ TEST_CASE("declare a_{1}: i32; declare b_{1}: i32; a_{1}, b_1 = -3;")
 	}
 }
 
+// clang-format off
 TEST_CASE("declare a_{1}: i32; declare b_{1}: i32; a_1, b_1 = -3;")
+// clang-format on
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
 	CHECK(mem.is_current_scope_global());
 	intlib::ast::EvaluationContext ctx{.memory = mem};
 
-	// declaration a
-
 	{
-		auto declaration =
-			build_ast_test("declare a_{1}: i32;", ale::parser::rule_e::Parse_Declaration);
+		auto declaration = build_ast_test(
+			"declare a_{1}: i32;", ale::parser::rule_e::Parse_Declaration
+		);
 		REQUIRE(declaration.has_value());
 		auto declaration_node = std::move(*declaration);
 
-		const auto eval_declaration = intlib::ast::interpret_node(ctx, declaration_node);
+		const auto eval_declaration =
+			intlib::ast::interpret_node(ctx, declaration_node);
 		CHECK(eval_declaration.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_declaration));
 	}
 
-	// declaration b
-
 	{
-		auto declaration =
-			build_ast_test("declare b_{1}: i32;", ale::parser::rule_e::Parse_Declaration);
+		auto declaration = build_ast_test(
+			"declare b_{1}: i32;", ale::parser::rule_e::Parse_Declaration
+		);
 		REQUIRE(declaration.has_value());
 		auto declaration_node = std::move(*declaration);
 
-		const auto eval_declaration = intlib::ast::interpret_node(ctx, declaration_node);
+		const auto eval_declaration =
+			intlib::ast::interpret_node(ctx, declaration_node);
 		CHECK(eval_declaration.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_declaration));
 	}
@@ -1267,14 +1337,15 @@ TEST_CASE("declare a_{1}: i32; declare b_{1}: i32; a_1, b_1 = -3;")
 	CHECK_VALUELESS_VARIABLE("a_1", false, "i32", int32_t);
 	CHECK_VALUELESS_VARIABLE("b_1", false, "i32", int32_t);
 
-	// assignation of a_1, b_1
-
 	{
-		auto assignation = build_ast_test("a_1, b_1 = -3;", ale::parser::rule_e::Parse_Assignation);
+		auto assignation = build_ast_test(
+			"a_1, b_1 = -3;", ale::parser::rule_e::Parse_Assignation
+		);
 		REQUIRE(assignation.has_value());
 		auto assignation_node = std::move(*assignation);
 
-		const auto eval_ass_a = intlib::ast::interpret_node(ctx, assignation_node);
+		const auto eval_ass_a =
+			intlib::ast::interpret_node(ctx, assignation_node);
 		CHECK(eval_ass_a.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_ass_a));
 
@@ -1283,35 +1354,37 @@ TEST_CASE("declare a_{1}: i32; declare b_{1}: i32; a_1, b_1 = -3;")
 	}
 }
 
+// clang-format off
 TEST_CASE("declare a_{1}: i16; declare b_{1}: i16; a_{1}, b_{1} = -3;")
+// clang-format on
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
 	CHECK(mem.is_current_scope_global());
 	intlib::ast::EvaluationContext ctx{.memory = mem};
 
-	// declaration a
-
 	{
-		auto declaration =
-			build_ast_test("declare a_{1}: i16;", ale::parser::rule_e::Parse_Declaration);
+		auto declaration = build_ast_test(
+			"declare a_{1}: i16;", ale::parser::rule_e::Parse_Declaration
+		);
 		REQUIRE(declaration.has_value());
 		auto declaration_node = std::move(*declaration);
 
-		const auto eval_declaration = intlib::ast::interpret_node(ctx, declaration_node);
+		const auto eval_declaration =
+			intlib::ast::interpret_node(ctx, declaration_node);
 		CHECK(eval_declaration.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_declaration));
 	}
 
-	// declaration b
-
 	{
-		auto declaration =
-			build_ast_test("declare b_{1}: i16;", ale::parser::rule_e::Parse_Declaration);
+		auto declaration = build_ast_test(
+			"declare b_{1}: i16;", ale::parser::rule_e::Parse_Declaration
+		);
 		REQUIRE(declaration.has_value());
 		auto declaration_node = std::move(*declaration);
 
-		const auto eval_declaration = intlib::ast::interpret_node(ctx, declaration_node);
+		const auto eval_declaration =
+			intlib::ast::interpret_node(ctx, declaration_node);
 		CHECK(eval_declaration.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_declaration));
 	}
@@ -1319,14 +1392,15 @@ TEST_CASE("declare a_{1}: i16; declare b_{1}: i16; a_{1}, b_{1} = -3;")
 	CHECK_VALUELESS_VARIABLE("a_1", false, "i16", int16_t);
 	CHECK_VALUELESS_VARIABLE("b_1", false, "i16", int16_t);
 
-	// assignation of a_{1}, b_{1}
-
 	{
-		auto assignation = build_ast_test("a_{1}, b_{1} = -3;", ale::parser::rule_e::Parse_Assignation);
+		auto assignation = build_ast_test(
+			"a_{1}, b_{1} = -3;", ale::parser::rule_e::Parse_Assignation
+		);
 		REQUIRE(assignation.has_value());
 		auto assignation_node = std::move(*assignation);
 
-		const auto eval_ass_a = intlib::ast::interpret_node(ctx, assignation_node);
+		const auto eval_ass_a =
+			intlib::ast::interpret_node(ctx, assignation_node);
 		CHECK(eval_ass_a.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_ass_a));
 
@@ -1335,35 +1409,37 @@ TEST_CASE("declare a_{1}: i16; declare b_{1}: i16; a_{1}, b_{1} = -3;")
 	}
 }
 
+// clang-format off
 TEST_CASE("declare a_{1}: i16; declare b_{1}: i16; a_1, b_{1} = -3;")
+// clang-format on
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
 	CHECK(mem.is_current_scope_global());
 	intlib::ast::EvaluationContext ctx{.memory = mem};
 
-	// declaration a
-
 	{
-		auto declaration =
-			build_ast_test("declare a_{1}: i16;", ale::parser::rule_e::Parse_Declaration);
+		auto declaration = build_ast_test(
+			"declare a_{1}: i16;", ale::parser::rule_e::Parse_Declaration
+		);
 		REQUIRE(declaration.has_value());
 		auto declaration_node = std::move(*declaration);
 
-		const auto eval_declaration = intlib::ast::interpret_node(ctx, declaration_node);
+		const auto eval_declaration =
+			intlib::ast::interpret_node(ctx, declaration_node);
 		CHECK(eval_declaration.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_declaration));
 	}
 
-	// declaration b
-
 	{
-		auto declaration =
-			build_ast_test("declare b_{1}: i16;", ale::parser::rule_e::Parse_Declaration);
+		auto declaration = build_ast_test(
+			"declare b_{1}: i16;", ale::parser::rule_e::Parse_Declaration
+		);
 		REQUIRE(declaration.has_value());
 		auto declaration_node = std::move(*declaration);
 
-		const auto eval_declaration = intlib::ast::interpret_node(ctx, declaration_node);
+		const auto eval_declaration =
+			intlib::ast::interpret_node(ctx, declaration_node);
 		CHECK(eval_declaration.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_declaration));
 	}
@@ -1371,14 +1447,15 @@ TEST_CASE("declare a_{1}: i16; declare b_{1}: i16; a_1, b_{1} = -3;")
 	CHECK_VALUELESS_VARIABLE("a_1", false, "i16", int16_t);
 	CHECK_VALUELESS_VARIABLE("b_1", false, "i16", int16_t);
 
-	// assignation of a_1, b_{1}
-
 	{
-		auto assignation = build_ast_test("a_1, b_{1} = -3;", ale::parser::rule_e::Parse_Assignation);
+		auto assignation = build_ast_test(
+			"a_1, b_{1} = -3;", ale::parser::rule_e::Parse_Assignation
+		);
 		REQUIRE(assignation.has_value());
 		auto assignation_node = std::move(*assignation);
 
-		const auto eval_ass_a = intlib::ast::interpret_node(ctx, assignation_node);
+		const auto eval_ass_a =
+			intlib::ast::interpret_node(ctx, assignation_node);
 		CHECK(eval_ass_a.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_ass_a));
 
@@ -1387,35 +1464,37 @@ TEST_CASE("declare a_{1}: i16; declare b_{1}: i16; a_1, b_{1} = -3;")
 	}
 }
 
+// clang-format off
 TEST_CASE("declare a_{1}: i16; declare b_{1}: i16; a_{1}, b_1 = -3;")
+// clang-format on
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
 	CHECK(mem.is_current_scope_global());
 	intlib::ast::EvaluationContext ctx{.memory = mem};
 
-	// declaration a
-
 	{
-		auto declaration =
-			build_ast_test("declare a_{1}: i16;", ale::parser::rule_e::Parse_Declaration);
+		auto declaration = build_ast_test(
+			"declare a_{1}: i16;", ale::parser::rule_e::Parse_Declaration
+		);
 		REQUIRE(declaration.has_value());
 		auto declaration_node = std::move(*declaration);
 
-		const auto eval_declaration = intlib::ast::interpret_node(ctx, declaration_node);
+		const auto eval_declaration =
+			intlib::ast::interpret_node(ctx, declaration_node);
 		CHECK(eval_declaration.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_declaration));
 	}
 
-	// declaration b
-
 	{
-		auto declaration =
-			build_ast_test("declare b_{1}: i16;", ale::parser::rule_e::Parse_Declaration);
+		auto declaration = build_ast_test(
+			"declare b_{1}: i16;", ale::parser::rule_e::Parse_Declaration
+		);
 		REQUIRE(declaration.has_value());
 		auto declaration_node = std::move(*declaration);
 
-		const auto eval_declaration = intlib::ast::interpret_node(ctx, declaration_node);
+		const auto eval_declaration =
+			intlib::ast::interpret_node(ctx, declaration_node);
 		CHECK(eval_declaration.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_declaration));
 	}
@@ -1423,14 +1502,15 @@ TEST_CASE("declare a_{1}: i16; declare b_{1}: i16; a_{1}, b_1 = -3;")
 	CHECK_VALUELESS_VARIABLE("a_1", false, "i16", int16_t);
 	CHECK_VALUELESS_VARIABLE("b_1", false, "i16", int16_t);
 
-	// assignation of a_{1}, b_1
-
 	{
-		auto assignation = build_ast_test("a_{1}, b_1 = -3;", ale::parser::rule_e::Parse_Assignation);
+		auto assignation = build_ast_test(
+			"a_{1}, b_1 = -3;", ale::parser::rule_e::Parse_Assignation
+		);
 		REQUIRE(assignation.has_value());
 		auto assignation_node = std::move(*assignation);
 
-		const auto eval_ass_a = intlib::ast::interpret_node(ctx, assignation_node);
+		const auto eval_ass_a =
+			intlib::ast::interpret_node(ctx, assignation_node);
 		CHECK(eval_ass_a.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_ass_a));
 
@@ -1439,35 +1519,37 @@ TEST_CASE("declare a_{1}: i16; declare b_{1}: i16; a_{1}, b_1 = -3;")
 	}
 }
 
+// clang-format off
 TEST_CASE("declare a_{1}: i16; declare b_{1}: i16; a_1, b_1 = -3;")
+// clang-format on
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
 	CHECK(mem.is_current_scope_global());
 	intlib::ast::EvaluationContext ctx{.memory = mem};
 
-	// declaration a
-
 	{
-		auto declaration =
-			build_ast_test("declare a_{1}: i16;", ale::parser::rule_e::Parse_Declaration);
+		auto declaration = build_ast_test(
+			"declare a_{1}: i16;", ale::parser::rule_e::Parse_Declaration
+		);
 		REQUIRE(declaration.has_value());
 		auto declaration_node = std::move(*declaration);
 
-		const auto eval_declaration = intlib::ast::interpret_node(ctx, declaration_node);
+		const auto eval_declaration =
+			intlib::ast::interpret_node(ctx, declaration_node);
 		CHECK(eval_declaration.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_declaration));
 	}
 
-	// declaration b
-
 	{
-		auto declaration =
-			build_ast_test("declare b_{1}: i16;", ale::parser::rule_e::Parse_Declaration);
+		auto declaration = build_ast_test(
+			"declare b_{1}: i16;", ale::parser::rule_e::Parse_Declaration
+		);
 		REQUIRE(declaration.has_value());
 		auto declaration_node = std::move(*declaration);
 
-		const auto eval_declaration = intlib::ast::interpret_node(ctx, declaration_node);
+		const auto eval_declaration =
+			intlib::ast::interpret_node(ctx, declaration_node);
 		CHECK(eval_declaration.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_declaration));
 	}
@@ -1475,14 +1557,15 @@ TEST_CASE("declare a_{1}: i16; declare b_{1}: i16; a_1, b_1 = -3;")
 	CHECK_VALUELESS_VARIABLE("a_1", false, "i16", int16_t);
 	CHECK_VALUELESS_VARIABLE("b_1", false, "i16", int16_t);
 
-	// assignation of a_1, b_1
-
 	{
-		auto assignation = build_ast_test("a_1, b_1 = -3;", ale::parser::rule_e::Parse_Assignation);
+		auto assignation = build_ast_test(
+			"a_1, b_1 = -3;", ale::parser::rule_e::Parse_Assignation
+		);
 		REQUIRE(assignation.has_value());
 		auto assignation_node = std::move(*assignation);
 
-		const auto eval_ass_a = intlib::ast::interpret_node(ctx, assignation_node);
+		const auto eval_ass_a =
+			intlib::ast::interpret_node(ctx, assignation_node);
 		CHECK(eval_ass_a.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_ass_a));
 
@@ -1491,35 +1574,37 @@ TEST_CASE("declare a_{1}: i16; declare b_{1}: i16; a_1, b_1 = -3;")
 	}
 }
 
+// clang-format off
 TEST_CASE("declare a_{1}: i8; declare b_{1}: i8; a_{1}, b_{1} = -3;")
+// clang-format on
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
 	CHECK(mem.is_current_scope_global());
 	intlib::ast::EvaluationContext ctx{.memory = mem};
 
-	// declaration a
-
 	{
-		auto declaration =
-			build_ast_test("declare a_{1}: i8;", ale::parser::rule_e::Parse_Declaration);
+		auto declaration = build_ast_test(
+			"declare a_{1}: i8;", ale::parser::rule_e::Parse_Declaration
+		);
 		REQUIRE(declaration.has_value());
 		auto declaration_node = std::move(*declaration);
 
-		const auto eval_declaration = intlib::ast::interpret_node(ctx, declaration_node);
+		const auto eval_declaration =
+			intlib::ast::interpret_node(ctx, declaration_node);
 		CHECK(eval_declaration.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_declaration));
 	}
 
-	// declaration b
-
 	{
-		auto declaration =
-			build_ast_test("declare b_{1}: i8;", ale::parser::rule_e::Parse_Declaration);
+		auto declaration = build_ast_test(
+			"declare b_{1}: i8;", ale::parser::rule_e::Parse_Declaration
+		);
 		REQUIRE(declaration.has_value());
 		auto declaration_node = std::move(*declaration);
 
-		const auto eval_declaration = intlib::ast::interpret_node(ctx, declaration_node);
+		const auto eval_declaration =
+			intlib::ast::interpret_node(ctx, declaration_node);
 		CHECK(eval_declaration.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_declaration));
 	}
@@ -1527,14 +1612,15 @@ TEST_CASE("declare a_{1}: i8; declare b_{1}: i8; a_{1}, b_{1} = -3;")
 	CHECK_VALUELESS_VARIABLE("a_1", false, "i8", int8_t);
 	CHECK_VALUELESS_VARIABLE("b_1", false, "i8", int8_t);
 
-	// assignation of a_{1}, b_{1}
-
 	{
-		auto assignation = build_ast_test("a_{1}, b_{1} = -3;", ale::parser::rule_e::Parse_Assignation);
+		auto assignation = build_ast_test(
+			"a_{1}, b_{1} = -3;", ale::parser::rule_e::Parse_Assignation
+		);
 		REQUIRE(assignation.has_value());
 		auto assignation_node = std::move(*assignation);
 
-		const auto eval_ass_a = intlib::ast::interpret_node(ctx, assignation_node);
+		const auto eval_ass_a =
+			intlib::ast::interpret_node(ctx, assignation_node);
 		CHECK(eval_ass_a.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_ass_a));
 
@@ -1543,35 +1629,37 @@ TEST_CASE("declare a_{1}: i8; declare b_{1}: i8; a_{1}, b_{1} = -3;")
 	}
 }
 
+// clang-format off
 TEST_CASE("declare a_{1}: i8; declare b_{1}: i8; a_1, b_{1} = -3;")
+// clang-format on
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
 	CHECK(mem.is_current_scope_global());
 	intlib::ast::EvaluationContext ctx{.memory = mem};
 
-	// declaration a
-
 	{
-		auto declaration =
-			build_ast_test("declare a_{1}: i8;", ale::parser::rule_e::Parse_Declaration);
+		auto declaration = build_ast_test(
+			"declare a_{1}: i8;", ale::parser::rule_e::Parse_Declaration
+		);
 		REQUIRE(declaration.has_value());
 		auto declaration_node = std::move(*declaration);
 
-		const auto eval_declaration = intlib::ast::interpret_node(ctx, declaration_node);
+		const auto eval_declaration =
+			intlib::ast::interpret_node(ctx, declaration_node);
 		CHECK(eval_declaration.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_declaration));
 	}
 
-	// declaration b
-
 	{
-		auto declaration =
-			build_ast_test("declare b_{1}: i8;", ale::parser::rule_e::Parse_Declaration);
+		auto declaration = build_ast_test(
+			"declare b_{1}: i8;", ale::parser::rule_e::Parse_Declaration
+		);
 		REQUIRE(declaration.has_value());
 		auto declaration_node = std::move(*declaration);
 
-		const auto eval_declaration = intlib::ast::interpret_node(ctx, declaration_node);
+		const auto eval_declaration =
+			intlib::ast::interpret_node(ctx, declaration_node);
 		CHECK(eval_declaration.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_declaration));
 	}
@@ -1579,14 +1667,15 @@ TEST_CASE("declare a_{1}: i8; declare b_{1}: i8; a_1, b_{1} = -3;")
 	CHECK_VALUELESS_VARIABLE("a_1", false, "i8", int8_t);
 	CHECK_VALUELESS_VARIABLE("b_1", false, "i8", int8_t);
 
-	// assignation of a_1, b_{1}
-
 	{
-		auto assignation = build_ast_test("a_1, b_{1} = -3;", ale::parser::rule_e::Parse_Assignation);
+		auto assignation = build_ast_test(
+			"a_1, b_{1} = -3;", ale::parser::rule_e::Parse_Assignation
+		);
 		REQUIRE(assignation.has_value());
 		auto assignation_node = std::move(*assignation);
 
-		const auto eval_ass_a = intlib::ast::interpret_node(ctx, assignation_node);
+		const auto eval_ass_a =
+			intlib::ast::interpret_node(ctx, assignation_node);
 		CHECK(eval_ass_a.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_ass_a));
 
@@ -1595,35 +1684,37 @@ TEST_CASE("declare a_{1}: i8; declare b_{1}: i8; a_1, b_{1} = -3;")
 	}
 }
 
+// clang-format off
 TEST_CASE("declare a_{1}: i8; declare b_{1}: i8; a_{1}, b_1 = -3;")
+// clang-format on
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
 	CHECK(mem.is_current_scope_global());
 	intlib::ast::EvaluationContext ctx{.memory = mem};
 
-	// declaration a
-
 	{
-		auto declaration =
-			build_ast_test("declare a_{1}: i8;", ale::parser::rule_e::Parse_Declaration);
+		auto declaration = build_ast_test(
+			"declare a_{1}: i8;", ale::parser::rule_e::Parse_Declaration
+		);
 		REQUIRE(declaration.has_value());
 		auto declaration_node = std::move(*declaration);
 
-		const auto eval_declaration = intlib::ast::interpret_node(ctx, declaration_node);
+		const auto eval_declaration =
+			intlib::ast::interpret_node(ctx, declaration_node);
 		CHECK(eval_declaration.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_declaration));
 	}
 
-	// declaration b
-
 	{
-		auto declaration =
-			build_ast_test("declare b_{1}: i8;", ale::parser::rule_e::Parse_Declaration);
+		auto declaration = build_ast_test(
+			"declare b_{1}: i8;", ale::parser::rule_e::Parse_Declaration
+		);
 		REQUIRE(declaration.has_value());
 		auto declaration_node = std::move(*declaration);
 
-		const auto eval_declaration = intlib::ast::interpret_node(ctx, declaration_node);
+		const auto eval_declaration =
+			intlib::ast::interpret_node(ctx, declaration_node);
 		CHECK(eval_declaration.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_declaration));
 	}
@@ -1631,14 +1722,15 @@ TEST_CASE("declare a_{1}: i8; declare b_{1}: i8; a_{1}, b_1 = -3;")
 	CHECK_VALUELESS_VARIABLE("a_1", false, "i8", int8_t);
 	CHECK_VALUELESS_VARIABLE("b_1", false, "i8", int8_t);
 
-	// assignation of a_{1}, b_1
-
 	{
-		auto assignation = build_ast_test("a_{1}, b_1 = -3;", ale::parser::rule_e::Parse_Assignation);
+		auto assignation = build_ast_test(
+			"a_{1}, b_1 = -3;", ale::parser::rule_e::Parse_Assignation
+		);
 		REQUIRE(assignation.has_value());
 		auto assignation_node = std::move(*assignation);
 
-		const auto eval_ass_a = intlib::ast::interpret_node(ctx, assignation_node);
+		const auto eval_ass_a =
+			intlib::ast::interpret_node(ctx, assignation_node);
 		CHECK(eval_ass_a.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_ass_a));
 
@@ -1647,35 +1739,37 @@ TEST_CASE("declare a_{1}: i8; declare b_{1}: i8; a_{1}, b_1 = -3;")
 	}
 }
 
+// clang-format off
 TEST_CASE("declare a_{1}: i8; declare b_{1}: i8; a_1, b_1 = -3;")
+// clang-format on
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
 	CHECK(mem.is_current_scope_global());
 	intlib::ast::EvaluationContext ctx{.memory = mem};
 
-	// declaration a
-
 	{
-		auto declaration =
-			build_ast_test("declare a_{1}: i8;", ale::parser::rule_e::Parse_Declaration);
+		auto declaration = build_ast_test(
+			"declare a_{1}: i8;", ale::parser::rule_e::Parse_Declaration
+		);
 		REQUIRE(declaration.has_value());
 		auto declaration_node = std::move(*declaration);
 
-		const auto eval_declaration = intlib::ast::interpret_node(ctx, declaration_node);
+		const auto eval_declaration =
+			intlib::ast::interpret_node(ctx, declaration_node);
 		CHECK(eval_declaration.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_declaration));
 	}
 
-	// declaration b
-
 	{
-		auto declaration =
-			build_ast_test("declare b_{1}: i8;", ale::parser::rule_e::Parse_Declaration);
+		auto declaration = build_ast_test(
+			"declare b_{1}: i8;", ale::parser::rule_e::Parse_Declaration
+		);
 		REQUIRE(declaration.has_value());
 		auto declaration_node = std::move(*declaration);
 
-		const auto eval_declaration = intlib::ast::interpret_node(ctx, declaration_node);
+		const auto eval_declaration =
+			intlib::ast::interpret_node(ctx, declaration_node);
 		CHECK(eval_declaration.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_declaration));
 	}
@@ -1683,14 +1777,15 @@ TEST_CASE("declare a_{1}: i8; declare b_{1}: i8; a_1, b_1 = -3;")
 	CHECK_VALUELESS_VARIABLE("a_1", false, "i8", int8_t);
 	CHECK_VALUELESS_VARIABLE("b_1", false, "i8", int8_t);
 
-	// assignation of a_1, b_1
-
 	{
-		auto assignation = build_ast_test("a_1, b_1 = -3;", ale::parser::rule_e::Parse_Assignation);
+		auto assignation = build_ast_test(
+			"a_1, b_1 = -3;", ale::parser::rule_e::Parse_Assignation
+		);
 		REQUIRE(assignation.has_value());
 		auto assignation_node = std::move(*assignation);
 
-		const auto eval_ass_a = intlib::ast::interpret_node(ctx, assignation_node);
+		const auto eval_ass_a =
+			intlib::ast::interpret_node(ctx, assignation_node);
 		CHECK(eval_ass_a.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_ass_a));
 
