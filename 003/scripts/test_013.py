@@ -4,9 +4,9 @@ sys.path.append("../..")
 from gen_utils.utils import *
 
 
-def generate_test_case(decl_type, f, ale_type, cpp_type, init_val, assign_val):
+def generate_test_case(f, ale_type, cpp_type, init_val, assign_val):
     
-    test_case = f'''TEST_CASE("{decl_type} a, b: {ale_type} = {init_val}; a, b = {assign_val};")
+    test_case = f'''TEST_CASE("let a, b: {ale_type} = {init_val}; a, b = {assign_val};")
 {{
 	intlib::memory::Memory mem;
 	mem.initialize();
@@ -14,8 +14,7 @@ def generate_test_case(decl_type, f, ale_type, cpp_type, init_val, assign_val):
 	intlib::ast::EvaluationContext ctx{{.memory = mem}};
 
 	{{
-		auto declaration =
-			build_ast_test("{decl_type} a, b: {ale_type} = {init_val};", ale::parser::rule_e::Parse_Declaration);
+		auto declaration = build_ast_test("let a, b: {ale_type} = {init_val};", ale::parser::rule_e::Parse_Declaration);
 		REQUIRE(declaration.has_value());
 		auto declaration_node = std::move(*declaration);
 
@@ -44,7 +43,7 @@ def generate_test_case(decl_type, f, ale_type, cpp_type, init_val, assign_val):
 '''
     f.write(test_case)
 
-def write_test_file(output_file, decl_type, test_cases):
+def write_test_file(output_file, test_cases):
     """Write generated test cases to a C++ file line by line."""
     with open(output_file, "w") as f:
         print_header(f)
@@ -54,7 +53,7 @@ def write_test_file(output_file, decl_type, test_cases):
         f.write("\n")
 
         for ale_type, cpp_type, init_val, assign_val in test_cases:
-            generate_test_case(decl_type, f, ale_type, cpp_type, init_val, assign_val)
+            generate_test_case(f, ale_type, cpp_type, init_val, assign_val)
 
         f.write("MAIN_TESTS;\n")
 
@@ -72,4 +71,4 @@ test_cases = [
     ("i8", "int8_t", -5, -3),
 ]
 
-write_test_file("test_013.cpp", "let", test_cases)
+write_test_file("test_013.cpp", test_cases)

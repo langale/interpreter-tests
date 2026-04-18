@@ -10,9 +10,9 @@ def make_variable_name(name, indices):
         result += f"_{i}"
     return result
 
-def generate_test_case(f, decl_type, type_name, cpp_type, initial_value, assign1_value, assign2_value):
+def generate_test_case(f, type_name, cpp_type, initial_value, assign1_value, assign2_value):
 
-    test_case = f"""TEST_CASE("{decl_type} a_{{1}}, ..., a_{{10}}: {type_name} = {initial_value}; a_{{1}} = {assign1_value}; a_1 = {assign2_value};")
+    test_case = f"""TEST_CASE("let a_{{1}}, ..., a_{{10}}: {type_name} = {initial_value}; a_{{1}} = {assign1_value}; a_1 = {assign2_value};")
     
 {{
 	intlib::memory::Memory mem;
@@ -20,8 +20,7 @@ def generate_test_case(f, decl_type, type_name, cpp_type, initial_value, assign1
 	CHECK(mem.is_current_scope_global());
 	intlib::ast::EvaluationContext ctx{{.memory = mem}};
 
-	auto declaration =
-		build_ast_test("{decl_type} a_{{1}}, ..., a_{{10}}: {type_name} = {initial_value};", ale::parser::rule_e::Parse_Declaration);
+	auto declaration = build_ast_test("let a_{{1}}, ..., a_{{10}}: {type_name} = {initial_value};", ale::parser::rule_e::Parse_Declaration);
 	REQUIRE(declaration.has_value());
 	auto decl_node = std::move(*declaration);
 
@@ -35,13 +34,11 @@ def generate_test_case(f, decl_type, type_name, cpp_type, initial_value, assign1
 	}}
 
 	{{
-		auto assignation =
-			build_ast_test("a_{{1}} = {assign1_value};", ale::parser::rule_e::Parse_Assignation);
+		auto assignation = build_ast_test("a_{{1}} = {assign1_value};", ale::parser::rule_e::Parse_Assignation);
 		REQUIRE(assignation.has_value());
 		auto assignation_node = std::move(*assignation);
 
-		const auto eval_ass =
-			intlib::ast::interpret_node(ctx, assignation_node);
+		const auto eval_ass = intlib::ast::interpret_node(ctx, assignation_node);
 		CHECK(eval_ass.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
@@ -54,13 +51,11 @@ def generate_test_case(f, decl_type, type_name, cpp_type, initial_value, assign1
 	}}
 
 	{{
-		auto assignation =
-			build_ast_test("a_1 = {assign2_value};", ale::parser::rule_e::Parse_Assignation);
+		auto assignation = build_ast_test("a_1 = {assign2_value};", ale::parser::rule_e::Parse_Assignation);
 		REQUIRE(assignation.has_value());
 		auto assignation_node = std::move(*assignation);
 
-		const auto eval_ass =
-			intlib::ast::interpret_node(ctx, assignation_node);
+		const auto eval_ass = intlib::ast::interpret_node(ctx, assignation_node);
 		CHECK(eval_ass.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
@@ -76,7 +71,7 @@ def generate_test_case(f, decl_type, type_name, cpp_type, initial_value, assign1
 """
     f.write(test_case)
 
-def write_test_file(name, decl_type, test_params):
+def write_test_file(name, test_params):
 
     with open(name, "w") as f:
         print_header(f)
@@ -101,7 +96,7 @@ make_variable_name(std::string_view name, const std::vector<int>& v)
         )
 
         for type_name, cpp_type, initial, assign1, assign2 in test_params:
-            generate_test_case(f, decl_type, type_name, cpp_type, initial, assign1, assign2)
+            generate_test_case(f, type_name, cpp_type, initial, assign1, assign2)
 
         f.write("MAIN_TESTS;\n")
 
@@ -119,4 +114,4 @@ test_params_list = [
     ("i8", "int8_t", "-5", "-4", "-3"),
 ]
 
-write_test_file("test_002.cpp", "let", test_params_list)
+write_test_file("test_002.cpp", test_params_list)

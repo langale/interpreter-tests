@@ -5,18 +5,17 @@ from gen_utils.utils import *
 
 
 def generate_test_case(
-    f, decl_type, type_name, cpp_type, initial_value, assign_a_value, assign_b_value
+    f, type_name, cpp_type, initial_value, assign_a_value, assign_b_value
 ):
 
-    test_case = f'''TEST_CASE("{decl_type} a, b: {type_name} = {initial_value}; a = {assign_a_value}; b = {assign_b_value};")
+    test_case = f'''TEST_CASE("let a, b: {type_name} = {initial_value}; a = {assign_a_value}; b = {assign_b_value};")
 {{
 	intlib::memory::Memory mem;
 	mem.initialize();
 	CHECK(mem.is_current_scope_global());
 	intlib::ast::EvaluationContext ctx{{.memory = mem}};
 
-	auto declaration =
-		build_ast_test("{decl_type} a, b: {type_name} = {initial_value};", ale::parser::rule_e::Parse_Declaration);
+	auto declaration = build_ast_test("let a, b: {type_name} = {initial_value};", ale::parser::rule_e::Parse_Declaration);
 	REQUIRE(declaration.has_value());
 	auto decl_node = std::move(*declaration);
 
@@ -59,7 +58,7 @@ def generate_test_case(
     f.write(test_case)
 
 
-def write_test_file(decl_type, output_file, test_cases):
+def write_test_file(output_file, test_cases):
     
     with open(output_file, "w") as f:
         print_header(f)
@@ -70,7 +69,7 @@ def write_test_file(decl_type, output_file, test_cases):
 
         for type_name, cpp_type, initial, assign_a, assign_b in test_cases:
             generate_test_case(
-                f, decl_type, type_name, cpp_type, initial, assign_a, assign_b
+                f, type_name, cpp_type, initial, assign_a, assign_b
             )
 
         f.write("MAIN_TESTS;\n")
@@ -89,4 +88,4 @@ test_params_list = [
     ("i8", "int8_t", "-5", "-4", "-3"),
 ]
 
-write_test_file("test_003.cpp", "let", test_params_list)
+write_test_file("test_003.cpp", test_params_list)

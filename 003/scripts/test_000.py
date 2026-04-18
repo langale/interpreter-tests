@@ -3,20 +3,18 @@ sys.path.append("../..")
 
 from gen_utils.utils import *
 
-def generate_test_case(f, decl_type, ale_type, cpp_type, init_value, assign_value):
-    decl_code = f"{decl_type} a: {ale_type} = {init_value};"
+def generate_test_case(f, ale_type, cpp_type, init_value, assign_value):
+    decl_code = f"let a: {ale_type} = {init_value};"
     assign_code = f"a = {assign_value};"
 
-    test_case = f"""TEST_CASE("{decl_type} a: {ale_type} = {init_value}; a = {assign_value};")
+    test_case = f"""TEST_CASE("let a: {ale_type} = {init_value}; a = {assign_value};")
 {{
 	intlib::memory::Memory mem;
 	mem.initialize();
 	CHECK(mem.is_current_scope_global());
 	intlib::ast::EvaluationContext ctx{{.memory = mem}};
 
-	auto declaration = build_ast_test(
-		"{decl_code}", ale::parser::rule_e::Parse_Declaration
-	);
+	auto declaration = build_ast_test("{decl_code}", ale::parser::rule_e::Parse_Declaration);
 	REQUIRE(declaration.has_value());
 	auto decl_node = std::move(*declaration);
 
@@ -26,8 +24,7 @@ def generate_test_case(f, decl_type, ale_type, cpp_type, init_value, assign_valu
 
 	CHECK_VALUED_VARIABLE("a", false, "{ale_type}", {cpp_type}, {init_value});
 
-	auto assignation =
-		build_ast_test("{assign_code}", ale::parser::rule_e::Parse_Assignation);
+	auto assignation = build_ast_test("{assign_code}", ale::parser::rule_e::Parse_Assignation);
 	REQUIRE(assignation.has_value());
 	auto assignation_node = std::move(*assignation);
 
@@ -42,7 +39,7 @@ def generate_test_case(f, decl_type, ale_type, cpp_type, init_value, assign_valu
 
     f.write(test_case)
 
-def write_test_file(name, decl_type, test_params):
+def write_test_file(name, test_params):
 
     with open(name, "w") as f:
         print_header(f)
@@ -54,7 +51,7 @@ def write_test_file(name, decl_type, test_params):
 
         for ale_type, cpp_type, init_value, assign_value in test_params:
             generate_test_case(
-                f, decl_type, ale_type, cpp_type, init_value, assign_value
+                f, ale_type, cpp_type, init_value, assign_value
             )
 
         f.write("MAIN_TESTS;\n")
@@ -74,4 +71,4 @@ test_params_list = [
     ("i8", "int8_t", "-5", "-4"),
 ]
 
-write_test_file("test_000.cpp", "let", test_params_list)
+write_test_file("test_000.cpp", test_params_list)

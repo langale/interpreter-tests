@@ -4,9 +4,9 @@ sys.path.append("../..")
 from gen_utils.utils import *
 
 
-def generate_test_case(decl_type, f, type_name, cpp_type, init_a, init_b, assign_value):
+def generate_test_case(f, type_name, cpp_type, init_a, init_b, assign_value):
 
-    test_case = f'''TEST_CASE("{decl_type} a: {type_name} = {init_a}; {decl_type} b: {type_name} = {init_b}; a, b = {assign_value};")
+    test_case = f'''TEST_CASE("let a: {type_name} = {init_a}; let b: {type_name} = {init_b}; a, b = {assign_value};")
 {{
 	intlib::memory::Memory mem;
 	mem.initialize();
@@ -14,8 +14,7 @@ def generate_test_case(decl_type, f, type_name, cpp_type, init_a, init_b, assign
 	intlib::ast::EvaluationContext ctx{{.memory = mem}};
 
 	{{
-		auto declaration =
-			build_ast_test("{decl_type} a: {type_name} = {init_a};", ale::parser::rule_e::Parse_Declaration);
+		auto declaration = build_ast_test("let a: {type_name} = {init_a};", ale::parser::rule_e::Parse_Declaration);
 		REQUIRE(declaration.has_value());
 		auto declaration_node = std::move(*declaration);
 
@@ -25,8 +24,7 @@ def generate_test_case(decl_type, f, type_name, cpp_type, init_a, init_b, assign
 	}}
 
 	{{
-		auto declaration =
-			build_ast_test("{decl_type} b: {type_name} = {init_b};", ale::parser::rule_e::Parse_Declaration);
+		auto declaration = build_ast_test("let b: {type_name} = {init_b};", ale::parser::rule_e::Parse_Declaration);
 		REQUIRE(declaration.has_value());
 		auto declaration_node = std::move(*declaration);
 
@@ -57,7 +55,7 @@ def generate_test_case(decl_type, f, type_name, cpp_type, init_a, init_b, assign
     f.write(test_case)
 
 
-def write_test_file(output_file, decl_type, test_cases):
+def write_test_file(output_file, test_cases):
    
     with open(output_file, "w") as f:
         print_header(f)
@@ -67,7 +65,7 @@ def write_test_file(output_file, decl_type, test_cases):
         f.write("\n")
 
         for type_name, cpp_type, init_a, init_b, assign_value in test_cases:
-            generate_test_case(decl_type, f, type_name, cpp_type, init_a, init_b, assign_value)
+            generate_test_case(f, type_name, cpp_type, init_a, init_b, assign_value)
 
         f.write("MAIN_TESTS;\n")
 
@@ -85,4 +83,4 @@ test_cases = [
 	("i8", "int8_t", "-5", "-6", "-3"),
 ]
 
-write_test_file("test_010.cpp", "let", test_cases)
+write_test_file("test_010.cpp", test_cases)

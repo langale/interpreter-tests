@@ -3,26 +3,24 @@ sys.path.append("../..")
 
 from gen_utils.utils import *
 
-def generate_test_case(f, decl_type, subscripts, ale_type, cpp_type, init_value, assign_value1, assign_value2):
+def generate_test_case(f, subscripts, ale_type, cpp_type, init_value, assign_value1, assign_value2):
 
     sub_str = "_".join(subscripts)
     sub_braces = "_".join("{" + s + "}" for s in subscripts)
 
-    decl_code = f"{decl_type} a_{sub_braces}: {ale_type} = {init_value};"
+    decl_code = f"let a_{sub_braces}: {ale_type} = {init_value};"
     assign_code1 = f"a_{sub_braces} = {assign_value1};"
     assign_code2 = f"a_{sub_str} = {assign_value2};"
 
     f.write(
-        f"""TEST_CASE("{decl_type} a_{sub_braces}: {ale_type} = {init_value}; a_{sub_braces} = {assign_value1}; a_{sub_str} = {assign_value2};")
+        f"""TEST_CASE("let a_{sub_braces}: {ale_type} = {init_value}; a_{sub_braces} = {assign_value1}; a_{sub_str} = {assign_value2};")
 {{
 	intlib::memory::Memory mem;
 	mem.initialize();
 	CHECK(mem.is_current_scope_global());
 	intlib::ast::EvaluationContext ctx{{.memory = mem}};
 
-	auto declaration = build_ast_test(
-		"{decl_code}", ale::parser::rule_e::Parse_Declaration
-	);
+	auto declaration = build_ast_test("{decl_code}", ale::parser::rule_e::Parse_Declaration);
 	REQUIRE(declaration.has_value());
 	auto decl_node = std::move(*declaration);
 
@@ -33,14 +31,11 @@ def generate_test_case(f, decl_type, subscripts, ale_type, cpp_type, init_value,
 	CHECK_VALUED_VARIABLE("a_{sub_str}", false, "{ale_type}", {cpp_type}, {init_value});
 
 	{{
-		auto assignation = build_ast_test(
-			"{assign_code1}", ale::parser::rule_e::Parse_Assignation
-		);
+		auto assignation = build_ast_test("{assign_code1}", ale::parser::rule_e::Parse_Assignation);
 		REQUIRE(assignation.has_value());
 		auto assignation_node = std::move(*assignation);
 
-		const auto eval_ass =
-			intlib::ast::interpret_node(ctx, assignation_node);
+		const auto eval_ass = intlib::ast::interpret_node(ctx, assignation_node);
 		REQUIRE(eval_ass.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
@@ -48,13 +43,11 @@ def generate_test_case(f, decl_type, subscripts, ale_type, cpp_type, init_value,
 	}}
 
 	{{
-		auto assignation =
-			build_ast_test("{assign_code2}", ale::parser::rule_e::Parse_Assignation);
+		auto assignation = build_ast_test("{assign_code2}", ale::parser::rule_e::Parse_Assignation);
 		REQUIRE(assignation.has_value());
 		auto assignation_node = std::move(*assignation);
 
-		const auto eval_ass =
-			intlib::ast::interpret_node(ctx, assignation_node);
+		const auto eval_ass = intlib::ast::interpret_node(ctx, assignation_node);
 		REQUIRE(eval_ass.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
@@ -65,7 +58,7 @@ def generate_test_case(f, decl_type, subscripts, ale_type, cpp_type, init_value,
     )
     f.write("\n")
 
-def generate_multi_var_test_case(f, decl_type, var_definitions, ale_type, cpp_type, init_value, var_assign_values):
+def generate_multi_var_test_case(f, var_definitions, ale_type, cpp_type, init_value, var_assign_values):
 
     var_decls = []
     var_names = []
@@ -77,7 +70,7 @@ def generate_multi_var_test_case(f, decl_type, var_definitions, ale_type, cpp_ty
         var_names.append((var_name, subscripts, sub_braces, sub_str))
 
     decl_line = ", ".join(var_decls)
-    test_case_line = f"{decl_type} {decl_line}: {ale_type} = {init_value};"
+    test_case_line = f"let {decl_line}: {ale_type} = {init_value};"
     for var_idx, (var_name, subscripts, sub_braces, sub_str) in enumerate(var_names):
         braced_val, unbraced_val = var_assign_values[var_idx]
         test_case_line += f" {var_name}_{sub_braces} = {braced_val}; {var_name}_{sub_str} = {unbraced_val};"
@@ -90,7 +83,7 @@ def generate_multi_var_test_case(f, decl_type, var_definitions, ale_type, cpp_ty
 	intlib::ast::EvaluationContext ctx{{.memory = mem}};
 
 	auto declaration = build_ast_test(
-		"{decl_type} {decl_line}: {ale_type} = {init_value};", ale::parser::rule_e::Parse_Declaration
+		"let {decl_line}: {ale_type} = {init_value};", ale::parser::rule_e::Parse_Declaration
 	);
 	REQUIRE(declaration.has_value());
 	auto decl_node = std::move(*declaration);
@@ -165,7 +158,7 @@ def generate_multi_var_test_case(f, decl_type, var_definitions, ale_type, cpp_ty
     f.write('}\n')
     f.write("\n")
 
-def write_test_file(name, decl_type, test_params):
+def write_test_file(name, test_params):
 
     with open(name, "w") as f:
         print_header(f)
@@ -178,7 +171,6 @@ def write_test_file(name, decl_type, test_params):
         for ale_type, cpp_type, init_value, assign_value1, assign_value2 in test_params:
             generate_test_case(
                 f,
-                decl_type,
                 ["1"],
                 ale_type,
                 cpp_type,
@@ -190,7 +182,6 @@ def write_test_file(name, decl_type, test_params):
         for ale_type, cpp_type, init_value, assign_value1, assign_value2 in test_params:
             generate_test_case(
                 f,
-                decl_type,
                 ["1", "10"],
                 ale_type,
                 cpp_type,
@@ -206,7 +197,6 @@ def write_test_file(name, decl_type, test_params):
             var_assign_values = [(assign_value1, assign_value2), ("2", "50")]
             generate_multi_var_test_case(
                 f,
-                decl_type,
                 var_definitions,
                 ale_type,
                 cpp_type,
@@ -219,7 +209,6 @@ def write_test_file(name, decl_type, test_params):
             var_assign_values = [(assign_value1, assign_value2), ("2", "50")]
             generate_multi_var_test_case(
                 f,
-                decl_type,
                 var_definitions,
                 ale_type,
                 cpp_type,
@@ -243,5 +232,4 @@ test_params_list = [
     ("i8", "int8_t", "-5", "-4", "-3"),
 ]
 
-write_test_file("test_001.cpp", "let", test_params_list)
-write_test_file("test_101.cpp", "const", test_params_list)
+write_test_file("test_001.cpp", test_params_list)

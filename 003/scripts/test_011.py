@@ -4,7 +4,7 @@ sys.path.append("../..")
 from gen_utils.utils import *
 
 
-def generate_test_case(decl_type, f, type_name, cpp_type, init_a, init_b, assign_value, a_subscript, b_subscript, a_subscript_use, b_subscript_use):
+def generate_test_case(f, type_name, cpp_type, init_a, init_b, assign_value, a_subscript, b_subscript, a_subscript_use, b_subscript_use):
     a_decl = f"a_{{{a_subscript}}}"
     b_decl = f"b_{{{b_subscript}}}"
     a_use = f"a_{{{a_subscript}}}" if a_subscript_use else "a_1"
@@ -12,7 +12,7 @@ def generate_test_case(decl_type, f, type_name, cpp_type, init_a, init_b, assign
     a_var = "a_1"
     b_var = "b_1"
 
-    test_case = f'''TEST_CASE("{decl_type} {a_decl}: {type_name} = {init_a}; {decl_type} {b_decl}: {type_name} = {init_b}; {a_use}, {b_use} = {assign_value};")
+    test_case = f'''TEST_CASE("let {a_decl}: {type_name} = {init_a}; let {b_decl}: {type_name} = {init_b}; {a_use}, {b_use} = {assign_value};")
 {{
 	intlib::memory::Memory mem;
 	mem.initialize();
@@ -20,8 +20,7 @@ def generate_test_case(decl_type, f, type_name, cpp_type, init_a, init_b, assign
 	intlib::ast::EvaluationContext ctx{{.memory = mem}};
 
 	{{
-		auto declaration =
-			build_ast_test("{decl_type} {a_decl}: {type_name} = {init_a};", ale::parser::rule_e::Parse_Declaration);
+		auto declaration = build_ast_test("let {a_decl}: {type_name} = {init_a};", ale::parser::rule_e::Parse_Declaration);
 		REQUIRE(declaration.has_value());
 		auto declaration_node = std::move(*declaration);
 
@@ -31,8 +30,7 @@ def generate_test_case(decl_type, f, type_name, cpp_type, init_a, init_b, assign
 	}}
 
 	{{
-		auto declaration =
-			build_ast_test("{decl_type} {b_decl}: {type_name} = {init_b};", ale::parser::rule_e::Parse_Declaration);
+		auto declaration = build_ast_test("let {b_decl}: {type_name} = {init_b};", ale::parser::rule_e::Parse_Declaration);
 		REQUIRE(declaration.has_value());
 		auto declaration_node = std::move(*declaration);
 
@@ -62,7 +60,7 @@ def generate_test_case(decl_type, f, type_name, cpp_type, init_a, init_b, assign
 
     f.write(test_case)
 
-def write_test_file(output_file, decl_type, types, subscript_variations):
+def write_test_file(output_file, types, subscript_variations):
 
     with open(output_file, "w") as f:
         print_header(f)
@@ -74,7 +72,6 @@ def write_test_file(output_file, decl_type, types, subscript_variations):
         for type_name, cpp_type, init_a, init_b, assign_value in types:
             for a_decl, b_decl, a_use, b_use in subscript_variations:
                 generate_test_case(
-                    decl_type,
                     f,
                     type_name,
                     cpp_type,
@@ -110,5 +107,5 @@ subscript_variations = [
     ("1", "1", False, False),
 ]
 
-write_test_file("test_011.cpp", "let", types, subscript_variations)
+write_test_file("test_011.cpp", types, subscript_variations)
 

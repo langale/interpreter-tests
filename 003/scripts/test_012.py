@@ -4,17 +4,16 @@ sys.path.append("../..")
 from gen_utils.utils import *
 
 
-def generate_test_case(decl_type, f, type_name, cpp_type, initial_value, assign_value):
+def generate_test_case(f, type_name, cpp_type, initial_value, assign_value):
 
-    test_case = f'''TEST_CASE("{decl_type} a_{{1}}, ..., a_{{10}}: {type_name} = {initial_value}; a_{{1}}, ..., a_{{5}} = {assign_value};")
+    test_case = f'''TEST_CASE("let a_{{1}}, ..., a_{{10}}: {type_name} = {initial_value}; a_{{1}}, ..., a_{{5}} = {assign_value};")
 {{
 	intlib::memory::Memory mem;
 	mem.initialize();
 	CHECK(mem.is_current_scope_global());
 	intlib::ast::EvaluationContext ctx{{.memory = mem}};
 
-	auto declaration =
-		build_ast_test("{decl_type} a_{{1}}, ..., a_{{10}}: {type_name} = {initial_value};", ale::parser::rule_e::Parse_Declaration);
+	auto declaration = build_ast_test("let a_{{1}}, ..., a_{{10}}: {type_name} = {initial_value};", ale::parser::rule_e::Parse_Declaration);
 	REQUIRE(declaration.has_value());
 	auto decl_node = std::move(*declaration);
 
@@ -28,13 +27,11 @@ def generate_test_case(decl_type, f, type_name, cpp_type, initial_value, assign_
 	}}
 
 	{{
-		auto assignation =
-			build_ast_test("a_{{1}}, ..., a_{{5}} = {assign_value};", ale::parser::rule_e::Parse_Assignation);
+		auto assignation = build_ast_test("a_{{1}}, ..., a_{{5}} = {assign_value};", ale::parser::rule_e::Parse_Assignation);
 		REQUIRE(assignation.has_value());
 		auto assignation_node = std::move(*assignation);
 
-		const auto eval_ass =
-			intlib::ast::interpret_node(ctx, assignation_node);
+		const auto eval_ass = intlib::ast::interpret_node(ctx, assignation_node);
 		CHECK(eval_ass.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
@@ -54,7 +51,7 @@ def generate_test_case(decl_type, f, type_name, cpp_type, initial_value, assign_
 
     f.write(test_case)
 
-def write_test_file(output_file, decl_type, test_cases):
+def write_test_file(output_file, test_cases):
 
     with open(output_file, "w") as f:
         print_header(f)
@@ -79,7 +76,7 @@ make_variable_name(std::string_view name, const std::vector<int>& v)
         )
 
         for type_name, cpp_type, initial, assign in test_cases:
-            generate_test_case(decl_type, f, type_name, cpp_type, initial, assign)
+            generate_test_case(f, type_name, cpp_type, initial, assign)
 
         f.write("MAIN_TESTS;\n")
 
@@ -97,4 +94,4 @@ test_cases = [
 	("i8", "int8_t", "-5", "-3"),
 ]
 
-write_test_file("test_012.cpp", "let", test_cases)
+write_test_file("test_012.cpp", test_cases)
