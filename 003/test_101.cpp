@@ -860,7 +860,9 @@ TEST_CASE("declare a_{1}_{10}: i8; a_{1}_{10} = -4; a_1_10 = -3;")
 
 // -----------------------------------------------------------------------------
 
+// clang-format off
 TEST_CASE("declare a_{1}, b_{9}: u64; a_{1} = 4; a_1 = 3; b_{9} = 2; b_9 = 50;")
+// clang-format on
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
@@ -943,7 +945,9 @@ TEST_CASE("declare a_{1}, b_{9}: u64; a_{1} = 4; a_1 = 3; b_{9} = 2; b_9 = 50;")
 	}
 }
 
+// clang-format off
 TEST_CASE("declare a_{1}, b_{9}: u32; a_{1} = 4; a_1 = 3; b_{9} = 2; b_9 = 50;")
+// clang-format on
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
@@ -1026,7 +1030,9 @@ TEST_CASE("declare a_{1}, b_{9}: u32; a_{1} = 4; a_1 = 3; b_{9} = 2; b_9 = 50;")
 	}
 }
 
+// clang-format off
 TEST_CASE("declare a_{1}, b_{9}: u16; a_{1} = 4; a_1 = 3; b_{9} = 2; b_9 = 50;")
+// clang-format on
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
@@ -1109,7 +1115,9 @@ TEST_CASE("declare a_{1}, b_{9}: u16; a_{1} = 4; a_1 = 3; b_{9} = 2; b_9 = 50;")
 	}
 }
 
+// clang-format off
 TEST_CASE("declare a_{1}, b_{9}: u8; a_{1} = 4; a_1 = 3; b_{9} = 2; b_9 = 50;")
+// clang-format on
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
@@ -1192,9 +1200,9 @@ TEST_CASE("declare a_{1}, b_{9}: u8; a_{1} = 4; a_1 = 3; b_{9} = 2; b_9 = 50;")
 	}
 }
 
-TEST_CASE(
-	"declare a_{1}, b_{9}: i64; a_{1} = -4; a_1 = -3; b_{9} = 2; b_9 = 50;"
-)
+// clang-format off
+TEST_CASE("declare a_{1}, b_{9}: i64; a_{1} = -4; a_1 = -3; b_{9} = 2; b_9 = 50;")
+// clang-format on
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
@@ -1277,9 +1285,9 @@ TEST_CASE(
 	}
 }
 
-TEST_CASE(
-	"declare a_{1}, b_{9}: i32; a_{1} = -4; a_1 = -3; b_{9} = 2; b_9 = 50;"
-)
+// clang-format off
+TEST_CASE("declare a_{1}, b_{9}: i32; a_{1} = -4; a_1 = -3; b_{9} = 2; b_9 = 50;")
+// clang-format on
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
@@ -1362,9 +1370,9 @@ TEST_CASE(
 	}
 }
 
-TEST_CASE(
-	"declare a_{1}, b_{9}: i16; a_{1} = -4; a_1 = -3; b_{9} = 2; b_9 = 50;"
-)
+// clang-format off
+TEST_CASE("declare a_{1}, b_{9}: i16; a_{1} = -4; a_1 = -3; b_{9} = 2; b_9 = 50;")
+// clang-format on
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
@@ -1447,8 +1455,9 @@ TEST_CASE(
 	}
 }
 
-TEST_CASE("declare a_{1}, b_{9}: i8; a_{1} = -4; a_1 = -3; b_{9} = 2; b_9 = 50;"
-)
+// clang-format off
+TEST_CASE("declare a_{1}, b_{9}: i8; a_{1} = -4; a_1 = -3; b_{9} = 2; b_9 = 50;")
+// clang-format on
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
@@ -1531,8 +1540,9 @@ TEST_CASE("declare a_{1}, b_{9}: i8; a_{1} = -4; a_1 = -3; b_{9} = 2; b_9 = 50;"
 	}
 }
 
-TEST_CASE("declare a_{1}_{10}, b_{9}: u64; a_{1}_{10} = 4; a_1_10 = 3; b_{9} = "
-		  "2; b_9 = 50;")
+// clang-format off
+TEST_CASE("declare a_{1}_{10}, b_{9}: u64; a_{1}_{10} = 4; a_1_10 = 3; b_{9} = 2; b_9 = 50;")
+// clang-format on
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
@@ -1617,8 +1627,9 @@ TEST_CASE("declare a_{1}_{10}, b_{9}: u64; a_{1}_{10} = 4; a_1_10 = 3; b_{9} = "
 	}
 }
 
-TEST_CASE("declare a_{1}_{10}, b_{9}: u32; a_{1}_{10} = 4; a_1_10 = 3; b_{9} = "
-		  "2; b_9 = 50;")
+// clang-format off
+TEST_CASE("declare a_{1}_{10}, b_{9}: u32; a_{1}_{10} = 4; a_1_10 = 3; b_{9} = 2; b_9 = 50;")
+// clang-format on
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
@@ -1703,8 +1714,9 @@ TEST_CASE("declare a_{1}_{10}, b_{9}: u32; a_{1}_{10} = 4; a_1_10 = 3; b_{9} = "
 	}
 }
 
-TEST_CASE("declare a_{1}_{10}, b_{9}: u16; a_{1}_{10} = 4; a_1_10 = 3; b_{9} = "
-		  "2; b_9 = 50;")
+// clang-format off
+TEST_CASE("declare a_{1}_{10}, b_{9}: u16; a_{1}_{10} = 4; a_1_10 = 3; b_{9} = 2; b_9 = 50;")
+// clang-format on
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
@@ -1789,8 +1801,9 @@ TEST_CASE("declare a_{1}_{10}, b_{9}: u16; a_{1}_{10} = 4; a_1_10 = 3; b_{9} = "
 	}
 }
 
-TEST_CASE("declare a_{1}_{10}, b_{9}: u8; a_{1}_{10} = 4; a_1_10 = 3; b_{9} = "
-		  "2; b_9 = 50;")
+// clang-format off
+TEST_CASE("declare a_{1}_{10}, b_{9}: u8; a_{1}_{10} = 4; a_1_10 = 3; b_{9} = 2; b_9 = 50;")
+// clang-format on
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
@@ -1874,8 +1887,9 @@ TEST_CASE("declare a_{1}_{10}, b_{9}: u8; a_{1}_{10} = 4; a_1_10 = 3; b_{9} = "
 	}
 }
 
-TEST_CASE("declare a_{1}_{10}, b_{9}: i64; a_{1}_{10} = -4; a_1_10 = -3; b_{9} "
-		  "= 2; b_9 = 50;")
+// clang-format off
+TEST_CASE("declare a_{1}_{10}, b_{9}: i64; a_{1}_{10} = -4; a_1_10 = -3; b_{9} = 2; b_9 = 50;")
+// clang-format on
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
@@ -1960,8 +1974,9 @@ TEST_CASE("declare a_{1}_{10}, b_{9}: i64; a_{1}_{10} = -4; a_1_10 = -3; b_{9} "
 	}
 }
 
-TEST_CASE("declare a_{1}_{10}, b_{9}: i32; a_{1}_{10} = -4; a_1_10 = -3; b_{9} "
-		  "= 2; b_9 = 50;")
+// clang-format off
+TEST_CASE("declare a_{1}_{10}, b_{9}: i32; a_{1}_{10} = -4; a_1_10 = -3; b_{9} = 2; b_9 = 50;")
+// clang-format on
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
@@ -2046,8 +2061,9 @@ TEST_CASE("declare a_{1}_{10}, b_{9}: i32; a_{1}_{10} = -4; a_1_10 = -3; b_{9} "
 	}
 }
 
-TEST_CASE("declare a_{1}_{10}, b_{9}: i16; a_{1}_{10} = -4; a_1_10 = -3; b_{9} "
-		  "= 2; b_9 = 50;")
+// clang-format off
+TEST_CASE("declare a_{1}_{10}, b_{9}: i16; a_{1}_{10} = -4; a_1_10 = -3; b_{9} = 2; b_9 = 50;")
+// clang-format on
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
@@ -2132,8 +2148,9 @@ TEST_CASE("declare a_{1}_{10}, b_{9}: i16; a_{1}_{10} = -4; a_1_10 = -3; b_{9} "
 	}
 }
 
-TEST_CASE("declare a_{1}_{10}, b_{9}: i8; a_{1}_{10} = -4; a_1_10 = -3; b_{9} "
-		  "= 2; b_9 = 50;")
+// clang-format off
+TEST_CASE("declare a_{1}_{10}, b_{9}: i8; a_{1}_{10} = -4; a_1_10 = -3; b_{9} = 2; b_9 = 50;")
+// clang-format on
 {
 	intlib::memory::Memory mem;
 	mem.initialize();

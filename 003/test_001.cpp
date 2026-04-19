@@ -35,7 +35,7 @@
 #include "lib/utils.hpp"
 
 // clang-format off
-TEST_CASE("let a_{1}: u64 = 5; a_{1} = 4; a_1 = 3;")
+    TEST_CASE("let a_{1}: u64 = 5; a_{1} = 4; a_1 = 3;")
 // clang-format on
 {
 	intlib::memory::Memory mem;
@@ -86,7 +86,7 @@ TEST_CASE("let a_{1}: u64 = 5; a_{1} = 4; a_1 = 3;")
 }
 
 // clang-format off
-TEST_CASE("let a_{1}: u32 = 5; a_{1} = 4; a_1 = 3;")
+    TEST_CASE("let a_{1}: u32 = 5; a_{1} = 4; a_1 = 3;")
 // clang-format on
 {
 	intlib::memory::Memory mem;
@@ -137,7 +137,7 @@ TEST_CASE("let a_{1}: u32 = 5; a_{1} = 4; a_1 = 3;")
 }
 
 // clang-format off
-TEST_CASE("let a_{1}: u16 = 5; a_{1} = 4; a_1 = 3;")
+    TEST_CASE("let a_{1}: u16 = 5; a_{1} = 4; a_1 = 3;")
 // clang-format on
 {
 	intlib::memory::Memory mem;
@@ -188,7 +188,7 @@ TEST_CASE("let a_{1}: u16 = 5; a_{1} = 4; a_1 = 3;")
 }
 
 // clang-format off
-TEST_CASE("let a_{1}: u8 = 5; a_{1} = 4; a_1 = 3;")
+    TEST_CASE("let a_{1}: u8 = 5; a_{1} = 4; a_1 = 3;")
 // clang-format on
 {
 	intlib::memory::Memory mem;
@@ -239,7 +239,7 @@ TEST_CASE("let a_{1}: u8 = 5; a_{1} = 4; a_1 = 3;")
 }
 
 // clang-format off
-TEST_CASE("let a_{1}: i64 = -5; a_{1} = -4; a_1 = -3;")
+    TEST_CASE("let a_{1}: i64 = -5; a_{1} = -4; a_1 = -3;")
 // clang-format on
 {
 	intlib::memory::Memory mem;
@@ -290,7 +290,7 @@ TEST_CASE("let a_{1}: i64 = -5; a_{1} = -4; a_1 = -3;")
 }
 
 // clang-format off
-TEST_CASE("let a_{1}: i32 = -5; a_{1} = -4; a_1 = -3;")
+    TEST_CASE("let a_{1}: i32 = -5; a_{1} = -4; a_1 = -3;")
 // clang-format on
 {
 	intlib::memory::Memory mem;
@@ -341,7 +341,7 @@ TEST_CASE("let a_{1}: i32 = -5; a_{1} = -4; a_1 = -3;")
 }
 
 // clang-format off
-TEST_CASE("let a_{1}: i16 = -5; a_{1} = -4; a_1 = -3;")
+    TEST_CASE("let a_{1}: i16 = -5; a_{1} = -4; a_1 = -3;")
 // clang-format on
 {
 	intlib::memory::Memory mem;
@@ -392,7 +392,7 @@ TEST_CASE("let a_{1}: i16 = -5; a_{1} = -4; a_1 = -3;")
 }
 
 // clang-format off
-TEST_CASE("let a_{1}: i8 = -5; a_{1} = -4; a_1 = -3;")
+    TEST_CASE("let a_{1}: i8 = -5; a_{1} = -4; a_1 = -3;")
 // clang-format on
 {
 	intlib::memory::Memory mem;
@@ -443,7 +443,7 @@ TEST_CASE("let a_{1}: i8 = -5; a_{1} = -4; a_1 = -3;")
 }
 
 // clang-format off
-TEST_CASE("let a_{1}_{10}: u64 = 5; a_{1}_{10} = 4; a_1_10 = 3;")
+    TEST_CASE("let a_{1}_{10}: u64 = 5; a_{1}_{10} = 4; a_1_10 = 3;")
 // clang-format on
 {
 	intlib::memory::Memory mem;
@@ -495,7 +495,7 @@ TEST_CASE("let a_{1}_{10}: u64 = 5; a_{1}_{10} = 4; a_1_10 = 3;")
 }
 
 // clang-format off
-TEST_CASE("let a_{1}_{10}: u32 = 5; a_{1}_{10} = 4; a_1_10 = 3;")
+    TEST_CASE("let a_{1}_{10}: u32 = 5; a_{1}_{10} = 4; a_1_10 = 3;")
 // clang-format on
 {
 	intlib::memory::Memory mem;
@@ -547,7 +547,7 @@ TEST_CASE("let a_{1}_{10}: u32 = 5; a_{1}_{10} = 4; a_1_10 = 3;")
 }
 
 // clang-format off
-TEST_CASE("let a_{1}_{10}: u16 = 5; a_{1}_{10} = 4; a_1_10 = 3;")
+    TEST_CASE("let a_{1}_{10}: u16 = 5; a_{1}_{10} = 4; a_1_10 = 3;")
 // clang-format on
 {
 	intlib::memory::Memory mem;
@@ -599,7 +599,7 @@ TEST_CASE("let a_{1}_{10}: u16 = 5; a_{1}_{10} = 4; a_1_10 = 3;")
 }
 
 // clang-format off
-TEST_CASE("let a_{1}_{10}: u8 = 5; a_{1}_{10} = 4; a_1_10 = 3;")
+    TEST_CASE("let a_{1}_{10}: u8 = 5; a_{1}_{10} = 4; a_1_10 = 3;")
 // clang-format on
 {
 	intlib::memory::Memory mem;
@@ -651,7 +651,7 @@ TEST_CASE("let a_{1}_{10}: u8 = 5; a_{1}_{10} = 4; a_1_10 = 3;")
 }
 
 // clang-format off
-TEST_CASE("let a_{1}_{10}: i64 = -5; a_{1}_{10} = -4; a_1_10 = -3;")
+    TEST_CASE("let a_{1}_{10}: i64 = -5; a_{1}_{10} = -4; a_1_10 = -3;")
 // clang-format on
 {
 	intlib::memory::Memory mem;
@@ -703,7 +703,7 @@ TEST_CASE("let a_{1}_{10}: i64 = -5; a_{1}_{10} = -4; a_1_10 = -3;")
 }
 
 // clang-format off
-TEST_CASE("let a_{1}_{10}: i32 = -5; a_{1}_{10} = -4; a_1_10 = -3;")
+    TEST_CASE("let a_{1}_{10}: i32 = -5; a_{1}_{10} = -4; a_1_10 = -3;")
 // clang-format on
 {
 	intlib::memory::Memory mem;
@@ -755,7 +755,7 @@ TEST_CASE("let a_{1}_{10}: i32 = -5; a_{1}_{10} = -4; a_1_10 = -3;")
 }
 
 // clang-format off
-TEST_CASE("let a_{1}_{10}: i16 = -5; a_{1}_{10} = -4; a_1_10 = -3;")
+    TEST_CASE("let a_{1}_{10}: i16 = -5; a_{1}_{10} = -4; a_1_10 = -3;")
 // clang-format on
 {
 	intlib::memory::Memory mem;
@@ -807,7 +807,7 @@ TEST_CASE("let a_{1}_{10}: i16 = -5; a_{1}_{10} = -4; a_1_10 = -3;")
 }
 
 // clang-format off
-TEST_CASE("let a_{1}_{10}: i8 = -5; a_{1}_{10} = -4; a_1_10 = -3;")
+    TEST_CASE("let a_{1}_{10}: i8 = -5; a_{1}_{10} = -4; a_1_10 = -3;")
 // clang-format on
 {
 	intlib::memory::Memory mem;
