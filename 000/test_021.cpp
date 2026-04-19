@@ -35,126 +35,164 @@
 
 #include "lib/utils.hpp"
 
+// clang-format off
 TEST_CASE("10 - 2 * 3")
+// clang-format on
 {
-	INTERPRETER_TEST_CASE_BUILD_AST(ale::parser::rule_e::Parse_Expression_Arithmetic);
+	INTERPRETER_TEST_CASE_BUILD_AST(
+		ale::parser::rule_e::Parse_Expression_Arithmetic
+	);
 
 	const auto res = intlib::ast::interpret_node(ctx, n);
 	CHECK(res);
 
 	const auto& value = *res;
-	CHECK(intlib::detail::is_type<uint64_t>(value));
+	REQUIRE(intlib::detail::is_type<uint64_t>(value));
 	CHECK_EQ(4, std::any_cast<uint64_t>(value));
 }
 
+// clang-format off
 TEST_CASE("5 * 4 - 3")
+// clang-format on
 {
-	INTERPRETER_TEST_CASE_BUILD_AST(ale::parser::rule_e::Parse_Expression_Arithmetic);
+	INTERPRETER_TEST_CASE_BUILD_AST(
+		ale::parser::rule_e::Parse_Expression_Arithmetic
+	);
 
 	const auto res = intlib::ast::interpret_node(ctx, n);
 	CHECK(res);
 
 	const auto& value = *res;
-	CHECK(intlib::detail::is_type<uint64_t>(value));
+	REQUIRE(intlib::detail::is_type<uint64_t>(value));
 	CHECK_EQ(17, std::any_cast<uint64_t>(value));
 }
 
+// clang-format off
 TEST_CASE("20 - 5 * 2")
+// clang-format on
 {
-	INTERPRETER_TEST_CASE_BUILD_AST(ale::parser::rule_e::Parse_Expression_Arithmetic);
+	INTERPRETER_TEST_CASE_BUILD_AST(
+		ale::parser::rule_e::Parse_Expression_Arithmetic
+	);
 
 	const auto res = intlib::ast::interpret_node(ctx, n);
 	CHECK(res);
 
 	const auto& value = *res;
-	CHECK(intlib::detail::is_type<uint64_t>(value));
+	REQUIRE(intlib::detail::is_type<uint64_t>(value));
 	CHECK_EQ(10, std::any_cast<uint64_t>(value));
 }
 
+// clang-format off
 TEST_CASE("(10 - 2) * 3")
+// clang-format on
 {
-	INTERPRETER_TEST_CASE_BUILD_AST(ale::parser::rule_e::Parse_Expression_Arithmetic);
+	INTERPRETER_TEST_CASE_BUILD_AST(
+		ale::parser::rule_e::Parse_Expression_Arithmetic
+	);
 
 	const auto res = intlib::ast::interpret_node(ctx, n);
 	CHECK(res);
 
 	const auto& value = *res;
-	CHECK(intlib::detail::is_type<uint64_t>(value));
+	REQUIRE(intlib::detail::is_type<uint64_t>(value));
 	CHECK_EQ(24, std::any_cast<uint64_t>(value));
 }
 
+// clang-format off
 TEST_CASE("10 - (2 * 3)")
+// clang-format on
 {
-	INTERPRETER_TEST_CASE_BUILD_AST(ale::parser::rule_e::Parse_Expression_Arithmetic);
+	INTERPRETER_TEST_CASE_BUILD_AST(
+		ale::parser::rule_e::Parse_Expression_Arithmetic
+	);
 
 	const auto res = intlib::ast::interpret_node(ctx, n);
 	CHECK(res);
 
 	const auto& value = *res;
-	CHECK(intlib::detail::is_type<uint64_t>(value));
+	REQUIRE(intlib::detail::is_type<uint64_t>(value));
 	CHECK_EQ(4, std::any_cast<uint64_t>(value));
 }
 
+// clang-format off
 TEST_CASE("(5 * 3) - 2")
+// clang-format on
 {
-	INTERPRETER_TEST_CASE_BUILD_AST(ale::parser::rule_e::Parse_Expression_Arithmetic);
+	INTERPRETER_TEST_CASE_BUILD_AST(
+		ale::parser::rule_e::Parse_Expression_Arithmetic
+	);
 
 	const auto res = intlib::ast::interpret_node(ctx, n);
 	CHECK(res);
 
 	const auto& value = *res;
-	CHECK(intlib::detail::is_type<uint64_t>(value));
+	REQUIRE(intlib::detail::is_type<uint64_t>(value));
 	CHECK_EQ(13, std::any_cast<uint64_t>(value));
 }
 
+// clang-format off
 TEST_CASE("(20 - (5 * 2))")
+// clang-format on
 {
-	INTERPRETER_TEST_CASE_BUILD_AST(ale::parser::rule_e::Parse_Expression_Arithmetic);
+	INTERPRETER_TEST_CASE_BUILD_AST(
+		ale::parser::rule_e::Parse_Expression_Arithmetic
+	);
 
 	const auto res = intlib::ast::interpret_node(ctx, n);
 	CHECK(res);
 
 	const auto& value = *res;
-	CHECK(intlib::detail::is_type<uint64_t>(value));
+	REQUIRE(intlib::detail::is_type<uint64_t>(value));
 	CHECK_EQ(10, std::any_cast<uint64_t>(value));
 }
 
+// clang-format off
 TEST_CASE("(2 * (4 - 1))")
+// clang-format on
 {
-	INTERPRETER_TEST_CASE_BUILD_AST(ale::parser::rule_e::Parse_Expression_Arithmetic);
+	INTERPRETER_TEST_CASE_BUILD_AST(
+		ale::parser::rule_e::Parse_Expression_Arithmetic
+	);
 
 	const auto res = intlib::ast::interpret_node(ctx, n);
 	CHECK(res);
 
 	const auto& value = *res;
-	CHECK(intlib::detail::is_type<uint64_t>(value));
+	REQUIRE(intlib::detail::is_type<uint64_t>(value));
 	CHECK_EQ(6, std::any_cast<uint64_t>(value));
 }
 
-// -----------------------------------------------------------------------------
-
+// clang-format off
 TEST_CASE("(5.0 * 3) - 2")
+// clang-format on
 {
-	INTERPRETER_TEST_CASE_BUILD_AST(ale::parser::rule_e::Parse_Expression_Arithmetic);
+	INTERPRETER_TEST_CASE_BUILD_AST(
+		ale::parser::rule_e::Parse_Expression_Arithmetic
+	);
 
 	const auto res = intlib::ast::interpret_node(ctx, n);
 	CHECK(res);
 
 	const auto& value = *res;
-	CHECK(intlib::detail::is_type<double>(value));
-	CHECK_EQ(13, std::any_cast<double>(value));
+	REQUIRE(intlib::detail::is_type<double>(value));
+	CHECK_EQ(13.0, std::any_cast<double>(value));
 }
 
+// clang-format off
 TEST_CASE("(5 * 3.2) - 2")
+// clang-format on
 {
-	INTERPRETER_TEST_CASE_BUILD_AST(ale::parser::rule_e::Parse_Expression_Arithmetic);
+	INTERPRETER_TEST_CASE_BUILD_AST(
+		ale::parser::rule_e::Parse_Expression_Arithmetic
+	);
 
 	const auto res = intlib::ast::interpret_node(ctx, n);
 	CHECK(res);
 
 	const auto& value = *res;
-	CHECK(intlib::detail::is_type<double>(value));
-	CHECK_EQ(14, std::any_cast<double>(value));
+	REQUIRE(intlib::detail::is_type<double>(value));
+	CHECK_EQ(14.0, std::any_cast<double>(value));
 }
 
 MAIN_TESTS;
