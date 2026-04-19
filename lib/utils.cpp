@@ -45,6 +45,7 @@
 #include <ale/logger/Logger.hpp>
 
 #include <intlib/Program.hpp>
+#include <intlib/ast/interpretation.hpp>
 
 #include "lib/build_error_enum.hpp"
 
@@ -123,4 +124,15 @@ build_ast_test(const std::string& s, const ale::parser::rule_e func_name)
 	auto m = std::move(std::get<ale::parser::MatchedRule>(parse_res));
 
 	return std::move(m.node);
+}
+
+intlib::ast::EvaluationResult parse_and_eval(
+	const std::string& str,
+	const ale::parser::rule_e rule,
+	intlib::ast::EvaluationContext& ctx
+)
+{
+	auto declaration = build_ast_test(str, rule);
+	auto decl_node = std::move(*declaration);
+	return intlib::ast::interpret_node(ctx, decl_node);
 }

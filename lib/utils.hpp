@@ -69,6 +69,7 @@
 
 #include <intlib/memory/Memory.hpp>
 #include <intlib/ast/EvaluationContext.hpp>
+#include <intlib/ast/EvaluationResult.hpp>
 #include <intlib/ast/interpretation.hpp>
 
 #include "lib/build_error_enum.hpp"
@@ -105,3 +106,9 @@ build_ast_test(const std::string& s, ale::parser::rule_e rule);
 		CHECK_EQ(var.type, type_str_);                                         \
 		CHECK(intlib::detail::is_type<void>(var.value_w));                     \
 	}
+
+[[nodiscard]] intlib::ast::EvaluationResult parse_and_eval(
+	const std::string& str,
+	const ale::parser::rule_e rule,
+	intlib::ast::EvaluationContext& ctx
+);
