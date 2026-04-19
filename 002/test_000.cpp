@@ -32,10 +32,11 @@
  ********************************************************************/
 
 #include <intlib/detail/any_type.hpp>
-
 #include "lib/utils.hpp"
 
+// clang-format off
 TEST_CASE("let a: u64 = 5;")
+// clang-format on
 {
 	auto res = build_ast_test(
 		"let a: u64 = 5;", ale::parser::rule_e::Parse_Declaration
@@ -57,7 +58,9 @@ TEST_CASE("let a: u64 = 5;")
 	CHECK_VALUED_VARIABLE("a", false, "u64", uint64_t, 5);
 }
 
+// clang-format off
 TEST_CASE("let a: u32 = 5;")
+// clang-format on
 {
 	auto res = build_ast_test(
 		"let a: u32 = 5;", ale::parser::rule_e::Parse_Declaration
@@ -79,7 +82,9 @@ TEST_CASE("let a: u32 = 5;")
 	CHECK_VALUED_VARIABLE("a", false, "u32", uint32_t, 5);
 }
 
+// clang-format off
 TEST_CASE("let a: u16 = 5;")
+// clang-format on
 {
 	auto res = build_ast_test(
 		"let a: u16 = 5;", ale::parser::rule_e::Parse_Declaration
@@ -101,7 +106,9 @@ TEST_CASE("let a: u16 = 5;")
 	CHECK_VALUED_VARIABLE("a", false, "u16", uint16_t, 5);
 }
 
+// clang-format off
 TEST_CASE("let a: u8 = 5;")
+// clang-format on
 {
 	auto res = build_ast_test(
 		"let a: u8 = 5;", ale::parser::rule_e::Parse_Declaration
@@ -123,7 +130,9 @@ TEST_CASE("let a: u8 = 5;")
 	CHECK_VALUED_VARIABLE("a", false, "u8", uint8_t, 5);
 }
 
+// clang-format off
 TEST_CASE("let a: i64 = -5;")
+// clang-format on
 {
 	auto res = build_ast_test(
 		"let a: i64 = -5;", ale::parser::rule_e::Parse_Declaration
@@ -145,7 +154,9 @@ TEST_CASE("let a: i64 = -5;")
 	CHECK_VALUED_VARIABLE("a", false, "i64", int64_t, -5);
 }
 
+// clang-format off
 TEST_CASE("let a: i32 = -5;")
+// clang-format on
 {
 	auto res = build_ast_test(
 		"let a: i32 = -5;", ale::parser::rule_e::Parse_Declaration
@@ -167,7 +178,9 @@ TEST_CASE("let a: i32 = -5;")
 	CHECK_VALUED_VARIABLE("a", false, "i32", int32_t, -5);
 }
 
+// clang-format off
 TEST_CASE("let a: i16 = -5;")
+// clang-format on
 {
 	auto res = build_ast_test(
 		"let a: i16 = -5;", ale::parser::rule_e::Parse_Declaration
@@ -189,7 +202,9 @@ TEST_CASE("let a: i16 = -5;")
 	CHECK_VALUED_VARIABLE("a", false, "i16", int16_t, -5);
 }
 
+// clang-format off
 TEST_CASE("let a: i8 = -5;")
+// clang-format on
 {
 	auto res = build_ast_test(
 		"let a: i8 = -5;", ale::parser::rule_e::Parse_Declaration

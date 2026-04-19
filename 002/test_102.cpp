@@ -32,7 +32,6 @@
  ********************************************************************/
 
 #include <intlib/detail/any_type.hpp>
-
 #include "lib/utils.hpp"
 
 [[nodiscard]] std::string
@@ -46,7 +45,9 @@ make_variable_name(std::string_view name, const std::vector<int>& v)
 	return n;
 }
 
+// clang-format off
 TEST_CASE("declare a_{1}, ..., a_{10}: u64;")
+// clang-format on
 {
 	auto res = build_ast_test(
 		"declare a_{1}, ..., a_{10}: u64;",
@@ -72,7 +73,9 @@ TEST_CASE("declare a_{1}, ..., a_{10}: u64;")
 	}
 }
 
+// clang-format off
 TEST_CASE("declare a_{1}, ..., a_{10}: u32;")
+// clang-format on
 {
 	auto res = build_ast_test(
 		"declare a_{1}, ..., a_{10}: u32;",
@@ -98,7 +101,9 @@ TEST_CASE("declare a_{1}, ..., a_{10}: u32;")
 	}
 }
 
+// clang-format off
 TEST_CASE("declare a_{1}, ..., a_{10}: u16;")
+// clang-format on
 {
 	auto res = build_ast_test(
 		"declare a_{1}, ..., a_{10}: u16;",
@@ -124,7 +129,9 @@ TEST_CASE("declare a_{1}, ..., a_{10}: u16;")
 	}
 }
 
+// clang-format off
 TEST_CASE("declare a_{1}, ..., a_{10}: u8;")
+// clang-format on
 {
 	auto res = build_ast_test(
 		"declare a_{1}, ..., a_{10}: u8;",
@@ -150,7 +157,9 @@ TEST_CASE("declare a_{1}, ..., a_{10}: u8;")
 	}
 }
 
+// clang-format off
 TEST_CASE("declare a_{1}, ..., a_{10}: i64;")
+// clang-format on
 {
 	auto res = build_ast_test(
 		"declare a_{1}, ..., a_{10}: i64;",
@@ -176,7 +185,9 @@ TEST_CASE("declare a_{1}, ..., a_{10}: i64;")
 	}
 }
 
+// clang-format off
 TEST_CASE("declare a_{1}, ..., a_{10}: i32;")
+// clang-format on
 {
 	auto res = build_ast_test(
 		"declare a_{1}, ..., a_{10}: i32;",
@@ -202,7 +213,9 @@ TEST_CASE("declare a_{1}, ..., a_{10}: i32;")
 	}
 }
 
+// clang-format off
 TEST_CASE("declare a_{1}, ..., a_{10}: i16;")
+// clang-format on
 {
 	auto res = build_ast_test(
 		"declare a_{1}, ..., a_{10}: i16;",
@@ -228,7 +241,9 @@ TEST_CASE("declare a_{1}, ..., a_{10}: i16;")
 	}
 }
 
+// clang-format off
 TEST_CASE("declare a_{1}, ..., a_{10}: i8;")
+// clang-format on
 {
 	auto res = build_ast_test(
 		"declare a_{1}, ..., a_{10}: i8;",

@@ -32,10 +32,11 @@
  ********************************************************************/
 
 #include <intlib/detail/any_type.hpp>
-
 #include "lib/utils.hpp"
 
+// clang-format off
 TEST_CASE("declare a, b: u64;")
+// clang-format on
 {
 	auto res = build_ast_test(
 		"declare a, b: u64;", ale::parser::rule_e::Parse_Declaration
@@ -58,7 +59,9 @@ TEST_CASE("declare a, b: u64;")
 	CHECK_VALUELESS_VARIABLE("b", false, "u64", uint64_t);
 }
 
+// clang-format off
 TEST_CASE("declare a, b: u32;")
+// clang-format on
 {
 	auto res = build_ast_test(
 		"declare a, b: u32;", ale::parser::rule_e::Parse_Declaration
@@ -81,7 +84,9 @@ TEST_CASE("declare a, b: u32;")
 	CHECK_VALUELESS_VARIABLE("b", false, "u32", uint32_t);
 }
 
+// clang-format off
 TEST_CASE("declare a, b: u16;")
+// clang-format on
 {
 	auto res = build_ast_test(
 		"declare a, b: u16;", ale::parser::rule_e::Parse_Declaration
@@ -104,7 +109,9 @@ TEST_CASE("declare a, b: u16;")
 	CHECK_VALUELESS_VARIABLE("b", false, "u16", uint16_t);
 }
 
+// clang-format off
 TEST_CASE("declare a, b: u8;")
+// clang-format on
 {
 	auto res = build_ast_test(
 		"declare a, b: u8;", ale::parser::rule_e::Parse_Declaration
@@ -127,7 +134,9 @@ TEST_CASE("declare a, b: u8;")
 	CHECK_VALUELESS_VARIABLE("b", false, "u8", uint8_t);
 }
 
+// clang-format off
 TEST_CASE("declare a, b, c: u64;")
+// clang-format on
 {
 	auto res = build_ast_test(
 		"declare a, b, c: u64;", ale::parser::rule_e::Parse_Declaration
@@ -151,7 +160,9 @@ TEST_CASE("declare a, b, c: u64;")
 	CHECK_VALUELESS_VARIABLE("c", false, "u64", uint64_t);
 }
 
+// clang-format off
 TEST_CASE("declare a, b, c: u32;")
+// clang-format on
 {
 	auto res = build_ast_test(
 		"declare a, b, c: u32;", ale::parser::rule_e::Parse_Declaration
@@ -175,7 +186,9 @@ TEST_CASE("declare a, b, c: u32;")
 	CHECK_VALUELESS_VARIABLE("c", false, "u32", uint32_t);
 }
 
+// clang-format off
 TEST_CASE("declare a, b, c: u16;")
+// clang-format on
 {
 	auto res = build_ast_test(
 		"declare a, b, c: u16;", ale::parser::rule_e::Parse_Declaration
@@ -199,7 +212,9 @@ TEST_CASE("declare a, b, c: u16;")
 	CHECK_VALUELESS_VARIABLE("c", false, "u16", uint16_t);
 }
 
+// clang-format off
 TEST_CASE("declare a, b, c: u8;")
+// clang-format on
 {
 	auto res = build_ast_test(
 		"declare a, b, c: u8;", ale::parser::rule_e::Parse_Declaration
@@ -223,7 +238,9 @@ TEST_CASE("declare a, b, c: u8;")
 	CHECK_VALUELESS_VARIABLE("c", false, "u8", uint8_t);
 }
 
+// clang-format off
 TEST_CASE("declare a, b: i64;")
+// clang-format on
 {
 	auto res = build_ast_test(
 		"declare a, b: i64;", ale::parser::rule_e::Parse_Declaration
@@ -246,7 +263,9 @@ TEST_CASE("declare a, b: i64;")
 	CHECK_VALUELESS_VARIABLE("b", false, "i64", int64_t);
 }
 
+// clang-format off
 TEST_CASE("declare a, b: i32;")
+// clang-format on
 {
 	auto res = build_ast_test(
 		"declare a, b: i32;", ale::parser::rule_e::Parse_Declaration
@@ -269,7 +288,9 @@ TEST_CASE("declare a, b: i32;")
 	CHECK_VALUELESS_VARIABLE("b", false, "i32", int32_t);
 }
 
+// clang-format off
 TEST_CASE("declare a, b: i16;")
+// clang-format on
 {
 	auto res = build_ast_test(
 		"declare a, b: i16;", ale::parser::rule_e::Parse_Declaration
@@ -292,7 +313,9 @@ TEST_CASE("declare a, b: i16;")
 	CHECK_VALUELESS_VARIABLE("b", false, "i16", int16_t);
 }
 
+// clang-format off
 TEST_CASE("declare a, b: i8;")
+// clang-format on
 {
 	auto res = build_ast_test(
 		"declare a, b: i8;", ale::parser::rule_e::Parse_Declaration
@@ -315,7 +338,9 @@ TEST_CASE("declare a, b: i8;")
 	CHECK_VALUELESS_VARIABLE("b", false, "i8", int8_t);
 }
 
+// clang-format off
 TEST_CASE("declare a, b, c: i64;")
+// clang-format on
 {
 	auto res = build_ast_test(
 		"declare a, b, c: i64;", ale::parser::rule_e::Parse_Declaration
@@ -339,7 +364,9 @@ TEST_CASE("declare a, b, c: i64;")
 	CHECK_VALUELESS_VARIABLE("c", false, "i64", int64_t);
 }
 
+// clang-format off
 TEST_CASE("declare a, b, c: i32;")
+// clang-format on
 {
 	auto res = build_ast_test(
 		"declare a, b, c: i32;", ale::parser::rule_e::Parse_Declaration
@@ -363,7 +390,9 @@ TEST_CASE("declare a, b, c: i32;")
 	CHECK_VALUELESS_VARIABLE("c", false, "i32", int32_t);
 }
 
+// clang-format off
 TEST_CASE("declare a, b, c: i16;")
+// clang-format on
 {
 	auto res = build_ast_test(
 		"declare a, b, c: i16;", ale::parser::rule_e::Parse_Declaration
@@ -387,7 +416,9 @@ TEST_CASE("declare a, b, c: i16;")
 	CHECK_VALUELESS_VARIABLE("c", false, "i16", int16_t);
 }
 
+// clang-format off
 TEST_CASE("declare a, b, c: i8;")
+// clang-format on
 {
 	auto res = build_ast_test(
 		"declare a, b, c: i8;", ale::parser::rule_e::Parse_Declaration
@@ -411,7 +442,9 @@ TEST_CASE("declare a, b, c: i8;")
 	CHECK_VALUELESS_VARIABLE("c", false, "i8", int8_t);
 }
 
+// clang-format off
 TEST_CASE("declare a_{1}, b_{9}: u64;")
+// clang-format on
 {
 	auto res = build_ast_test(
 		"declare a_{1}, b_{9}: u64;", ale::parser::rule_e::Parse_Declaration
@@ -434,7 +467,9 @@ TEST_CASE("declare a_{1}, b_{9}: u64;")
 	CHECK_VALUELESS_VARIABLE("b_9", false, "u64", uint64_t);
 }
 
+// clang-format off
 TEST_CASE("declare a_{1}, b_{9}: u32;")
+// clang-format on
 {
 	auto res = build_ast_test(
 		"declare a_{1}, b_{9}: u32;", ale::parser::rule_e::Parse_Declaration
@@ -457,7 +492,9 @@ TEST_CASE("declare a_{1}, b_{9}: u32;")
 	CHECK_VALUELESS_VARIABLE("b_9", false, "u32", uint32_t);
 }
 
+// clang-format off
 TEST_CASE("declare a_{1}, b_{9}: u16;")
+// clang-format on
 {
 	auto res = build_ast_test(
 		"declare a_{1}, b_{9}: u16;", ale::parser::rule_e::Parse_Declaration
@@ -480,7 +517,9 @@ TEST_CASE("declare a_{1}, b_{9}: u16;")
 	CHECK_VALUELESS_VARIABLE("b_9", false, "u16", uint16_t);
 }
 
+// clang-format off
 TEST_CASE("declare a_{1}, b_{9}: u8;")
+// clang-format on
 {
 	auto res = build_ast_test(
 		"declare a_{1}, b_{9}: u8;", ale::parser::rule_e::Parse_Declaration
@@ -503,7 +542,9 @@ TEST_CASE("declare a_{1}, b_{9}: u8;")
 	CHECK_VALUELESS_VARIABLE("b_9", false, "u8", uint8_t);
 }
 
+// clang-format off
 TEST_CASE("declare a_{1}, b_{9}: i64;")
+// clang-format on
 {
 	auto res = build_ast_test(
 		"declare a_{1}, b_{9}: i64;", ale::parser::rule_e::Parse_Declaration
@@ -526,7 +567,9 @@ TEST_CASE("declare a_{1}, b_{9}: i64;")
 	CHECK_VALUELESS_VARIABLE("b_9", false, "i64", int64_t);
 }
 
+// clang-format off
 TEST_CASE("declare a_{1}, b_{9}: i32;")
+// clang-format on
 {
 	auto res = build_ast_test(
 		"declare a_{1}, b_{9}: i32;", ale::parser::rule_e::Parse_Declaration
@@ -549,7 +592,9 @@ TEST_CASE("declare a_{1}, b_{9}: i32;")
 	CHECK_VALUELESS_VARIABLE("b_9", false, "i32", int32_t);
 }
 
+// clang-format off
 TEST_CASE("declare a_{1}, b_{9}: i16;")
+// clang-format on
 {
 	auto res = build_ast_test(
 		"declare a_{1}, b_{9}: i16;", ale::parser::rule_e::Parse_Declaration
@@ -572,7 +617,9 @@ TEST_CASE("declare a_{1}, b_{9}: i16;")
 	CHECK_VALUELESS_VARIABLE("b_9", false, "i16", int16_t);
 }
 
+// clang-format off
 TEST_CASE("declare a_{1}, b_{9}: i8;")
+// clang-format on
 {
 	auto res = build_ast_test(
 		"declare a_{1}, b_{9}: i8;", ale::parser::rule_e::Parse_Declaration
@@ -595,7 +642,9 @@ TEST_CASE("declare a_{1}, b_{9}: i8;")
 	CHECK_VALUELESS_VARIABLE("b_9", false, "i8", int8_t);
 }
 
+// clang-format off
 TEST_CASE("declare a_{1}_{10}, b_{9}: u64;")
+// clang-format on
 {
 	auto res = build_ast_test(
 		"declare a_{1}_{10}, b_{9}: u64;",
@@ -619,7 +668,9 @@ TEST_CASE("declare a_{1}_{10}, b_{9}: u64;")
 	CHECK_VALUELESS_VARIABLE("b_9", false, "u64", uint64_t);
 }
 
+// clang-format off
 TEST_CASE("declare a_{1}_{10}, b_{9}: u32;")
+// clang-format on
 {
 	auto res = build_ast_test(
 		"declare a_{1}_{10}, b_{9}: u32;",
@@ -643,7 +694,9 @@ TEST_CASE("declare a_{1}_{10}, b_{9}: u32;")
 	CHECK_VALUELESS_VARIABLE("b_9", false, "u32", uint32_t);
 }
 
+// clang-format off
 TEST_CASE("declare a_{1}_{10}, b_{9}: u16;")
+// clang-format on
 {
 	auto res = build_ast_test(
 		"declare a_{1}_{10}, b_{9}: u16;",
@@ -667,7 +720,9 @@ TEST_CASE("declare a_{1}_{10}, b_{9}: u16;")
 	CHECK_VALUELESS_VARIABLE("b_9", false, "u16", uint16_t);
 }
 
+// clang-format off
 TEST_CASE("declare a_{1}_{10}, b_{9}: u8;")
+// clang-format on
 {
 	auto res = build_ast_test(
 		"declare a_{1}_{10}, b_{9}: u8;", ale::parser::rule_e::Parse_Declaration
@@ -690,7 +745,9 @@ TEST_CASE("declare a_{1}_{10}, b_{9}: u8;")
 	CHECK_VALUELESS_VARIABLE("b_9", false, "u8", uint8_t);
 }
 
+// clang-format off
 TEST_CASE("declare a_{1}_{10}, b_{9}: i64;")
+// clang-format on
 {
 	auto res = build_ast_test(
 		"declare a_{1}_{10}, b_{9}: i64;",
@@ -714,7 +771,9 @@ TEST_CASE("declare a_{1}_{10}, b_{9}: i64;")
 	CHECK_VALUELESS_VARIABLE("b_9", false, "i64", int64_t);
 }
 
+// clang-format off
 TEST_CASE("declare a_{1}_{10}, b_{9}: i32;")
+// clang-format on
 {
 	auto res = build_ast_test(
 		"declare a_{1}_{10}, b_{9}: i32;",
@@ -738,7 +797,9 @@ TEST_CASE("declare a_{1}_{10}, b_{9}: i32;")
 	CHECK_VALUELESS_VARIABLE("b_9", false, "i32", int32_t);
 }
 
+// clang-format off
 TEST_CASE("declare a_{1}_{10}, b_{9}: i16;")
+// clang-format on
 {
 	auto res = build_ast_test(
 		"declare a_{1}_{10}, b_{9}: i16;",
@@ -762,7 +823,9 @@ TEST_CASE("declare a_{1}_{10}, b_{9}: i16;")
 	CHECK_VALUELESS_VARIABLE("b_9", false, "i16", int16_t);
 }
 
+// clang-format off
 TEST_CASE("declare a_{1}_{10}, b_{9}: i8;")
+// clang-format on
 {
 	auto res = build_ast_test(
 		"declare a_{1}_{10}, b_{9}: i8;", ale::parser::rule_e::Parse_Declaration
