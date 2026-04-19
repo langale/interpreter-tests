@@ -29,13 +29,12 @@ def generate_test_case(f, decl_type, ale_type, cpp_type, init_values_str):
 
         const std::vector<int64_t> values{{ {init_values_str} }};
         for (size_t i = 0; i < values.size(); ++i) {{
-            const std::string name = make_variable_name("a", {{i}});
+            const std::string name = make_variable_name("a", {{static_cast<int>(i) + 1}});
             CHECK_VALUED_VARIABLE(name, {is_constant}, "{ale_type}", {cpp_type}, values[i]);
         }}
     }}
+    
     """
-
-    test_case += '}'
 
     f.write(test_case)
 
@@ -49,18 +48,18 @@ def write_test_file(name, decl_type, test_params):
         #include <intlib/detail/any_type.hpp>
         #include "lib/utils.hpp"
         
-		[[nodiscard]] std::string
-		make_variable_name(std::string_view name, const std::vector<int>& v)
-		{
-			using namespace std::literals;
-			std::string n{name};
-			for (const int i : v) {
-				n += "_"s + std::to_string(i);
-			}
-			return n;
-		}
+        [[nodiscard]] std::string
+        make_variable_name(std::string_view name, const std::vector<int>& v)
+        {
+            using namespace std::literals;
+            std::string n{name};
+            for (const int i : v) {
+                n += "_"s + std::to_string(i);
+            }
+            return n;
+        }
 
-		""")
+        """)
 
         for ale_type, cpp_type, init_values in test_params:
             generate_test_case(

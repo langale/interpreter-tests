@@ -6,23 +6,22 @@ from gen_utils.utils import *
 
 
 def generate_test_case(f, decl_type, vars_list, ale_type, cpp_type, init_values):
-    # Build the variable declarations and check statements
+    
     var_decls = ", ".join(vars_list)
     test_case_line = f"{decl_type} {var_decls}: {ale_type} = {init_values};"
 
-    # Create check statements for each variable
+    is_constant = "true" if decl_type == "const" else "false"
+
     values = init_values.split(",")
     check_statements = ""
+    
     for var_name, value in zip(vars_list, values):
-        # Normalize variable name for checking (replace { and } with underscores)
         check_var_name = var_name.replace("{", "").replace("}", "")
-        check_statements += f'\tCHECK_VALUED_VARIABLE("{check_var_name}", false, "{ale_type}", {cpp_type}, {value});\n'
+        check_statements += f'\tCHECK_VALUED_VARIABLE("{check_var_name}", {is_constant}, "{ale_type}", {cpp_type}, {value});\n'
 
     test_case = f"""{test_title_string(test_case_line)}
     {{
-        auto res = build_ast_test(
-            "{test_case_line}", ale::parser::rule_e::Parse_Declaration
-        );
+        auto res = build_ast_test("{test_case_line}", ale::parser::rule_e::Parse_Declaration);
         REQUIRE(res.has_value());
 
         auto n = std::move(*res);
@@ -51,11 +50,11 @@ def write_test_file(name, decl_type, test_params):
         f.write("\n")
 
         f.write(
-            """
+        """
         #include <intlib/detail/any_type.hpp>
         #include "lib/utils.hpp"
         
-		"""
+        """
         )
 
         for vars_list, ale_type, cpp_type, init_values in test_params:

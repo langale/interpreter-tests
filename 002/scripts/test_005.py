@@ -52,7 +52,7 @@ def write_test_file(name, decl_type, test_params):
         #include <intlib/detail/any_type.hpp>
         #include "lib/utils.hpp"
         
-		"""
+        """
         )
 
         for vars_list, ale_type, cpp_type, init_values in test_params:
