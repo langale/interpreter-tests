@@ -57,23 +57,23 @@ def write_test_file(output_file, test_cases):
     with open(output_file, "w") as f:
         print_header(f)
 
-        f.write("#include <intlib/detail/any_type.hpp>\n")
-        f.write('#include "lib/utils.hpp"\n')
-        f.write("\n")
         f.write(
-            """
-[[nodiscard]] std::string
-make_variable_name(std::string_view name, const std::vector<int>& v)
-{
-	using namespace std::literals;
-	std::string n{name};
-	for (const int i : v) {
-		n += "_"s + std::to_string(i);
-	}
-	return n;
-}
+        """
+        #include <intlib/detail/any_type.hpp>
+        #include "lib/utils.hpp"
+        
+		[[nodiscard]] std::string
+		make_variable_name(std::string_view name, const std::vector<int>& v)
+		{
+			using namespace std::literals;
+			std::string n{name};
+			for (const int i : v) {
+				n += "_"s + std::to_string(i);
+			}
+			return n;
+		}
 
-"""
+		"""
         )
 
         for type_name, cpp_type, initial, assign in test_cases:
