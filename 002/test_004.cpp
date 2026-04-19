@@ -69,11 +69,13 @@ TEST_CASE("let a_{1}, ..., a_{10}: u64 = 1,2,3,4,5,6,7,8,9,10;")
 
 	const std::vector<int64_t> values{1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
 	for (size_t i = 0; i < values.size(); ++i) {
-		const std::string name = make_variable_name("a", {i});
+		const std::string name =
+			make_variable_name("a", {static_cast<int>(i) + 1});
 		CHECK_VALUED_VARIABLE(name, false, "u64", uint64_t, values[i]);
 	}
 }
-} // clang-format off
+
+// clang-format off
 TEST_CASE("let a_{1}, ..., a_{10}: u32 = 1,2,3,4,5,6,7,8,9,10;")
 // clang-format on
 {
@@ -97,11 +99,13 @@ TEST_CASE("let a_{1}, ..., a_{10}: u32 = 1,2,3,4,5,6,7,8,9,10;")
 
 	const std::vector<int64_t> values{1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
 	for (size_t i = 0; i < values.size(); ++i) {
-		const std::string name = make_variable_name("a", {i});
+		const std::string name =
+			make_variable_name("a", {static_cast<int>(i) + 1});
 		CHECK_VALUED_VARIABLE(name, false, "u32", uint32_t, values[i]);
 	}
 }
-} // clang-format off
+
+// clang-format off
 TEST_CASE("let a_{1}, ..., a_{10}: u16 = 1,2,3,4,5,6,7,8,9,10;")
 // clang-format on
 {
@@ -125,11 +129,13 @@ TEST_CASE("let a_{1}, ..., a_{10}: u16 = 1,2,3,4,5,6,7,8,9,10;")
 
 	const std::vector<int64_t> values{1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
 	for (size_t i = 0; i < values.size(); ++i) {
-		const std::string name = make_variable_name("a", {i});
+		const std::string name =
+			make_variable_name("a", {static_cast<int>(i) + 1});
 		CHECK_VALUED_VARIABLE(name, false, "u16", uint16_t, values[i]);
 	}
 }
-} // clang-format off
+
+// clang-format off
 TEST_CASE("let a_{1}, ..., a_{10}: u8 = 1,2,3,4,5,6,7,8,9,10;")
 // clang-format on
 {
@@ -153,11 +159,13 @@ TEST_CASE("let a_{1}, ..., a_{10}: u8 = 1,2,3,4,5,6,7,8,9,10;")
 
 	const std::vector<int64_t> values{1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
 	for (size_t i = 0; i < values.size(); ++i) {
-		const std::string name = make_variable_name("a", {i});
+		const std::string name =
+			make_variable_name("a", {static_cast<int>(i) + 1});
 		CHECK_VALUED_VARIABLE(name, false, "u8", uint8_t, values[i]);
 	}
 }
-} // clang-format off
+
+// clang-format off
 TEST_CASE("let a_{1}, ..., a_{10}: i64 = -10,-9,-8,-7,-6,-5,-4,-3,-2,-1;")
 // clang-format on
 {
@@ -181,11 +189,13 @@ TEST_CASE("let a_{1}, ..., a_{10}: i64 = -10,-9,-8,-7,-6,-5,-4,-3,-2,-1;")
 
 	const std::vector<int64_t> values{-10, -9, -8, -7, -6, -5, -4, -3, -2, -1};
 	for (size_t i = 0; i < values.size(); ++i) {
-		const std::string name = make_variable_name("a", {i});
+		const std::string name =
+			make_variable_name("a", {static_cast<int>(i) + 1});
 		CHECK_VALUED_VARIABLE(name, false, "i64", int64_t, values[i]);
 	}
 }
-} // clang-format off
+
+// clang-format off
 TEST_CASE("let a_{1}, ..., a_{10}: i32 = -10,-9,-8,-7,-6,-5,-4,-3,-2,-1;")
 // clang-format on
 {
@@ -209,11 +219,13 @@ TEST_CASE("let a_{1}, ..., a_{10}: i32 = -10,-9,-8,-7,-6,-5,-4,-3,-2,-1;")
 
 	const std::vector<int64_t> values{-10, -9, -8, -7, -6, -5, -4, -3, -2, -1};
 	for (size_t i = 0; i < values.size(); ++i) {
-		const std::string name = make_variable_name("a", {i});
+		const std::string name =
+			make_variable_name("a", {static_cast<int>(i) + 1});
 		CHECK_VALUED_VARIABLE(name, false, "i32", int32_t, values[i]);
 	}
 }
-} // clang-format off
+
+// clang-format off
 TEST_CASE("let a_{1}, ..., a_{10}: i16 = -10,-9,-8,-7,-6,-5,-4,-3,-2,-1;")
 // clang-format on
 {
@@ -237,11 +249,13 @@ TEST_CASE("let a_{1}, ..., a_{10}: i16 = -10,-9,-8,-7,-6,-5,-4,-3,-2,-1;")
 
 	const std::vector<int64_t> values{-10, -9, -8, -7, -6, -5, -4, -3, -2, -1};
 	for (size_t i = 0; i < values.size(); ++i) {
-		const std::string name = make_variable_name("a", {i});
+		const std::string name =
+			make_variable_name("a", {static_cast<int>(i) + 1});
 		CHECK_VALUED_VARIABLE(name, false, "i16", int16_t, values[i]);
 	}
 }
-} // clang-format off
+
+// clang-format off
 TEST_CASE("let a_{1}, ..., a_{10}: i8 = -10,-9,-8,-7,-6,-5,-4,-3,-2,-1;")
 // clang-format on
 {
@@ -265,9 +279,10 @@ TEST_CASE("let a_{1}, ..., a_{10}: i8 = -10,-9,-8,-7,-6,-5,-4,-3,-2,-1;")
 
 	const std::vector<int64_t> values{-10, -9, -8, -7, -6, -5, -4, -3, -2, -1};
 	for (size_t i = 0; i < values.size(); ++i) {
-		const std::string name = make_variable_name("a", {i});
+		const std::string name =
+			make_variable_name("a", {static_cast<int>(i) + 1});
 		CHECK_VALUED_VARIABLE(name, false, "i8", int8_t, values[i]);
 	}
 }
-}
+
 MAIN_TESTS;

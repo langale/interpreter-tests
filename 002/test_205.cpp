@@ -55,8 +55,8 @@ TEST_CASE("const a, b: u64 = 1,2;")
 
 	CHECK(mem.is_current_scope_global());
 
-	CHECK_VALUED_VARIABLE("a", false, "u64", uint64_t, 1);
-	CHECK_VALUED_VARIABLE("b", false, "u64", uint64_t, 2);
+	CHECK_VALUED_VARIABLE("a", true, "u64", uint64_t, 1);
+	CHECK_VALUED_VARIABLE("b", true, "u64", uint64_t, 2);
 }
 
 // clang-format off
@@ -80,8 +80,8 @@ TEST_CASE("const a, b: u32 = 1,2;")
 
 	CHECK(mem.is_current_scope_global());
 
-	CHECK_VALUED_VARIABLE("a", false, "u32", uint32_t, 1);
-	CHECK_VALUED_VARIABLE("b", false, "u32", uint32_t, 2);
+	CHECK_VALUED_VARIABLE("a", true, "u32", uint32_t, 1);
+	CHECK_VALUED_VARIABLE("b", true, "u32", uint32_t, 2);
 }
 
 // clang-format off
@@ -105,8 +105,8 @@ TEST_CASE("const a, b: u16 = 1,2;")
 
 	CHECK(mem.is_current_scope_global());
 
-	CHECK_VALUED_VARIABLE("a", false, "u16", uint16_t, 1);
-	CHECK_VALUED_VARIABLE("b", false, "u16", uint16_t, 2);
+	CHECK_VALUED_VARIABLE("a", true, "u16", uint16_t, 1);
+	CHECK_VALUED_VARIABLE("b", true, "u16", uint16_t, 2);
 }
 
 // clang-format off
@@ -130,8 +130,8 @@ TEST_CASE("const a, b: u8 = 1,2;")
 
 	CHECK(mem.is_current_scope_global());
 
-	CHECK_VALUED_VARIABLE("a", false, "u8", uint8_t, 1);
-	CHECK_VALUED_VARIABLE("b", false, "u8", uint8_t, 2);
+	CHECK_VALUED_VARIABLE("a", true, "u8", uint8_t, 1);
+	CHECK_VALUED_VARIABLE("b", true, "u8", uint8_t, 2);
 }
 
 // clang-format off
@@ -155,9 +155,9 @@ TEST_CASE("const a, b, c: u64 = 1,2,3;")
 
 	CHECK(mem.is_current_scope_global());
 
-	CHECK_VALUED_VARIABLE("a", false, "u64", uint64_t, 1);
-	CHECK_VALUED_VARIABLE("b", false, "u64", uint64_t, 2);
-	CHECK_VALUED_VARIABLE("c", false, "u64", uint64_t, 3);
+	CHECK_VALUED_VARIABLE("a", true, "u64", uint64_t, 1);
+	CHECK_VALUED_VARIABLE("b", true, "u64", uint64_t, 2);
+	CHECK_VALUED_VARIABLE("c", true, "u64", uint64_t, 3);
 }
 
 // clang-format off
@@ -181,9 +181,9 @@ TEST_CASE("const a, b, c: u32 = 1,2,3;")
 
 	CHECK(mem.is_current_scope_global());
 
-	CHECK_VALUED_VARIABLE("a", false, "u32", uint32_t, 1);
-	CHECK_VALUED_VARIABLE("b", false, "u32", uint32_t, 2);
-	CHECK_VALUED_VARIABLE("c", false, "u32", uint32_t, 3);
+	CHECK_VALUED_VARIABLE("a", true, "u32", uint32_t, 1);
+	CHECK_VALUED_VARIABLE("b", true, "u32", uint32_t, 2);
+	CHECK_VALUED_VARIABLE("c", true, "u32", uint32_t, 3);
 }
 
 // clang-format off
@@ -207,9 +207,9 @@ TEST_CASE("const a, b, c: u16 = 1,2,3;")
 
 	CHECK(mem.is_current_scope_global());
 
-	CHECK_VALUED_VARIABLE("a", false, "u16", uint16_t, 1);
-	CHECK_VALUED_VARIABLE("b", false, "u16", uint16_t, 2);
-	CHECK_VALUED_VARIABLE("c", false, "u16", uint16_t, 3);
+	CHECK_VALUED_VARIABLE("a", true, "u16", uint16_t, 1);
+	CHECK_VALUED_VARIABLE("b", true, "u16", uint16_t, 2);
+	CHECK_VALUED_VARIABLE("c", true, "u16", uint16_t, 3);
 }
 
 // clang-format off
@@ -233,9 +233,9 @@ TEST_CASE("const a, b, c: u8 = 1,2,3;")
 
 	CHECK(mem.is_current_scope_global());
 
-	CHECK_VALUED_VARIABLE("a", false, "u8", uint8_t, 1);
-	CHECK_VALUED_VARIABLE("b", false, "u8", uint8_t, 2);
-	CHECK_VALUED_VARIABLE("c", false, "u8", uint8_t, 3);
+	CHECK_VALUED_VARIABLE("a", true, "u8", uint8_t, 1);
+	CHECK_VALUED_VARIABLE("b", true, "u8", uint8_t, 2);
+	CHECK_VALUED_VARIABLE("c", true, "u8", uint8_t, 3);
 }
 
 // clang-format off
@@ -259,8 +259,8 @@ TEST_CASE("const a, b: i64 = -1,-2;")
 
 	CHECK(mem.is_current_scope_global());
 
-	CHECK_VALUED_VARIABLE("a", false, "i64", int64_t, -1);
-	CHECK_VALUED_VARIABLE("b", false, "i64", int64_t, -2);
+	CHECK_VALUED_VARIABLE("a", true, "i64", int64_t, -1);
+	CHECK_VALUED_VARIABLE("b", true, "i64", int64_t, -2);
 }
 
 // clang-format off
@@ -284,8 +284,8 @@ TEST_CASE("const a, b: i32 = -1,-2;")
 
 	CHECK(mem.is_current_scope_global());
 
-	CHECK_VALUED_VARIABLE("a", false, "i32", int32_t, -1);
-	CHECK_VALUED_VARIABLE("b", false, "i32", int32_t, -2);
+	CHECK_VALUED_VARIABLE("a", true, "i32", int32_t, -1);
+	CHECK_VALUED_VARIABLE("b", true, "i32", int32_t, -2);
 }
 
 // clang-format off
@@ -309,8 +309,8 @@ TEST_CASE("const a, b: i16 = -1,-2;")
 
 	CHECK(mem.is_current_scope_global());
 
-	CHECK_VALUED_VARIABLE("a", false, "i16", int16_t, -1);
-	CHECK_VALUED_VARIABLE("b", false, "i16", int16_t, -2);
+	CHECK_VALUED_VARIABLE("a", true, "i16", int16_t, -1);
+	CHECK_VALUED_VARIABLE("b", true, "i16", int16_t, -2);
 }
 
 // clang-format off
@@ -334,8 +334,8 @@ TEST_CASE("const a, b: i8 = -1,-2;")
 
 	CHECK(mem.is_current_scope_global());
 
-	CHECK_VALUED_VARIABLE("a", false, "i8", int8_t, -1);
-	CHECK_VALUED_VARIABLE("b", false, "i8", int8_t, -2);
+	CHECK_VALUED_VARIABLE("a", true, "i8", int8_t, -1);
+	CHECK_VALUED_VARIABLE("b", true, "i8", int8_t, -2);
 }
 
 // clang-format off
@@ -359,9 +359,9 @@ TEST_CASE("const a, b, c: i64 = -1,-2,-3;")
 
 	CHECK(mem.is_current_scope_global());
 
-	CHECK_VALUED_VARIABLE("a", false, "i64", int64_t, -1);
-	CHECK_VALUED_VARIABLE("b", false, "i64", int64_t, -2);
-	CHECK_VALUED_VARIABLE("c", false, "i64", int64_t, -3);
+	CHECK_VALUED_VARIABLE("a", true, "i64", int64_t, -1);
+	CHECK_VALUED_VARIABLE("b", true, "i64", int64_t, -2);
+	CHECK_VALUED_VARIABLE("c", true, "i64", int64_t, -3);
 }
 
 // clang-format off
@@ -385,9 +385,9 @@ TEST_CASE("const a, b, c: i32 = -1,-2,-3;")
 
 	CHECK(mem.is_current_scope_global());
 
-	CHECK_VALUED_VARIABLE("a", false, "i32", int32_t, -1);
-	CHECK_VALUED_VARIABLE("b", false, "i32", int32_t, -2);
-	CHECK_VALUED_VARIABLE("c", false, "i32", int32_t, -3);
+	CHECK_VALUED_VARIABLE("a", true, "i32", int32_t, -1);
+	CHECK_VALUED_VARIABLE("b", true, "i32", int32_t, -2);
+	CHECK_VALUED_VARIABLE("c", true, "i32", int32_t, -3);
 }
 
 // clang-format off
@@ -411,9 +411,9 @@ TEST_CASE("const a, b, c: i16 = -1,-2,-3;")
 
 	CHECK(mem.is_current_scope_global());
 
-	CHECK_VALUED_VARIABLE("a", false, "i16", int16_t, -1);
-	CHECK_VALUED_VARIABLE("b", false, "i16", int16_t, -2);
-	CHECK_VALUED_VARIABLE("c", false, "i16", int16_t, -3);
+	CHECK_VALUED_VARIABLE("a", true, "i16", int16_t, -1);
+	CHECK_VALUED_VARIABLE("b", true, "i16", int16_t, -2);
+	CHECK_VALUED_VARIABLE("c", true, "i16", int16_t, -3);
 }
 
 // clang-format off
@@ -437,9 +437,9 @@ TEST_CASE("const a, b, c: i8 = -1,-2,-3;")
 
 	CHECK(mem.is_current_scope_global());
 
-	CHECK_VALUED_VARIABLE("a", false, "i8", int8_t, -1);
-	CHECK_VALUED_VARIABLE("b", false, "i8", int8_t, -2);
-	CHECK_VALUED_VARIABLE("c", false, "i8", int8_t, -3);
+	CHECK_VALUED_VARIABLE("a", true, "i8", int8_t, -1);
+	CHECK_VALUED_VARIABLE("b", true, "i8", int8_t, -2);
+	CHECK_VALUED_VARIABLE("c", true, "i8", int8_t, -3);
 }
 
 // clang-format off
@@ -463,8 +463,8 @@ TEST_CASE("const a_{1}, b_{9}: u64 = 1,2;")
 
 	CHECK(mem.is_current_scope_global());
 
-	CHECK_VALUED_VARIABLE("a_1", false, "u64", uint64_t, 1);
-	CHECK_VALUED_VARIABLE("b_9", false, "u64", uint64_t, 2);
+	CHECK_VALUED_VARIABLE("a_1", true, "u64", uint64_t, 1);
+	CHECK_VALUED_VARIABLE("b_9", true, "u64", uint64_t, 2);
 }
 
 // clang-format off
@@ -488,8 +488,8 @@ TEST_CASE("const a_{1}, b_{9}: u32 = 1,2;")
 
 	CHECK(mem.is_current_scope_global());
 
-	CHECK_VALUED_VARIABLE("a_1", false, "u32", uint32_t, 1);
-	CHECK_VALUED_VARIABLE("b_9", false, "u32", uint32_t, 2);
+	CHECK_VALUED_VARIABLE("a_1", true, "u32", uint32_t, 1);
+	CHECK_VALUED_VARIABLE("b_9", true, "u32", uint32_t, 2);
 }
 
 // clang-format off
@@ -513,8 +513,8 @@ TEST_CASE("const a_{1}, b_{9}: u16 = 1,2;")
 
 	CHECK(mem.is_current_scope_global());
 
-	CHECK_VALUED_VARIABLE("a_1", false, "u16", uint16_t, 1);
-	CHECK_VALUED_VARIABLE("b_9", false, "u16", uint16_t, 2);
+	CHECK_VALUED_VARIABLE("a_1", true, "u16", uint16_t, 1);
+	CHECK_VALUED_VARIABLE("b_9", true, "u16", uint16_t, 2);
 }
 
 // clang-format off
@@ -538,8 +538,8 @@ TEST_CASE("const a_{1}, b_{9}: u8 = 1,2;")
 
 	CHECK(mem.is_current_scope_global());
 
-	CHECK_VALUED_VARIABLE("a_1", false, "u8", uint8_t, 1);
-	CHECK_VALUED_VARIABLE("b_9", false, "u8", uint8_t, 2);
+	CHECK_VALUED_VARIABLE("a_1", true, "u8", uint8_t, 1);
+	CHECK_VALUED_VARIABLE("b_9", true, "u8", uint8_t, 2);
 }
 
 // clang-format off
@@ -564,8 +564,8 @@ TEST_CASE("const a_{1}, b_{9}: i64 = -2,-1;")
 
 	CHECK(mem.is_current_scope_global());
 
-	CHECK_VALUED_VARIABLE("a_1", false, "i64", int64_t, -2);
-	CHECK_VALUED_VARIABLE("b_9", false, "i64", int64_t, -1);
+	CHECK_VALUED_VARIABLE("a_1", true, "i64", int64_t, -2);
+	CHECK_VALUED_VARIABLE("b_9", true, "i64", int64_t, -1);
 }
 
 // clang-format off
@@ -590,8 +590,8 @@ TEST_CASE("const a_{1}, b_{9}: i32 = -2,-1;")
 
 	CHECK(mem.is_current_scope_global());
 
-	CHECK_VALUED_VARIABLE("a_1", false, "i32", int32_t, -2);
-	CHECK_VALUED_VARIABLE("b_9", false, "i32", int32_t, -1);
+	CHECK_VALUED_VARIABLE("a_1", true, "i32", int32_t, -2);
+	CHECK_VALUED_VARIABLE("b_9", true, "i32", int32_t, -1);
 }
 
 // clang-format off
@@ -616,8 +616,8 @@ TEST_CASE("const a_{1}, b_{9}: i16 = -2,-1;")
 
 	CHECK(mem.is_current_scope_global());
 
-	CHECK_VALUED_VARIABLE("a_1", false, "i16", int16_t, -2);
-	CHECK_VALUED_VARIABLE("b_9", false, "i16", int16_t, -1);
+	CHECK_VALUED_VARIABLE("a_1", true, "i16", int16_t, -2);
+	CHECK_VALUED_VARIABLE("b_9", true, "i16", int16_t, -1);
 }
 
 // clang-format off
@@ -642,8 +642,8 @@ TEST_CASE("const a_{1}, b_{9}: i8 = -2,-1;")
 
 	CHECK(mem.is_current_scope_global());
 
-	CHECK_VALUED_VARIABLE("a_1", false, "i8", int8_t, -2);
-	CHECK_VALUED_VARIABLE("b_9", false, "i8", int8_t, -1);
+	CHECK_VALUED_VARIABLE("a_1", true, "i8", int8_t, -2);
+	CHECK_VALUED_VARIABLE("b_9", true, "i8", int8_t, -1);
 }
 
 // clang-format off
@@ -668,8 +668,8 @@ TEST_CASE("const a_{1}_{10}, b_{9}: u64 = 1,2;")
 
 	CHECK(mem.is_current_scope_global());
 
-	CHECK_VALUED_VARIABLE("a_1_10", false, "u64", uint64_t, 1);
-	CHECK_VALUED_VARIABLE("b_9", false, "u64", uint64_t, 2);
+	CHECK_VALUED_VARIABLE("a_1_10", true, "u64", uint64_t, 1);
+	CHECK_VALUED_VARIABLE("b_9", true, "u64", uint64_t, 2);
 }
 
 // clang-format off
@@ -694,8 +694,8 @@ TEST_CASE("const a_{1}_{10}, b_{9}: u32 = 1,2;")
 
 	CHECK(mem.is_current_scope_global());
 
-	CHECK_VALUED_VARIABLE("a_1_10", false, "u32", uint32_t, 1);
-	CHECK_VALUED_VARIABLE("b_9", false, "u32", uint32_t, 2);
+	CHECK_VALUED_VARIABLE("a_1_10", true, "u32", uint32_t, 1);
+	CHECK_VALUED_VARIABLE("b_9", true, "u32", uint32_t, 2);
 }
 
 // clang-format off
@@ -720,8 +720,8 @@ TEST_CASE("const a_{1}_{10}, b_{9}: u16 = 1,2;")
 
 	CHECK(mem.is_current_scope_global());
 
-	CHECK_VALUED_VARIABLE("a_1_10", false, "u16", uint16_t, 1);
-	CHECK_VALUED_VARIABLE("b_9", false, "u16", uint16_t, 2);
+	CHECK_VALUED_VARIABLE("a_1_10", true, "u16", uint16_t, 1);
+	CHECK_VALUED_VARIABLE("b_9", true, "u16", uint16_t, 2);
 }
 
 // clang-format off
@@ -746,8 +746,8 @@ TEST_CASE("const a_{1}_{10}, b_{9}: u8 = 1,2;")
 
 	CHECK(mem.is_current_scope_global());
 
-	CHECK_VALUED_VARIABLE("a_1_10", false, "u8", uint8_t, 1);
-	CHECK_VALUED_VARIABLE("b_9", false, "u8", uint8_t, 2);
+	CHECK_VALUED_VARIABLE("a_1_10", true, "u8", uint8_t, 1);
+	CHECK_VALUED_VARIABLE("b_9", true, "u8", uint8_t, 2);
 }
 
 // clang-format off
@@ -772,8 +772,8 @@ TEST_CASE("const a_{1}_{10}, b_{9}: i64 = -2,-1;")
 
 	CHECK(mem.is_current_scope_global());
 
-	CHECK_VALUED_VARIABLE("a_1_10", false, "i64", int64_t, -2);
-	CHECK_VALUED_VARIABLE("b_9", false, "i64", int64_t, -1);
+	CHECK_VALUED_VARIABLE("a_1_10", true, "i64", int64_t, -2);
+	CHECK_VALUED_VARIABLE("b_9", true, "i64", int64_t, -1);
 }
 
 // clang-format off
@@ -798,8 +798,8 @@ TEST_CASE("const a_{1}_{10}, b_{9}: i32 = -2,-1;")
 
 	CHECK(mem.is_current_scope_global());
 
-	CHECK_VALUED_VARIABLE("a_1_10", false, "i32", int32_t, -2);
-	CHECK_VALUED_VARIABLE("b_9", false, "i32", int32_t, -1);
+	CHECK_VALUED_VARIABLE("a_1_10", true, "i32", int32_t, -2);
+	CHECK_VALUED_VARIABLE("b_9", true, "i32", int32_t, -1);
 }
 
 // clang-format off
@@ -824,8 +824,8 @@ TEST_CASE("const a_{1}_{10}, b_{9}: i16 = -2,-1;")
 
 	CHECK(mem.is_current_scope_global());
 
-	CHECK_VALUED_VARIABLE("a_1_10", false, "i16", int16_t, -2);
-	CHECK_VALUED_VARIABLE("b_9", false, "i16", int16_t, -1);
+	CHECK_VALUED_VARIABLE("a_1_10", true, "i16", int16_t, -2);
+	CHECK_VALUED_VARIABLE("b_9", true, "i16", int16_t, -1);
 }
 
 // clang-format off
@@ -850,8 +850,8 @@ TEST_CASE("const a_{1}_{10}, b_{9}: i8 = -2,-1;")
 
 	CHECK(mem.is_current_scope_global());
 
-	CHECK_VALUED_VARIABLE("a_1_10", false, "i8", int8_t, -2);
-	CHECK_VALUED_VARIABLE("b_9", false, "i8", int8_t, -1);
+	CHECK_VALUED_VARIABLE("a_1_10", true, "i8", int8_t, -2);
+	CHECK_VALUED_VARIABLE("b_9", true, "i8", int8_t, -1);
 }
 
 MAIN_TESTS;
