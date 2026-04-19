@@ -12,53 +12,53 @@ def generate_test_case(f, type_name, cpp_type, init_a, init_b, assign_value, a_s
     a_var = "a_1"
     b_var = "b_1"
 
-    test_case = f"""// clang-format off
-TEST_CASE("let {a_decl}: {type_name} = {init_a}; let {b_decl}: {type_name} = {init_b}; {a_use}, {b_use} = {assign_value};")
-// clang-format on
-{{
-	intlib::memory::Memory mem;
-	mem.initialize();
-	CHECK(mem.is_current_scope_global());
-	intlib::ast::EvaluationContext ctx{{.memory = mem}};
+    test_case_line = f"let {a_decl}: {type_name} = {init_a}; let {b_decl}: {type_name} = {init_b}; {a_use}, {b_use} = {assign_value};"
 
-	{{
-		auto declaration = build_ast_test("let {a_decl}: {type_name} = {init_a};", ale::parser::rule_e::Parse_Declaration);
-		REQUIRE(declaration.has_value());
-		auto declaration_node = std::move(*declaration);
+    test_case = f"""{test_title_string(test_case_line)}
+    {{
+        intlib::memory::Memory mem;
+        mem.initialize();
+        CHECK(mem.is_current_scope_global());
+        intlib::ast::EvaluationContext ctx{{.memory = mem}};
 
-		const auto eval_declaration = intlib::ast::interpret_node(ctx, declaration_node);
-		CHECK(eval_declaration.has_value());
-		CHECK(intlib::detail::is_type<void>(*eval_declaration));
-	}}
+        {{
+            auto declaration = build_ast_test("let {a_decl}: {type_name} = {init_a};", ale::parser::rule_e::Parse_Declaration);
+            REQUIRE(declaration.has_value());
+            auto declaration_node = std::move(*declaration);
 
-	{{
-		auto declaration = build_ast_test("let {b_decl}: {type_name} = {init_b};", ale::parser::rule_e::Parse_Declaration);
-		REQUIRE(declaration.has_value());
-		auto declaration_node = std::move(*declaration);
+            const auto eval_declaration = intlib::ast::interpret_node(ctx, declaration_node);
+            CHECK(eval_declaration.has_value());
+            CHECK(intlib::detail::is_type<void>(*eval_declaration));
+        }}
 
-		const auto eval_declaration = intlib::ast::interpret_node(ctx, declaration_node);
-		CHECK(eval_declaration.has_value());
-		CHECK(intlib::detail::is_type<void>(*eval_declaration));
-	}}
+        {{
+            auto declaration = build_ast_test("let {b_decl}: {type_name} = {init_b};", ale::parser::rule_e::Parse_Declaration);
+            REQUIRE(declaration.has_value());
+            auto declaration_node = std::move(*declaration);
 
-	CHECK_VALUED_VARIABLE("{a_var}", false, "{type_name}", {cpp_type}, {init_a});
-	CHECK_VALUED_VARIABLE("{b_var}", false, "{type_name}", {cpp_type}, {init_b});
+            const auto eval_declaration = intlib::ast::interpret_node(ctx, declaration_node);
+            CHECK(eval_declaration.has_value());
+            CHECK(intlib::detail::is_type<void>(*eval_declaration));
+        }}
 
-	{{
-		auto assignation = build_ast_test("{a_use}, {b_use} = {assign_value};", ale::parser::rule_e::Parse_Assignation);
-		REQUIRE(assignation.has_value());
-		auto assignation_node = std::move(*assignation);
+        CHECK_VALUED_VARIABLE("{a_var}", false, "{type_name}", {cpp_type}, {init_a});
+        CHECK_VALUED_VARIABLE("{b_var}", false, "{type_name}", {cpp_type}, {init_b});
 
-		const auto eval_ass_a = intlib::ast::interpret_node(ctx, assignation_node);
-		CHECK(eval_ass_a.has_value());
-		CHECK(intlib::detail::is_type<void>(*eval_ass_a));
+        {{
+            auto assignation = build_ast_test("{a_use}, {b_use} = {assign_value};", ale::parser::rule_e::Parse_Assignation);
+            REQUIRE(assignation.has_value());
+            auto assignation_node = std::move(*assignation);
 
-		CHECK_VALUED_VARIABLE("{a_var}", false, "{type_name}", {cpp_type}, {assign_value});
-		CHECK_VALUED_VARIABLE("{b_var}", false, "{type_name}", {cpp_type}, {assign_value});
-	}}
-}}
+            const auto eval_ass_a = intlib::ast::interpret_node(ctx, assignation_node);
+            CHECK(eval_ass_a.has_value());
+            CHECK(intlib::detail::is_type<void>(*eval_ass_a));
 
-"""
+            CHECK_VALUED_VARIABLE("{a_var}", false, "{type_name}", {cpp_type}, {assign_value});
+            CHECK_VALUED_VARIABLE("{b_var}", false, "{type_name}", {cpp_type}, {assign_value});
+        }}
+    }}
+
+    """
 
     f.write(test_case)
 

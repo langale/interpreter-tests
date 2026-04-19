@@ -6,53 +6,52 @@ from gen_utils.utils import *
 
 def generate_test_case(f, type_name, cpp_type, assign_value):
 
-    test_case = f"""// clang-format off
-TEST_CASE("declare a: {type_name}; declare b: {type_name}; a, b = {assign_value};")
-// clang-format on
-{{
-	intlib::memory::Memory mem;
-	mem.initialize();
-	CHECK(mem.is_current_scope_global());
-	intlib::ast::EvaluationContext ctx{{.memory = mem}};
-
+    test_case_line = f"declare a: {type_name}; declare b: {type_name}; a, b = {assign_value};"
+    test_case = f"""{test_title_string(test_case_line)}
 	{{
-		auto declaration = build_ast_test("declare a: {type_name};", ale::parser::rule_e::Parse_Declaration);
-		REQUIRE(declaration.has_value());
-		auto declaration_node = std::move(*declaration);
+		intlib::memory::Memory mem;
+		mem.initialize();
+		CHECK(mem.is_current_scope_global());
+		intlib::ast::EvaluationContext ctx{{.memory = mem}};
 
-		const auto eval_declaration = intlib::ast::interpret_node(ctx, declaration_node);
-		CHECK(eval_declaration.has_value());
-		CHECK(intlib::detail::is_type<void>(*eval_declaration));
+		{{
+			auto declaration = build_ast_test("declare a: {type_name};", ale::parser::rule_e::Parse_Declaration);
+			REQUIRE(declaration.has_value());
+			auto declaration_node = std::move(*declaration);
+
+			const auto eval_declaration = intlib::ast::interpret_node(ctx, declaration_node);
+			CHECK(eval_declaration.has_value());
+			CHECK(intlib::detail::is_type<void>(*eval_declaration));
+		}}
+
+		{{
+			auto declaration = build_ast_test("declare b: {type_name};", ale::parser::rule_e::Parse_Declaration);
+			REQUIRE(declaration.has_value());
+			auto declaration_node = std::move(*declaration);
+
+			const auto eval_declaration = intlib::ast::interpret_node(ctx, declaration_node);
+			CHECK(eval_declaration.has_value());
+			CHECK(intlib::detail::is_type<void>(*eval_declaration));
+		}}
+
+		CHECK_VALUELESS_VARIABLE("a", false, "{type_name}", {cpp_type});
+		CHECK_VALUELESS_VARIABLE("b", false, "{type_name}", {cpp_type});
+
+		{{
+			auto assignation = build_ast_test("a, b = {assign_value};", ale::parser::rule_e::Parse_Assignation);
+			REQUIRE(assignation.has_value());
+			auto assignation_node = std::move(*assignation);
+
+			const auto eval_ass_a = intlib::ast::interpret_node(ctx, assignation_node);
+			CHECK(eval_ass_a.has_value());
+			CHECK(intlib::detail::is_type<void>(*eval_ass_a));
+
+			CHECK_VALUED_VARIABLE("a", false, "{type_name}", {cpp_type}, {assign_value});
+			CHECK_VALUED_VARIABLE("b", false, "{type_name}", {cpp_type}, {assign_value});
+		}}
 	}}
 
-	{{
-		auto declaration = build_ast_test("declare b: {type_name};", ale::parser::rule_e::Parse_Declaration);
-		REQUIRE(declaration.has_value());
-		auto declaration_node = std::move(*declaration);
-
-		const auto eval_declaration = intlib::ast::interpret_node(ctx, declaration_node);
-		CHECK(eval_declaration.has_value());
-		CHECK(intlib::detail::is_type<void>(*eval_declaration));
-	}}
-
-	CHECK_VALUELESS_VARIABLE("a", false, "{type_name}", {cpp_type});
-	CHECK_VALUELESS_VARIABLE("b", false, "{type_name}", {cpp_type});
-
-	{{
-		auto assignation = build_ast_test("a, b = {assign_value};", ale::parser::rule_e::Parse_Assignation);
-		REQUIRE(assignation.has_value());
-		auto assignation_node = std::move(*assignation);
-
-		const auto eval_ass_a = intlib::ast::interpret_node(ctx, assignation_node);
-		CHECK(eval_ass_a.has_value());
-		CHECK(intlib::detail::is_type<void>(*eval_ass_a));
-
-		CHECK_VALUED_VARIABLE("a", false, "{type_name}", {cpp_type}, {assign_value});
-		CHECK_VALUED_VARIABLE("b", false, "{type_name}", {cpp_type}, {assign_value});
-	}}
-}}
-
-"""
+	"""
 
     f.write(test_case)
 

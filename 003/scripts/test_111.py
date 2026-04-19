@@ -12,53 +12,52 @@ def generate_test_case(f, type_name, cpp_type, assign_value, a_subscript, b_subs
     a_var = "a_1"
     b_var = "b_1"
 
-    test_case = f"""// clang-format off
-TEST_CASE("declare {a_decl}: {type_name}; declare {b_decl}: {type_name}; {a_use}, {b_use} = {assign_value};")
-// clang-format on
-{{
-	intlib::memory::Memory mem;
-	mem.initialize();
-	CHECK(mem.is_current_scope_global());
-	intlib::ast::EvaluationContext ctx{{.memory = mem}};
+    test_case_line = f"declare {a_decl}: {type_name}; declare {b_decl}: {type_name}; {a_use}, {b_use} = {assign_value};"
+    test_case = f"""{test_title_string(test_case_line)}
+    {{
+        intlib::memory::Memory mem;
+        mem.initialize();
+        CHECK(mem.is_current_scope_global());
+        intlib::ast::EvaluationContext ctx{{.memory = mem}};
 
-	{{
-		auto declaration = build_ast_test("declare {a_decl}: {type_name};", ale::parser::rule_e::Parse_Declaration);
-		REQUIRE(declaration.has_value());
-		auto declaration_node = std::move(*declaration);
+        {{
+            auto declaration = build_ast_test("declare {a_decl}: {type_name};", ale::parser::rule_e::Parse_Declaration);
+            REQUIRE(declaration.has_value());
+            auto declaration_node = std::move(*declaration);
 
-		const auto eval_declaration = intlib::ast::interpret_node(ctx, declaration_node);
-		CHECK(eval_declaration.has_value());
-		CHECK(intlib::detail::is_type<void>(*eval_declaration));
-	}}
+            const auto eval_declaration = intlib::ast::interpret_node(ctx, declaration_node);
+            CHECK(eval_declaration.has_value());
+            CHECK(intlib::detail::is_type<void>(*eval_declaration));
+        }}
 
-	{{
-		auto declaration = build_ast_test("declare {b_decl}: {type_name};", ale::parser::rule_e::Parse_Declaration);
-		REQUIRE(declaration.has_value());
-		auto declaration_node = std::move(*declaration);
+        {{
+            auto declaration = build_ast_test("declare {b_decl}: {type_name};", ale::parser::rule_e::Parse_Declaration);
+            REQUIRE(declaration.has_value());
+            auto declaration_node = std::move(*declaration);
 
-		const auto eval_declaration = intlib::ast::interpret_node(ctx, declaration_node);
-		CHECK(eval_declaration.has_value());
-		CHECK(intlib::detail::is_type<void>(*eval_declaration));
-	}}
+            const auto eval_declaration = intlib::ast::interpret_node(ctx, declaration_node);
+            CHECK(eval_declaration.has_value());
+            CHECK(intlib::detail::is_type<void>(*eval_declaration));
+        }}
 
-	CHECK_VALUELESS_VARIABLE("{a_var}", false, "{type_name}", {cpp_type});
-	CHECK_VALUELESS_VARIABLE("{b_var}", false, "{type_name}", {cpp_type});
+        CHECK_VALUELESS_VARIABLE("{a_var}", false, "{type_name}", {cpp_type});
+        CHECK_VALUELESS_VARIABLE("{b_var}", false, "{type_name}", {cpp_type});
 
-	{{
-		auto assignation = build_ast_test("{a_use}, {b_use} = {assign_value};", ale::parser::rule_e::Parse_Assignation);
-		REQUIRE(assignation.has_value());
-		auto assignation_node = std::move(*assignation);
+        {{
+            auto assignation = build_ast_test("{a_use}, {b_use} = {assign_value};", ale::parser::rule_e::Parse_Assignation);
+            REQUIRE(assignation.has_value());
+            auto assignation_node = std::move(*assignation);
 
-		const auto eval_ass_a = intlib::ast::interpret_node(ctx, assignation_node);
-		CHECK(eval_ass_a.has_value());
-		CHECK(intlib::detail::is_type<void>(*eval_ass_a));
+            const auto eval_ass_a = intlib::ast::interpret_node(ctx, assignation_node);
+            CHECK(eval_ass_a.has_value());
+            CHECK(intlib::detail::is_type<void>(*eval_ass_a));
 
-		CHECK_VALUED_VARIABLE("{a_var}", false, "{type_name}", {cpp_type}, {assign_value});
-		CHECK_VALUED_VARIABLE("{b_var}", false, "{type_name}", {cpp_type}, {assign_value});
-	}}
-}}
+            CHECK_VALUED_VARIABLE("{a_var}", false, "{type_name}", {cpp_type}, {assign_value});
+            CHECK_VALUED_VARIABLE("{b_var}", false, "{type_name}", {cpp_type}, {assign_value});
+        }}
+    }}
 
-"""
+    """
 
     f.write(test_case)
 

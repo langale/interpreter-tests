@@ -7,37 +7,36 @@ def generate_test_case(f, ale_type, cpp_type, assign_value):
     decl_code = f"declare a: {ale_type};"
     assign_code = f"a = {assign_value};"
 
-    test_case = f"""// clang-format off
-TEST_CASE("declare a: {ale_type}; a = {assign_value};")
-// clang-format on
-{{
-	intlib::memory::Memory mem;
-	mem.initialize();
-	CHECK(mem.is_current_scope_global());
-	intlib::ast::EvaluationContext ctx{{.memory = mem}};
+    test_case_line = f"declare a: {ale_type}; a = {assign_value};"
+    test_case = f"""{test_title_string(test_case_line)}
+    {{
+        intlib::memory::Memory mem;
+        mem.initialize();
+        CHECK(mem.is_current_scope_global());
+        intlib::ast::EvaluationContext ctx{{.memory = mem}};
 
-	auto declaration = build_ast_test("{decl_code}", ale::parser::rule_e::Parse_Declaration);
-	REQUIRE(declaration.has_value());
-	auto decl_node = std::move(*declaration);
+        auto declaration = build_ast_test("{decl_code}", ale::parser::rule_e::Parse_Declaration);
+        REQUIRE(declaration.has_value());
+        auto decl_node = std::move(*declaration);
 
-	const auto eval_decl = intlib::ast::interpret_node(ctx, decl_node);
-	CHECK(eval_decl.has_value());
-	CHECK(intlib::detail::is_type<void>(*eval_decl));
+        const auto eval_decl = intlib::ast::interpret_node(ctx, decl_node);
+        CHECK(eval_decl.has_value());
+        CHECK(intlib::detail::is_type<void>(*eval_decl));
 
-	CHECK_VALUELESS_VARIABLE("a", false, "{ale_type}", {cpp_type});
+        CHECK_VALUELESS_VARIABLE("a", false, "{ale_type}", {cpp_type});
 
-	auto assignation = build_ast_test("{assign_code}", ale::parser::rule_e::Parse_Assignation);
-	REQUIRE(assignation.has_value());
-	auto assignation_node = std::move(*assignation);
+        auto assignation = build_ast_test("{assign_code}", ale::parser::rule_e::Parse_Assignation);
+        REQUIRE(assignation.has_value());
+        auto assignation_node = std::move(*assignation);
 
-	const auto eval_ass = intlib::ast::interpret_node(ctx, assignation_node);
-	CHECK(eval_ass.has_value());
-	CHECK(intlib::detail::is_type<void>(*eval_ass));
+        const auto eval_ass = intlib::ast::interpret_node(ctx, assignation_node);
+        CHECK(eval_ass.has_value());
+        CHECK(intlib::detail::is_type<void>(*eval_ass));
 
-	CHECK_VALUED_VARIABLE("a", false, "{ale_type}", {cpp_type}, {assign_value});
-}}
+        CHECK_VALUED_VARIABLE("a", false, "{ale_type}", {cpp_type}, {assign_value});
+    }}
 
-"""
+    """
 
     f.write(test_case)
 
