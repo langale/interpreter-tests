@@ -3,23 +3,15 @@ sys.path.append("../..")
 
 from gen_utils.utils import *
 
-def generate_multi_variable_test_case(f, decl_type, vars_spec, ale_type, cpp_type, init_value):
-    # Build the variable list for declaration
-    var_decls = []
-    var_check_strs = []
+def generate_multi_variable_test_case(f, decl_type, vars_list, ale_type, init_value):
 
-    for var_subs, var_no_subs in vars_spec:
-        var_decls.append(var_subs)
-        var_check_strs.append(var_no_subs)
+    test_case_line = make_declaration_line(decl_type, vars_list, ale_type, init_value)
 
-    var_list_str = ", ".join(var_decls)
-    test_case_line = f"{decl_type} {var_list_str}: {ale_type} = {init_value};"
-
-    is_constant = "true" if decl_type == "const" else "false"
+    is_constant = decl_type == "const"
 
     check_statements = ""
-    for check_var in var_check_strs:
-        check_statements += f'\tCHECK_VALUED_VARIABLE("{check_var}", {is_constant}, "{ale_type}", {cpp_type}, {init_value});\n'
+    for check_var in vars_list:
+        check_statements += f"{make_check_valued_variable(check_var, is_constant, ale_type, init_value)}"
 
     test_case = f"""{test_title_string(test_case_line)}
     {{
@@ -44,65 +36,67 @@ def generate_multi_variable_test_case(f, decl_type, vars_spec, ale_type, cpp_typ
 
     f.write(test_case)
 
-def write_test_file(name, decl_type, test_params):
+################################################################################
 
-    with open(name, "w") as f:
-        print_header(f)
-        f.write('\n')
 
-        f.write(
+a = variable("a")
+a_1 = variable("a", [1])
+a_1_10 = variable("a", [1, 10])
+
+b = variable("b")
+b_9 = variable("b", [9])
+
+c = variable("c")
+
+
+test_params = [
+    ([a, b], "u64", "5"),
+    ([a, b], "u32", "5"),
+    ([a, b], "u16", "5"),
+    ([a, b], "u8", "5"),
+    ([a, b, c], "u64", "5"),
+    ([a, b, c], "u32", "5"),
+    ([a, b, c], "u16", "5"),
+    ([a, b, c], "u8", "5"),
+    ([a, b], "i64", "-5"),
+    ([a, b], "i32", "-5"),
+    ([a, b], "i16", "-5"),
+    ([a, b], "i8", "-5"),
+    ([a, b, c], "i64", "-5"),
+    ([a, b, c], "i32", "-5"),
+    ([a, b, c], "i16", "-5"),
+    ([a, b, c], "i8", "-5"),
+    ([a_1, b_9], "u64", "5"),
+    ([a_1, b_9], "u32", "5"),
+    ([a_1, b_9], "u16", "5"),
+    ([a_1, b_9], "u8", "5"),
+    ([a_1, b_9], "i64", "-5"),
+    ([a_1, b_9], "i32", "-5"),
+    ([a_1, b_9], "i16", "-5"),
+    ([a_1, b_9], "i8", "-5"),
+    ([a_1_10, b_9], "u64", "5"),
+    ([a_1_10, b_9], "u32", "5"),
+    ([a_1_10, b_9], "u16", "5"),
+    ([a_1_10, b_9], "u8", "5"),
+    ([a_1_10, b_9], "i64", "-5"),
+    ([a_1_10, b_9], "i32", "-5"),
+    ([a_1_10, b_9], "i16", "-5"),
+    ([a_1_10, b_9], "i8", "-5")
+]
+
+with open("test_003.cpp", "w") as f:
+    print_header(f)
+    f.write("\n")
+
+    f.write(
         """
         #include <intlib/detail/any_type.hpp>
         #include "lib/utils.hpp"
         
-		"""
-        )
+        """
+    )
 
-        for vars_spec, ale_type, cpp_type, init_value in test_params:
-            generate_multi_variable_test_case(
-                f, decl_type, vars_spec, ale_type, cpp_type, init_value
-            )
+    for vars, ale_type, init_value in test_params:
+        generate_multi_variable_test_case(f, "let", vars, ale_type, init_value)
 
-        f.write("MAIN_TESTS;\n")
-
-
-################################################################################
-
-
-test_params_list = [
-    ([("a", "a"), ("b", "b")], "u64", "uint64_t", "5"),
-    ([("a", "a"), ("b", "b")], "u32", "uint32_t", "5"),
-    ([("a", "a"), ("b", "b")], "u16", "uint16_t", "5"),
-    ([("a", "a"), ("b", "b")], "u8", "uint8_t", "5"),
-    ([("a", "a"), ("b", "b"), ("c", "c")], "u64", "uint64_t", "5"),
-    ([("a", "a"), ("b", "b"), ("c", "c")], "u32", "uint32_t", "5"),
-    ([("a", "a"), ("b", "b"), ("c", "c")], "u16", "uint16_t", "5"),
-    ([("a", "a"), ("b", "b"), ("c", "c")], "u8", "uint8_t", "5"),
-    ([("a", "a"), ("b", "b")], "i64", "int64_t", "-5"),
-    ([("a", "a"), ("b", "b")], "i32", "int32_t", "-5"),
-    ([("a", "a"), ("b", "b")], "i16", "int16_t", "-5"),
-    ([("a", "a"), ("b", "b")], "i8", "int8_t", "-5"),
-    ([("a", "a"), ("b", "b"), ("c", "c")], "i64", "int64_t", "-5"),
-    ([("a", "a"), ("b", "b"), ("c", "c")], "i32", "int32_t", "-5"),
-    ([("a", "a"), ("b", "b"), ("c", "c")], "i16", "int16_t", "-5"),
-    ([("a", "a"), ("b", "b"), ("c", "c")], "i8", "int8_t", "-5"),
-    ([("a_{1}", "a_1"), ("b_{9}", "b_9")], "u64", "uint64_t", "5"),
-    ([("a_{1}", "a_1"), ("b_{9}", "b_9")], "u32", "uint32_t", "5"),
-    ([("a_{1}", "a_1"), ("b_{9}", "b_9")], "u16", "uint16_t", "5"),
-    ([("a_{1}", "a_1"), ("b_{9}", "b_9")], "u8", "uint8_t", "5"),
-    ([("a_{1}", "a_1"), ("b_{9}", "b_9")], "i64", "int64_t", "-5"),
-    ([("a_{1}", "a_1"), ("b_{9}", "b_9")], "i32", "int32_t", "-5"),
-    ([("a_{1}", "a_1"), ("b_{9}", "b_9")], "i16", "int16_t", "-5"),
-    ([("a_{1}", "a_1"), ("b_{9}", "b_9")], "i8", "int8_t", "-5"),
-    ([("a_{1}_{10}", "a_1_10"), ("b_{9}", "b_9")], "u64", "uint64_t", "5"),
-    ([("a_{1}_{10}", "a_1_10"), ("b_{9}", "b_9")], "u32", "uint32_t", "5"),
-    ([("a_{1}_{10}", "a_1_10"), ("b_{9}", "b_9")], "u16", "uint16_t", "5"),
-    ([("a_{1}_{10}", "a_1_10"), ("b_{9}", "b_9")], "u8", "uint8_t", "5"),
-    ([("a_{1}_{10}", "a_1_10"), ("b_{9}", "b_9")], "i64", "int64_t", "-5"),
-    ([("a_{1}_{10}", "a_1_10"), ("b_{9}", "b_9")], "i32", "int32_t", "-5"),
-    ([("a_{1}_{10}", "a_1_10"), ("b_{9}", "b_9")], "i16", "int16_t", "-5"),
-    ([("a_{1}_{10}", "a_1_10"), ("b_{9}", "b_9")], "i8", "int8_t", "-5")
-]
-
-
-write_test_file("test_003.cpp", "let", test_params_list)
+    f.write("MAIN_TESTS;\n")
