@@ -46,11 +46,11 @@ make_variable_name(std::string_view name, const std::vector<int>& v)
 }
 
 // clang-format off
-TEST_CASE("let a_{1}, ..., a_{10}: u64 = 1,2,3,4,5,6,7,8,9,10;")
+TEST_CASE("let a_{1} , ... , a_{10}: u64 = 1,2,3,4,5,6,7,8,9,10;")
 // clang-format on
 {
 	auto res = build_ast_test(
-		"let a_{1}, ..., a_{10}: u64 = 1,2,3,4,5,6,7,8,9,10;",
+		"let a_{1} , ... , a_{10}: u64 = 1,2,3,4,5,6,7,8,9,10;",
 		ale::parser::rule_e::Parse_Declaration
 	);
 	REQUIRE(res.has_value());
@@ -76,11 +76,11 @@ TEST_CASE("let a_{1}, ..., a_{10}: u64 = 1,2,3,4,5,6,7,8,9,10;")
 }
 
 // clang-format off
-TEST_CASE("let a_{1}, ..., a_{10}: u32 = 1,2,3,4,5,6,7,8,9,10;")
+TEST_CASE("let a_{1} , ... , a_{10}: u32 = 1,2,3,4,5,6,7,8,9,10;")
 // clang-format on
 {
 	auto res = build_ast_test(
-		"let a_{1}, ..., a_{10}: u32 = 1,2,3,4,5,6,7,8,9,10;",
+		"let a_{1} , ... , a_{10}: u32 = 1,2,3,4,5,6,7,8,9,10;",
 		ale::parser::rule_e::Parse_Declaration
 	);
 	REQUIRE(res.has_value());
@@ -106,11 +106,11 @@ TEST_CASE("let a_{1}, ..., a_{10}: u32 = 1,2,3,4,5,6,7,8,9,10;")
 }
 
 // clang-format off
-TEST_CASE("let a_{1}, ..., a_{10}: u16 = 1,2,3,4,5,6,7,8,9,10;")
+TEST_CASE("let a_{1} , ... , a_{10}: u16 = 1,2,3,4,5,6,7,8,9,10;")
 // clang-format on
 {
 	auto res = build_ast_test(
-		"let a_{1}, ..., a_{10}: u16 = 1,2,3,4,5,6,7,8,9,10;",
+		"let a_{1} , ... , a_{10}: u16 = 1,2,3,4,5,6,7,8,9,10;",
 		ale::parser::rule_e::Parse_Declaration
 	);
 	REQUIRE(res.has_value());
@@ -136,11 +136,11 @@ TEST_CASE("let a_{1}, ..., a_{10}: u16 = 1,2,3,4,5,6,7,8,9,10;")
 }
 
 // clang-format off
-TEST_CASE("let a_{1}, ..., a_{10}: u8 = 1,2,3,4,5,6,7,8,9,10;")
+TEST_CASE("let a_{1} , ... , a_{10}: u8 = 1,2,3,4,5,6,7,8,9,10;")
 // clang-format on
 {
 	auto res = build_ast_test(
-		"let a_{1}, ..., a_{10}: u8 = 1,2,3,4,5,6,7,8,9,10;",
+		"let a_{1} , ... , a_{10}: u8 = 1,2,3,4,5,6,7,8,9,10;",
 		ale::parser::rule_e::Parse_Declaration
 	);
 	REQUIRE(res.has_value());
@@ -166,11 +166,11 @@ TEST_CASE("let a_{1}, ..., a_{10}: u8 = 1,2,3,4,5,6,7,8,9,10;")
 }
 
 // clang-format off
-TEST_CASE("let a_{1}, ..., a_{10}: i64 = -10,-9,-8,-7,-6,-5,-4,-3,-2,-1;")
+TEST_CASE("let a_{1} , ... , a_{10}: i64 = -10,-9,-8,-7,-6,-5,-4,-3,-2,-1;")
 // clang-format on
 {
 	auto res = build_ast_test(
-		"let a_{1}, ..., a_{10}: i64 = -10,-9,-8,-7,-6,-5,-4,-3,-2,-1;",
+		"let a_{1} , ... , a_{10}: i64 = -10,-9,-8,-7,-6,-5,-4,-3,-2,-1;",
 		ale::parser::rule_e::Parse_Declaration
 	);
 	REQUIRE(res.has_value());
@@ -196,11 +196,11 @@ TEST_CASE("let a_{1}, ..., a_{10}: i64 = -10,-9,-8,-7,-6,-5,-4,-3,-2,-1;")
 }
 
 // clang-format off
-TEST_CASE("let a_{1}, ..., a_{10}: i32 = -10,-9,-8,-7,-6,-5,-4,-3,-2,-1;")
+TEST_CASE("let a_{1} , ... , a_{10}: i32 = -10,-9,-8,-7,-6,-5,-4,-3,-2,-1;")
 // clang-format on
 {
 	auto res = build_ast_test(
-		"let a_{1}, ..., a_{10}: i32 = -10,-9,-8,-7,-6,-5,-4,-3,-2,-1;",
+		"let a_{1} , ... , a_{10}: i32 = -10,-9,-8,-7,-6,-5,-4,-3,-2,-1;",
 		ale::parser::rule_e::Parse_Declaration
 	);
 	REQUIRE(res.has_value());
@@ -226,11 +226,11 @@ TEST_CASE("let a_{1}, ..., a_{10}: i32 = -10,-9,-8,-7,-6,-5,-4,-3,-2,-1;")
 }
 
 // clang-format off
-TEST_CASE("let a_{1}, ..., a_{10}: i16 = -10,-9,-8,-7,-6,-5,-4,-3,-2,-1;")
+TEST_CASE("let a_{1} , ... , a_{10}: i16 = -10,-9,-8,-7,-6,-5,-4,-3,-2,-1;")
 // clang-format on
 {
 	auto res = build_ast_test(
-		"let a_{1}, ..., a_{10}: i16 = -10,-9,-8,-7,-6,-5,-4,-3,-2,-1;",
+		"let a_{1} , ... , a_{10}: i16 = -10,-9,-8,-7,-6,-5,-4,-3,-2,-1;",
 		ale::parser::rule_e::Parse_Declaration
 	);
 	REQUIRE(res.has_value());
@@ -256,11 +256,11 @@ TEST_CASE("let a_{1}, ..., a_{10}: i16 = -10,-9,-8,-7,-6,-5,-4,-3,-2,-1;")
 }
 
 // clang-format off
-TEST_CASE("let a_{1}, ..., a_{10}: i8 = -10,-9,-8,-7,-6,-5,-4,-3,-2,-1;")
+TEST_CASE("let a_{1} , ... , a_{10}: i8 = -10,-9,-8,-7,-6,-5,-4,-3,-2,-1;")
 // clang-format on
 {
 	auto res = build_ast_test(
-		"let a_{1}, ..., a_{10}: i8 = -10,-9,-8,-7,-6,-5,-4,-3,-2,-1;",
+		"let a_{1} , ... , a_{10}: i8 = -10,-9,-8,-7,-6,-5,-4,-3,-2,-1;",
 		ale::parser::rule_e::Parse_Declaration
 	);
 	REQUIRE(res.has_value());

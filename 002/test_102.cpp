@@ -46,11 +46,11 @@ make_variable_name(std::string_view name, const std::vector<int>& v)
 }
 
 // clang-format off
-TEST_CASE("declare a_{1}, ..., a_{10}: u64;")
+TEST_CASE("declare a_{1} , ... , a_{10}: u64;")
 // clang-format on
 {
 	auto res = build_ast_test(
-		"declare a_{1}, ..., a_{10}: u64;",
+		"declare a_{1} , ... , a_{10}: u64;",
 		ale::parser::rule_e::Parse_Declaration
 	);
 	REQUIRE(res.has_value());
@@ -74,11 +74,11 @@ TEST_CASE("declare a_{1}, ..., a_{10}: u64;")
 }
 
 // clang-format off
-TEST_CASE("declare a_{1}, ..., a_{10}: u32;")
+TEST_CASE("declare a_{1} , ... , a_{10}: u32;")
 // clang-format on
 {
 	auto res = build_ast_test(
-		"declare a_{1}, ..., a_{10}: u32;",
+		"declare a_{1} , ... , a_{10}: u32;",
 		ale::parser::rule_e::Parse_Declaration
 	);
 	REQUIRE(res.has_value());
@@ -102,11 +102,11 @@ TEST_CASE("declare a_{1}, ..., a_{10}: u32;")
 }
 
 // clang-format off
-TEST_CASE("declare a_{1}, ..., a_{10}: u16;")
+TEST_CASE("declare a_{1} , ... , a_{10}: u16;")
 // clang-format on
 {
 	auto res = build_ast_test(
-		"declare a_{1}, ..., a_{10}: u16;",
+		"declare a_{1} , ... , a_{10}: u16;",
 		ale::parser::rule_e::Parse_Declaration
 	);
 	REQUIRE(res.has_value());
@@ -130,11 +130,11 @@ TEST_CASE("declare a_{1}, ..., a_{10}: u16;")
 }
 
 // clang-format off
-TEST_CASE("declare a_{1}, ..., a_{10}: u8;")
+TEST_CASE("declare a_{1} , ... , a_{10}: u8;")
 // clang-format on
 {
 	auto res = build_ast_test(
-		"declare a_{1}, ..., a_{10}: u8;",
+		"declare a_{1} , ... , a_{10}: u8;",
 		ale::parser::rule_e::Parse_Declaration
 	);
 	REQUIRE(res.has_value());
@@ -158,11 +158,11 @@ TEST_CASE("declare a_{1}, ..., a_{10}: u8;")
 }
 
 // clang-format off
-TEST_CASE("declare a_{1}, ..., a_{10}: i64;")
+TEST_CASE("declare a_{1} , ... , a_{10}: i64;")
 // clang-format on
 {
 	auto res = build_ast_test(
-		"declare a_{1}, ..., a_{10}: i64;",
+		"declare a_{1} , ... , a_{10}: i64;",
 		ale::parser::rule_e::Parse_Declaration
 	);
 	REQUIRE(res.has_value());
@@ -186,11 +186,11 @@ TEST_CASE("declare a_{1}, ..., a_{10}: i64;")
 }
 
 // clang-format off
-TEST_CASE("declare a_{1}, ..., a_{10}: i32;")
+TEST_CASE("declare a_{1} , ... , a_{10}: i32;")
 // clang-format on
 {
 	auto res = build_ast_test(
-		"declare a_{1}, ..., a_{10}: i32;",
+		"declare a_{1} , ... , a_{10}: i32;",
 		ale::parser::rule_e::Parse_Declaration
 	);
 	REQUIRE(res.has_value());
@@ -214,11 +214,11 @@ TEST_CASE("declare a_{1}, ..., a_{10}: i32;")
 }
 
 // clang-format off
-TEST_CASE("declare a_{1}, ..., a_{10}: i16;")
+TEST_CASE("declare a_{1} , ... , a_{10}: i16;")
 // clang-format on
 {
 	auto res = build_ast_test(
-		"declare a_{1}, ..., a_{10}: i16;",
+		"declare a_{1} , ... , a_{10}: i16;",
 		ale::parser::rule_e::Parse_Declaration
 	);
 	REQUIRE(res.has_value());
@@ -242,11 +242,11 @@ TEST_CASE("declare a_{1}, ..., a_{10}: i16;")
 }
 
 // clang-format off
-TEST_CASE("declare a_{1}, ..., a_{10}: i8;")
+TEST_CASE("declare a_{1} , ... , a_{10}: i8;")
 // clang-format on
 {
 	auto res = build_ast_test(
-		"declare a_{1}, ..., a_{10}: i8;",
+		"declare a_{1} , ... , a_{10}: i8;",
 		ale::parser::rule_e::Parse_Declaration
 	);
 	REQUIRE(res.has_value());
