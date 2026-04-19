@@ -10,18 +10,18 @@
  *
  *     https://github.com/langale/interpreter
  *
- * This program is free software: you can redistribute it and/or modify
+ * This Program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published
  * by the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * This program is distributed in the hope that it will be useful,
+ * This Program is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ * along with this Program.  If not, see <https://www.gnu.org/licenses/>.
  *
  * Contact:
  *
@@ -32,92 +32,119 @@
  ********************************************************************/
 
 #include <intlib/detail/any_type.hpp>
-#include <intlib/ast/interpretation.hpp>
 
 #include "lib/utils.hpp"
 
+// clang-format off
 TEST_CASE("(1 > 2)")
+// clang-format on
 {
-	INTERPRETER_TEST_CASE_BUILD_AST(ale::parser::rule_e::Parse_Expression_Boolean);
+	INTERPRETER_TEST_CASE_BUILD_AST(
+		ale::parser::rule_e::Parse_Expression_Boolean
+	);
 
 	const auto res = intlib::ast::interpret_node(ctx, n);
 	CHECK(res);
 
 	const auto& value = *res;
-	CHECK(intlib::detail::is_type<bool>(value));
+	REQUIRE(intlib::detail::is_type<bool>(value));
 	CHECK_EQ(std::any_cast<bool>(value), false);
 }
 
+// clang-format off
 TEST_CASE("(1 > 2 > 3)")
+// clang-format on
 {
-	INTERPRETER_TEST_CASE_BUILD_AST(ale::parser::rule_e::Parse_Expression_Boolean);
+	INTERPRETER_TEST_CASE_BUILD_AST(
+		ale::parser::rule_e::Parse_Expression_Boolean
+	);
 
 	const auto res = intlib::ast::interpret_node(ctx, n);
 	CHECK(res);
 
 	const auto& value = *res;
-	CHECK(intlib::detail::is_type<bool>(value));
+	REQUIRE(intlib::detail::is_type<bool>(value));
 	CHECK_EQ(std::any_cast<bool>(value), false);
 }
 
+// clang-format off
 TEST_CASE("(1 > 2) > 3")
+// clang-format on
 {
-	INTERPRETER_TEST_CASE_BUILD_AST(ale::parser::rule_e::Parse_Expression_Boolean);
+	INTERPRETER_TEST_CASE_BUILD_AST(
+		ale::parser::rule_e::Parse_Expression_Boolean
+	);
 
 	const auto res = intlib::ast::interpret_node(ctx, n);
 	CHECK(res);
 
 	const auto& value = *res;
-	CHECK(intlib::detail::is_type<bool>(value));
+	REQUIRE(intlib::detail::is_type<bool>(value));
 	CHECK_EQ(std::any_cast<bool>(value), false);
 }
 
+// clang-format off
 TEST_CASE("(1 > 2) > 3 > 4")
+// clang-format on
 {
-	INTERPRETER_TEST_CASE_BUILD_AST(ale::parser::rule_e::Parse_Expression_Boolean);
+	INTERPRETER_TEST_CASE_BUILD_AST(
+		ale::parser::rule_e::Parse_Expression_Boolean
+	);
 
 	const auto res = intlib::ast::interpret_node(ctx, n);
 	CHECK(res);
 
 	const auto& value = *res;
-	CHECK(intlib::detail::is_type<bool>(value));
+	REQUIRE(intlib::detail::is_type<bool>(value));
 	CHECK_EQ(std::any_cast<bool>(value), false);
 }
 
+// clang-format off
 TEST_CASE("(1 > 2) > (3 > 4)")
+// clang-format on
 {
-	INTERPRETER_TEST_CASE_BUILD_AST(ale::parser::rule_e::Parse_Expression_Boolean);
+	INTERPRETER_TEST_CASE_BUILD_AST(
+		ale::parser::rule_e::Parse_Expression_Boolean
+	);
 
 	const auto res = intlib::ast::interpret_node(ctx, n);
 	CHECK(res);
 
 	const auto& value = *res;
-	CHECK(intlib::detail::is_type<bool>(value));
+	REQUIRE(intlib::detail::is_type<bool>(value));
 	CHECK_EQ(std::any_cast<bool>(value), false);
 }
 
+// clang-format off
 TEST_CASE("1 > (2 > 3) > 4")
+// clang-format on
 {
-	INTERPRETER_TEST_CASE_BUILD_AST(ale::parser::rule_e::Parse_Expression_Boolean);
+	INTERPRETER_TEST_CASE_BUILD_AST(
+		ale::parser::rule_e::Parse_Expression_Boolean
+	);
 
 	const auto res = intlib::ast::interpret_node(ctx, n);
 	CHECK(res);
 
 	const auto& value = *res;
-	CHECK(intlib::detail::is_type<bool>(value));
+	REQUIRE(intlib::detail::is_type<bool>(value));
 	CHECK_EQ(std::any_cast<bool>(value), false);
 }
 
+// clang-format off
 TEST_CASE("1 > ((2 > 3) > 4)")
+// clang-format on
 {
-	INTERPRETER_TEST_CASE_BUILD_AST(ale::parser::rule_e::Parse_Expression_Boolean);
+	INTERPRETER_TEST_CASE_BUILD_AST(
+		ale::parser::rule_e::Parse_Expression_Boolean
+	);
 
 	const auto res = intlib::ast::interpret_node(ctx, n);
 	CHECK(res);
 
 	const auto& value = *res;
-	CHECK(intlib::detail::is_type<bool>(value));
+	REQUIRE(intlib::detail::is_type<bool>(value));
 	CHECK_EQ(std::any_cast<bool>(value), true);
 }
 
-MAIN_TESTS
+MAIN_TESTS;

@@ -32,91 +32,118 @@
  ********************************************************************/
 
 #include <intlib/detail/any_type.hpp>
-#include <intlib/ast/interpretation.hpp>
 
 #include "lib/utils.hpp"
 
+// clang-format off
 TEST_CASE("1 == 1")
+// clang-format on
 {
-	INTERPRETER_TEST_CASE_BUILD_AST(ale::parser::rule_e::Parse_Expression_Boolean);
+	INTERPRETER_TEST_CASE_BUILD_AST(
+		ale::parser::rule_e::Parse_Expression_Boolean
+	);
 
 	const auto res = intlib::ast::interpret_node(ctx, n);
 	CHECK(res);
 
 	const auto& value = *res;
-	CHECK(intlib::detail::is_type<bool>(value));
+	REQUIRE(intlib::detail::is_type<bool>(value));
 	CHECK_EQ(std::any_cast<bool>(value), true);
 }
 
+// clang-format off
 TEST_CASE("1 == 1 == 1")
+// clang-format on
 {
-	INTERPRETER_TEST_CASE_BUILD_AST(ale::parser::rule_e::Parse_Expression_Boolean);
+	INTERPRETER_TEST_CASE_BUILD_AST(
+		ale::parser::rule_e::Parse_Expression_Boolean
+	);
 
 	const auto res = intlib::ast::interpret_node(ctx, n);
 	CHECK(res);
 
 	const auto& value = *res;
-	CHECK(intlib::detail::is_type<bool>(value));
+	REQUIRE(intlib::detail::is_type<bool>(value));
 	CHECK_EQ(std::any_cast<bool>(value), true);
 }
 
+// clang-format off
 TEST_CASE("1 == 1 == 1 == 1")
+// clang-format on
 {
-	INTERPRETER_TEST_CASE_BUILD_AST(ale::parser::rule_e::Parse_Expression_Boolean);
+	INTERPRETER_TEST_CASE_BUILD_AST(
+		ale::parser::rule_e::Parse_Expression_Boolean
+	);
 
 	const auto res = intlib::ast::interpret_node(ctx, n);
 	CHECK(res);
 
 	const auto& value = *res;
-	CHECK(intlib::detail::is_type<bool>(value));
+	REQUIRE(intlib::detail::is_type<bool>(value));
 	CHECK_EQ(std::any_cast<bool>(value), true);
 }
 
+// clang-format off
 TEST_CASE("2 == 1 == 1 == 1")
+// clang-format on
 {
-	INTERPRETER_TEST_CASE_BUILD_AST(ale::parser::rule_e::Parse_Expression_Boolean);
+	INTERPRETER_TEST_CASE_BUILD_AST(
+		ale::parser::rule_e::Parse_Expression_Boolean
+	);
 
 	const auto res = intlib::ast::interpret_node(ctx, n);
 	CHECK(res);
 
 	const auto& value = *res;
-	CHECK(intlib::detail::is_type<bool>(value));
+	REQUIRE(intlib::detail::is_type<bool>(value));
 	CHECK_EQ(std::any_cast<bool>(value), false);
 }
 
+// clang-format off
 TEST_CASE("1 == 2 == 1 == 1")
+// clang-format on
 {
-	INTERPRETER_TEST_CASE_BUILD_AST(ale::parser::rule_e::Parse_Expression_Boolean);
+	INTERPRETER_TEST_CASE_BUILD_AST(
+		ale::parser::rule_e::Parse_Expression_Boolean
+	);
 
 	const auto res = intlib::ast::interpret_node(ctx, n);
 	CHECK(res);
 
 	const auto& value = *res;
-	CHECK(intlib::detail::is_type<bool>(value));
+	REQUIRE(intlib::detail::is_type<bool>(value));
 	CHECK_EQ(std::any_cast<bool>(value), false);
 }
 
+// clang-format off
 TEST_CASE("1 == 1 == 2 == 1")
+// clang-format on
 {
-	INTERPRETER_TEST_CASE_BUILD_AST(ale::parser::rule_e::Parse_Expression_Boolean);
+	INTERPRETER_TEST_CASE_BUILD_AST(
+		ale::parser::rule_e::Parse_Expression_Boolean
+	);
 
 	const auto res = intlib::ast::interpret_node(ctx, n);
 	CHECK(res);
 
 	const auto& value = *res;
-	CHECK(intlib::detail::is_type<bool>(value));
+	REQUIRE(intlib::detail::is_type<bool>(value));
 	CHECK_EQ(std::any_cast<bool>(value), false);
 }
 
+// clang-format off
 TEST_CASE("1 == 1 == 1 == 2")
+// clang-format on
 {
-	INTERPRETER_TEST_CASE_BUILD_AST(ale::parser::rule_e::Parse_Expression_Boolean);
+	INTERPRETER_TEST_CASE_BUILD_AST(
+		ale::parser::rule_e::Parse_Expression_Boolean
+	);
 
 	const auto res = intlib::ast::interpret_node(ctx, n);
 	CHECK(res);
 
 	const auto& value = *res;
-	CHECK(intlib::detail::is_type<bool>(value));
+	REQUIRE(intlib::detail::is_type<bool>(value));
 	CHECK_EQ(std::any_cast<bool>(value), false);
 }
 
