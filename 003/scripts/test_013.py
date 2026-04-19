@@ -44,20 +44,6 @@ def generate_test_case(f, ale_type, cpp_type, init_val, assign_val):
 	"""
     f.write(test_case)
 
-def write_test_file(output_file, test_cases):
-    """Write generated test cases to a C++ file line by line."""
-    with open(output_file, "w") as f:
-        print_header(f)
-
-        f.write("#include <intlib/detail/any_type.hpp>\n")
-        f.write("#include \"lib/utils.hpp\"\n")
-        f.write("\n")
-
-        for ale_type, cpp_type, init_val, assign_val in test_cases:
-            generate_test_case(f, ale_type, cpp_type, init_val, assign_val)
-
-        f.write("MAIN_TESTS;\n")
-
 
 ################################################################################
 
@@ -72,4 +58,14 @@ test_cases = [
     ("i8", "int8_t", -5, -3),
 ]
 
-write_test_file("test_013.cpp", test_cases)
+with open("test_013.cpp", "w") as f:
+    print_header(f)
+
+    f.write("#include <intlib/detail/any_type.hpp>\n")
+    f.write('#include "lib/utils.hpp"\n')
+    f.write("\n")
+
+    for ale_type, cpp_type, init_val, assign_val in test_cases:
+        generate_test_case(f, ale_type, cpp_type, init_val, assign_val)
+
+    f.write("MAIN_TESTS;\n")

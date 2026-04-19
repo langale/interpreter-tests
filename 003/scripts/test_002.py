@@ -72,16 +72,29 @@ def generate_test_case(f, type_name, cpp_type, initial_value, assign1_value, ass
 	"""
     f.write(test_case)
 
-def write_test_file(name, test_params):
 
-    with open(name, "w") as f:
-        print_header(f)
+################################################################################
 
-        f.write("#include <intlib/detail/any_type.hpp>\n")
-        f.write('#include "lib/utils.hpp"\n')
-        f.write("\n")
-        f.write(
-		"""
+
+test_params = [
+    ("u64", "uint64_t", "5", "4", "3"),
+    ("u32", "uint32_t", "5", "4", "3"),
+    ("u16", "uint16_t", "5", "4", "3"),
+    ("u8", "uint8_t", "5", "4", "3"),
+    ("i64", "int64_t", "-5", "-4", "-3"),
+    ("i32", "int32_t", "-5", "-4", "-3"),
+    ("i16", "int16_t", "-5", "-4", "-3"),
+    ("i8", "int8_t", "-5", "-4", "-3"),
+]
+
+with open("test_002.cpp", "w") as f:
+    print_header(f)
+
+    f.write("#include <intlib/detail/any_type.hpp>\n")
+    f.write('#include "lib/utils.hpp"\n')
+    f.write("\n")
+    f.write(
+        """
 		[[nodiscard]] std::string
 		make_variable_name(std::string_view name, const std::vector<int>& v)
 		{
@@ -94,25 +107,9 @@ def write_test_file(name, test_params):
 		}
 
 		"""
-        )
+    )
 
-        for type_name, cpp_type, initial, assign1, assign2 in test_params:
-            generate_test_case(f, type_name, cpp_type, initial, assign1, assign2)
+    for type_name, cpp_type, initial, assign1, assign2 in test_params:
+        generate_test_case(f, type_name, cpp_type, initial, assign1, assign2)
 
-        f.write("MAIN_TESTS;\n")
-
-################################################################################
-
-
-test_params_list = [
-    ("u64", "uint64_t", "5", "4", "3"),
-    ("u32", "uint32_t", "5", "4", "3"),
-    ("u16", "uint16_t", "5", "4", "3"),
-    ("u8", "uint8_t", "5", "4", "3"),
-    ("i64", "int64_t", "-5", "-4", "-3"),
-    ("i32", "int32_t", "-5", "-4", "-3"),
-    ("i16", "int16_t", "-5", "-4", "-3"),
-    ("i8", "int8_t", "-5", "-4", "-3"),
-]
-
-write_test_file("test_002.cpp", test_params_list)
+    f.write("MAIN_TESTS;\n")

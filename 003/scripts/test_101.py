@@ -161,66 +161,10 @@ def generate_multi_var_test_case(f, var_definitions, ale_type, cpp_type, var_ass
     f.write('}\n')
     f.write("\n")
 
-def write_test_file(name, test_params):
-
-    with open(name, "w") as f:
-        print_header(f)
-        f.write('\n')
-
-        f.write("#include <intlib/detail/any_type.hpp>\n")
-        f.write('#include "lib/utils.hpp"\n')
-        f.write('\n')
-
-        for ale_type, cpp_type, _, assign_value1, assign_value2 in test_params:
-            generate_test_case(
-                f,
-                ["1"],
-                ale_type,
-                cpp_type,
-                assign_value1,
-                assign_value2,
-            )
-
-        for ale_type, cpp_type, _, assign_value1, assign_value2 in test_params:
-            generate_test_case(
-                f,
-                ["1", "10"],
-                ale_type,
-                cpp_type,
-                assign_value1,
-                assign_value2,
-            )
-
-        f.write("// " + "-" * 77 + "\n\n")
-
-        for ale_type, cpp_type, _, assign_value1, assign_value2 in test_params:
-            var_definitions = [("a", ["1"]), ("b", ["9"])]
-            var_assign_values = [(assign_value1, assign_value2), ("2", "50")]
-            generate_multi_var_test_case(
-                f,
-                var_definitions,
-                ale_type,
-                cpp_type,
-                var_assign_values,
-            )
-
-        for ale_type, cpp_type, _, assign_value1, assign_value2 in test_params:
-            var_definitions = [("a", ["1", "10"]), ("b", ["9"])]
-            var_assign_values = [(assign_value1, assign_value2), ("2", "50")]
-            generate_multi_var_test_case(
-                f,
-                var_definitions,
-                ale_type,
-                cpp_type,
-                var_assign_values,
-            )
-
-        f.write("MAIN_TESTS;\n")
-
 
 ################################################################################
 
-test_params_list = [
+test_params = [
     ("u64", "uint64_t", "5", "4", "3"),
     ("u32", "uint32_t", "5", "4", "3"),
     ("u16", "uint16_t", "5", "4", "3"),
@@ -231,4 +175,56 @@ test_params_list = [
     ("i8", "int8_t", "-5", "-4", "-3"),
 ]
 
-write_test_file("test_101.cpp", test_params_list)
+with open("test_101.cpp", "w") as f:
+    print_header(f)
+    f.write("\n")
+
+    f.write("#include <intlib/detail/any_type.hpp>\n")
+    f.write('#include "lib/utils.hpp"\n')
+    f.write("\n")
+
+    for ale_type, cpp_type, _, assign_value1, assign_value2 in test_params:
+        generate_test_case(
+            f,
+            ["1"],
+            ale_type,
+            cpp_type,
+            assign_value1,
+            assign_value2,
+        )
+
+    for ale_type, cpp_type, _, assign_value1, assign_value2 in test_params:
+        generate_test_case(
+            f,
+            ["1", "10"],
+            ale_type,
+            cpp_type,
+            assign_value1,
+            assign_value2,
+        )
+
+    f.write("// " + "-" * 77 + "\n\n")
+
+    for ale_type, cpp_type, _, assign_value1, assign_value2 in test_params:
+        var_definitions = [("a", ["1"]), ("b", ["9"])]
+        var_assign_values = [(assign_value1, assign_value2), ("2", "50")]
+        generate_multi_var_test_case(
+            f,
+            var_definitions,
+            ale_type,
+            cpp_type,
+            var_assign_values,
+        )
+
+    for ale_type, cpp_type, _, assign_value1, assign_value2 in test_params:
+        var_definitions = [("a", ["1", "10"]), ("b", ["9"])]
+        var_assign_values = [(assign_value1, assign_value2), ("2", "50")]
+        generate_multi_var_test_case(
+            f,
+            var_definitions,
+            ale_type,
+            cpp_type,
+            var_assign_values,
+        )
+
+    f.write("MAIN_TESTS;\n")

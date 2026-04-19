@@ -56,21 +56,6 @@ def generate_test_case(f, type_name, cpp_type, assign_value):
     f.write(test_case)
 
 
-def write_test_file(output_file, test_cases):
-
-    with open(output_file, "w") as f:
-        print_header(f)
-        f.write("\n")
-        f.write("#include <intlib/detail/any_type.hpp>\n")
-        f.write('#include "lib/utils.hpp"\n')
-        f.write("\n")
-
-        for type_name, cpp_type, _, _, assign_value in test_cases:
-            generate_test_case(f, type_name, cpp_type, assign_value)
-
-        f.write("MAIN_TESTS;\n")
-
-
 ################################################################################
 
 test_cases = [
@@ -84,4 +69,14 @@ test_cases = [
 	("i8", "int8_t", "-5", "-6", "-3"),
 ]
 
-write_test_file("test_110.cpp", test_cases)
+with open("test_110.cpp", "w") as f:
+    print_header(f)
+    f.write("\n")
+    f.write("#include <intlib/detail/any_type.hpp>\n")
+    f.write('#include "lib/utils.hpp"\n')
+    f.write("\n")
+
+    for type_name, cpp_type, _, _, assign_value in test_cases:
+        generate_test_case(f, type_name, cpp_type, assign_value)
+
+    f.write("MAIN_TESTS;\n")

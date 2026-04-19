@@ -52,35 +52,6 @@ def generate_test_case(f, type_name, cpp_type, initial_value, assign_value):
 
     f.write(test_case)
 
-def write_test_file(output_file, test_cases):
-
-    with open(output_file, "w") as f:
-        print_header(f)
-        f.write("\n")
-        f.write("#include <intlib/detail/any_type.hpp>\n")
-        f.write('#include "lib/utils.hpp"\n')
-        
-        f.write(
-"""
-[[nodiscard]] std::string
-make_variable_name(std::string_view name, const std::vector<int>& v)
-{
-	using namespace std::literals;
-	std::string n{name};
-	for (const int i : v) {
-		n += "_"s + std::to_string(i);
-	}
-	return n;
-}
-
-"""
-        )
-
-        for type_name, cpp_type, initial, assign in test_cases:
-            generate_test_case(f, type_name, cpp_type, initial, assign)
-
-        f.write("MAIN_TESTS;\n")
-
 
 ################################################################################
 
@@ -95,4 +66,29 @@ test_cases = [
 	("i8", "int8_t", "-5", "-3"),
 ]
 
-write_test_file("test_112.cpp", test_cases)
+with open("test_112.cpp", "w") as f:
+    print_header(f)
+    f.write("\n")
+    f.write("#include <intlib/detail/any_type.hpp>\n")
+    f.write('#include "lib/utils.hpp"\n')
+
+    f.write(
+    """
+	[[nodiscard]] std::string
+	make_variable_name(std::string_view name, const std::vector<int>& v)
+	{
+		using namespace std::literals;
+		std::string n{name};
+		for (const int i : v) {
+			n += "_"s + std::to_string(i);
+		}
+		return n;
+	}
+
+	"""
+    )
+
+    for type_name, cpp_type, initial, assign in test_cases:
+        generate_test_case(f, type_name, cpp_type, initial, assign)
+
+    f.write("MAIN_TESTS;\n")

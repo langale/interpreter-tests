@@ -52,12 +52,24 @@ def generate_test_case(f, type_name, cpp_type, initial_value, assign_value):
 
     f.write(test_case)
 
-def write_test_file(output_file, test_cases):
 
-    with open(output_file, "w") as f:
-        print_header(f)
+################################################################################
 
-        f.write(
+test_cases = [
+	("u64", "uint64_t", "5", "3"),
+	("u32", "uint32_t", "5", "3"),
+	("u16", "uint16_t", "5", "3"),
+	("u8", "uint8_t", "5", "3"),
+	("i64", "int64_t", "-5", "-3"),
+	("i32", "int32_t", "-5", "-3"),
+	("i16", "int16_t", "-5", "-3"),
+	("i8", "int8_t", "-5", "-3"),
+]
+
+with open("test_012.cpp", "w") as f:
+    print_header(f)
+
+    f.write(
         """
         #include <intlib/detail/any_type.hpp>
         #include "lib/utils.hpp"
@@ -74,25 +86,9 @@ def write_test_file(output_file, test_cases):
 		}
 
 		"""
-        )
+    )
 
-        for type_name, cpp_type, initial, assign in test_cases:
-            generate_test_case(f, type_name, cpp_type, initial, assign)
+    for type_name, cpp_type, initial, assign in test_cases:
+        generate_test_case(f, type_name, cpp_type, initial, assign)
 
-        f.write("MAIN_TESTS;\n")
-
-
-################################################################################
-
-test_cases = [
-	("u64", "uint64_t", "5", "3"),
-	("u32", "uint32_t", "5", "3"),
-	("u16", "uint16_t", "5", "3"),
-	("u8", "uint8_t", "5", "3"),
-	("i64", "int64_t", "-5", "-3"),
-	("i32", "int32_t", "-5", "-3"),
-	("i16", "int16_t", "-5", "-3"),
-	("i8", "int8_t", "-5", "-3"),
-]
-
-write_test_file("test_012.cpp", test_cases)
+    f.write("MAIN_TESTS;\n")

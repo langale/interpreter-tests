@@ -61,30 +61,6 @@ def generate_test_case(f, type_name, cpp_type, assign_value, a_subscript, b_subs
 
     f.write(test_case)
 
-def write_test_file(output_file, types, subscript_variations):
-
-    with open(output_file, "w") as f:
-        print_header(f)
-        f.write("\n")
-        f.write("#include <intlib/detail/any_type.hpp>\n")
-        f.write('#include "lib/utils.hpp"\n')
-        f.write("\n")
-
-        for type_name, cpp_type, _, _, assign_value in types:
-            for a_decl, b_decl, a_use, b_use in subscript_variations:
-                generate_test_case(
-                    f,
-                    type_name,
-                    cpp_type,
-                    assign_value,
-                    a_decl,
-                    b_decl,
-                    a_use,
-                    b_use,
-                )
-
-        f.write("MAIN_TESTS;\n")
-
 
 ################################################################################
 
@@ -106,4 +82,24 @@ subscript_variations = [
     ("1", "1", False, False),
 ]
 
-write_test_file("test_111.cpp", types, subscript_variations)
+with open("test_111.cpp", "w") as f:
+    print_header(f)
+    f.write("\n")
+    f.write("#include <intlib/detail/any_type.hpp>\n")
+    f.write('#include "lib/utils.hpp"\n')
+    f.write("\n")
+
+    for type_name, cpp_type, _, _, assign_value in types:
+        for a_decl, b_decl, a_use, b_use in subscript_variations:
+            generate_test_case(
+                f,
+                type_name,
+                cpp_type,
+                assign_value,
+                a_decl,
+                b_decl,
+                a_use,
+                b_use,
+            )
+
+    f.write("MAIN_TESTS;\n")

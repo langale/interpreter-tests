@@ -41,28 +41,11 @@ def generate_test_case(f, ale_type, cpp_type, init_value, assign_value):
 
     f.write(test_case)
 
-def write_test_file(name, test_params):
-
-    with open(name, "w") as f:
-        print_header(f)
-        f.write('\n')
-
-        f.write("#include <intlib/detail/any_type.hpp>\n")
-        f.write('#include "lib/utils.hpp"\n')
-        f.write("\n")
-
-        for ale_type, cpp_type, init_value, assign_value in test_params:
-            generate_test_case(
-                f, ale_type, cpp_type, init_value, assign_value
-            )
-
-        f.write("MAIN_TESTS;\n")
-
 
 ################################################################################
 
 
-test_params_list = [
+test_params = [
     ("u64", "uint64_t", "5", "4"),
     ("u32", "uint32_t", "5", "4"),
     ("u16", "uint16_t", "5", "4"),
@@ -73,4 +56,17 @@ test_params_list = [
     ("i8", "int8_t", "-5", "-4"),
 ]
 
-write_test_file("test_000.cpp", test_params_list)
+with open("test_000.cpp", "w") as f:
+    print_header(f)
+    f.write('\n')
+
+    f.write("#include <intlib/detail/any_type.hpp>\n")
+    f.write('#include "lib/utils.hpp"\n')
+    f.write("\n")
+
+    for ale_type, cpp_type, init_value, assign_value in test_params:
+        generate_test_case(
+            f, ale_type, cpp_type, init_value, assign_value
+        )
+
+    f.write("MAIN_TESTS;\n")
