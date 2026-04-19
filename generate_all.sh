@@ -1,6 +1,5 @@
 #!/bin/bash
 
-set -e
 SCRIPT_DIR=$PWD
 
 if [ $# -eq 1 ] && [ -d "$1" ]; then
@@ -24,17 +23,24 @@ for dir in "${dirs[@]}"; do
     echo "Processing directory: $dir"
     
     cd "$dir/scripts"
-    bash run.sh
-    mv *.cpp ..
-    cd ..
+     
+    echo "  ./run.sh"
+    ./run.sh
     
     echo "  Applying clang-format..."
-    for cpp_file in *.cpp; do
-        if [ -f "$cpp_file" ]; then
-            echo "    Formatting: $cpp_file"
-            clang-format -style=file -i "$cpp_file"
+    for cpp_file in test_*.cpp; do
+    
+        echo "    Formatting: $cpp_file"
+        clang-format -style=file -i "$cpp_file"
+
+        cmp --silent $cpp_file ../$cpp_file
+        if [[ $? -eq 1 ]]; then
+            echo "      File $cpp_file is new"
+            mv $cpp_file ..
         fi
     done
 
-    cd ..
+    rm -f *.cpp
+
+    cd ../..
 done
