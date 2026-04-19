@@ -1,11 +1,15 @@
 #!/bin/bash
 
 set -e
-
 SCRIPT_DIR=$PWD
 
-for dir in "$SCRIPT_DIR"/*/; do
-    dir_name=$(basename "$dir")
+if [ $# -eq 1 ] && [ -d "$1" ]; then
+    dirs=("$1")
+else
+    dirs=("$SCRIPT_DIR"/*/)
+fi
+
+for dir in "${dirs[@]}"; do
     
     # Check if scripts directory exists
     if [ ! -d "$dir/scripts" ]; then
@@ -17,12 +21,12 @@ for dir in "$SCRIPT_DIR"/*/; do
         continue
     fi
     
-    echo "Processing directory: $dir_name"
+    echo "Processing directory: $dir"
     
     cd "$dir/scripts"
     bash run.sh
     mv *.cpp ..
-    cd "$dir"
+    cd ..
     
     echo "  Applying clang-format..."
     for cpp_file in *.cpp; do
@@ -31,4 +35,6 @@ for dir in "$SCRIPT_DIR"/*/; do
             clang-format -style=file -i "$cpp_file"
         fi
     done
+
+    cd ..
 done
