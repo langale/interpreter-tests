@@ -32,7 +32,7 @@ def make_test_case_string(f, expression, result, result_type):
     f.write(test_case)
 
 tests = []
-for i in range(0, 6):
+for i in range(0, 7):
     tests.append(f"00{i}")
 
 for i in range(1, 6):
@@ -45,17 +45,7 @@ tests += [f"20{i}" for i in range(0, 6)]
 for case in tests:
 
     with open(f"test_{case}.cpp", 'w') as f:
-
         print_header(f)
-
-        f.write(
-        """
-        #include <intlib/detail/any_type.hpp>
-
-        #include "lib/utils.hpp"
-
-        """
-        )
 
         integer_test_name = f"test_{case}"
         if integer_test_name in globals():
