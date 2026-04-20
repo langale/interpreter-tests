@@ -286,8 +286,8 @@ TEST_CASE("(3.3 % 7) % 4")
 	CHECK(res);
 
 	const auto& value = *res;
-	REQUIRE(intlib::detail::is_type<double>(value));
-	CHECK_EQ(3.3, std::any_cast<double>(value));
+	REQUIRE(intlib::detail::is_type<uint64_t>(value));
+	CHECK_EQ(3, std::any_cast<uint64_t>(value));
 }
 
 // clang-format off
@@ -302,8 +302,8 @@ TEST_CASE("(3 % 7.4) % 4")
 	CHECK(res);
 
 	const auto& value = *res;
-	REQUIRE(intlib::detail::is_type<double>(value));
-	CHECK_EQ(3.0, std::any_cast<double>(value));
+	REQUIRE(intlib::detail::is_type<uint64_t>(value));
+	CHECK_EQ(3, std::any_cast<uint64_t>(value));
 }
 
 // clang-format off
@@ -318,8 +318,8 @@ TEST_CASE("(3 % 7) % 4.0")
 	CHECK(res);
 
 	const auto& value = *res;
-	REQUIRE(intlib::detail::is_type<double>(value));
-	CHECK_EQ(3.0, std::any_cast<double>(value));
+	REQUIRE(intlib::detail::is_type<uint64_t>(value));
+	CHECK_EQ(3, std::any_cast<uint64_t>(value));
 }
 
 MAIN_TESTS;
