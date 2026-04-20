@@ -17,6 +17,7 @@ add_sub_test(002)
 add_sub_test(003)
 add_sub_test(004)
 add_sub_test(005)
+add_sub_test(006)
 
 add_sub_test(100)
 add_sub_test(101)
