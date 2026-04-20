@@ -37,7 +37,7 @@ def generate_test_case(f, decl):
 
 a_1 = variable("a", [1])
 a_10 = variable("a", [10])
-s = sequence(a_1, ",", a_10, [f'"a_{i}"' for i in range(1, 11)])
+s = sequence(a_1, ",", a_10, [variable("a", [i]) for i in range(1, 11)])
 
 test_params = [
     declaration("const", s, "u64", "5", 5),

@@ -59,11 +59,11 @@ def generate_test_case(f, declarations):
 
 a_1 = variable("a", [1])
 a_10 = variable("a", [10])
-sA = sequence(a_1, ",", a_10, [f'"a_{i}"' for i in range(1, 11)])
+sA = sequence(a_1, ",", a_10, [variable("a", [i]) for i in range(1, 11)])
 
 d_1 = variable("d", [1])
 d_10 = variable("d", [10])
-sD = sequence(d_1, ",", d_10, [f'"d_{i}"' for i in range(1, 11)])
+sD = sequence(d_1, ",", d_10, [variable("d", [i]) for i in range(1, 11)])
 
 seq_p1_to_p10 = sequence(1, ",", 10, [i for i in range(1, 11)])
 val_p1_to_p10 = list(range(1, 11))

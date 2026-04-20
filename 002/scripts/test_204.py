@@ -37,7 +37,7 @@ def generate_test_case(f, decl):
 
 a_1 = variable("a", [1])
 a_10 = variable("a", [10])
-s = sequence(a_1, ",", a_10, [f'"a_{i}"' for i in range(1, 11)])
+s = sequence(a_1, ",", a_10, [variable("a", [i]) for i in range(1, 11)])
 
 p1_to_p10 = [i for i in range(1, 11)]
 m1_to_m10 = [i for i in range(-10, 0)]

@@ -61,15 +61,15 @@ z_5 = variable("z", [5])
 
 a_1 = variable("a", [1])
 a_3 = variable("a", [3])
-sA = sequence(a_1, ",", a_3, [f'"a_{i}"' for i in range(1, 4)])
+sA = sequence(a_1, ",", a_3, [variable("a", [i]) for i in range(1, 4)])
 
 b_1 = variable("b", [1])
 b_7 = variable("b", [7])
-sB = sequence(b_1, ",", b_7, [f'"b_{i}"' for i in range(1, 8)])
+sB = sequence(b_1, ",", b_7, [variable("b", [i]) for i in range(1, 8)])
 
 d_1 = variable("d", [1])
 d_4 = variable("d", [4])
-sD = sequence(d_1, ",", d_4, [f'"d_{i}"' for i in range(1, 5)])
+sD = sequence(d_1, ",", d_4, [variable("d", [i]) for i in range(1, 5)])
 
 val_p1_to_p3 = list(range(1, 4))
 seq_p1_to_p3 = sequence(1, ",", 3, val_p1_to_p3)
