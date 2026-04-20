@@ -47,6 +47,10 @@ def print_header(f):
  *     https://github.com/lluisalemanypuig
  *
  ********************************************************************/
+ 
+    # include <intlib/detail/any_type.hpp>
+    # include "lib/utils.hpp"
+ 
 """
     )
 
@@ -154,15 +158,47 @@ def make_declaration_line(decl_type, vars, var_type, initial_values = None):
         return f"{decl_type} {var_decl}: {var_type};"
 
 
+def assignation_unit_string(var, use_braces):
+    if isinstance(var, variable):
+        if use_braces:
+            return var.name_braces()
+        else:
+            return var.name_braces()
+    else:
+        assert isinstance(var, sequence)
+        return str(var)
+
+def make_assignation_line(vars, values, use_braces = None):
+    all_vars = []
+    if isinstance(vars, list):
+
+        if use_braces is not None:
+            assert isinstance(use_braces, list)
+            for var, braces in zip(vars, use_braces):
+                all_vars.append(assignation_unit_string(var, braces))
+        else:
+            for var in vars:
+                all_vars.append(assignation_unit_string(var, True))
+
+    else:
+
+        if use_braces is not None:
+            assert isinstance(use_braces, bool)
+            all_vars.append(assignation_unit_string(vars, use_braces))
+
+        else:
+            all_vars.append(assignation_unit_string(vars, True))
+
+    vars_assignation = ", ".join(all_vars)
+    return f"{vars_assignation} = {values};"
+
 def make_check_valued_variable(var, is_constant, ale_type, value):
 
     var_name = ""
-    if isinstance(var, tuple):
-        var_name = f"{var[0]}"
-    elif isinstance(var, variable):
+    if isinstance(var, variable):
         var_name = f'"{var.name_braceless()}"'
     else:
-        var_name = f'"{var}"'
+        var_name = f'{var}'
 
     is_constant_str = None
     if isinstance(is_constant, bool):
@@ -177,12 +213,10 @@ def make_check_valued_variable(var, is_constant, ale_type, value):
 def make_check_valueless_variable(var, is_constant, ale_type):
 
     var_name = ""
-    if isinstance(var, tuple):
-        var_name = f"{var[0]}"
-    elif isinstance(var, variable):
+    if isinstance(var, variable):
         var_name = f'"{var.name_braceless()}"'
     else:
-        var_name = f'"{var}"'
+        var_name = f"{var}"
 
     is_constant_str = None
     if isinstance(is_constant, bool):
