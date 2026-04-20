@@ -58,17 +58,7 @@ for j in range(0, 6):
 for case in tests:
 
     with open(f"test_{case}.cpp", "w") as f:
-
         print_header(f)
-
-        f.write(
-            """
-        #include <intlib/detail/any_type.hpp>
-
-        #include "lib/utils.hpp"
-
-        """
-        )
 
         integer_test_name = f"test_{case}"
         if integer_test_name in globals():
