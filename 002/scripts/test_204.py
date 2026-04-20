@@ -9,8 +9,8 @@ def generate_test_case(f, decl_type, ale_type, init_values):
 
     a_1 = variable("a", [1])
     a_10 = variable("a", [10])
-    s = sequence(a_1, ",", a_10)
-    
+    s = sequence(a_1, ",", a_10, [f'"a_{i}"' for i in range(1, 11)])
+
     test_case_line = make_declaration_line(decl_type, s, ale_type, init_values)
 
     is_constant = decl_type == "const"

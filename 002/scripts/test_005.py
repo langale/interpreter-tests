@@ -51,7 +51,7 @@ a_1_10 = variable("a", [1, 10])
 
 d_1 = variable("d", [1])
 d_5 = variable("d", [5])
-sD = sequence(d_1, ",", d_5)
+sD = sequence(d_1, ",", d_5, [f'"d_{i}"' for i in range(1, 6)])
 
 b = variable("b")
 b_9 = variable("b", [9])

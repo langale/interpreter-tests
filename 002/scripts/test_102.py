@@ -6,7 +6,7 @@ from gen_utils.utils import *
 def generate_test_case(f, decl_type, ale_type):
     a_1 = variable("a", [1])
     a_10 = variable("a", [10])
-    s = sequence(a_1, ",", a_10)
+    s = sequence(a_1, ",", a_10, [f'"a_{i}"' for i in range(1, 11)])
     test_case_line = make_declaration_line(decl_type, s, ale_type)
 
     test_case = f"""{test_title_string(test_case_line)}
