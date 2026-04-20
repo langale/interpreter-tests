@@ -34,17 +34,6 @@
 #include <intlib/detail/any_type.hpp>
 #include "lib/utils.hpp"
 
-[[nodiscard]] std::string
-make_variable_name(std::string_view name, const std::vector<int>& v)
-{
-	using namespace std::literals;
-	std::string n{name};
-	for (const int i : v) {
-		n += "_"s + std::to_string(i);
-	}
-	return n;
-}
-
 // clang-format off
 TEST_CASE("declare a_{1} , ... , a_{10}: u64;")
 // clang-format on
