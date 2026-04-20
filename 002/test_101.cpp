@@ -55,7 +55,7 @@ TEST_CASE("declare a_{1}: u64;")
 
 	CHECK(mem.is_current_scope_global());
 
-	CHECK_VALUELESS_VARIABLE("a_1", false, "u64", uint64_t);
+	CHECK_VALUED_VARIABLE("a_1", false, "u64", uint64_t, None);
 }
 
 // clang-format off
@@ -79,7 +79,7 @@ TEST_CASE("declare a_{1}: u32;")
 
 	CHECK(mem.is_current_scope_global());
 
-	CHECK_VALUELESS_VARIABLE("a_1", false, "u32", uint32_t);
+	CHECK_VALUED_VARIABLE("a_1", false, "u32", uint32_t, None);
 }
 
 // clang-format off
@@ -103,7 +103,7 @@ TEST_CASE("declare a_{1}: u16;")
 
 	CHECK(mem.is_current_scope_global());
 
-	CHECK_VALUELESS_VARIABLE("a_1", false, "u16", uint16_t);
+	CHECK_VALUED_VARIABLE("a_1", false, "u16", uint16_t, None);
 }
 
 // clang-format off
@@ -127,7 +127,7 @@ TEST_CASE("declare a_{1}: u8;")
 
 	CHECK(mem.is_current_scope_global());
 
-	CHECK_VALUELESS_VARIABLE("a_1", false, "u8", uint8_t);
+	CHECK_VALUED_VARIABLE("a_1", false, "u8", uint8_t, None);
 }
 
 // clang-format off
@@ -151,7 +151,7 @@ TEST_CASE("declare a_{1}: i64;")
 
 	CHECK(mem.is_current_scope_global());
 
-	CHECK_VALUELESS_VARIABLE("a_1", false, "i64", int64_t);
+	CHECK_VALUED_VARIABLE("a_1", false, "i64", int64_t, None);
 }
 
 // clang-format off
@@ -175,7 +175,7 @@ TEST_CASE("declare a_{1}: i32;")
 
 	CHECK(mem.is_current_scope_global());
 
-	CHECK_VALUELESS_VARIABLE("a_1", false, "i32", int32_t);
+	CHECK_VALUED_VARIABLE("a_1", false, "i32", int32_t, None);
 }
 
 // clang-format off
@@ -199,7 +199,7 @@ TEST_CASE("declare a_{1}: i16;")
 
 	CHECK(mem.is_current_scope_global());
 
-	CHECK_VALUELESS_VARIABLE("a_1", false, "i16", int16_t);
+	CHECK_VALUED_VARIABLE("a_1", false, "i16", int16_t, None);
 }
 
 // clang-format off
@@ -223,9 +223,10 @@ TEST_CASE("declare a_{1}: i8;")
 
 	CHECK(mem.is_current_scope_global());
 
-	CHECK_VALUELESS_VARIABLE("a_1", false, "i8", int8_t);
+	CHECK_VALUED_VARIABLE("a_1", false, "i8", int8_t, None);
 }
 
+// -----------------------------------------------------------------------------
 // clang-format off
 TEST_CASE("declare a_{1}_{2}: u64;")
 // clang-format on
@@ -247,7 +248,7 @@ TEST_CASE("declare a_{1}_{2}: u64;")
 
 	CHECK(mem.is_current_scope_global());
 
-	CHECK_VALUELESS_VARIABLE("a_1_2", false, "u64", uint64_t);
+	CHECK_VALUED_VARIABLE("a_1_2", false, "u64", uint64_t, None);
 }
 
 // clang-format off
@@ -271,7 +272,7 @@ TEST_CASE("declare a_{1}_{2}: u32;")
 
 	CHECK(mem.is_current_scope_global());
 
-	CHECK_VALUELESS_VARIABLE("a_1_2", false, "u32", uint32_t);
+	CHECK_VALUED_VARIABLE("a_1_2", false, "u32", uint32_t, None);
 }
 
 // clang-format off
@@ -295,7 +296,7 @@ TEST_CASE("declare a_{1}_{2}: u16;")
 
 	CHECK(mem.is_current_scope_global());
 
-	CHECK_VALUELESS_VARIABLE("a_1_2", false, "u16", uint16_t);
+	CHECK_VALUED_VARIABLE("a_1_2", false, "u16", uint16_t, None);
 }
 
 // clang-format off
@@ -319,7 +320,7 @@ TEST_CASE("declare a_{1}_{2}: u8;")
 
 	CHECK(mem.is_current_scope_global());
 
-	CHECK_VALUELESS_VARIABLE("a_1_2", false, "u8", uint8_t);
+	CHECK_VALUED_VARIABLE("a_1_2", false, "u8", uint8_t, None);
 }
 
 // clang-format off
@@ -343,7 +344,7 @@ TEST_CASE("declare a_{1}_{2}: i64;")
 
 	CHECK(mem.is_current_scope_global());
 
-	CHECK_VALUELESS_VARIABLE("a_1_2", false, "i64", int64_t);
+	CHECK_VALUED_VARIABLE("a_1_2", false, "i64", int64_t, None);
 }
 
 // clang-format off
@@ -367,7 +368,7 @@ TEST_CASE("declare a_{1}_{2}: i32;")
 
 	CHECK(mem.is_current_scope_global());
 
-	CHECK_VALUELESS_VARIABLE("a_1_2", false, "i32", int32_t);
+	CHECK_VALUED_VARIABLE("a_1_2", false, "i32", int32_t, None);
 }
 
 // clang-format off
@@ -391,7 +392,7 @@ TEST_CASE("declare a_{1}_{2}: i16;")
 
 	CHECK(mem.is_current_scope_global());
 
-	CHECK_VALUELESS_VARIABLE("a_1_2", false, "i16", int16_t);
+	CHECK_VALUED_VARIABLE("a_1_2", false, "i16", int16_t, None);
 }
 
 // clang-format off
@@ -415,7 +416,7 @@ TEST_CASE("declare a_{1}_{2}: i8;")
 
 	CHECK(mem.is_current_scope_global());
 
-	CHECK_VALUELESS_VARIABLE("a_1_2", false, "i8", int8_t);
+	CHECK_VALUED_VARIABLE("a_1_2", false, "i8", int8_t, None);
 }
 
 MAIN_TESTS;

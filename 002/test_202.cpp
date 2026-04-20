@@ -56,10 +56,16 @@ TEST_CASE("const a_{1} , ... , a_{10}: u64 = 5;")
 
 	CHECK(mem.is_current_scope_global());
 
-	for (int i = 1; i <= 10; ++i) {
-		const std::string name = make_variable_name("a", {i});
-		CHECK_VALUED_VARIABLE(name, true, "u64", uint64_t, 5);
-	}
+	CHECK_VALUED_VARIABLE("a_1", true, "u64", uint64_t, 5);
+	CHECK_VALUED_VARIABLE("a_2", true, "u64", uint64_t, 5);
+	CHECK_VALUED_VARIABLE("a_3", true, "u64", uint64_t, 5);
+	CHECK_VALUED_VARIABLE("a_4", true, "u64", uint64_t, 5);
+	CHECK_VALUED_VARIABLE("a_5", true, "u64", uint64_t, 5);
+	CHECK_VALUED_VARIABLE("a_6", true, "u64", uint64_t, 5);
+	CHECK_VALUED_VARIABLE("a_7", true, "u64", uint64_t, 5);
+	CHECK_VALUED_VARIABLE("a_8", true, "u64", uint64_t, 5);
+	CHECK_VALUED_VARIABLE("a_9", true, "u64", uint64_t, 5);
+	CHECK_VALUED_VARIABLE("a_10", true, "u64", uint64_t, 5);
 }
 
 // clang-format off
@@ -84,10 +90,16 @@ TEST_CASE("const a_{1} , ... , a_{10}: u32 = 5;")
 
 	CHECK(mem.is_current_scope_global());
 
-	for (int i = 1; i <= 10; ++i) {
-		const std::string name = make_variable_name("a", {i});
-		CHECK_VALUED_VARIABLE(name, true, "u32", uint32_t, 5);
-	}
+	CHECK_VALUED_VARIABLE("a_1", true, "u32", uint32_t, 5);
+	CHECK_VALUED_VARIABLE("a_2", true, "u32", uint32_t, 5);
+	CHECK_VALUED_VARIABLE("a_3", true, "u32", uint32_t, 5);
+	CHECK_VALUED_VARIABLE("a_4", true, "u32", uint32_t, 5);
+	CHECK_VALUED_VARIABLE("a_5", true, "u32", uint32_t, 5);
+	CHECK_VALUED_VARIABLE("a_6", true, "u32", uint32_t, 5);
+	CHECK_VALUED_VARIABLE("a_7", true, "u32", uint32_t, 5);
+	CHECK_VALUED_VARIABLE("a_8", true, "u32", uint32_t, 5);
+	CHECK_VALUED_VARIABLE("a_9", true, "u32", uint32_t, 5);
+	CHECK_VALUED_VARIABLE("a_10", true, "u32", uint32_t, 5);
 }
 
 // clang-format off
@@ -112,10 +124,16 @@ TEST_CASE("const a_{1} , ... , a_{10}: u16 = 5;")
 
 	CHECK(mem.is_current_scope_global());
 
-	for (int i = 1; i <= 10; ++i) {
-		const std::string name = make_variable_name("a", {i});
-		CHECK_VALUED_VARIABLE(name, true, "u16", uint16_t, 5);
-	}
+	CHECK_VALUED_VARIABLE("a_1", true, "u16", uint16_t, 5);
+	CHECK_VALUED_VARIABLE("a_2", true, "u16", uint16_t, 5);
+	CHECK_VALUED_VARIABLE("a_3", true, "u16", uint16_t, 5);
+	CHECK_VALUED_VARIABLE("a_4", true, "u16", uint16_t, 5);
+	CHECK_VALUED_VARIABLE("a_5", true, "u16", uint16_t, 5);
+	CHECK_VALUED_VARIABLE("a_6", true, "u16", uint16_t, 5);
+	CHECK_VALUED_VARIABLE("a_7", true, "u16", uint16_t, 5);
+	CHECK_VALUED_VARIABLE("a_8", true, "u16", uint16_t, 5);
+	CHECK_VALUED_VARIABLE("a_9", true, "u16", uint16_t, 5);
+	CHECK_VALUED_VARIABLE("a_10", true, "u16", uint16_t, 5);
 }
 
 // clang-format off
@@ -140,10 +158,16 @@ TEST_CASE("const a_{1} , ... , a_{10}: u8 = 5;")
 
 	CHECK(mem.is_current_scope_global());
 
-	for (int i = 1; i <= 10; ++i) {
-		const std::string name = make_variable_name("a", {i});
-		CHECK_VALUED_VARIABLE(name, true, "u8", uint8_t, 5);
-	}
+	CHECK_VALUED_VARIABLE("a_1", true, "u8", uint8_t, 5);
+	CHECK_VALUED_VARIABLE("a_2", true, "u8", uint8_t, 5);
+	CHECK_VALUED_VARIABLE("a_3", true, "u8", uint8_t, 5);
+	CHECK_VALUED_VARIABLE("a_4", true, "u8", uint8_t, 5);
+	CHECK_VALUED_VARIABLE("a_5", true, "u8", uint8_t, 5);
+	CHECK_VALUED_VARIABLE("a_6", true, "u8", uint8_t, 5);
+	CHECK_VALUED_VARIABLE("a_7", true, "u8", uint8_t, 5);
+	CHECK_VALUED_VARIABLE("a_8", true, "u8", uint8_t, 5);
+	CHECK_VALUED_VARIABLE("a_9", true, "u8", uint8_t, 5);
+	CHECK_VALUED_VARIABLE("a_10", true, "u8", uint8_t, 5);
 }
 
 // clang-format off
@@ -168,10 +192,16 @@ TEST_CASE("const a_{1} , ... , a_{10}: i64 = -5;")
 
 	CHECK(mem.is_current_scope_global());
 
-	for (int i = 1; i <= 10; ++i) {
-		const std::string name = make_variable_name("a", {i});
-		CHECK_VALUED_VARIABLE(name, true, "i64", int64_t, -5);
-	}
+	CHECK_VALUED_VARIABLE("a_1", true, "i64", int64_t, -5);
+	CHECK_VALUED_VARIABLE("a_2", true, "i64", int64_t, -5);
+	CHECK_VALUED_VARIABLE("a_3", true, "i64", int64_t, -5);
+	CHECK_VALUED_VARIABLE("a_4", true, "i64", int64_t, -5);
+	CHECK_VALUED_VARIABLE("a_5", true, "i64", int64_t, -5);
+	CHECK_VALUED_VARIABLE("a_6", true, "i64", int64_t, -5);
+	CHECK_VALUED_VARIABLE("a_7", true, "i64", int64_t, -5);
+	CHECK_VALUED_VARIABLE("a_8", true, "i64", int64_t, -5);
+	CHECK_VALUED_VARIABLE("a_9", true, "i64", int64_t, -5);
+	CHECK_VALUED_VARIABLE("a_10", true, "i64", int64_t, -5);
 }
 
 // clang-format off
@@ -196,10 +226,16 @@ TEST_CASE("const a_{1} , ... , a_{10}: i32 = -5;")
 
 	CHECK(mem.is_current_scope_global());
 
-	for (int i = 1; i <= 10; ++i) {
-		const std::string name = make_variable_name("a", {i});
-		CHECK_VALUED_VARIABLE(name, true, "i32", int32_t, -5);
-	}
+	CHECK_VALUED_VARIABLE("a_1", true, "i32", int32_t, -5);
+	CHECK_VALUED_VARIABLE("a_2", true, "i32", int32_t, -5);
+	CHECK_VALUED_VARIABLE("a_3", true, "i32", int32_t, -5);
+	CHECK_VALUED_VARIABLE("a_4", true, "i32", int32_t, -5);
+	CHECK_VALUED_VARIABLE("a_5", true, "i32", int32_t, -5);
+	CHECK_VALUED_VARIABLE("a_6", true, "i32", int32_t, -5);
+	CHECK_VALUED_VARIABLE("a_7", true, "i32", int32_t, -5);
+	CHECK_VALUED_VARIABLE("a_8", true, "i32", int32_t, -5);
+	CHECK_VALUED_VARIABLE("a_9", true, "i32", int32_t, -5);
+	CHECK_VALUED_VARIABLE("a_10", true, "i32", int32_t, -5);
 }
 
 // clang-format off
@@ -224,10 +260,16 @@ TEST_CASE("const a_{1} , ... , a_{10}: i16 = -5;")
 
 	CHECK(mem.is_current_scope_global());
 
-	for (int i = 1; i <= 10; ++i) {
-		const std::string name = make_variable_name("a", {i});
-		CHECK_VALUED_VARIABLE(name, true, "i16", int16_t, -5);
-	}
+	CHECK_VALUED_VARIABLE("a_1", true, "i16", int16_t, -5);
+	CHECK_VALUED_VARIABLE("a_2", true, "i16", int16_t, -5);
+	CHECK_VALUED_VARIABLE("a_3", true, "i16", int16_t, -5);
+	CHECK_VALUED_VARIABLE("a_4", true, "i16", int16_t, -5);
+	CHECK_VALUED_VARIABLE("a_5", true, "i16", int16_t, -5);
+	CHECK_VALUED_VARIABLE("a_6", true, "i16", int16_t, -5);
+	CHECK_VALUED_VARIABLE("a_7", true, "i16", int16_t, -5);
+	CHECK_VALUED_VARIABLE("a_8", true, "i16", int16_t, -5);
+	CHECK_VALUED_VARIABLE("a_9", true, "i16", int16_t, -5);
+	CHECK_VALUED_VARIABLE("a_10", true, "i16", int16_t, -5);
 }
 
 // clang-format off
@@ -252,10 +294,16 @@ TEST_CASE("const a_{1} , ... , a_{10}: i8 = -5;")
 
 	CHECK(mem.is_current_scope_global());
 
-	for (int i = 1; i <= 10; ++i) {
-		const std::string name = make_variable_name("a", {i});
-		CHECK_VALUED_VARIABLE(name, true, "i8", int8_t, -5);
-	}
+	CHECK_VALUED_VARIABLE("a_1", true, "i8", int8_t, -5);
+	CHECK_VALUED_VARIABLE("a_2", true, "i8", int8_t, -5);
+	CHECK_VALUED_VARIABLE("a_3", true, "i8", int8_t, -5);
+	CHECK_VALUED_VARIABLE("a_4", true, "i8", int8_t, -5);
+	CHECK_VALUED_VARIABLE("a_5", true, "i8", int8_t, -5);
+	CHECK_VALUED_VARIABLE("a_6", true, "i8", int8_t, -5);
+	CHECK_VALUED_VARIABLE("a_7", true, "i8", int8_t, -5);
+	CHECK_VALUED_VARIABLE("a_8", true, "i8", int8_t, -5);
+	CHECK_VALUED_VARIABLE("a_9", true, "i8", int8_t, -5);
+	CHECK_VALUED_VARIABLE("a_10", true, "i8", int8_t, -5);
 }
 
 MAIN_TESTS;
