@@ -5,19 +5,15 @@ sys.path.append("../..")
 from gen_utils.utils import *
 
 
-def generate_test_case(f, decl_type, declarations, ale_type):
+def generate_test_case(f, declarations):
 
     declaration_lines = []
-    for decl, _ in declarations:
-        lhs = decl.get_lhs()
-        rhs = decl.get_rhs()
-        declaration_line = make_declaration_line(decl_type, lhs, ale_type, rhs)
+    for decl in declarations:
+        declaration_line = make_declaration_line(decl)
         declaration_lines.append(declaration_line)
 
     all_declaration_lines = " ".join(declaration_lines)
     test_case_line = f"{all_declaration_lines}"
-
-    is_constant = decl_type == "const"
 
     f.write(
     f"""{test_title_string(test_case_line)}
@@ -29,10 +25,8 @@ def generate_test_case(f, decl_type, declarations, ale_type):
     """
     )
 
-    for decl, list_of_values in declarations:
-        lhs = decl.get_lhs()
-        rhs = decl.get_rhs()
-        declaration_line = make_declaration_line(decl_type, lhs, ale_type, rhs)
+    for decl in declarations:
+        declaration_line = make_declaration_line(decl)
 
         f.write(
         f"""
@@ -46,7 +40,7 @@ def generate_test_case(f, decl_type, declarations, ale_type):
         CHECK(intlib::detail::is_type<void>(*eval));
         }}
 
-        {make_check_valued_variable(lhs, is_constant, ale_type, list_of_values)}
+        {make_declaration_check(decl)}
         """
         )
 
@@ -55,6 +49,7 @@ def generate_test_case(f, decl_type, declarations, ale_type):
     f.write(
     f"""
     }}
+    
     """
     )
 
@@ -76,28 +71,28 @@ seq_m10_to_m1 = sequence(-10, ",", -1, [i for i in range(-10, -1)])
 val_m10_to_m1 = list(range(-10, 0))
 
 test_params = [
-    ([(declaration(sA, seq_p1_to_p10), val_p1_to_p10)], "u64"),
-    ([(declaration(sA, seq_p1_to_p10), val_p1_to_p10)], "u32"),
-    ([(declaration(sA, seq_p1_to_p10), val_p1_to_p10)], "u16"),
-    ([(declaration(sA, seq_p1_to_p10), val_p1_to_p10)], "u8"),
-    ([(declaration(sA, seq_m10_to_m1), val_m10_to_m1)], "i64"),
-    ([(declaration(sA, seq_m10_to_m1), val_m10_to_m1)], "i32"),
-    ([(declaration(sA, seq_m10_to_m1), val_m10_to_m1)], "i16"),
-    ([(declaration(sA, seq_m10_to_m1), val_m10_to_m1)], "i8"),
-    ([(declaration(sA, seq_p1_to_p10), val_p1_to_p10), (declaration(sD, sA), val_p1_to_p10)], "u64"),
-    ([(declaration(sA, seq_p1_to_p10), val_p1_to_p10), (declaration(sD, sA), val_p1_to_p10)], "u32"),
-    ([(declaration(sA, seq_p1_to_p10), val_p1_to_p10), (declaration(sD, sA), val_p1_to_p10)], "u16"),
-    ([(declaration(sA, seq_p1_to_p10), val_p1_to_p10), (declaration(sD, sA), val_p1_to_p10)], "u8"),
-    ([(declaration(sA, seq_m10_to_m1), val_m10_to_m1), (declaration(sD, sA), val_m10_to_m1)], "i64"),
-    ([(declaration(sA, seq_m10_to_m1), val_m10_to_m1), (declaration(sD, sA), val_m10_to_m1)], "i32"),
-    ([(declaration(sA, seq_m10_to_m1), val_m10_to_m1), (declaration(sD, sA), val_m10_to_m1)], "i16"),
-    ([(declaration(sA, seq_m10_to_m1), val_m10_to_m1), (declaration(sD, sA), val_m10_to_m1)], "i8"),
+    [declaration("let", sA, "u64", seq_p1_to_p10, val_p1_to_p10)],
+    [declaration("let", sA, "u32", seq_p1_to_p10, val_p1_to_p10)],
+    [declaration("let", sA, "u16", seq_p1_to_p10, val_p1_to_p10)],
+    [declaration("let", sA, "u8", seq_p1_to_p10, val_p1_to_p10)],
+    [declaration("let", sA, "i64", seq_m10_to_m1, val_m10_to_m1)],
+    [declaration("let", sA, "i32", seq_m10_to_m1, val_m10_to_m1)],
+    [declaration("let", sA, "i16", seq_m10_to_m1, val_m10_to_m1)],
+    [declaration("let", sA, "i8", seq_m10_to_m1, val_m10_to_m1)],
+    [declaration("let", sA, "u64", seq_p1_to_p10, val_p1_to_p10), declaration("let", sD, "u64", sA, val_p1_to_p10)],
+    [declaration("let", sA, "u32", seq_p1_to_p10, val_p1_to_p10), declaration("let", sD, "u32", sA, val_p1_to_p10)],
+    [declaration("let", sA, "u16", seq_p1_to_p10, val_p1_to_p10), declaration("let", sD, "u16", sA, val_p1_to_p10)],
+    [declaration("let", sA, "u8", seq_p1_to_p10, val_p1_to_p10), declaration("let", sD, "u8", sA, val_p1_to_p10)],
+    [declaration("let", sA, "i64", seq_m10_to_m1, val_m10_to_m1), declaration("let", sD, "i64", sA, val_m10_to_m1)],
+    [declaration("let", sA, "i32", seq_m10_to_m1, val_m10_to_m1), declaration("let", sD, "i32", sA, val_m10_to_m1)],
+    [declaration("let", sA, "i16", seq_m10_to_m1, val_m10_to_m1), declaration("let", sD, "i16", sA, val_m10_to_m1)],
+    [declaration("let", sA, "i8", seq_m10_to_m1, val_m10_to_m1), declaration("let", sD, "i8", sA, val_m10_to_m1)]
 ]
 
 with open("test_006.cpp", "w") as f:
     print_header(f)
 
-    for vars, ale_type in test_params:
-        generate_test_case(f, "let", vars, ale_type)
+    for decl in test_params:
+        generate_test_case(f, decl)
 
     f.write("MAIN_TESTS;\n")

@@ -3,11 +3,9 @@ sys.path.append("../..")
 
 from gen_utils.utils import *
 
-def generate_test_case(f, decl_type, ale_type, init_value):
-    a = variable("a", [])
-    test_case_line = make_declaration_line(decl_type, a, ale_type, init_value)
+def generate_test_case(f, decl):
 
-    is_constant = decl_type == "const"
+    test_case_line = make_declaration_line(decl)
 
     test_case = f"""{test_title_string(test_case_line)}
     {{
@@ -26,7 +24,7 @@ def generate_test_case(f, decl_type, ale_type, init_value):
 
         CHECK(mem.is_current_scope_global());
 
-        {make_check_valued_variable(a, is_constant, ale_type, init_value)}
+        {make_declaration_check(decl)}
     }}
 
     """
@@ -35,22 +33,23 @@ def generate_test_case(f, decl_type, ale_type, init_value):
 
 ################################################################################
 
+a = variable("a", [])
 
 test_params = [
-    ("u64", "5"),
-    ("u32", "5"),
-    ("u16", "5"),
-    ("u8", "5"),
-    ("i64", "-5"),
-    ("i32", "-5"),
-    ("i16", "-5"),
-    ("i8", "-5"),
+    declaration("let", a, "u64", "5", 5),
+    declaration("let", a, "u32", "5", 5),
+    declaration("let", a, "u16", "5", 5),
+    declaration("let", a, "u8", "5", 5),
+    declaration("let", a, "i64", "-5", -5),
+    declaration("let", a, "i32", "-5", -5),
+    declaration("let", a, "i16", "-5", -5),
+    declaration("let", a, "i8", "-5", -5),
 ]
 
 with open("test_000.cpp", "w") as f:
     print_header(f)
 
-    for ale_type, init_value in test_params:
-        generate_test_case(f, "let", ale_type, init_value)
+    for decl in test_params:
+        generate_test_case(f, decl)
 
     f.write("MAIN_TESTS;\n")

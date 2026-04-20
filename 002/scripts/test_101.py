@@ -1,11 +1,12 @@
 import sys
+
 sys.path.append("../..")
 
 from gen_utils.utils import *
 
 
-def generate_test_case(f, decl_type, ale_type, var):
-    test_case_line = make_declaration_line(decl_type, var, ale_type)
+def generate_test_case(f, decl):
+    test_case_line = make_declaration_line(decl)
 
     test_case = f"""{test_title_string(test_case_line)}
     {{
@@ -24,7 +25,7 @@ def generate_test_case(f, decl_type, ale_type, var):
 
         CHECK(mem.is_current_scope_global());
 
-        {make_check_valueless_variable(var, False, ale_type)}
+        {make_declaration_check(decl)}
     }}
 
     """
@@ -35,32 +36,39 @@ def generate_test_case(f, decl_type, ale_type, var):
 ################################################################################
 
 
-a_1 = variable("a", [1])
-a_1_2 = variable("a", [1, 2])
-
-test_params = [
-    ("u64", a_1),
-    ("u32", a_1),
-    ("u16", a_1),
-    ("u8", a_1),
-    ("i64", a_1),
-    ("i32", a_1),
-    ("i16", a_1),
-    ("i8", a_1),
-    ("u64", a_1_2),
-    ("u32", a_1_2),
-    ("u16", a_1_2),
-    ("u8", a_1_2),
-    ("i64", a_1_2),
-    ("i32", a_1_2),
-    ("i16", a_1_2),
-    ("i8", a_1_2),
-]
-
 with open("test_101.cpp", "w") as f:
     print_header(f)
 
-    for ale_type, var in test_params:
-        generate_test_case(f, "declare", ale_type, var)
+    a_1 = variable("a", [1])
+    test_params = [
+        declaration("declare", a_1, "u64", None, None),
+        declaration("declare", a_1, "u32", None, None),
+        declaration("declare", a_1, "u16", None, None),
+        declaration("declare", a_1, "u8", None, None),
+        declaration("declare", a_1, "i64", None, None),
+        declaration("declare", a_1, "i32", None, None),
+        declaration("declare", a_1, "i16", None, None),
+        declaration("declare", a_1, "i8", None, None),
+    ]
+
+    for decl in test_params:
+        generate_test_case(f, decl)
+
+    f.write("// " + "-" * 77 + "\n")
+
+    a_1_2 = variable("a", [1, 2])
+    test_params = [
+        declaration("declare", a_1_2, "u64", None, None),
+        declaration("declare", a_1_2, "u32", None, None),
+        declaration("declare", a_1_2, "u16", None, None),
+        declaration("declare", a_1_2, "u8", None, None),
+        declaration("declare", a_1_2, "i64", None, None),
+        declaration("declare", a_1_2, "i32", None, None),
+        declaration("declare", a_1_2, "i16", None, None),
+        declaration("declare", a_1_2, "i8", None, None),
+    ]
+
+    for decl in test_params:
+        generate_test_case(f, decl)
 
     f.write("MAIN_TESTS;\n")

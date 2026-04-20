@@ -3,10 +3,8 @@ sys.path.append("../..")
 
 from gen_utils.utils import *
 
-def generate_test_case(f, decl_type, var, ale_type, init_value):
-    test_case_line = make_declaration_line(decl_type, var, ale_type, init_value)
-
-    is_constant = decl_type == "const"
+def generate_test_case(f, decl):
+    test_case_line = make_declaration_line(decl)
 
     test_case = f"""{test_title_string(test_case_line)}
     {{
@@ -25,7 +23,7 @@ def generate_test_case(f, decl_type, var, ale_type, init_value):
 
         CHECK(mem.is_current_scope_global());
 
-        {make_check_valued_variable(var, is_constant, ale_type, init_value)}
+        {make_declaration_check(decl)}
     }}
 
     """
@@ -35,27 +33,37 @@ def generate_test_case(f, decl_type, var, ale_type, init_value):
 ################################################################################
 
 
-test_params = [
-    ("u64", "5"),
-    ("u32", "5"),
-    ("u16", "5"),
-    ("u8", "5"),
-    ("i64", "-5"),
-    ("i32", "-5"),
-    ("i16", "-5"),
-    ("i8", "-5"),
-]
-
 with open("test_001.cpp", "w") as f:
     print_header(f)
 
     a_1 = variable("a", [1])
+    test_params = [
+        declaration("let", a_1, "u64", "5", 5),
+        declaration("let", a_1, "u32", "5", 5),
+        declaration("let", a_1, "u16", "5", 5),
+        declaration("let", a_1, "u8", "5", 5),
+        declaration("let", a_1, "i64", "-5", -5),
+        declaration("let", a_1, "i32", "-5", -5),
+        declaration("let", a_1, "i16", "-5", -5),
+        declaration("let", a_1, "i8", "-5", -5),
+    ]
+
+    for decl in test_params:
+        generate_test_case(f, decl)
+
     a_1_2 = variable("a", [1, 2])
+    test_params = [
+        declaration("let", a_1_2, "u64", "5", 5),
+        declaration("let", a_1_2, "u32", "5", 5),
+        declaration("let", a_1_2, "u16", "5", 5),
+        declaration("let", a_1_2, "u8", "5", 5),
+        declaration("let", a_1_2, "i64", "-5", -5),
+        declaration("let", a_1_2, "i32", "-5", -5),
+        declaration("let", a_1_2, "i16", "-5", -5),
+        declaration("let", a_1_2, "i8", "-5", -5),
+    ]
 
-    for ale_type, init_value in test_params:
-        generate_test_case(f, "let", a_1, ale_type, init_value)
-
-    for ale_type, init_value in test_params:
-        generate_test_case(f, "let", a_1_2, ale_type, init_value)
+    for decl in test_params:
+        generate_test_case(f, decl)
 
     f.write("MAIN_TESTS;\n")

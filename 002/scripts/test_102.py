@@ -1,13 +1,12 @@
 import sys
+
 sys.path.append("../..")
 
 from gen_utils.utils import *
 
-def generate_test_case(f, decl_type, ale_type):
-    a_1 = variable("a", [1])
-    a_10 = variable("a", [10])
-    s = sequence(a_1, ",", a_10, [f'"a_{i}"' for i in range(1, 11)])
-    test_case_line = make_declaration_line(decl_type, s, ale_type)
+
+def generate_test_case(f, decl):
+    test_case_line = make_declaration_line(decl)
 
     test_case = f"""{test_title_string(test_case_line)}
     {{
@@ -26,10 +25,7 @@ def generate_test_case(f, decl_type, ale_type):
 
         CHECK(mem.is_current_scope_global());
 
-        for (int i = 1; i <= 10; ++i) {{
-            const std::string name = make_variable_name("a", {{i}});
-            {make_check_valueless_variable("name", False, ale_type)}
-        }}
+        {make_declaration_check(decl)}
     }}
 
     """
@@ -39,22 +35,25 @@ def generate_test_case(f, decl_type, ale_type):
 
 ################################################################################
 
+a_1 = variable("a", [1])
+a_10 = variable("a", [10])
+s = sequence(a_1, ",", a_10, [f'"a_{i}"' for i in range(1, 11)])
 
 test_params = [
-    ("u64"),
-    ("u32"),
-    ("u16"),
-    ("u8"),
-    ("i64"),
-    ("i32"),
-    ("i16"),
-    ("i8"),
+    declaration("declare", s, "u64", None, None),
+    declaration("declare", s, "u32", None, None),
+    declaration("declare", s, "u16", None, None),
+    declaration("declare", s, "u8", None, None),
+    declaration("declare", s, "i64", None, None),
+    declaration("declare", s, "i32", None, None),
+    declaration("declare", s, "i16", None, None),
+    declaration("declare", s, "i8", None, None),
 ]
 
 with open("test_102.cpp", "w") as f:
     print_header(f)
 
-    for ale_type in test_params:
-        generate_test_case(f, "declare", ale_type)
+    for decl in test_params:
+        generate_test_case(f, decl)
 
     f.write("MAIN_TESTS;\n")

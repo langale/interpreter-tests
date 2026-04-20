@@ -1,29 +1,14 @@
 import sys
-
 sys.path.append("../..")
 
 from gen_utils.utils import *
 
-
-def generate_test_case(f, decl_type, vars_plus_values, ale_type):
-
-    vars = [vars_plus_values[i][0] for i in range(0, len(vars_plus_values))]
-    init_values = [vars_plus_values[i][1] for i in range(0, len(vars_plus_values))]
-
-    declaration = make_declaration_line(decl_type, vars, ale_type, init_values)
-    test_case_line = f"{declaration}"
-
-    is_constant = decl_type == "const"
-
-    check_statements = ""
-    for var, value in zip(vars, init_values):
-        check_statements += make_check_valued_variable(
-            var, is_constant, ale_type, value
-        )
+def generate_test_case(f, decl):
+    test_case_line = make_declaration_line(decl)
 
     test_case = f"""{test_title_string(test_case_line)}
     {{
-        auto res = build_ast_test("{declaration}", ale::parser::rule_e::Parse_Declaration);
+        auto res = build_ast_test("{test_case_line}", ale::parser::rule_e::Parse_Declaration);
         REQUIRE(res.has_value());
 
         auto n = std::move(*res);
@@ -38,16 +23,15 @@ def generate_test_case(f, decl_type, vars_plus_values, ale_type):
 
         CHECK(mem.is_current_scope_global());
 
-        {check_statements}
+        {make_declaration_check(decl)}
     }}
-
+    
     """
 
     f.write(test_case)
 
 
 ################################################################################
-
 
 a = variable("a")
 a_1 = variable("a", [1])
@@ -62,61 +46,44 @@ b_9 = variable("b", [9])
 
 c = variable("c")
 
+all_utypes = ["u64", "u32", "u16", "u8"]
+all_itypes = ["i64", "i32", "i16", "i8"]
+
+p10_to_p14 = list(range(10, 15))
+m14_to_m10 = list(range(-14, -9))
+
 test_params = [
-    ([(a, "1"), (b, "2")], "u64"),
-    ([(a, "1"), (b, "2")], "u32"),
-    ([(a, "1"), (b, "2")], "u16"),
-    ([(a, "1"), (b, "2")], "u8"),
-    ([(a, "1"), (sD, "10,11,12,13,14"), (b, "2")], "u64"),
-    ([(a, "1"), (sD, "10,11,12,13,14"), (b, "2")], "u32"),
-    ([(a, "1"), (sD, "10,11,12,13,14"), (b, "2")], "u16"),
-    ([(a, "1"), (sD, "10,11,12,13,14"), (b, "2")], "u8"),
-    ([(a, "1"), (b, "2"), (c, "3")], "u64"),
-    ([(a, "1"), (b, "2"), (c, "3")], "u32"),
-    ([(a, "1"), (b, "2"), (c, "3")], "u16"),
-    ([(a, "1"), (b, "2"), (c, "3")], "u8"),
-    ([(a, "1"), (b, "2"), (sD, "10,11,12,13,14"), (c, "3")], "u64"),
-    ([(a, "1"), (b, "2"), (sD, "10,11,12,13,14"), (c, "3")], "u32"),
-    ([(a, "1"), (b, "2"), (sD, "10,11,12,13,14"), (c, "3")], "u16"),
-    ([(a, "1"), (b, "2"), (sD, "10,11,12,13,14"), (c, "3")], "u8"),
-    ([(a, "-1"), (b, "-2")], "i64"),
-    ([(a, "-1"), (b, "-2")], "i32"),
-    ([(a, "-1"), (b, "-2")], "i16"),
-    ([(a, "-1"), (b, "-2")], "i8"),
-    ([(a, "-1"), (sD, "-14,-13,-12,-11,-10"), (b, "-3")], "i64"),
-    ([(a, "-1"), (sD, "-14,-13,-12,-11,-10"), (b, "-3")], "i32"),
-    ([(a, "-1"), (sD, "-14,-13,-12,-11,-10"), (b, "-3")], "i16"),
-    ([(a, "-1"), (sD, "-14,-13,-12,-11,-10"), (b, "-3")], "i8"),
-    ([(a, "-1"), (b, "-2"), (c, "-3")], "i64"),
-    ([(a, "-1"), (b, "-2"), (c, "-3")], "i32"),
-    ([(a, "-1"), (b, "-2"), (c, "-3")], "i16"),
-    ([(a, "-1"), (b, "-2"), (c, "-3")], "i8"),
-    ([(a, "-1"), (sD, "-10,-11,-12,-13,-14"), (b, "-2"), (c, "-3")], "i64"),
-    ([(a, "-1"), (sD, "-10,-11,-12,-13,-14"), (b, "-2"), (c, "-3")], "i32"),
-    ([(a, "-1"), (sD, "-10,-11,-12,-13,-14"), (b, "-2"), (c, "-3")], "i16"),
-    ([(a, "-1"), (sD, "-10,-11,-12,-13,-14"), (b, "-2"), (c, "-3")], "i8"),
-    ([(a_1, "1"), (b_9, "2")], "u64"),
-    ([(a_1, "1"), (b_9, "2")], "u32"),
-    ([(a_1, "1"), (b_9, "2")], "u16"),
-    ([(a_1, "1"), (b_9, "2")], "u8"),
-    ([(a_1, "-2"), (b_9, "-1")], "i64"),
-    ([(a_1, "-2"), (b_9, "-1")], "i32"),
-    ([(a_1, "-2"), (b_9, "-1")], "i16"),
-    ([(a_1, "-2"), (b_9, "-1")], "i8"),
-    ([(a_1_10, "1"), (b_9, "2")], "u64"),
-    ([(a_1_10, "1"), (b_9, "2")], "u32"),
-    ([(a_1_10, "1"), (b_9, "2")], "u16"),
-    ([(a_1_10, "1"), (b_9, "2")], "u8"),
-    ([(a_1_10, "-2"), (b_9, "-1")], "i64"),
-    ([(a_1_10, "-2"), (b_9, "-1")], "i32"),
-    ([(a_1_10, "-2"), (b_9, "-1")], "i16"),
-    ([(a_1_10, "-2"), (b_9, "-1")], "i8"),
+    declaration("const", [a, b], t, [1, 2], [1, 2]) for t in all_utypes
+] + [
+    declaration("const", [a, b], t, [-1, -2], [-1, -2]) for t in all_itypes
+] + [
+    declaration("const", [a, b, c], t, [1, 2, 3], [1, 2, 3]) for t in all_utypes
+] + [
+    declaration("const", [a, b, c], t, [-1, -2, -3], [-1, -2, -3]) for t in all_itypes
+] + [
+    declaration("const", [a, b, sD, c], t, [-1, -2, m14_to_m10, -3], [-1, -2, m14_to_m10, -3]) for t in all_itypes
+] + [
+    declaration("const", [a_1, b_9], t, [1, 2], [1, 2]) for t in all_utypes
+] + [
+    declaration("const", [a_1, b_9], t, [-2, -1], [-2, -1]) for t in all_itypes
+] + [
+    declaration("const", [a_1_10, b_9], t, [1, 2], [1, 2]) for t in all_utypes
+] + [
+    declaration("const", [a_1_10, b_9], t, [-2, -1], [-2, -1]) for t in all_itypes
+] + [
+    declaration("const", [a, sD, b], t, [1, p10_to_p14, 2], [1, p10_to_p14, 2]) for t in all_utypes
+] + [
+    declaration("const", [a, sD, b], t, [-1, m14_to_m10, -2], [-1, m14_to_m10, -2]) for t in all_itypes
+] + [
+    declaration("const", [a, b, sD, c], t, [1, 2, p10_to_p14, 3], [1, 2, p10_to_p14, 3]) for t in all_utypes
+] + [
+    declaration("const", [a, b, sD, c], t, [-1, -2, m14_to_m10, -3], [-1, -2, m14_to_m10, -3]) for t in all_itypes
 ]
 
 with open("test_205.cpp", "w") as f:
     print_header(f)
 
-    for vars, ale_type in test_params:
-        generate_test_case(f, "const", vars, ale_type)
+    for decl in test_params:
+        generate_test_case(f, decl)
 
     f.write("MAIN_TESTS;\n")

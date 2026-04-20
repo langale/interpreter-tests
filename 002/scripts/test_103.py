@@ -1,17 +1,13 @@
 import sys
+
 sys.path.append("../..")
 
 from gen_utils.utils import *
 
 
-def generate_multi_variable_test_case(f, decl_type, ale_type, vars):
+def generate_multi_variable_test_case(f, decl):
 
-    test_case_line = make_declaration_line(decl_type, vars, ale_type)
-
-    
-    check_statements = ""
-    for v in vars:
-        check_statements += make_check_valueless_variable(v, False, ale_type)
+    test_case_line = make_declaration_line(decl)
 
     test_case = f"""{test_title_string(test_case_line)}
     {{
@@ -30,7 +26,9 @@ def generate_multi_variable_test_case(f, decl_type, ale_type, vars):
 
         CHECK(mem.is_current_scope_global());
 
-    {check_statements}}}
+    {make_declaration_check(decl)}
+    
+    }}
 
     """
 
@@ -49,47 +47,45 @@ b_9 = variable("b", [9])
 
 c = variable("c")
 
-
 test_params = [
-    ([a, b], "u64"),
-    ([a, b], "u32"),
-    ([a, b], "u16"),
-    ([a, b], "u8"),
-    ([a, b, c], "u64"),
-    ([a, b, c], "u32"),
-    ([a, b, c], "u16"),
-    ([a, b, c], "u8"),
-    ([a, b], "i64"),
-    ([a, b], "i32"),
-    ([a, b], "i16"),
-    ([a, b], "i8"),
-    ([a, b, c], "i64"),
-    ([a, b, c], "i32"),
-    ([a, b, c], "i16"),
-    ([a, b, c], "i8"),
-    ([a_1, b_9], "u64"),
-    ([a_1, b_9], "u32"),
-    ([a_1, b_9], "u16"),
-    ([a_1, b_9], "u8"),
-    ([a_1, b_9], "i64"),
-    ([a_1, b_9], "i32"),
-    ([a_1, b_9], "i16"),
-    ([a_1, b_9], "i8"),
-    ([a_1_10, b_9], "u64"),
-    ([a_1_10, b_9], "u32"),
-    ([a_1_10, b_9], "u16"),
-    ([a_1_10, b_9], "u8"),
-    ([a_1_10, b_9], "i64"),
-    ([a_1_10, b_9], "i32"),
-    ([a_1_10, b_9], "i16"),
-    ([a_1_10, b_9], "i8"),
+    declaration("declare", [a, b], "u64", None, None),
+    declaration("declare", [a, b], "u32", None, None),
+    declaration("declare", [a, b], "u16", None, None),
+    declaration("declare", [a, b], "u8", None, None),
+    declaration("declare", [a, b, c], "u64", None, None),
+    declaration("declare", [a, b, c], "u32", None, None),
+    declaration("declare", [a, b, c], "u16", None, None),
+    declaration("declare", [a, b, c], "u8", None, None),
+    declaration("declare", [a, b], "i64", None, None),
+    declaration("declare", [a, b], "i32", None, None),
+    declaration("declare", [a, b], "i16", None, None),
+    declaration("declare", [a, b], "i8", None, None),
+    declaration("declare", [a, b, c], "i64", None, None),
+    declaration("declare", [a, b, c], "i32", None, None),
+    declaration("declare", [a, b, c], "i16", None, None),
+    declaration("declare", [a, b, c], "i8", None, None),
+    declaration("declare", [a_1, b_9], "u64", None, None),
+    declaration("declare", [a_1, b_9], "u32", None, None),
+    declaration("declare", [a_1, b_9], "u16", None, None),
+    declaration("declare", [a_1, b_9], "u8", None, None),
+    declaration("declare", [a_1, b_9], "i64", None, None),
+    declaration("declare", [a_1, b_9], "i32", None, None),
+    declaration("declare", [a_1, b_9], "i16", None, None),
+    declaration("declare", [a_1, b_9], "i8", None, None),
+    declaration("declare", [a_1_10, b_9], "u64", None, None),
+    declaration("declare", [a_1_10, b_9], "u32", None, None),
+    declaration("declare", [a_1_10, b_9], "u16", None, None),
+    declaration("declare", [a_1_10, b_9], "u8", None, None),
+    declaration("declare", [a_1_10, b_9], "i64", None, None),
+    declaration("declare", [a_1_10, b_9], "i32", None, None),
+    declaration("declare", [a_1_10, b_9], "i16", None, None),
+    declaration("declare", [a_1_10, b_9], "i8", None, None),
 ]
-
 
 with open("test_103.cpp", "w") as f:
     print_header(f)
 
-    for vars, ale_type in test_params:
-        generate_multi_variable_test_case(f, "declare", ale_type, vars)
+    for decl in test_params:
+        generate_multi_variable_test_case(f, decl)
 
     f.write("MAIN_TESTS;\n")

@@ -1,16 +1,12 @@
 import sys
+
 sys.path.append("../..")
 
 from gen_utils.utils import *
 
-def generate_test_case(f, decl_type, ale_type, init_value):
-    a_1 = variable("a", [1])
-    a_10 = variable("a", [10])
-    s = sequence(a_1, ",", a_10, [f'"a_{i}"' for i in range(1, 11)])
 
-    test_case_line = make_declaration_line(decl_type, s, ale_type, init_value)
-
-    is_constant = decl_type == "const"
+def generate_test_case(f, decl):
+    test_case_line = make_declaration_line(decl)
 
     test_case = f"""{test_title_string(test_case_line)}
     {{
@@ -29,10 +25,7 @@ def generate_test_case(f, decl_type, ale_type, init_value):
 
         CHECK(mem.is_current_scope_global());
 
-        for (int i = 1; i <= 10; ++i) {{
-            const std::string name = make_variable_name("a", {{i}});
-            {make_check_valued_variable("name", is_constant, ale_type, init_value)}
-        }}
+        {make_declaration_check(decl)}
     }}
 
     """
@@ -42,22 +35,25 @@ def generate_test_case(f, decl_type, ale_type, init_value):
 
 ################################################################################
 
+a_1 = variable("a", [1])
+a_10 = variable("a", [10])
+s = sequence(a_1, ",", a_10, [f'"a_{i}"' for i in range(1, 11)])
 
 test_params = [
-    ("u64", "5"),
-    ("u32", "5"),
-    ("u16", "5"),
-    ("u8", "5"),
-    ("i64", "-5"),
-    ("i32", "-5"),
-    ("i16", "-5"),
-    ("i8", "-5"),
+    declaration("const", s, "u64", "5", 5),
+    declaration("const", s, "u32", "5", 5),
+    declaration("const", s, "u16", "5", 5),
+    declaration("const", s, "u8", "5", 5),
+    declaration("const", s, "i64", "-5", -5),
+    declaration("const", s, "i32", "-5", -5),
+    declaration("const", s, "i16", "-5", -5),
+    declaration("const", s, "i8", "-5", -5),
 ]
 
 with open("test_202.cpp", "w") as f:
     print_header(f)
 
-    for ale_type, init_value in test_params:
-        generate_test_case(f, "const", ale_type, init_value)
+    for decl in test_params:
+        generate_test_case(f, decl)
 
     f.write("MAIN_TESTS;\n")

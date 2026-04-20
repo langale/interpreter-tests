@@ -3,15 +3,9 @@ sys.path.append("../..")
 
 from gen_utils.utils import *
 
-def generate_test_case(f, decl_type, ale_type, init_values):
+def generate_test_case(f, decl):
+    test_case_line = make_declaration_line(decl)
 
-    a_1 = variable("a", [1])
-    a_10 = variable("a", [10])
-    s = sequence(a_1, ",", a_10)
-    test_case_line = make_declaration_line(decl_type, s, ale_type, init_values)
-
-    is_constant = decl_type == "const"
-    
     test_case = f"""{test_title_string(test_case_line)}
     {{
         auto res = build_ast_test("{test_case_line}", ale::parser::rule_e::Parse_Declaration);
@@ -29,11 +23,7 @@ def generate_test_case(f, decl_type, ale_type, init_values):
 
         CHECK(mem.is_current_scope_global());
 
-        const std::vector<int64_t> values{{ {init_values} }};
-        for (size_t i = 0; i < values.size(); ++i) {{
-            const std::string name = make_variable_name("a", {{static_cast<int>(i) + 1}});
-            {make_check_valued_variable("name", is_constant, ale_type, "values[i]")}
-        }}
+        {make_declaration_check(decl)}
     }}
     
     """
@@ -42,22 +32,28 @@ def generate_test_case(f, decl_type, ale_type, init_values):
 
 ################################################################################
 
+a_1 = variable("a", [1])
+a_10 = variable("a", [10])
+s = sequence(a_1, ",", a_10, [f'"a_{i}"' for i in range(1, 11)])
+
+p1_to_p10 = [i for i in range(1, 11)]
+m1_to_m10 = [i for i in range(-10, 0)]
 
 test_params = [
-    ("u64", "1,2,3,4,5,6,7,8,9,10"),
-    ("u32", "1,2,3,4,5,6,7,8,9,10"),
-    ("u16", "1,2,3,4,5,6,7,8,9,10"),
-    ("u8", "1,2,3,4,5,6,7,8,9,10"),
-    ("i64", "-10,-9,-8,-7,-6,-5,-4,-3,-2,-1"),
-    ("i32", "-10,-9,-8,-7,-6,-5,-4,-3,-2,-1"),
-    ("i16", "-10,-9,-8,-7,-6,-5,-4,-3,-2,-1"),
-    ("i8", "-10,-9,-8,-7,-6,-5,-4,-3,-2,-1"),
+    declaration("let", s, "u64", p1_to_p10, p1_to_p10),
+    declaration("let", s, "u32", p1_to_p10, p1_to_p10),
+    declaration("let", s, "u16", p1_to_p10, p1_to_p10),
+    declaration("let", s, "u8", p1_to_p10, p1_to_p10),
+    declaration("let", s, "i64", m1_to_m10, m1_to_m10),
+    declaration("let", s, "i32", m1_to_m10, m1_to_m10),
+    declaration("let", s, "i16", m1_to_m10, m1_to_m10),
+    declaration("let", s, "i8", m1_to_m10, m1_to_m10),
 ]
 
 with open("test_004.cpp", "w") as f:
     print_header(f)
 
-    for ale_type, init_values in test_params:
-        generate_test_case(f, "let", ale_type, init_values)
+    for decl in test_params:
+        generate_test_case(f, decl)
 
     f.write("MAIN_TESTS;\n")
