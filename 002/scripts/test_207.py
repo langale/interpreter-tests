@@ -83,19 +83,35 @@ all_itypes = ["i64", "i32", "i16", "i8"]
 test_params = [
     [declaration("const", [z, sA], t, [5, seq_p1_to_p3], [5, val_p1_to_p3])] for t in all_utypes
 ] + [
-    [declaration("const", [z, sA], t, [-5, seq_m3_to_m1], [5, val_m3_to_m1])] for t in all_itypes
+    [declaration("const", [z, sA], t, [-5, seq_m3_to_m1], [-5, val_m3_to_m1])] for t in all_itypes
+] + [
+    [declaration("const", [z, sA], t, [seq_p1_to_p3, 5], [val_p1_to_p3, 5])] for t in all_utypes
+] + [
+    [declaration("const", [z, sA], t, [seq_m3_to_m1, -5], [val_m3_to_m1, -5])] for t in all_itypes
 ] + [
     [declaration("const", [sA, z], t, [seq_p1_to_p3, 5], [val_p1_to_p3, 5])] for t in all_utypes
 ] + [
     [declaration("const", [sA, z], t, [seq_m3_to_m1, -5], [val_m3_to_m1, 5])] for t in all_itypes
 ] + [
+    [declaration("const", [sA, z], t, [5, seq_p1_to_p3], [5, val_p1_to_p3])] for t in all_utypes
+] + [
+    [declaration("const", [sA, z], t, [-5, seq_m3_to_m1], [-5, val_m3_to_m1])] for t in all_itypes
+] + [
     [declaration("const", [z, sA, z_5], t, [1, seq_p1_to_p3, 5], [1, val_p1_to_p3, 5])] for t in all_utypes
 ] + [
-    [declaration("const", [z, sA, z_5], t, [1, seq_m3_to_m1, 5], [1, val_m3_to_m1, 5])] for t in all_itypes
+    [declaration("const", [z, sA, z_5], t, [-1, seq_m3_to_m1, -5], [-1, val_m3_to_m1, -5])] for t in all_itypes
 ] + [
     [declaration("const", [z, sA, z_5, sD], t, [1, seq_p1_to_p3, 5, seq_p1_to_p4], [1, val_p1_to_p3, 5, val_p1_to_p4])] for t in all_utypes
 ] + [
-    [declaration("const", [z, sA, z_5, sD], t, [1, seq_m3_to_m1, 5, seq_m4_to_m1], [1, val_m3_to_m1, 5, val_m4_to_m1])] for t in all_itypes
+    [declaration("const", [z, sA, z_5, sD], t, [-1, seq_m3_to_m1, -5, seq_m4_to_m1], [-1, val_m3_to_m1, -5, val_m4_to_m1])] for t in all_itypes
+] + [
+    [declaration("const", [z, sA, z_5], t, [seq_p1_to_p3, 1, 5], [val_p1_to_p3, 1, 5])] for t in all_utypes
+] + [
+    [declaration("const", [z, sA, z_5], t, [seq_m3_to_m1, -1, -5], [val_m3_to_m1, -1, -5])] for t in all_itypes
+] + [
+    [declaration("const", [z, sA, z_5, sD], t, [seq_p1_to_p3, 1, 5, seq_p1_to_p4], [val_p1_to_p3, 1, 5, val_p1_to_p4])] for t in all_utypes
+] + [
+    [declaration("const", [z, sA, z_5, sD], t, [seq_m3_to_m1, 1, -5, seq_m4_to_m1], [val_m3_to_m1, 1, -5, val_m4_to_m1])] for t in all_itypes
 ]
 
 with open("test_207.cpp", "w") as f:
