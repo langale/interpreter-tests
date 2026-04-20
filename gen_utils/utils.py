@@ -60,6 +60,22 @@ def print_header(f):
 
 # ----------------------------------------------------------------------
 
+def all_lists(start, end):
+    ranges = [range(a, b + 1) for a, b in zip(start, end)]
+    return [list(values) for values in product(*ranges)]
+
+def make_index_list(name, left_idxs, right_idxs):
+    var_names = []
+    
+    all_indices = all_lists(left_idxs, right_idxs)
+    for idxs in all_indices:
+        r = name
+        for i in idxs:
+            r += "_" + str(i)
+        var_names.append(f'"{r}"')
+    
+    return var_names
+
 
 def test_title_string(line):
     return f'// clang-format off\nTEST_CASE("{line}")\n// clang-format on'
@@ -89,6 +105,9 @@ def make_cpp_type(ale_type):
 
     print("!!!", ale_type)
     assert False
+
+
+# ----------------------------------------------------------------------
 
 
 class variable:
@@ -122,13 +141,18 @@ class variable:
 
 
 class sequence:
-    def __init__(self, left, op, right):
+    def __init__(self, left, op, right, unfolded = None):
         self.left = left
         self.operator = op
         self.right = right
+        self.unfolded = unfolded
 
     def get_left(self): return self.left
     def get_right(self): return self.right
+    def get_unfolded(self):
+        if self.unfolded is None:
+            return []
+        return self.unfolded
 
     def __str__(self):
         s = ""
@@ -155,148 +179,216 @@ class sequence:
 
 
 class declaration:
-    def __init__(self, lhs, rhs):
+    def __init__(self, decl_type, lhs, var_type, rhs, values_to_check):
+        self.decl_type = decl_type
+        self.lhs = lhs
+        self.var_type = var_type
+        self.rhs = rhs
+        self.values_to_check = values_to_check
+
+    def get_type(self): return self.decl_type
+    def get_lhs(self): return self.lhs
+    def get_var_type(self): return self.var_type
+    def get_rhs(self): return self.rhs
+    def is_constant(self): return self.decl_type == "const"
+    def get_values_to_check(self): return self.values_to_check
+
+
+class assignation:
+    def __init__(self, lhs, rhs, values_to_check):
         self.lhs = lhs
         self.rhs = rhs
-    
+        self.values_to_check = values_to_check
+
     def get_lhs(self): return self.lhs
     def get_rhs(self): return self.rhs
+    def get_values_to_check(self): return self.values_to_check
 
-def var_to_declaration_string(var):
-    if isinstance(var, variable):
-        return var.name_braces()
-    if isinstance(var, sequence):
-        return str(var)
-    return var
 
-def make_declaration_line(decl_type, vars, var_type, initial_values = None):
+# ----------------------------------------------------------------------
 
-    var_decl = ""
-    if isinstance(vars, list):
-        units = []
-        for var in vars:
-            units.append( var_to_declaration_string(var) )
-        var_decl = ", ".join(units)
-    else:
-        var_decl = var_to_declaration_string(vars)
 
-    if initial_values is not None:
-        initial_str = ""
-        if isinstance(initial_values, list):
-            initial_str = ",".join(initial_values)
-        else:
-            initial_str = str(initial_values)
+def __declaration_line_unit_string(unit):
+    if isinstance(unit, variable):
+        return unit.name_braces()
+    if isinstance(unit, sequence):
+        return str(unit)
+    if isinstance(unit, list):
+        l = []
+        for u in unit:
+            r = __declaration_line_unit_string(u)
+            l.append(r)
+        return ", ".join(l)
 
-        return f"{decl_type} {var_decl}: {var_type} = {initial_str};"
-    else:
+    return str(unit)
+
+
+def make_declaration_line(decl):
+    decl_type = decl.get_type()
+    variables = decl.get_lhs()
+    var_type = decl.get_var_type()
+    values = decl.get_rhs()
+
+    var_decl = __declaration_line_unit_string(variables)
+
+    if values is None:
         return f"{decl_type} {var_decl}: {var_type};"
 
+    initial_str = __declaration_line_unit_string(values)
 
-def assignation_unit_string(var, use_braces):
+    return f"{decl_type} {var_decl}: {var_type} = {initial_str};"
+
+
+def __declaration_check_unit_string(unit):
+    if isinstance(unit, variable):
+        return f'"{unit.name_braceless()}"'
+    if isinstance(unit, sequence):
+        return unit.get_unfolded()
+
+    return str(unit)
+
+
+def __make_declaration_check_base(decl):
+    type = decl.get_type()
+    var_type = decl.get_var_type()
+    lhs = decl.get_lhs()
+    values = decl.get_values_to_check()
+    is_constant = decl.is_constant()
+
+    if isinstance(values, list):
+        assert isinstance(lhs, sequence)
+        vars = lhs.get_unfolded()
+        checks = ""
+        for var, val in zip(vars, values):
+            d = declaration(type, var, var_type, None, val)
+            checks += __make_declaration_check_base(d)
+        return checks
+
+    assert not isinstance(lhs, list)
+    assert not isinstance(values, list)
+
+    # --
+    is_constant_str = None
+    if isinstance(is_constant, bool):
+        is_constant_str = "true" if is_constant else "false"
+    else:
+        is_constant_str = str(is_constant)
+
+    # --
+    name = __declaration_check_unit_string(lhs)
+
+    # --
+    values = values
+    if isinstance(values, str):
+        values = values.split(",")
+
+    # --
+    cpp_type = make_cpp_type(var_type)
+
+    check = f'CHECK_VALUED_VARIABLE({name}, {is_constant_str}, "{var_type}", {cpp_type}, {values});'
+
+    return check
+
+def make_declaration_check(decl):
+    type = decl.get_type()
+    var_type = decl.get_var_type()
+    lhs = decl.get_lhs()
+    rhs = decl.get_values_to_check()
+
+    if isinstance(lhs, sequence):
+        lhs = lhs.get_unfolded()
+
+    if not isinstance(lhs, list):
+        assert not isinstance(rhs, list)
+        return __make_declaration_check_base(decl)
+
+    checks = ""
+    if isinstance(rhs, list):
+        assert len(lhs) == len(rhs)
+
+        for unit_lhs, unit_rhs in zip(lhs, rhs):
+            d = declaration(type, unit_lhs, var_type, None, unit_rhs)
+            checks += __make_declaration_check_base(d)
+    else:
+        for unit_lhs in lhs:
+            d = declaration(type, unit_lhs, var_type, None, rhs)
+            checks += __make_declaration_check_base(d)
+
+    return checks
+
+# ------------------------------------------------------------------------------
+
+def __assignation_left_unit_string(var, use_braces):
     if isinstance(var, variable):
         if use_braces:
             return var.name_braces()
-        else:
-            return var.name_braceless()
-    else:
-        assert isinstance(var, sequence)
-        return str(var)
+        return var.name_braceless()
 
-def make_assignation_line(vars, values, braces_usage = None):
+    assert isinstance(var, sequence)
+    return str(var)
+
+
+def make_assignation_line(assign, braces_usage = None):
+    vars = assign.get_lhs()
+    values = assign.get_rhs()
+
     all_vars = []
     if isinstance(vars, list):
 
         if braces_usage is not None:
             assert isinstance(braces_usage, list)
             for var, braces in zip(vars, braces_usage):
-                all_vars.append(assignation_unit_string(var, braces))
+                all_vars.append(__assignation_left_unit_string(var, braces))
         else:
             for var in vars:
-                all_vars.append(assignation_unit_string(var, True))
+                all_vars.append(__assignation_left_unit_string(var, True))
 
     else:
 
         if braces_usage is not None:
             assert isinstance(braces_usage, bool)
-            all_vars.append(assignation_unit_string(vars, braces_usage))
+            all_vars.append(__assignation_left_unit_string(vars, braces_usage))
 
         else:
-            all_vars.append(assignation_unit_string(vars, True))
+            all_vars.append(__assignation_left_unit_string(vars, True))
 
     vars_assignation = ", ".join(all_vars)
     return f"{vars_assignation} = {values};"
 
 
-def all_lists(start, end):
-    ranges = [range(a, b + 1) for a, b in zip(start, end)]
-    return [list(values) for values in product(*ranges)]
+def make_assingation_check(assign, var_type, is_constant):
+    variables = assign.get_lhs()
+    values_to_check = assign.get_values_to_check()
 
-def make_variable_list(seq):
-    var_names = []
-    left = seq.get_left()
-    left_idxs = left.get_indices()
-
-    right = seq.get_right()
-    right_idxs = right.get_indices()
-
-    assert left.get_name() == right.get_name()
-
-    all_indices = all_lists(left_idxs, right_idxs)
-    for idxs in all_indices:
-        name = left.get_name()
-        for i in idxs:
-            name += "_" + str(i)
-        var_names.append(f'"{name}"')
-    
-    return var_names
-
-def make_check_valued_variable(var, is_constant, ale_type, values):
-
-    list_names = []
-    if isinstance(var, variable):
-        list_names = {f'"{var.name_braceless()}"'}
-    elif isinstance(var, sequence):
-        list_names = make_variable_list(var)
-    else:
-        list_names = {f'{var}'}
-
+    # --
     is_constant_str = None
     if isinstance(is_constant, bool):
         is_constant_str = "true" if is_constant else "false"
     else:
         is_constant_str = str(is_constant)
 
-    if not isinstance(values, list):
-        values = values.split(",")
+    # --
+    list_names = []
+    if isinstance(variables, sequence):
+        list_names = variables.get_unfolded()
+    elif isinstance(variables, variable):
+        list_names = {f'"{variables.name_braceless()}"'}
+    else:
+        list_names = {f"{variables}"}
 
-    cpp_type = make_cpp_type(ale_type)
+    # --
+    values = None
+    if isinstance(values_to_check, list):
+        values = values_to_check
+    elif isinstance(values_to_check, str):
+        values = values_to_check.split(",")
+    else:
+        values = [values_to_check]
+
+    # --
+    cpp_type = make_cpp_type(var_type)
 
     all_checks = ""
     for name, value in zip(list_names, values):
-        all_checks += f'CHECK_VALUED_VARIABLE({name}, {is_constant_str}, "{ale_type}", {cpp_type}, {value});'
-
-    return all_checks
-
-
-def make_check_valueless_variable(var, is_constant, ale_type):
-
-    var_names = []
-    if isinstance(var, variable):
-        var_names = [f'"{var.name_braceless()}"']
-    elif isinstance(var, sequence):
-        var_names = make_variable_list(var)
-    else:
-        var_names = [f"{var}"]
-
-    is_constant_str = None
-    if isinstance(is_constant, bool):
-        is_constant_str = "true" if is_constant else "false"
-    else:
-        is_constant_str = str(is_constant)
-
-    cpp_type = make_cpp_type(ale_type)
-    all_checks = ""
-    for name in var_names:
-        all_checks += f'CHECK_VALUELESS_VARIABLE({name}, {is_constant_str}, "{ale_type}", {cpp_type});'
-
+        all_checks += f'CHECK_VALUED_VARIABLE({name}, {is_constant_str}, "{var_type}", {cpp_type}, {value});'
     return all_checks
