@@ -70,23 +70,17 @@ val_p1_to_p10 = list(range(1, 11))
 seq_m10_to_m1 = sequence(-10, ",", -1, [i for i in range(-10, -1)])
 val_m10_to_m1 = list(range(-10, 0))
 
+all_utypes = ["u64", "u32", "u16", "u8"]
+all_itypes = ["i64", "i32", "i16", "i8"]
+
 test_params = [
-    [declaration("let", sA, "u64", seq_p1_to_p10, val_p1_to_p10)],
-    [declaration("let", sA, "u32", seq_p1_to_p10, val_p1_to_p10)],
-    [declaration("let", sA, "u16", seq_p1_to_p10, val_p1_to_p10)],
-    [declaration("let", sA, "u8", seq_p1_to_p10, val_p1_to_p10)],
-    [declaration("let", sA, "i64", seq_m10_to_m1, val_m10_to_m1)],
-    [declaration("let", sA, "i32", seq_m10_to_m1, val_m10_to_m1)],
-    [declaration("let", sA, "i16", seq_m10_to_m1, val_m10_to_m1)],
-    [declaration("let", sA, "i8", seq_m10_to_m1, val_m10_to_m1)],
-    [declaration("let", sA, "u64", seq_p1_to_p10, val_p1_to_p10), declaration("let", sD, "u64", sA, val_p1_to_p10)],
-    [declaration("let", sA, "u32", seq_p1_to_p10, val_p1_to_p10), declaration("let", sD, "u32", sA, val_p1_to_p10)],
-    [declaration("let", sA, "u16", seq_p1_to_p10, val_p1_to_p10), declaration("let", sD, "u16", sA, val_p1_to_p10)],
-    [declaration("let", sA, "u8", seq_p1_to_p10, val_p1_to_p10), declaration("let", sD, "u8", sA, val_p1_to_p10)],
-    [declaration("let", sA, "i64", seq_m10_to_m1, val_m10_to_m1), declaration("let", sD, "i64", sA, val_m10_to_m1)],
-    [declaration("let", sA, "i32", seq_m10_to_m1, val_m10_to_m1), declaration("let", sD, "i32", sA, val_m10_to_m1)],
-    [declaration("let", sA, "i16", seq_m10_to_m1, val_m10_to_m1), declaration("let", sD, "i16", sA, val_m10_to_m1)],
-    [declaration("let", sA, "i8", seq_m10_to_m1, val_m10_to_m1), declaration("let", sD, "i8", sA, val_m10_to_m1)]
+    [declaration("let", sA, t, seq_p1_to_p10, val_p1_to_p10)] for t in all_utypes
+] + [
+    [declaration("let", sA, t, seq_m10_to_m1, val_m10_to_m1)] for t in all_itypes
+] + [
+    [x] for t in all_utypes for x in [declaration("let", sA, t, seq_p1_to_p10, val_p1_to_p10), declaration("let", sD, t, sA, val_p1_to_p10)]
+] + [
+    [x] for t in all_itypes for x in [declaration("let", sA, t, seq_m10_to_m1, val_m10_to_m1), declaration("let", sD, t, sA, val_m10_to_m1)]
 ]
 
 with open("test_006.cpp", "w") as f:
