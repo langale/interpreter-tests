@@ -56,16 +56,16 @@ TEST_CASE("declare a_{1} , ... , a_{10}: u64;")
 
 	CHECK(mem.is_current_scope_global());
 
-	CHECK_VALUED_VARIABLE("a_1", false, "u64", uint64_t, None);
-	CHECK_VALUED_VARIABLE("a_2", false, "u64", uint64_t, None);
-	CHECK_VALUED_VARIABLE("a_3", false, "u64", uint64_t, None);
-	CHECK_VALUED_VARIABLE("a_4", false, "u64", uint64_t, None);
-	CHECK_VALUED_VARIABLE("a_5", false, "u64", uint64_t, None);
-	CHECK_VALUED_VARIABLE("a_6", false, "u64", uint64_t, None);
-	CHECK_VALUED_VARIABLE("a_7", false, "u64", uint64_t, None);
-	CHECK_VALUED_VARIABLE("a_8", false, "u64", uint64_t, None);
-	CHECK_VALUED_VARIABLE("a_9", false, "u64", uint64_t, None);
-	CHECK_VALUED_VARIABLE("a_10", false, "u64", uint64_t, None);
+	CHECK_VALUELESS_VARIABLE("a_1", false, "u64", uint64_t);
+	CHECK_VALUELESS_VARIABLE("a_2", false, "u64", uint64_t);
+	CHECK_VALUELESS_VARIABLE("a_3", false, "u64", uint64_t);
+	CHECK_VALUELESS_VARIABLE("a_4", false, "u64", uint64_t);
+	CHECK_VALUELESS_VARIABLE("a_5", false, "u64", uint64_t);
+	CHECK_VALUELESS_VARIABLE("a_6", false, "u64", uint64_t);
+	CHECK_VALUELESS_VARIABLE("a_7", false, "u64", uint64_t);
+	CHECK_VALUELESS_VARIABLE("a_8", false, "u64", uint64_t);
+	CHECK_VALUELESS_VARIABLE("a_9", false, "u64", uint64_t);
+	CHECK_VALUELESS_VARIABLE("a_10", false, "u64", uint64_t);
 }
 
 // clang-format off
@@ -90,16 +90,16 @@ TEST_CASE("declare a_{1} , ... , a_{10}: u32;")
 
 	CHECK(mem.is_current_scope_global());
 
-	CHECK_VALUED_VARIABLE("a_1", false, "u32", uint32_t, None);
-	CHECK_VALUED_VARIABLE("a_2", false, "u32", uint32_t, None);
-	CHECK_VALUED_VARIABLE("a_3", false, "u32", uint32_t, None);
-	CHECK_VALUED_VARIABLE("a_4", false, "u32", uint32_t, None);
-	CHECK_VALUED_VARIABLE("a_5", false, "u32", uint32_t, None);
-	CHECK_VALUED_VARIABLE("a_6", false, "u32", uint32_t, None);
-	CHECK_VALUED_VARIABLE("a_7", false, "u32", uint32_t, None);
-	CHECK_VALUED_VARIABLE("a_8", false, "u32", uint32_t, None);
-	CHECK_VALUED_VARIABLE("a_9", false, "u32", uint32_t, None);
-	CHECK_VALUED_VARIABLE("a_10", false, "u32", uint32_t, None);
+	CHECK_VALUELESS_VARIABLE("a_1", false, "u32", uint32_t);
+	CHECK_VALUELESS_VARIABLE("a_2", false, "u32", uint32_t);
+	CHECK_VALUELESS_VARIABLE("a_3", false, "u32", uint32_t);
+	CHECK_VALUELESS_VARIABLE("a_4", false, "u32", uint32_t);
+	CHECK_VALUELESS_VARIABLE("a_5", false, "u32", uint32_t);
+	CHECK_VALUELESS_VARIABLE("a_6", false, "u32", uint32_t);
+	CHECK_VALUELESS_VARIABLE("a_7", false, "u32", uint32_t);
+	CHECK_VALUELESS_VARIABLE("a_8", false, "u32", uint32_t);
+	CHECK_VALUELESS_VARIABLE("a_9", false, "u32", uint32_t);
+	CHECK_VALUELESS_VARIABLE("a_10", false, "u32", uint32_t);
 }
 
 // clang-format off
@@ -124,16 +124,16 @@ TEST_CASE("declare a_{1} , ... , a_{10}: u16;")
 
 	CHECK(mem.is_current_scope_global());
 
-	CHECK_VALUED_VARIABLE("a_1", false, "u16", uint16_t, None);
-	CHECK_VALUED_VARIABLE("a_2", false, "u16", uint16_t, None);
-	CHECK_VALUED_VARIABLE("a_3", false, "u16", uint16_t, None);
-	CHECK_VALUED_VARIABLE("a_4", false, "u16", uint16_t, None);
-	CHECK_VALUED_VARIABLE("a_5", false, "u16", uint16_t, None);
-	CHECK_VALUED_VARIABLE("a_6", false, "u16", uint16_t, None);
-	CHECK_VALUED_VARIABLE("a_7", false, "u16", uint16_t, None);
-	CHECK_VALUED_VARIABLE("a_8", false, "u16", uint16_t, None);
-	CHECK_VALUED_VARIABLE("a_9", false, "u16", uint16_t, None);
-	CHECK_VALUED_VARIABLE("a_10", false, "u16", uint16_t, None);
+	CHECK_VALUELESS_VARIABLE("a_1", false, "u16", uint16_t);
+	CHECK_VALUELESS_VARIABLE("a_2", false, "u16", uint16_t);
+	CHECK_VALUELESS_VARIABLE("a_3", false, "u16", uint16_t);
+	CHECK_VALUELESS_VARIABLE("a_4", false, "u16", uint16_t);
+	CHECK_VALUELESS_VARIABLE("a_5", false, "u16", uint16_t);
+	CHECK_VALUELESS_VARIABLE("a_6", false, "u16", uint16_t);
+	CHECK_VALUELESS_VARIABLE("a_7", false, "u16", uint16_t);
+	CHECK_VALUELESS_VARIABLE("a_8", false, "u16", uint16_t);
+	CHECK_VALUELESS_VARIABLE("a_9", false, "u16", uint16_t);
+	CHECK_VALUELESS_VARIABLE("a_10", false, "u16", uint16_t);
 }
 
 // clang-format off
@@ -158,16 +158,16 @@ TEST_CASE("declare a_{1} , ... , a_{10}: u8;")
 
 	CHECK(mem.is_current_scope_global());
 
-	CHECK_VALUED_VARIABLE("a_1", false, "u8", uint8_t, None);
-	CHECK_VALUED_VARIABLE("a_2", false, "u8", uint8_t, None);
-	CHECK_VALUED_VARIABLE("a_3", false, "u8", uint8_t, None);
-	CHECK_VALUED_VARIABLE("a_4", false, "u8", uint8_t, None);
-	CHECK_VALUED_VARIABLE("a_5", false, "u8", uint8_t, None);
-	CHECK_VALUED_VARIABLE("a_6", false, "u8", uint8_t, None);
-	CHECK_VALUED_VARIABLE("a_7", false, "u8", uint8_t, None);
-	CHECK_VALUED_VARIABLE("a_8", false, "u8", uint8_t, None);
-	CHECK_VALUED_VARIABLE("a_9", false, "u8", uint8_t, None);
-	CHECK_VALUED_VARIABLE("a_10", false, "u8", uint8_t, None);
+	CHECK_VALUELESS_VARIABLE("a_1", false, "u8", uint8_t);
+	CHECK_VALUELESS_VARIABLE("a_2", false, "u8", uint8_t);
+	CHECK_VALUELESS_VARIABLE("a_3", false, "u8", uint8_t);
+	CHECK_VALUELESS_VARIABLE("a_4", false, "u8", uint8_t);
+	CHECK_VALUELESS_VARIABLE("a_5", false, "u8", uint8_t);
+	CHECK_VALUELESS_VARIABLE("a_6", false, "u8", uint8_t);
+	CHECK_VALUELESS_VARIABLE("a_7", false, "u8", uint8_t);
+	CHECK_VALUELESS_VARIABLE("a_8", false, "u8", uint8_t);
+	CHECK_VALUELESS_VARIABLE("a_9", false, "u8", uint8_t);
+	CHECK_VALUELESS_VARIABLE("a_10", false, "u8", uint8_t);
 }
 
 // clang-format off
@@ -192,16 +192,16 @@ TEST_CASE("declare a_{1} , ... , a_{10}: i64;")
 
 	CHECK(mem.is_current_scope_global());
 
-	CHECK_VALUED_VARIABLE("a_1", false, "i64", int64_t, None);
-	CHECK_VALUED_VARIABLE("a_2", false, "i64", int64_t, None);
-	CHECK_VALUED_VARIABLE("a_3", false, "i64", int64_t, None);
-	CHECK_VALUED_VARIABLE("a_4", false, "i64", int64_t, None);
-	CHECK_VALUED_VARIABLE("a_5", false, "i64", int64_t, None);
-	CHECK_VALUED_VARIABLE("a_6", false, "i64", int64_t, None);
-	CHECK_VALUED_VARIABLE("a_7", false, "i64", int64_t, None);
-	CHECK_VALUED_VARIABLE("a_8", false, "i64", int64_t, None);
-	CHECK_VALUED_VARIABLE("a_9", false, "i64", int64_t, None);
-	CHECK_VALUED_VARIABLE("a_10", false, "i64", int64_t, None);
+	CHECK_VALUELESS_VARIABLE("a_1", false, "i64", int64_t);
+	CHECK_VALUELESS_VARIABLE("a_2", false, "i64", int64_t);
+	CHECK_VALUELESS_VARIABLE("a_3", false, "i64", int64_t);
+	CHECK_VALUELESS_VARIABLE("a_4", false, "i64", int64_t);
+	CHECK_VALUELESS_VARIABLE("a_5", false, "i64", int64_t);
+	CHECK_VALUELESS_VARIABLE("a_6", false, "i64", int64_t);
+	CHECK_VALUELESS_VARIABLE("a_7", false, "i64", int64_t);
+	CHECK_VALUELESS_VARIABLE("a_8", false, "i64", int64_t);
+	CHECK_VALUELESS_VARIABLE("a_9", false, "i64", int64_t);
+	CHECK_VALUELESS_VARIABLE("a_10", false, "i64", int64_t);
 }
 
 // clang-format off
@@ -226,16 +226,16 @@ TEST_CASE("declare a_{1} , ... , a_{10}: i32;")
 
 	CHECK(mem.is_current_scope_global());
 
-	CHECK_VALUED_VARIABLE("a_1", false, "i32", int32_t, None);
-	CHECK_VALUED_VARIABLE("a_2", false, "i32", int32_t, None);
-	CHECK_VALUED_VARIABLE("a_3", false, "i32", int32_t, None);
-	CHECK_VALUED_VARIABLE("a_4", false, "i32", int32_t, None);
-	CHECK_VALUED_VARIABLE("a_5", false, "i32", int32_t, None);
-	CHECK_VALUED_VARIABLE("a_6", false, "i32", int32_t, None);
-	CHECK_VALUED_VARIABLE("a_7", false, "i32", int32_t, None);
-	CHECK_VALUED_VARIABLE("a_8", false, "i32", int32_t, None);
-	CHECK_VALUED_VARIABLE("a_9", false, "i32", int32_t, None);
-	CHECK_VALUED_VARIABLE("a_10", false, "i32", int32_t, None);
+	CHECK_VALUELESS_VARIABLE("a_1", false, "i32", int32_t);
+	CHECK_VALUELESS_VARIABLE("a_2", false, "i32", int32_t);
+	CHECK_VALUELESS_VARIABLE("a_3", false, "i32", int32_t);
+	CHECK_VALUELESS_VARIABLE("a_4", false, "i32", int32_t);
+	CHECK_VALUELESS_VARIABLE("a_5", false, "i32", int32_t);
+	CHECK_VALUELESS_VARIABLE("a_6", false, "i32", int32_t);
+	CHECK_VALUELESS_VARIABLE("a_7", false, "i32", int32_t);
+	CHECK_VALUELESS_VARIABLE("a_8", false, "i32", int32_t);
+	CHECK_VALUELESS_VARIABLE("a_9", false, "i32", int32_t);
+	CHECK_VALUELESS_VARIABLE("a_10", false, "i32", int32_t);
 }
 
 // clang-format off
@@ -260,16 +260,16 @@ TEST_CASE("declare a_{1} , ... , a_{10}: i16;")
 
 	CHECK(mem.is_current_scope_global());
 
-	CHECK_VALUED_VARIABLE("a_1", false, "i16", int16_t, None);
-	CHECK_VALUED_VARIABLE("a_2", false, "i16", int16_t, None);
-	CHECK_VALUED_VARIABLE("a_3", false, "i16", int16_t, None);
-	CHECK_VALUED_VARIABLE("a_4", false, "i16", int16_t, None);
-	CHECK_VALUED_VARIABLE("a_5", false, "i16", int16_t, None);
-	CHECK_VALUED_VARIABLE("a_6", false, "i16", int16_t, None);
-	CHECK_VALUED_VARIABLE("a_7", false, "i16", int16_t, None);
-	CHECK_VALUED_VARIABLE("a_8", false, "i16", int16_t, None);
-	CHECK_VALUED_VARIABLE("a_9", false, "i16", int16_t, None);
-	CHECK_VALUED_VARIABLE("a_10", false, "i16", int16_t, None);
+	CHECK_VALUELESS_VARIABLE("a_1", false, "i16", int16_t);
+	CHECK_VALUELESS_VARIABLE("a_2", false, "i16", int16_t);
+	CHECK_VALUELESS_VARIABLE("a_3", false, "i16", int16_t);
+	CHECK_VALUELESS_VARIABLE("a_4", false, "i16", int16_t);
+	CHECK_VALUELESS_VARIABLE("a_5", false, "i16", int16_t);
+	CHECK_VALUELESS_VARIABLE("a_6", false, "i16", int16_t);
+	CHECK_VALUELESS_VARIABLE("a_7", false, "i16", int16_t);
+	CHECK_VALUELESS_VARIABLE("a_8", false, "i16", int16_t);
+	CHECK_VALUELESS_VARIABLE("a_9", false, "i16", int16_t);
+	CHECK_VALUELESS_VARIABLE("a_10", false, "i16", int16_t);
 }
 
 // clang-format off
@@ -294,16 +294,16 @@ TEST_CASE("declare a_{1} , ... , a_{10}: i8;")
 
 	CHECK(mem.is_current_scope_global());
 
-	CHECK_VALUED_VARIABLE("a_1", false, "i8", int8_t, None);
-	CHECK_VALUED_VARIABLE("a_2", false, "i8", int8_t, None);
-	CHECK_VALUED_VARIABLE("a_3", false, "i8", int8_t, None);
-	CHECK_VALUED_VARIABLE("a_4", false, "i8", int8_t, None);
-	CHECK_VALUED_VARIABLE("a_5", false, "i8", int8_t, None);
-	CHECK_VALUED_VARIABLE("a_6", false, "i8", int8_t, None);
-	CHECK_VALUED_VARIABLE("a_7", false, "i8", int8_t, None);
-	CHECK_VALUED_VARIABLE("a_8", false, "i8", int8_t, None);
-	CHECK_VALUED_VARIABLE("a_9", false, "i8", int8_t, None);
-	CHECK_VALUED_VARIABLE("a_10", false, "i8", int8_t, None);
+	CHECK_VALUELESS_VARIABLE("a_1", false, "i8", int8_t);
+	CHECK_VALUELESS_VARIABLE("a_2", false, "i8", int8_t);
+	CHECK_VALUELESS_VARIABLE("a_3", false, "i8", int8_t);
+	CHECK_VALUELESS_VARIABLE("a_4", false, "i8", int8_t);
+	CHECK_VALUELESS_VARIABLE("a_5", false, "i8", int8_t);
+	CHECK_VALUELESS_VARIABLE("a_6", false, "i8", int8_t);
+	CHECK_VALUELESS_VARIABLE("a_7", false, "i8", int8_t);
+	CHECK_VALUELESS_VARIABLE("a_8", false, "i8", int8_t);
+	CHECK_VALUELESS_VARIABLE("a_9", false, "i8", int8_t);
+	CHECK_VALUELESS_VARIABLE("a_10", false, "i8", int8_t);
 }
 
 MAIN_TESTS;
