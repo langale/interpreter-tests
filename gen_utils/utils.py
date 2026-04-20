@@ -289,29 +289,53 @@ def __make_declaration_check_base(decl):
 
     return check
 
+def __retrieve_variables_declaration_check(unit):
+    vars = []
+    if isinstance(unit, list):
+        for unit in unit:
+            vars += __retrieve_variables_declaration_check(unit)
+    elif isinstance(unit, sequence):
+        vars = unit.get_unfolded()
+    elif isinstance(unit, variable):
+        vars = [f'"{unit.name_braceless()}"']
+    return vars
+
+def __retrieve_values_declaration_check(unit):
+    vals = []
+    if isinstance(unit, list):
+        for unit in unit:
+            vals += __retrieve_values_declaration_check(unit)
+    elif isinstance(unit, sequence):
+        vals = unit.get_unfolded()
+    elif isinstance(unit, variable):
+        assert False
+    else:
+        vals = [unit]
+    return vals
+
 def make_declaration_check(decl):
     type = decl.get_type()
     var_type = decl.get_var_type()
     lhs = decl.get_lhs()
-    rhs = decl.get_values_to_check()
+    asserting_values = decl.get_values_to_check()
 
-    if isinstance(lhs, sequence):
-        lhs = lhs.get_unfolded()
-
-    if not isinstance(lhs, list):
-        assert not isinstance(rhs, list)
-        return __make_declaration_check_base(decl)
+    all_variables = __retrieve_variables_declaration_check(lhs)
+    all_values = __retrieve_values_declaration_check(asserting_values)
 
     checks = ""
-    if isinstance(rhs, list):
-        assert len(lhs) == len(rhs)
+    if len(all_variables) == len(all_values):
 
-        for unit_lhs, unit_rhs in zip(lhs, rhs):
-            d = declaration(type, unit_lhs, var_type, None, unit_rhs)
+        for var, value in zip(all_variables, all_values):
+            d = declaration(type, var, var_type, None, value)
             checks += __make_declaration_check_base(d)
     else:
-        for unit_lhs in lhs:
-            d = declaration(type, unit_lhs, var_type, None, rhs)
+        print("====================")
+        print(f"{all_variables=}")
+        print(f"{all_values=}")
+        assert len(all_values) == 1
+
+        for var in all_variables:
+            d = declaration(type, var, var_type, None, asserting_values)
             checks += __make_declaration_check_base(d)
 
     return checks
