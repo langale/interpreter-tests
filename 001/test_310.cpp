@@ -32,7 +32,6 @@
  ********************************************************************/
 
 #include <intlib/detail/any_type.hpp>
-
 #include "lib/utils.hpp"
 
 // clang-format off
