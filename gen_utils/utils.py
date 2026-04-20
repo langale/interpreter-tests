@@ -163,18 +163,18 @@ def assignation_unit_string(var, use_braces):
         if use_braces:
             return var.name_braces()
         else:
-            return var.name_braces()
+            return var.name_braceless()
     else:
         assert isinstance(var, sequence)
         return str(var)
 
-def make_assignation_line(vars, values, use_braces = None):
+def make_assignation_line(vars, values, braces_usage = None):
     all_vars = []
     if isinstance(vars, list):
 
-        if use_braces is not None:
-            assert isinstance(use_braces, list)
-            for var, braces in zip(vars, use_braces):
+        if braces_usage is not None:
+            assert isinstance(braces_usage, list)
+            for var, braces in zip(vars, braces_usage):
                 all_vars.append(assignation_unit_string(var, braces))
         else:
             for var in vars:
@@ -182,9 +182,9 @@ def make_assignation_line(vars, values, use_braces = None):
 
     else:
 
-        if use_braces is not None:
-            assert isinstance(use_braces, bool)
-            all_vars.append(assignation_unit_string(vars, use_braces))
+        if braces_usage is not None:
+            assert isinstance(braces_usage, bool)
+            all_vars.append(assignation_unit_string(vars, braces_usage))
 
         else:
             all_vars.append(assignation_unit_string(vars, True))
