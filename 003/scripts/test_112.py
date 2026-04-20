@@ -1,54 +1,66 @@
 import sys
+
 sys.path.append("../..")
 
 from gen_utils.utils import *
 
 
-def generate_test_case(f, type_name, cpp_type, initial_value, assign_value):
+def generate_test_case(f, decl_type, ale_type, assign_value):
+    a_1 = variable("a", [1])
+    a_5 = variable("a", [5])
+    a_10 = variable("a", [10])
 
-    test_case_line = f"declare a_{{1}}, ..., a_{{10}}: {type_name}; a_{{1}}, ..., a_{{5}} = {assign_value};"
+    is_constant = decl_type == "const"
+
+    s_full = sequence(a_1, ",", a_10)
+    declaration = make_declaration_line(decl_type, s_full, ale_type)
+
+    s_partial = sequence(a_1, ",", a_5)
+    assignation = make_assignation_line(s_partial, assign_value)
+
+    test_case_line = f"{declaration} {assignation}"
     test_case = f"""{test_title_string(test_case_line)}
-	{{
-		intlib::memory::Memory mem;
-		mem.initialize();
-		CHECK(mem.is_current_scope_global());
-		intlib::ast::EvaluationContext ctx{{.memory = mem}};
+    {{
+        intlib::memory::Memory mem;
+        mem.initialize();
+        CHECK(mem.is_current_scope_global());
+        intlib::ast::EvaluationContext ctx{{.memory = mem}};
 
-		auto declaration = build_ast_test("declare a_{{1}}, ..., a_{{10}}: {type_name};", ale::parser::rule_e::Parse_Declaration);
-		REQUIRE(declaration.has_value());
-		auto decl_node = std::move(*declaration);
+        auto declaration = build_ast_test("{declaration}", ale::parser::rule_e::Parse_Declaration);
+        REQUIRE(declaration.has_value());
+        auto decl_node = std::move(*declaration);
 
-		const auto eval_decl = intlib::ast::interpret_node(ctx, decl_node);
-		CHECK(eval_decl.has_value());
-		CHECK(intlib::detail::is_type<void>(*eval_decl));
+        const auto eval_decl = intlib::ast::interpret_node(ctx, decl_node);
+        CHECK(eval_decl.has_value());
+        CHECK(intlib::detail::is_type<void>(*eval_decl));
 
-		for (int i = 1; i <= 10; ++i) {{
-			const std::string name = make_variable_name("a", {{i}});
-			CHECK_VALUELESS_VARIABLE(name, false, "{type_name}", {cpp_type});
-		}}
+        for (int i = 1; i <= 10; ++i) {{
+            const std::string name = make_variable_name("a", {{i}});
+            {make_check_valueless_variable("name", is_constant, ale_type)}
+        }}
 
-		{{
-			auto assignation = build_ast_test("a_{{1}}, ..., a_{{5}} = {assign_value};", ale::parser::rule_e::Parse_Assignation);
-			REQUIRE(assignation.has_value());
-			auto assignation_node = std::move(*assignation);
+        {{
+            auto assignation = build_ast_test("{assignation}", ale::parser::rule_e::Parse_Assignation);
+            REQUIRE(assignation.has_value());
+            auto assignation_node = std::move(*assignation);
 
-			const auto eval_ass = intlib::ast::interpret_node(ctx, assignation_node);
-			CHECK(eval_ass.has_value());
-			CHECK(intlib::detail::is_type<void>(*eval_ass));
+            const auto eval_ass = intlib::ast::interpret_node(ctx, assignation_node);
+            CHECK(eval_ass.has_value());
+            CHECK(intlib::detail::is_type<void>(*eval_ass));
 
-			for (int i = 1; i <= 5; ++i) {{
-				const std::string name = make_variable_name("a", {{i}});
-				CHECK_VALUED_VARIABLE(name, false, "{type_name}", {cpp_type}, {assign_value});
-			}}
-			
-			for (int i = 6; i <= 10; ++i) {{
-				const std::string name = make_variable_name("a", {{i}});
-				CHECK_VALUELESS_VARIABLE(name, false, "{type_name}", {cpp_type});
-			}}
-		}}
-	}}
+            for (int i = 1; i <= 5; ++i) {{
+                const std::string name = make_variable_name("a", {{i}});
+                {make_check_valued_variable("name", is_constant, ale_type, assign_value)}
+            }}
+            
+            for (int i = 6; i <= 10; ++i) {{
+                const std::string name = make_variable_name("a", {{i}});
+                {make_check_valueless_variable("name", is_constant, ale_type)}
+            }}
+        }}
+    }}
 
-	"""
+    """
 
     f.write(test_case)
 
@@ -56,39 +68,20 @@ def generate_test_case(f, type_name, cpp_type, initial_value, assign_value):
 ################################################################################
 
 test_cases = [
-	("u64", "uint64_t", "5", "3"),
-	("u32", "uint32_t", "5", "3"),
-	("u16", "uint16_t", "5", "3"),
-	("u8", "uint8_t", "5", "3"),
-	("i64", "int64_t", "-5", "-3"),
-	("i32", "int32_t", "-5", "-3"),
-	("i16", "int16_t", "-5", "-3"),
-	("i8", "int8_t", "-5", "-3"),
+    ("u64", "5", "3"),
+    ("u32", "5", "3"),
+    ("u16", "5", "3"),
+    ("u8", "5", "3"),
+    ("i64", "-5", "-3"),
+    ("i32", "-5", "-3"),
+    ("i16", "-5", "-3"),
+    ("i8", "-5", "-3"),
 ]
 
 with open("test_112.cpp", "w") as f:
     print_header(f)
-    f.write("\n")
-    f.write("#include <intlib/detail/any_type.hpp>\n")
-    f.write('#include "lib/utils.hpp"\n')
 
-    f.write(
-    """
-	[[nodiscard]] std::string
-	make_variable_name(std::string_view name, const std::vector<int>& v)
-	{
-		using namespace std::literals;
-		std::string n{name};
-		for (const int i : v) {
-			n += "_"s + std::to_string(i);
-		}
-		return n;
-	}
-
-	"""
-    )
-
-    for type_name, cpp_type, initial, assign in test_cases:
-        generate_test_case(f, type_name, cpp_type, initial, assign)
+    for type_name, initial, assign in test_cases:
+        generate_test_case(f, "declare", type_name, assign)
 
     f.write("MAIN_TESTS;\n")

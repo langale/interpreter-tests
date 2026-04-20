@@ -1,80 +1,21 @@
 import sys
+
 sys.path.append("../..")
 
 from gen_utils.utils import *
 
-def generate_test_case(f, subscripts, ale_type, cpp_type, assign_value1, assign_value2):
 
-    sub_str = "_".join(subscripts)
-    sub_braces = "_".join("{" + s + "}" for s in subscripts)
+def generate_single_var_test_case(
+    f, decl_type, var, ale_type, assign_value1, assign_value2
+):
 
-    decl_code = f"declare a_{sub_braces}: {ale_type};"
-    assign_code1 = f"a_{sub_braces} = {assign_value1};"
-    assign_code2 = f"a_{sub_str} = {assign_value2};"
+    declaration = make_declaration_line(decl_type, var, ale_type)
+    assignation1 = make_assignation_line(var, assign_value1, True)
+    assignation2 = make_assignation_line(var, assign_value2, False)
 
-    test_case_line = f"declare a_{sub_braces}: {ale_type}; a_{sub_braces} = {assign_value1}; a_{sub_str} = {assign_value2};"
+    is_constant = decl_type == "constant"
 
-    f.write(f"""{test_title_string(test_case_line)}
-    {{
-        intlib::memory::Memory mem;
-        mem.initialize();
-        CHECK(mem.is_current_scope_global());
-        intlib::ast::EvaluationContext ctx{{.memory = mem}};
-
-        auto declaration = build_ast_test("{decl_code}", ale::parser::rule_e::Parse_Declaration);
-        REQUIRE(declaration.has_value());
-        auto decl_node = std::move(*declaration);
-
-        const auto eval_decl = intlib::ast::interpret_node(ctx, decl_node);
-        CHECK(eval_decl.has_value());
-        CHECK(intlib::detail::is_type<void>(*eval_decl));
-
-        CHECK_VALUELESS_VARIABLE("a_{sub_str}", false, "{ale_type}", {cpp_type});
-
-        {{
-            auto assignation = build_ast_test("{assign_code1}", ale::parser::rule_e::Parse_Assignation);
-            REQUIRE(assignation.has_value());
-            auto assignation_node = std::move(*assignation);
-
-            const auto eval_ass = intlib::ast::interpret_node(ctx, assignation_node);
-            REQUIRE(eval_ass.has_value());
-            CHECK(intlib::detail::is_type<void>(*eval_ass));
-
-            CHECK_VALUED_VARIABLE("a_{sub_str}", false, "{ale_type}", {cpp_type}, {assign_value1});
-        }}
-
-        {{
-            auto assignation = build_ast_test("{assign_code2}", ale::parser::rule_e::Parse_Assignation);
-            REQUIRE(assignation.has_value());
-            auto assignation_node = std::move(*assignation);
-
-            const auto eval_ass = intlib::ast::interpret_node(ctx, assignation_node);
-            REQUIRE(eval_ass.has_value());
-            CHECK(intlib::detail::is_type<void>(*eval_ass));
-
-            CHECK_VALUED_VARIABLE("a_{sub_str}", false, "{ale_type}", {cpp_type}, {assign_value2});
-        }}
-    }}
-    """
-    )
-    f.write("\n")
-
-def generate_multi_var_test_case(f, var_definitions, ale_type, cpp_type, var_assign_values):
-
-    var_decls = []
-    var_names = []
-    for var_name, subscripts in var_definitions:
-        sub_braces = "_".join("{" + s + "}" for s in subscripts)
-        var_decls.append(f"{var_name}_{sub_braces}")
-
-        sub_str = "_".join(subscripts)
-        var_names.append((var_name, subscripts, sub_braces, sub_str))
-
-    decl_line = ", ".join(var_decls)
-    test_case_line = f"declare {decl_line}: {ale_type};"
-    for var_idx, (var_name, subscripts, sub_braces, sub_str) in enumerate(var_names):
-        braced_val, unbraced_val = var_assign_values[var_idx]
-        test_case_line += f" {var_name}_{sub_braces} = {braced_val}; {var_name}_{sub_str} = {unbraced_val};"
+    test_case_line = f"{declaration} {assignation1} {assignation2}"
 
     f.write(
         f"""{test_title_string(test_case_line)}
@@ -84,9 +25,119 @@ def generate_multi_var_test_case(f, var_definitions, ale_type, cpp_type, var_ass
         CHECK(mem.is_current_scope_global());
         intlib::ast::EvaluationContext ctx{{.memory = mem}};
 
-        auto declaration = build_ast_test(
-            "declare {decl_line}: {ale_type};", ale::parser::rule_e::Parse_Declaration
-        );
+        auto declaration = build_ast_test("{declaration}", ale::parser::rule_e::Parse_Declaration);
+        REQUIRE(declaration.has_value());
+        auto decl_node = std::move(*declaration);
+
+        const auto eval_decl = intlib::ast::interpret_node(ctx, decl_node);
+        CHECK(eval_decl.has_value());
+        CHECK(intlib::detail::is_type<void>(*eval_decl));
+
+        {make_check_valueless_variable(var, is_constant, ale_type)}
+
+        {{
+            auto assignation = build_ast_test("{assignation1}", ale::parser::rule_e::Parse_Assignation);
+            REQUIRE(assignation.has_value());
+            auto assignation_node = std::move(*assignation);
+
+            const auto eval_ass = intlib::ast::interpret_node(ctx, assignation_node);
+            REQUIRE(eval_ass.has_value());
+            CHECK(intlib::detail::is_type<void>(*eval_ass));
+
+            {make_check_valued_variable(var, is_constant, ale_type, assign_value1)}
+        }}
+
+        {{
+            auto assignation = build_ast_test("{assignation2}", ale::parser::rule_e::Parse_Assignation);
+            REQUIRE(assignation.has_value());
+            auto assignation_node = std::move(*assignation);
+
+            const auto eval_ass = intlib::ast::interpret_node(ctx, assignation_node);
+            REQUIRE(eval_ass.has_value());
+            CHECK(intlib::detail::is_type<void>(*eval_ass));
+
+            {make_check_valued_variable(var, is_constant, ale_type, assign_value2)}
+        }}
+    }}
+    
+    """
+    )
+
+
+def write_assignations(vars, ale_type, is_constant, assignations):
+
+    # string -> (has_value, value)
+    variable_value = dict([])
+
+    for var in vars:
+        variable_value[var] = (False, None)
+        check = make_check_valueless_variable(var, is_constant, ale_type)
+        f.write(f"{check}")
+
+    f.write("\n")
+
+    for var, new_value, use_braces in assignations:
+        assignation = make_assignation_line(var, new_value, use_braces)
+
+        # Assignment with braces
+        f.write(
+            f"""
+        {{
+        auto assignation = build_ast_test("{assignation}", ale::parser::rule_e::Parse_Assignation);
+        REQUIRE(assignation.has_value());
+        auto assignation_node = std::move(*assignation);
+
+        const auto eval_ass = intlib::ast::interpret_node(ctx, assignation_node);
+        REQUIRE(eval_ass.has_value());
+        CHECK(intlib::detail::is_type<void>(*eval_ass));
+
+        """
+        )
+
+        variable_value[var] = (True, new_value)
+
+        # Check all variables
+        for var2 in vars:
+            has_value, which_value = variable_value[var2]
+            check = ""
+            if has_value:
+                check = make_check_valued_variable(
+                    var2, is_constant, ale_type, which_value
+                )
+            else:
+                check = make_check_valueless_variable(var2, is_constant, ale_type)
+
+            f.write(check)
+
+        f.write(
+            f"""
+        }}
+        """
+        )
+
+
+def generate_multi_var_test_case(f, decl_type, vars, ale_type, assignations):
+
+    declaration = make_declaration_line(decl_type, vars, ale_type)
+    is_constant = decl_type == "const"
+
+    all_assignations = []
+    for var, new_value, use_braces in assignations:
+        assignation = make_assignation_line(var, new_value, use_braces)
+        all_assignations.append(assignation)
+
+    all_assignations_str = " ".join(all_assignations)
+    test_case_line = f"{declaration} {all_assignations_str}"
+
+    f.write(
+        f"""{test_title_string(test_case_line)}
+    {{
+        intlib::memory::Memory mem;
+        mem.initialize();
+        CHECK(mem.is_current_scope_global());
+        intlib::ast::EvaluationContext ctx{{.memory = mem}};
+
+        auto declaration = build_ast_test("{declaration}", ale::parser::rule_e::Parse_Declaration);
         REQUIRE(declaration.has_value());
         auto decl_node = std::move(*declaration);
 
@@ -97,134 +148,98 @@ def generate_multi_var_test_case(f, var_definitions, ale_type, cpp_type, var_ass
     """
     )
 
-    for var_name, subscripts, sub_braces, sub_str in var_names:
-        f.write(
-            f'\tCHECK_VALUELESS_VARIABLE("{var_name}_{sub_str}", false, "{ale_type}", {cpp_type});\n'
-        )
+    write_assignations(vars, ale_type, is_constant, assignations)
 
-    for var_idx, (var_name, subscripts, sub_braces, sub_str) in enumerate(var_names):
-        braced_val, unbraced_val = var_assign_values[var_idx]
+    f.write(
+        f"""
+    }}
 
-        # Assignment with braces
-        f.write(f"""
-	    {{
-		auto assignation = build_ast_test(
-			"{var_name}_{sub_braces} = {braced_val};", ale::parser::rule_e::Parse_Assignation
-		);
-		REQUIRE(assignation.has_value());
-		auto assignation_node = std::move(*assignation);
-
-		const auto eval_ass = intlib::ast::interpret_node(ctx, assignation_node);
-		REQUIRE(eval_ass.has_value());
-		CHECK(intlib::detail::is_type<void>(*eval_ass));
-
-        """)
-        # Check all variables
-        for check_idx, (check_var_name, check_subscripts, check_sub_braces, check_sub_str) in enumerate(var_names):
-            if check_idx == var_idx:
-                # Check the variable we just assigned
-                f.write(f'\t\tCHECK_VALUED_VARIABLE("{check_var_name}_{check_sub_str}", false, "{ale_type}", {cpp_type}, {braced_val});\n')
-            elif check_idx < var_idx:
-                # Check variables that were already assigned
-                check_braced_val, check_unbraced_val = var_assign_values[check_idx]
-                f.write(f'\t\tCHECK_VALUED_VARIABLE("{check_var_name}_{check_sub_str}", false, "{ale_type}", {cpp_type}, {check_unbraced_val});\n')
-            else:
-                # Check variables that haven't been assigned yet
-                f.write(f'\t\tCHECK_VALUELESS_VARIABLE("{check_var_name}_{check_sub_str}", false, "{ale_type}", {cpp_type});\n')
-        f.write('\t}\n')
-
-        # Assignment without braces
-        f.write(f"""
-        {{
-            auto assignation = build_ast_test(
-                "{var_name}_{sub_str} = {unbraced_val};", ale::parser::rule_e::Parse_Assignation
-            );
-            REQUIRE(assignation.has_value());
-            auto assignation_node = std::move(*assignation);
-
-            const auto eval_ass = intlib::ast::interpret_node(ctx, assignation_node);
-            REQUIRE(eval_ass.has_value());
-            CHECK(intlib::detail::is_type<void>(*eval_ass));
-
-        """)
-        # Check all variables - after unbraced assignment, all should have their final values
-        for check_idx, (check_var_name, check_subscripts, check_sub_braces, check_sub_str) in enumerate(var_names):
-            if check_idx <= var_idx:
-                # Check variables that have been assigned
-                check_braced_val, check_unbraced_val = var_assign_values[check_idx]
-                f.write(f'\t\tCHECK_VALUED_VARIABLE("{check_var_name}_{check_sub_str}", false, "{ale_type}", {cpp_type}, {check_unbraced_val});\n')
-            else:
-                # Check variables that haven't been assigned yet
-                f.write(f'\t\tCHECK_VALUELESS_VARIABLE("{check_var_name}_{check_sub_str}", false, "{ale_type}", {cpp_type});\n')
-        f.write('\t}\n')
-
-    f.write('}\n')
-    f.write("\n")
+    """
+    )
 
 
 ################################################################################
 
 test_params = [
-    ("u64", "uint64_t", "5", "4", "3"),
-    ("u32", "uint32_t", "5", "4", "3"),
-    ("u16", "uint16_t", "5", "4", "3"),
-    ("u8", "uint8_t", "5", "4", "3"),
-    ("i64", "int64_t", "-5", "-4", "-3"),
-    ("i32", "int32_t", "-5", "-4", "-3"),
-    ("i16", "int16_t", "-5", "-4", "-3"),
-    ("i8", "int8_t", "-5", "-4", "-3"),
+    ("u64", "5", "4", "3"),
+    ("u32", "5", "4", "3"),
+    ("u16", "5", "4", "3"),
+    ("u8", "5", "4", "3"),
+    ("i64", "-5", "-4", "-3"),
+    ("i32", "-5", "-4", "-3"),
+    ("i16", "-5", "-4", "-3"),
+    ("i8", "-5", "-4", "-3"),
 ]
+
+a_1 = variable("a", [1])
+b_9 = variable("b", [9])
+a_1_10 = variable("a", [1, 10])
 
 with open("test_101.cpp", "w") as f:
     print_header(f)
-    f.write("\n")
 
-    f.write("#include <intlib/detail/any_type.hpp>\n")
-    f.write('#include "lib/utils.hpp"\n')
-    f.write("\n")
-
-    for ale_type, cpp_type, _, assign_value1, assign_value2 in test_params:
-        generate_test_case(
+    for ale_type, _, assign_value1, assign_value2 in test_params:
+        generate_single_var_test_case(
             f,
-            ["1"],
+            "declare",
+            a_1,
             ale_type,
-            cpp_type,
             assign_value1,
             assign_value2,
         )
 
-    for ale_type, cpp_type, _, assign_value1, assign_value2 in test_params:
-        generate_test_case(
+    for ale_type, _, assign_value1, assign_value2 in test_params:
+        generate_single_var_test_case(
             f,
-            ["1", "10"],
+            "declare",
+            a_1_10,
             ale_type,
-            cpp_type,
             assign_value1,
             assign_value2,
         )
 
     f.write("// " + "-" * 77 + "\n\n")
 
-    for ale_type, cpp_type, _, assign_value1, assign_value2 in test_params:
-        var_definitions = [("a", ["1"]), ("b", ["9"])]
-        var_assign_values = [(assign_value1, assign_value2), ("2", "50")]
+    for ale_type, _, assign_value1, assign_value2 in test_params:
+        other_value1 = 2
+        other_value2 = 50
+        if ale_type[0] == "i":
+            other_value1 = -2
+            other_value2 = -50
+
         generate_multi_var_test_case(
             f,
-            var_definitions,
+            "declare",
+            [a_1, b_9],
             ale_type,
-            cpp_type,
-            var_assign_values,
+            [
+                (a_1, assign_value1, True),
+                (a_1, assign_value2, False),
+                (b_9, other_value1, True),
+                (b_9, other_value2, False),
+            ],
         )
 
-    for ale_type, cpp_type, _, assign_value1, assign_value2 in test_params:
-        var_definitions = [("a", ["1", "10"]), ("b", ["9"])]
-        var_assign_values = [(assign_value1, assign_value2), ("2", "50")]
+    f.write("// " + "-" * 77 + "\n\n")
+
+    for ale_type, _, assign_value1, assign_value2 in test_params:
+        other_value1 = 2
+        other_value2 = 50
+        if ale_type[0] == "i":
+            other_value1 = -2
+            other_value2 = -50
+
         generate_multi_var_test_case(
             f,
-            var_definitions,
+            "declare",
+            [a_1_10, b_9],
             ale_type,
-            cpp_type,
-            var_assign_values,
+            [
+                (a_1_10, assign_value1, True),
+                (a_1_10, assign_value2, False),
+                (b_9, other_value1, True),
+                (b_9, other_value2, False),
+            ],
         )
 
     f.write("MAIN_TESTS;\n")

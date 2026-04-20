@@ -1,18 +1,22 @@
 import sys
+
 sys.path.append("../..")
 
 from gen_utils.utils import *
 
 
-def generate_test_case(f, type_name, cpp_type, assign_value, a_subscript, b_subscript, a_subscript_use, b_subscript_use):
-    a_decl = f"a_{{{a_subscript}}}"
-    b_decl = f"b_{{{b_subscript}}}"
-    a_use = f"a_{{{a_subscript}}}" if a_subscript_use else "a_1"
-    b_use = f"b_{{{b_subscript}}}" if b_subscript_use else "b_1"
-    a_var = "a_1"
-    b_var = "b_1"
+def generate_test_case(f, decl_type, ale_type, assign_value, a_braces, b_braces):
+    a = variable("a", [1])
+    b = variable("b", [1])
 
-    test_case_line = f"declare {a_decl}: {type_name}; declare {b_decl}: {type_name}; {a_use}, {b_use} = {assign_value};"
+    declaration_a = make_declaration_line(decl_type, a, ale_type)
+    declaration_b = make_declaration_line(decl_type, b, ale_type)
+    assignation = make_assignation_line([a, b], assign_value, [a_braces, b_braces])
+
+    is_constant = decl_type == "constant"
+
+    test_case_line = f"{declaration_a} {declaration_b} {assignation}"
+
     test_case = f"""{test_title_string(test_case_line)}
     {{
         intlib::memory::Memory mem;
@@ -21,7 +25,7 @@ def generate_test_case(f, type_name, cpp_type, assign_value, a_subscript, b_subs
         intlib::ast::EvaluationContext ctx{{.memory = mem}};
 
         {{
-            auto declaration = build_ast_test("declare {a_decl}: {type_name};", ale::parser::rule_e::Parse_Declaration);
+            auto declaration = build_ast_test("{declaration_a}", ale::parser::rule_e::Parse_Declaration);
             REQUIRE(declaration.has_value());
             auto declaration_node = std::move(*declaration);
 
@@ -31,7 +35,7 @@ def generate_test_case(f, type_name, cpp_type, assign_value, a_subscript, b_subs
         }}
 
         {{
-            auto declaration = build_ast_test("declare {b_decl}: {type_name};", ale::parser::rule_e::Parse_Declaration);
+            auto declaration = build_ast_test("{declaration_b}", ale::parser::rule_e::Parse_Declaration);
             REQUIRE(declaration.has_value());
             auto declaration_node = std::move(*declaration);
 
@@ -40,11 +44,11 @@ def generate_test_case(f, type_name, cpp_type, assign_value, a_subscript, b_subs
             CHECK(intlib::detail::is_type<void>(*eval_declaration));
         }}
 
-        CHECK_VALUELESS_VARIABLE("{a_var}", false, "{type_name}", {cpp_type});
-        CHECK_VALUELESS_VARIABLE("{b_var}", false, "{type_name}", {cpp_type});
+        {make_check_valueless_variable(a, is_constant, ale_type)}
+        {make_check_valueless_variable(b, is_constant, ale_type)}
 
         {{
-            auto assignation = build_ast_test("{a_use}, {b_use} = {assign_value};", ale::parser::rule_e::Parse_Assignation);
+            auto assignation = build_ast_test("{assignation}", ale::parser::rule_e::Parse_Assignation);
             REQUIRE(assignation.has_value());
             auto assignation_node = std::move(*assignation);
 
@@ -52,8 +56,8 @@ def generate_test_case(f, type_name, cpp_type, assign_value, a_subscript, b_subs
             CHECK(eval_ass_a.has_value());
             CHECK(intlib::detail::is_type<void>(*eval_ass_a));
 
-            CHECK_VALUED_VARIABLE("{a_var}", false, "{type_name}", {cpp_type}, {assign_value});
-            CHECK_VALUED_VARIABLE("{b_var}", false, "{type_name}", {cpp_type}, {assign_value});
+            {make_check_valued_variable(a, is_constant, ale_type, assign_value)}
+            {make_check_valued_variable(b, is_constant, ale_type, assign_value)}
         }}
     }}
 
@@ -64,42 +68,36 @@ def generate_test_case(f, type_name, cpp_type, assign_value, a_subscript, b_subs
 
 ################################################################################
 
-types = [
-    ("u64", "uint64_t", "5", "6", "3"),
-    ("u32", "uint32_t", "5", "6", "3"),
-    ("u16", "uint16_t", "5", "6", "3"),
-    ("u8", "uint8_t", "5", "6", "3"),
-    ("i64", "int64_t", "-5", "-6", "-3"),
-    ("i32", "int32_t", "-5", "-6", "-3"),
-    ("i16", "int16_t", "-5", "-6", "-3"),
-    ("i8", "int8_t", "-5", "-6", "-3"),
+test_params = [
+    ("u64", "5", "6", "3"),
+    ("u32", "5", "6", "3"),
+    ("u16", "5", "6", "3"),
+    ("u8", "5", "6", "3"),
+    ("i64", "-5", "-6", "-3"),
+    ("i32", "-5", "-6", "-3"),
+    ("i16", "-5", "-6", "-3"),
+    ("i8", "-5", "-6", "-3"),
 ]
 
 subscript_variations = [
-    ("1", "1", True, True),
-    ("1", "1", False, True),
-    ("1", "1", True, False),
-    ("1", "1", False, False),
+    (True, True),
+    (False, True),
+    (True, False),
+    (False, False),
 ]
 
 with open("test_111.cpp", "w") as f:
     print_header(f)
-    f.write("\n")
-    f.write("#include <intlib/detail/any_type.hpp>\n")
-    f.write('#include "lib/utils.hpp"\n')
-    f.write("\n")
 
-    for type_name, cpp_type, _, _, assign_value in types:
-        for a_decl, b_decl, a_use, b_use in subscript_variations:
+    for type_name, _, _, assign_value in test_params:
+        for a_use_braces, b_use_braces in subscript_variations:
             generate_test_case(
                 f,
+                "declare",
                 type_name,
-                cpp_type,
                 assign_value,
-                a_decl,
-                b_decl,
-                a_use,
-                b_use,
+                a_use_braces,
+                b_use_braces,
             )
 
     f.write("MAIN_TESTS;\n")
