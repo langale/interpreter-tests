@@ -329,9 +329,6 @@ def make_declaration_check(decl):
             d = declaration(type, var, var_type, None, value)
             checks += __make_declaration_check_base(d)
     else:
-        print("====================")
-        print(f"{all_variables=}")
-        print(f"{all_values=}")
         assert len(all_values) == 1
 
         for var in all_variables:
