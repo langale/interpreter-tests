@@ -64,6 +64,7 @@ def all_lists(start, end):
     ranges = [range(a, b + 1) for a, b in zip(start, end)]
     return [list(values) for values in product(*ranges)]
 
+
 def make_index_list(name, left_idxs, right_idxs):
     var_names = []
     
@@ -81,29 +82,29 @@ def test_title_string(line):
     return f'// clang-format off\nTEST_CASE("{line}")\n// clang-format on'
 
 
-def make_cpp_type(ale_type):
-    if ale_type == "u64":
+def make_cpp_type(var_type):
+    if var_type == "u64":
         return "uint64_t"
-    if ale_type == "u32":
+    if var_type == "u32":
         return "uint32_t"
-    if ale_type == "u16":
+    if var_type == "u16":
         return "uint16_t"
-    if ale_type == "u8":
+    if var_type == "u8":
         return "uint8_t"
-    if ale_type == "i64":
+    if var_type == "i64":
         return "int64_t"
-    if ale_type == "i32":
+    if var_type == "i32":
         return "int32_t"
-    if ale_type == "i16":
+    if var_type == "i16":
         return "int16_t"
-    if ale_type == "i8":
+    if var_type == "i8":
         return "int8_t"
-    if ale_type == "f64":
+    if var_type == "f64":
         return "double"
-    if ale_type == "f32":
+    if var_type == "f32":
         return "float"
 
-    print("!!!", ale_type)
+    print("!!!", var_type)
     assert False
 
 # ----------------------------------------------------------------------
@@ -111,6 +112,37 @@ def make_cpp_type(ale_type):
 
 all_utypes = ["u64", "u32", "u16", "u8"]
 all_itypes = ["i64", "i32", "i16", "i8"]
+
+# ----------------------------------------------------------------------
+
+def _construct_raw_variables_list(unit):
+    vars = []
+    if isinstance(unit, list):
+        for u in unit:
+            vars += _construct_raw_variables_list(u)
+    elif isinstance(unit, sequence):
+        vars = unit.get_unfolded()
+    elif isinstance(unit, variable):
+        vars = [unit]
+    return vars
+
+
+def _construct_values_list(unit):
+    vals = []
+    if isinstance(unit, list):
+        for u in unit:
+            vals += _construct_values_list(u)
+    elif isinstance(unit, sequence):
+        vals = unit.get_unfolded()
+        assert all(
+            list(map(lambda v: isinstance(v, int) or isinstance(v, float), vals))
+        )
+    elif isinstance(unit, variable):
+        assert False
+    else:
+        vals = [unit]
+    return vals
+
 
 # ----------------------------------------------------------------------
 
@@ -191,29 +223,64 @@ class declaration:
         self.rhs = rhs
         self.values_to_check = values_to_check
 
-    def get_type(self): return self.decl_type
-    def get_lhs(self): return self.lhs
-    def get_var_type(self): return self.var_type
-    def get_rhs(self): return self.rhs
-    def is_constant(self): return self.decl_type == "const"
-    def get_constant_str(self):
-        if self.is_constant(): return "true"
-        return "false"
-    def get_values_to_check(self): return self.values_to_check
+    def get_type(self):
+        return self.decl_type
 
+    def get_lhs(self):
+        return self.lhs
+
+    def get_var_type(self):
+        return self.var_type
+
+    def get_rhs(self):
+        return self.rhs
+
+    def is_constant(self):
+        return self.decl_type == "const"
+
+    def get_constant_str(self):
+        if self.is_constant():
+            return "true"
+        return "false"
+
+    def get_values_to_check(self):
+        return self.values_to_check
+
+    def make_raw_variable_list(self):
+        return _construct_raw_variables_list(self.lhs)
+
+    def make_asserting_values_list(self):
+        return _construct_values_list(self.values_to_check)
 
 class assignation:
-    def __init__(self, lhs, rhs, values_to_check, braces):
+    def __init__(self, lhs, rhs, braces, consequences):
         self.lhs = lhs
         self.rhs = rhs
-        self.values_to_check = values_to_check
         self.braces = braces
+        self.consequences = consequences
 
     def get_lhs(self): return self.lhs
     def get_rhs(self): return self.rhs
-    def get_values_to_check(self): return self.values_to_check
     def get_braces(self): return self.braces
+    def get_consequences(self): return self.consequences
 
+
+class vars_and_their_values:
+
+    def __init__(self, vars, values):
+        self.map = dict([])
+        self.initialize(vars, values)
+
+    def initialize(self, vars, values):
+        for var, value in zip(vars, values):
+            self.map[var] = value
+
+    def apply_consequences(self, consequences):
+        for var, value in consequences.items():
+            self.map[var] = value
+
+    def items(self):
+        return self.map.items()
 
 # ----------------------------------------------------------------------
 
@@ -232,6 +299,7 @@ def __declaration_line_unit_string(unit):
 
     return str(unit)
 
+
 def make_declaration_line(decl):
     decl_type = decl.get_type()
     variables = decl.get_lhs()
@@ -247,6 +315,7 @@ def make_declaration_line(decl):
 
     return f"{decl_type} {var_decl}: {var_type} = {initial_str};"
 
+
 def __declaration_check_unit_string(unit):
     if isinstance(unit, variable):
         return f'"{unit.name_braceless()}"'
@@ -254,6 +323,7 @@ def __declaration_check_unit_string(unit):
         return unit.get_unfolded()
 
     return str(unit)
+
 
 def __make_declaration_check_base(decl):
     var_type = decl.get_var_type()
@@ -272,44 +342,20 @@ def __make_declaration_check_base(decl):
     # --
     cpp_type = make_cpp_type(var_type)
 
-    check = f'CHECK_VALUED_VARIABLE({name}, {is_constant_str}, "{var_type}", {cpp_type}, {value});'
+    if decl.get_type() == "declare":
+        return f'CHECK_VALUELESS_VARIABLE({name}, {is_constant_str}, "{var_type}", {cpp_type});'
 
-    return check
+    return f'CHECK_VALUED_VARIABLE({name}, {is_constant_str}, "{var_type}", {cpp_type}, {value});'
 
-def __retrieve_variables_declaration_check(unit):
-    vars = []
-    if isinstance(unit, list):
-        for u in unit:
-            vars += __retrieve_variables_declaration_check(u)
-    elif isinstance(unit, sequence):
-        vars_raw = unit.get_unfolded()
-        vars = [__retrieve_variables_declaration_check(raw)[0] for raw in vars_raw]
-    elif isinstance(unit, variable):
-        vars = [f'"{unit.name_braceless()}"']
-    return vars
-
-def __retrieve_values_declaration_check(unit):
-    vals = []
-    if isinstance(unit, list):
-        for u in unit:
-            vals += __retrieve_values_declaration_check(u)
-    elif isinstance(unit, sequence):
-        vals = unit.get_unfolded()
-        assert all(list(map(lambda v: isinstance(v, int) or isinstance(v, float), vals)))
-    elif isinstance(unit, variable):
-        assert False
-    else:
-        vals = [unit]
-    return vals
 
 def make_declaration_check(decl):
     type = decl.get_type()
     var_type = decl.get_var_type()
-    lhs = decl.get_lhs()
-    asserting_values = decl.get_values_to_check()
+    
+    all_variables = decl.make_raw_variable_list()
+    all_variables = list(map(lambda v: f'"{v.name_braceless()}"', all_variables))
 
-    all_variables = __retrieve_variables_declaration_check(lhs)
-    all_values = __retrieve_values_declaration_check(asserting_values)
+    all_values = decl.make_asserting_values_list()
 
     checks = ""
     if len(all_variables) == len(all_values):
@@ -331,61 +377,35 @@ def make_declaration_check(decl):
 # ------------------------------------------------------------------------------
 
 
-def __retrieve_variables_assignation_check(unit, braces):
+def __retrieve_variables_assignation_line(unit, braces):
     vars = []
     if isinstance(unit, list):
         for u, b in zip(unit, braces):
-            vars += __retrieve_variables_assignation_check(u, b)
+            vars += __retrieve_variables_assignation_line(u, b)
     elif isinstance(unit, sequence):
-        vars = unit.get_unfolded()
+        vars_raw = unit.get_unfolded()
+        vars = [
+            __retrieve_variables_assignation_line(raw, b)[0]
+            for raw, b in zip(vars_raw, braces)
+        ]
     elif isinstance(unit, variable):
         if braces:
-            vars = [f'"{unit.name_braces()}"']
+            vars = [f"{unit.name_braces()}"]
         else:
-            vars = [f'"{unit.name_braceless()}"']
+            vars = [f"{unit.name_braceless()}"]
     return vars
 
 
-def make_assignation_line(assign):
-    vars = assign.get_lhs()
-    values = assign.get_rhs()
-    braces_usage = assign.get_braces()
-
-    all_vars = []
-    if isinstance(vars, list):
-
-        assert isinstance(braces_usage, list)
-        for var, braces in zip(vars, braces_usage):
-            all_vars.append(__assignation_left_unit_string(var, braces))
-        
-    else:
-
-        assert isinstance(braces_usage, bool)
-        all_vars.append(__assignation_left_unit_string(vars, braces_usage))
-
-    vars_assignation = ", ".join(all_vars)
-    return f"{vars_assignation} = {values};"
-
-
-def __retrieve_variables_assignation_check(unit, braces):
-    vars = []
-    if isinstance(unit, list):
-        for unit in unit:
-            vars += __retrieve_values_assignation_check(unit)
-    elif isinstance(unit, sequence):
-        vars = unit.get_unfolded()
-    elif isinstance(unit, variable):
-        vars = [f'"{unit.name_braceless()}"']
-    return vars
-
-
-def __retrieve_values_assignation_check(unit):
+def __retrieve_values_assignation_line(unit):
     vals = []
     if isinstance(unit, list):
-        for unit in unit:
-            vals += __retrieve_values_assignation_check(unit)
+        for u in unit:
+            vals += __retrieve_values_assignation_line(u)
     elif isinstance(unit, sequence):
         vals = unit.get_unfolded()
+        assert all(
+            list(map(lambda v: isinstance(v, int) or isinstance(v, float), vals))
+        )
     elif isinstance(unit, variable):
         assert False
     else:
@@ -393,25 +413,33 @@ def __retrieve_values_assignation_check(unit):
     return vals
 
 
-def make_assignation_check(assign, var_type, is_constant):
-    variables = assign.get_lhs()
-    values_to_check = assign.get_values_to_check()
+def make_assignation_line(assign):
+    vars = assign.get_lhs()
+    values = assign.get_rhs()
+    braces_usage = assign.get_braces()
 
-    # --
-    is_constant_str = None
-    if isinstance(is_constant, bool):
-        is_constant_str = "true" if is_constant else "false"
-    else:
-        is_constant_str = str(is_constant)
+    all_vars = __retrieve_variables_assignation_line(vars, braces_usage)
+    all_values = __retrieve_values_assignation_line(values)
 
-    # --
-    all_variables = __retrieve_variables_assignation_check(variables)
-    all_values = __retrieve_values_assignation_check(values_to_check)
+    vars_assignation = ", ".join(all_vars)
+    values_assignation = ", ".join(all_values)
 
-    # --
-    cpp_type = make_cpp_type(var_type)
+    return f"{vars_assignation} = {values_assignation};"
 
-    all_checks = ""
-    for name, value in zip(all_variables, all_values):
-        all_checks += f'CHECK_VALUED_VARIABLE({name}, {is_constant_str}, "{var_type}", {cpp_type}, {value});'
-    return all_checks
+
+# ------------------------------------------------------------------------------
+
+def make_variable_checks_from_consequences(vars_and_values):
+    checks = ""
+    for var, value in vars_and_values.items():
+        name = var.name_braceless()
+        is_constant_str = var.get_constant_str()
+        var_type = var.get_var_type()
+        cpp_type = make_cpp_type(var_type)
+
+        if value is not None:
+            checks += f'CHECK_VALUED_VARIABLE({name}, {is_constant_str}, "{var_type}", {cpp_type}, {value});'
+        else:
+            checks += f'CHECK_VALUELESS_VARIABLE({name}, {is_constant_str}, "{var_type}", {cpp_type});'
+    
+    return checks
