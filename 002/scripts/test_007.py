@@ -63,6 +63,10 @@ a_1 = variable("a", [1])
 a_3 = variable("a", [3])
 sA = sequence(a_1, ",", a_3, [f'"a_{i}"' for i in range(1, 4)])
 
+b_1 = variable("b", [1])
+b_7 = variable("b", [7])
+sB = sequence(b_1, ",", b_7, [f'"b_{i}"' for i in range(1, 8)])
+
 d_1 = variable("d", [1])
 d_4 = variable("d", [4])
 sD = sequence(d_1, ",", d_4, [f'"d_{i}"' for i in range(1, 5)])
@@ -112,7 +116,12 @@ test_params = [
     [declaration("let", [z, sA, z_5, sD], t, [seq_p1_to_p3, 1, 5, seq_p1_to_p4], [val_p1_to_p3, 1, 5, val_p1_to_p4])] for t in all_utypes
 ] + [
     [declaration("let", [z, sA, z_5, sD], t, [seq_m3_to_m1, 1, -5, seq_m4_to_m1], [val_m3_to_m1, 1, -5, val_m4_to_m1])] for t in all_itypes
+] + [
+    [declaration("let", sA, t, seq_p1_to_p3, val_p1_to_p3), declaration("let", sB, t, [sA, seq_p1_to_p4], [val_p1_to_p3, val_p1_to_p4])] for t in all_utypes
+] + [
+    [declaration("let", sA, t, seq_m3_to_m1, val_m3_to_m1), declaration("let", sB, t, [sA, seq_m4_to_m1], [val_m3_to_m1, val_m4_to_m1])] for t in all_itypes
 ]
+
 with open("test_007.cpp", "w") as f:
     print_header(f)
 
