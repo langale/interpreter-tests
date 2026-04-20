@@ -5,7 +5,7 @@ from gen_utils.utils import *
 
 
 def generate_test_case(f, decl_type, ale_type, var):
-    test_case_line = make_declaration_line("declare", var, ale_type)
+    test_case_line = make_declaration_line(decl_type, var, ale_type)
 
     test_case = f"""{test_title_string(test_case_line)}
     {{
@@ -59,15 +59,6 @@ test_params = [
 
 with open("test_101.cpp", "w") as f:
     print_header(f)
-    f.write("\n")
-
-    f.write(
-        """
-        #include <intlib/detail/any_type.hpp>
-        #include "lib/utils.hpp"
-        
-        """
-    )
 
     for ale_type, var in test_params:
         generate_test_case(f, "declare", ale_type, var)

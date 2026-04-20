@@ -88,15 +88,6 @@ test_params = [
 
 with open("test_103.cpp", "w") as f:
     print_header(f)
-    f.write('\n')
-
-    f.write(
-    """
-    #include <intlib/detail/any_type.hpp>
-    #include "lib/utils.hpp"
-    
-    """
-    )
 
     for vars, ale_type in test_params:
         generate_multi_variable_test_case(f, "declare", ale_type, vars)

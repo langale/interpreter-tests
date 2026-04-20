@@ -51,15 +51,6 @@ test_params = [
 
 with open("test_201.cpp", "w") as f:
     print_header(f)
-    f.write("\n")
-
-    f.write(
-        """
-        #include <intlib/detail/any_type.hpp>
-        #include "lib/utils.hpp"
-        
-        """
-    )
 
     a_1 = variable("a", [1])
     a_1_2 = variable("a", [1, 2])

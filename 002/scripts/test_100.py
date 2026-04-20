@@ -25,7 +25,7 @@ def generate_test_case(f, decl_type, ale_type):
 
         CHECK(mem.is_current_scope_global());
 
-        {make_check_valueless_variable("a", False, ale_type)}
+        {make_check_valueless_variable(a, False, ale_type)}
     }}
 
     """
@@ -49,15 +49,6 @@ test_params = [
 
 with open("test_100.cpp", "w") as f:
     print_header(f)
-    f.write("\n")
-
-    f.write(
-        """
-        #include <intlib/detail/any_type.hpp>
-        #include "lib/utils.hpp"
-        
-        """
-    )
 
     for ale_type in test_params:
         generate_test_case(f, "declare", ale_type)

@@ -50,13 +50,6 @@ test_params = [
 
 with open("test_200.cpp", "w") as f:
     print_header(f)
-    f.write(
-    """
-    #include <intlib/detail/any_type.hpp>
-    #include "lib/utils.hpp"
-    
-    """
-    )
 
     for ale_type, init_value in test_params:
         generate_test_case(f, "const", ale_type, init_value)

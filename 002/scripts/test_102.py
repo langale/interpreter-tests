@@ -28,7 +28,7 @@ def generate_test_case(f, decl_type, ale_type):
 
         for (int i = 1; i <= 10; ++i) {{
             const std::string name = make_variable_name("a", {{i}});
-            {make_check_valueless_variable(("name",), False, ale_type)}
+            {make_check_valueless_variable("name", False, ale_type)}
         }}
     }}
 
@@ -53,26 +53,6 @@ test_params = [
 
 with open("test_102.cpp", "w") as f:
     print_header(f)
-    f.write("\n")
-
-    f.write(
-        """
-        #include <intlib/detail/any_type.hpp>
-        #include "lib/utils.hpp"
-        
-        [[nodiscard]] std::string
-        make_variable_name(std::string_view name, const std::vector<int>& v)
-        {
-            using namespace std::literals;
-            std::string n{name};
-            for (const int i : v) {
-                n += "_"s + std::to_string(i);
-            }
-            return n;
-        }
-
-        """
-    )
 
     for ale_type in test_params:
         generate_test_case(f, "declare", ale_type)

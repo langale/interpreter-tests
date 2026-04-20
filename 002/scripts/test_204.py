@@ -35,7 +35,7 @@ def generate_test_case(f, decl_type, ale_type, init_values):
         const std::vector<int64_t> values{{ {init_values} }};
         for (size_t i = 0; i < values.size(); ++i) {{
             const std::string name = make_variable_name("a", {{static_cast<int>(i) + 1}});
-            {make_check_valued_variable(("name", ), is_constant, ale_type, "values[i]")}
+            {make_check_valued_variable("name", is_constant, ale_type, "values[i]")}
         }}
     }}
     
@@ -60,26 +60,6 @@ test_params = [
 
 with open("test_204.cpp", "w") as f:
     print_header(f)
-    f.write("\n")
-
-    f.write(
-        """
-        #include <intlib/detail/any_type.hpp>
-        #include "lib/utils.hpp"
-        
-        [[nodiscard]] std::string
-        make_variable_name(std::string_view name, const std::vector<int>& v)
-        {
-            using namespace std::literals;
-            std::string n{name};
-            for (const int i : v) {
-                n += "_"s + std::to_string(i);
-            }
-            return n;
-        }
-
-        """
-    )
 
     for ale_type, init_values in test_params:
         generate_test_case(f, "const", ale_type, init_values)
