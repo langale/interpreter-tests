@@ -1,3 +1,6 @@
+from itertools import product
+
+
 # ----------------------------------------------------------------------
 
 
@@ -93,6 +96,12 @@ class variable:
         self.name = name
         self.indices = indices
 
+    def get_name(self):
+        return self.name
+
+    def get_indices(self):
+        return self.indices
+
     def name_braces(self):
         s = self.name
         for i in self.indices:
@@ -105,12 +114,21 @@ class variable:
             s += "_" + str(i)
         return s
 
+    def __str__(self):
+        return self.name_braces()
+
+    def __repr__(self):
+        return str(self)
+
 
 class sequence:
     def __init__(self, left, op, right):
         self.left = left
         self.operator = op
         self.right = right
+
+    def get_left(self): return self.left
+    def get_right(self): return self.right
 
     def __str__(self):
         s = ""
@@ -135,11 +153,21 @@ class sequence:
     def __repr__(self):
         return str(self)
 
+
+class declaration:
+    def __init__(self, lhs, rhs):
+        self.lhs = lhs
+        self.rhs = rhs
+    
+    def get_lhs(self): return self.lhs
+    def get_rhs(self): return self.rhs
+
 def var_to_declaration_string(var):
-	if isinstance(var, variable):
-		return var.name_braces()
-	elif isinstance(var, sequence):
-		return str(var)
+    if isinstance(var, variable):
+        return var.name_braces()
+    if isinstance(var, sequence):
+        return str(var)
+    return var
 
 def make_declaration_line(decl_type, vars, var_type, initial_values = None):
 
@@ -153,7 +181,13 @@ def make_declaration_line(decl_type, vars, var_type, initial_values = None):
         var_decl = var_to_declaration_string(vars)
 
     if initial_values is not None:
-        return f"{decl_type} {var_decl}: {var_type} = {initial_values};"
+        initial_str = ""
+        if isinstance(initial_values, list):
+            initial_str = ",".join(initial_values)
+        else:
+            initial_str = str(initial_values)
+
+        return f"{decl_type} {var_decl}: {var_type} = {initial_str};"
     else:
         return f"{decl_type} {var_decl}: {var_type};"
 
@@ -192,13 +226,39 @@ def make_assignation_line(vars, values, braces_usage = None):
     vars_assignation = ", ".join(all_vars)
     return f"{vars_assignation} = {values};"
 
-def make_check_valued_variable(var, is_constant, ale_type, value):
 
-    var_name = ""
+def all_lists(start, end):
+    ranges = [range(a, b + 1) for a, b in zip(start, end)]
+    return [list(values) for values in product(*ranges)]
+
+def make_variable_list(seq):
+    var_names = []
+    left = seq.get_left()
+    left_idxs = left.get_indices()
+
+    right = seq.get_right()
+    right_idxs = right.get_indices()
+
+    assert left.get_name() == right.get_name()
+
+    all_indices = all_lists(left_idxs, right_idxs)
+    for idxs in all_indices:
+        name = left.get_name()
+        for i in idxs:
+            name += "_" + str(i)
+        var_names.append(f'"{name}"')
+    
+    return var_names
+
+def make_check_valued_variable(var, is_constant, ale_type, values):
+
+    list_names = []
     if isinstance(var, variable):
-        var_name = f'"{var.name_braceless()}"'
+        list_names = {f'"{var.name_braceless()}"'}
+    elif isinstance(var, sequence):
+        list_names = make_variable_list(var)
     else:
-        var_name = f'{var}'
+        list_names = {f'{var}'}
 
     is_constant_str = None
     if isinstance(is_constant, bool):
@@ -206,17 +266,27 @@ def make_check_valued_variable(var, is_constant, ale_type, value):
     else:
         is_constant_str = str(is_constant)
 
+    if not isinstance(values, list):
+        values = values.split(",")
+
     cpp_type = make_cpp_type(ale_type)
-    return f'CHECK_VALUED_VARIABLE({var_name}, {is_constant_str}, "{ale_type}", {cpp_type}, {value});'
+
+    all_checks = ""
+    for name, value in zip(list_names, values):
+        all_checks += f'CHECK_VALUED_VARIABLE({name}, {is_constant_str}, "{ale_type}", {cpp_type}, {value});'
+
+    return all_checks
 
 
 def make_check_valueless_variable(var, is_constant, ale_type):
 
-    var_name = ""
+    var_names = []
     if isinstance(var, variable):
-        var_name = f'"{var.name_braceless()}"'
+        var_names = [f'"{var.name_braceless()}"']
+    elif isinstance(var, sequence):
+        var_names = make_variable_list(var)
     else:
-        var_name = f"{var}"
+        var_names = [f"{var}"]
 
     is_constant_str = None
     if isinstance(is_constant, bool):
@@ -225,4 +295,8 @@ def make_check_valueless_variable(var, is_constant, ale_type):
         is_constant_str = str(is_constant)
 
     cpp_type = make_cpp_type(ale_type)
-    return f'CHECK_VALUELESS_VARIABLE({var_name}, {is_constant_str}, "{ale_type}", {cpp_type});'
+    all_checks = ""
+    for name in var_names:
+        all_checks += f'CHECK_VALUELESS_VARIABLE({name}, {is_constant_str}, "{ale_type}", {cpp_type});'
+
+    return all_checks
