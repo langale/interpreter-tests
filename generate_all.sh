@@ -26,6 +26,9 @@ for dir in "${dirs[@]}"; do
      
     echo "  ./run.sh"
     ./run.sh
+    if [[ $? -eq 1 ]]; then
+        exit 1
+    fi
     
     echo "  Applying clang-format..."
     for cpp_file in test_*.cpp; do
@@ -33,10 +36,14 @@ for dir in "${dirs[@]}"; do
         echo "    Formatting: $cpp_file"
         clang-format -style=file -i "$cpp_file"
 
-        cmp --silent $cpp_file ../$cpp_file
-        if [[ $? -eq 1 ]]; then
-            echo "      File $cpp_file is new"
+        if [[ ! -f ../$cpp_file ]]; then
             mv $cpp_file ..
+        else
+            cmp --silent $cpp_file ../$cpp_file
+            if [[ $? -eq 1 ]]; then
+                echo "      File $cpp_file is new"
+                mv $cpp_file ..
+            fi
         fi
     done
 
