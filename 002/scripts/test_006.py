@@ -78,9 +78,9 @@ test_params = [
 ] + [
     [declaration("let", sA, t, seq_m10_to_m1, val_m10_to_m1)] for t in all_itypes
 ] + [
-    [x] for t in all_utypes for x in [declaration("let", sA, t, seq_p1_to_p10, val_p1_to_p10), declaration("let", sD, t, sA, val_p1_to_p10)]
+    [declaration("let", sA, t, seq_p1_to_p10, val_p1_to_p10), declaration("let", sD, t, sA, val_p1_to_p10)] for t in all_utypes
 ] + [
-    [x] for t in all_itypes for x in [declaration("let", sA, t, seq_m10_to_m1, val_m10_to_m1), declaration("let", sD, t, sA, val_m10_to_m1)]
+    [declaration("let", sA, t, seq_m10_to_m1, val_m10_to_m1), declaration("let", sD, t, sA, val_m10_to_m1)] for t in all_itypes
 ]
 
 with open("test_006.cpp", "w") as f:

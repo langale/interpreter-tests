@@ -74,13 +74,13 @@ all_utypes = ["u64", "u32", "u16", "u8"]
 all_itypes = ["i64", "i32", "i16", "i8"]
 
 test_params = [
-    [declaration("let", sA, t, seq_p1_to_p10, val_p1_to_p10)] for t in all_utypes
+    [declaration("const", sA, t, seq_p1_to_p10, val_p1_to_p10)] for t in all_utypes
 ] + [
-    [declaration("let", sA, t, seq_m10_to_m1, val_m10_to_m1)] for t in all_itypes
+    [declaration("const", sA, t, seq_m10_to_m1, val_m10_to_m1)] for t in all_itypes
 ] + [
-    [x] for t in all_utypes for x in [declaration("let", sA, t, seq_p1_to_p10, val_p1_to_p10), declaration("let", sD, t, sA, val_p1_to_p10)]
+    [declaration("gitst", sA, t, seq_p1_to_p10, val_p1_to_p10), declaration("const", sD, t, sA, val_p1_to_p10)] for t in all_utypes
 ] + [
-    [x] for t in all_itypes for x in [declaration("let", sA, t, seq_m10_to_m1, val_m10_to_m1), declaration("let", sD, t, sA, val_m10_to_m1)]
+    [declaration("const", sA, t, seq_m10_to_m1, val_m10_to_m1), declaration("const", sD, t, sA, val_m10_to_m1)] for t in all_itypes
 ]
 
 with open("test_206.cpp", "w") as f:
