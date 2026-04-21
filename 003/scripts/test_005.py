@@ -102,7 +102,7 @@ with open("test_005.cpp", "w") as f:
 
     for t in all_utypes:
         actions = [
-            declaration("let", [a, sD, b], t, "5", 5),
+            let([a, sD, b], t, "5", 5),
             assignation([a, sD, b], "4", braces + [True, True], {a: 4, b: 4, d_1: 4, d_2: 4, d_3: 4, d_4: 4, d_5: 4}),
             assignation([sD, a, b], "3", braces + [False, True], {a: 3, b: 3, d_1: 3, d_2: 3, d_3: 3, d_4: 3, d_5: 3}),
         ]
@@ -110,7 +110,7 @@ with open("test_005.cpp", "w") as f:
         
     for t in all_itypes:
         actions = [
-            declaration("let", [a, sD, b], t, "-5", -5),
+            let([a, sD, b], t, "-5", -5),
             assignation([a, sD, b], "-4", braces + [True, True], {a: -4, b: -4, d_1: -4, d_2: -4, d_3: -4, d_4: -4, d_5: -4}),
             assignation([sD, a, b], "-3", braces + [False, True], {a: -3, b: -3, d_1: -3, d_2: -3, d_3: -3, d_4: -3, d_5: -3}),
         ]
@@ -118,7 +118,7 @@ with open("test_005.cpp", "w") as f:
         
     for t in all_utypes:
         actions = [
-            declaration("let", [c_1, sD, c_5], t, "5", 5),
+            let([c_1, sD, c_5], t, "5", 5),
             assignation([c_1, sD, c_5], "4", braces + [True, True], {c_1: 4, c_5: 4, d_1: 4, d_2: 4, d_3: 4, d_4: 4, d_5: 4}),
             assignation([sD, c_1, c_5], "3", braces + [False, True], {c_1: 3, c_5: 3, d_1: 3, d_2: 3, d_3: 3, d_4: 3, d_5: 3}),
             assignation([d_3, d_4], "2", [True, True], {d_3: 2, d_4: 2}),
@@ -128,7 +128,7 @@ with open("test_005.cpp", "w") as f:
         
     for t in all_itypes:
         actions = [
-            declaration("let", [c_1, sD, c_5], t, "-5", -5),
+            let([c_1, sD, c_5], t, "-5", -5),
             assignation([c_1, sD, c_5], "-4", braces + [True, True], {c_1: -4, c_5: -4, d_1: -4, d_2: -4, d_3: -4, d_4: -4, d_5: -4}),
             assignation([sD, c_1, c_5], "-3", braces + [False, True], {c_1: -3, c_5: -3, d_1: -3, d_2: -3, d_3: -3, d_4: -3, d_5: -3}),
             assignation([d_3, d_4], "-2", [True, True], {d_3: -2, d_4: -2}),

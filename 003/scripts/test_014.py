@@ -94,24 +94,24 @@ with open("test_014.cpp", "w") as f:
 
     for t in all_utypes:
         actions = [
-            declaration("let", [a_6, b_9], t, "5", 5),
-            declaration("let", c_1, t, "4", 4),
+            let([a_6, b_9], t, "5", 5),
+            let(c_1, t, "4", 4),
             assignation([a_6, b_9], c_1, [True, True], {a_6: 4, b_9: 4}),
         ]
         generate_test_case(f, actions)
 
     for t in all_itypes:
         actions = [
-            declaration("let", [a_6, b_9], t, "-5", -5),
-            declaration("let", c_1, t, "-4", -4),
+            let([a_6, b_9], t, "-5", -5),
+            let(c_1, t, "-4", -4),
             assignation([a_6, b_9], c_1, [True, True], {a_6: -4, b_9: -4}),
         ]
         generate_test_case(f, actions)
 
     for t in all_utypes:
         actions = [
-            declaration("let", [a_6, b_9], t, "5", 5),
-            declaration("let", c_1, t, "4", 4),
+            let([a_6, b_9], t, "5", 5),
+            let(c_1, t, "4", 4),
             assignation([a_6, b_9], c_1, [True, True],  {a_6: 4, b_9: 4}),
             assignation(a_6,        "3", True,          {a_6: 3}),
             assignation([c_1, b_9], a_6, [False, True], {b_9: 3, c_1: 3}),
@@ -122,8 +122,8 @@ with open("test_014.cpp", "w") as f:
     
     for t in all_itypes:
         actions = [
-            declaration("let", [a_6, b_9], t, "-5", -5),
-            declaration("let", c_1, t, "-4", -4),
+            let([a_6, b_9], t, "-5", -5),
+            let(c_1, t, "-4", -4),
             assignation([a_6, b_9], c_1,  [True, True],  {a_6: -4, b_9: -4}),
             assignation(a_6,        "-3", True,          {a_6: -3}),
             assignation([c_1, b_9], a_6,  [False, True], {b_9: -3, c_1: -3}),

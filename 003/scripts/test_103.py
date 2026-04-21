@@ -94,21 +94,21 @@ with open("test_103.cpp", "w") as f:
     
     for t in all_utypes:
         actions = [
-            declaration("declare", [a, b], t, None, None),
+            declare([a, b], t, None, None),
             assignation([a, b], "4", [True, True], {a: 4, b: 4}),
         ]
         generate_test_case(f, actions)
     
     for t in all_itypes:
         actions = [
-            declaration("declare", [a, b], t, None, None),
+            declare([a, b], t, None, None),
             assignation([a, b], "-4", [True, True], {a: -4, b: -4}),
         ]
         generate_test_case(f, actions)
     
     for t in all_utypes:
         actions = [
-            declaration("declare", [a, b, c], t, None, None),
+            declare([a, b, c], t, None, None),
             assignation([a, b], "4", [True, True], {a: 4, b: 4}),
             assignation([a, c], "3", [True, True], {a: 3, b: 3}),
             assignation([c, b], "2", [True, True], {a: 2, b: 2}),
@@ -117,7 +117,7 @@ with open("test_103.cpp", "w") as f:
     
     for t in all_itypes:
         actions = [
-            declaration("declare", [a, b, c], t, None, None),
+            declare([a, b, c], t, None, None),
             assignation([a, b], "-4", [True, True], {a: -4, b: -4}),
             assignation([a, c], "-3", [True, True], {a: -3, b: -3}),
             assignation([c, b], "-2", [True, True], {a: -2, b: -2}),

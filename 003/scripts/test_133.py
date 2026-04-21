@@ -98,16 +98,16 @@ with open("test_133.cpp", "w") as f:
 
     for t in all_utypes:
         actions = [
-            declaration("declare", [w, x, y, z], t, None, None),
-            declaration("let", [a, b], t, "15, 20", [15, 20]),
+            declare([w, x, y, z], t, None, None),
+            let([a, b], t, "15, 20", [15, 20]),
             assignation([w, x, y, z], "10, a, 14, b", braces4, {w: 10, x: 15, y: 14, z: 20}),
         ]
         generate_test_case(f, actions)
 
     for t in all_itypes:
         actions = [
-            declaration("declare", [w, x, y, z], t, None, None),
-            declaration("let", [a, b], t, "-15, -20", [-15, -20]),
+            declare([w, x, y, z], t, None, None),
+            let([a, b], t, "-15, -20", [-15, -20]),
             assignation([w, x, y, z], "-10, a, -14, b", braces4, {w: -10, x: -15, y: -14, z: -20}),
         ]
         generate_test_case(f, actions)

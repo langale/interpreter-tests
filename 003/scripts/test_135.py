@@ -107,7 +107,7 @@ with open("test_135.cpp", "w") as f:
 
     for t in all_utypes:
         actions = [
-            declaration("declare", [sD, a, b], t, None, None),
+            declare([sD, a, b], t, None, None),
             assignation(a, "5", True, {a: 5}),
             assignation(b, "6", True, {b: 6}),
             assignation([sD, b], "10, a, 11, 12, 13", braces4 + [False], {d_1: 10, d_2: 5, d_3: 11, d_4: 12, b: 13}),
@@ -117,7 +117,7 @@ with open("test_135.cpp", "w") as f:
     
     for t in all_itypes:
         actions = [
-            declaration("declare", [sD, a, b], t, None, None),
+            declare([sD, a, b], t, None, None),
             assignation(a, "-5", True, {a: -5}),
             assignation(b, "-6", True, {b: -6}),
             assignation([sD, b], "-10, a, -11, -12, -13", braces4 + [False], {d_1: -10, d_2: -5, d_3: -11, d_4: -12, b: -13}),
@@ -127,7 +127,7 @@ with open("test_135.cpp", "w") as f:
     
     for t in all_utypes:
         actions = [
-            declaration("declare", [sD, c_1, k_3], t, None, None),
+            declare([sD, c_1, k_3], t, None, None),
             assignation(k_3, "5", True, {k_3: 5}),
             assignation(c_1, "6", True, {c_1: 6}),
             assignation([sD, k_3], "10, c_1, 11, 12, 13", braces4 + [False], {d_1: 10, d_2: 5, d_3: 11, d_4: 12, k_3: 13}),
@@ -137,7 +137,7 @@ with open("test_135.cpp", "w") as f:
     
     for t in all_itypes:
         actions = [
-            declaration("declare", [sD, c_1, k_3], t, None, None),
+            declare([sD, c_1, k_3], t, None, None),
             assignation(k_3, "-5", True, {k_3: -5}),
             assignation(c_1, "-6", True, {c_1: -6}),
             assignation([sD, k_3], "-10, c_1, -11, -12, -13", braces4 + [False], {d_1: -10, d_2: -5, d_3: -11, d_4: -12, k_3: -13}),

@@ -107,7 +107,7 @@ with open("test_035.cpp", "w") as f:
 
     for t in all_utypes:
         actions = [
-            declaration("let", [sD, a, b], t, "1, 2, 3, 4, 5, 6", [1, 2, 3, 4, 5, 6]),
+            let([sD, a, b], t, "1, 2, 3, 4, 5, 6", [1, 2, 3, 4, 5, 6]),
             assignation([sD, b], "10, a, 11, 12, 13", braces4 + [False], {d_1: 10, d_2: 5, d_3: 11, d_4: 12, b: 13}),
             assignation([a, sD], "20, 21, b, 22, 23", braces4 + [False], {a: 20, d_1: 21, d_2: 22, d_3: 23, d_4: 24}),
         ]
@@ -115,7 +115,7 @@ with open("test_035.cpp", "w") as f:
     
     for t in all_itypes:
         actions = [
-            declaration("let", [sD, a, b], t, "-1, -2, -3, -4, -5, -6", [-1, -2, -3, -4, -5, -6]),
+            let([sD, a, b], t, "-1, -2, -3, -4, -5, -6", [-1, -2, -3, -4, -5, -6]),
             assignation([sD, b], "-10, a, -11, -12, -13", braces4 + [False], {d_1: -10, d_2: -5, d_3: -11, d_4: -12, b: -13}),
             assignation([a, sD], "-20, -21, b, -22, -23", braces4 + [False], {a: -20, d_1: -20, d_2: -21, d_3: -22, d_4: -23}),
         ]
@@ -123,7 +123,7 @@ with open("test_035.cpp", "w") as f:
     
     for t in all_utypes:
         actions = [
-            declaration("let", [sD, c_1, k_3], t, "1, 2, 3, 4, 5, 6", [1, 2, 3, 4, 5, 6]),
+            let([sD, c_1, k_3], t, "1, 2, 3, 4, 5, 6", [1, 2, 3, 4, 5, 6]),
             assignation([sD, k_3], "10, c_1, 11, 12, 13", braces4 + [False], {d_1: 10, d_2: 5, d_3: 11, d_4: 12, k_3: 13}),
             assignation([c_1, sD], "20, 21, k_3, 22, 23", braces4 + [False], {c_1: 20, d_1: 21, d_2: 22, d_3: 23, d_4: 24}),
         ]
@@ -131,7 +131,7 @@ with open("test_035.cpp", "w") as f:
     
     for t in all_itypes:
         actions = [
-            declaration("let", [sD, c_1, k_3], t, "-1, -2, -3, -4, -5, -6", [-1, -2, -3, -4, -5, -6]),
+            let([sD, c_1, k_3], t, "-1, -2, -3, -4, -5, -6", [-1, -2, -3, -4, -5, -6]),
             assignation([sD, k_3], "-10, c_1, -11, -12, -13", braces4 + [False], {d_1: -10, d_2: -5, d_3: -11, d_4: -12, k_3: -13}),
             assignation([c_1, sD], "-20, -21, k_3, -22, -23", braces4 + [False], {c_1: -20, d_1: -20, d_2: -21, d_3: -22, d_4: -23}),
         ]

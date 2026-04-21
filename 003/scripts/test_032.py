@@ -101,8 +101,8 @@ with open("test_032.cpp", "w") as f:
 
     for t in all_utypes:
         actions = [
-            declaration("let", [w, x, y, z], t, "1, 2, 3, 4", [1, 2, 3, 4]),
-            declaration("let", sA, t, "5", 5),
+            let([w, x, y, z], t, "1, 2, 3, 4", [1, 2, 3, 4]),
+            let(sA, t, "5", 5),
             assignation(sA, " w,  x,  y,  z", braces4, {a_1:  1, a_2:  2, a_3:  3, a_4:  4}),
             assignation(w,  "10", True, {w: 10}),
             assignation(x,  "12", True, {x: 12}),
@@ -114,8 +114,8 @@ with open("test_032.cpp", "w") as f:
 
     for t in all_itypes:
         actions = [
-            declaration("let", [w, x, y, z], t, "-1, -2, -3, -4", [-1, -2, -3, -4]),
-            declaration("let", sA, t, "-5", -5),
+            let([w, x, y, z], t, "-1, -2, -3, -4", [-1, -2, -3, -4]),
+            let(sA, t, "-5", -5),
             assignation(sA, "  w,   x,   y,   z", braces4, {a_1:  -1, a_2:  -2, a_3:  -3, a_4:  -4}),
             assignation(w,  "-10", True, {w: -10}),
             assignation(x,  "-12", True, {x: -12}),

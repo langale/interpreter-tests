@@ -93,7 +93,7 @@ with open("test_001.cpp", "w") as f:
         generate_test_case(
             f,
             [
-                declaration("let", a_1, t, "5", 5),
+                let(a_1, t, "5", 5),
                 assignation(a_1, "4", True, {a_1: 4}),
                 assignation(a_1, "3", False, {a_1: 3}),
             ],
@@ -103,7 +103,7 @@ with open("test_001.cpp", "w") as f:
         generate_test_case(
             f,
             [
-                declaration("let", a_1, t, "-5", -5),
+                let(a_1, t, "-5", -5),
                 assignation(a_1, "-4", True, {a_1: -4}),
                 assignation(a_1, "-3", False, {a_1: -3}),
             ],
@@ -113,7 +113,7 @@ with open("test_001.cpp", "w") as f:
         generate_test_case(
             f,
             [
-                declaration("let", a_1_10, t, "5", 5),
+                let(a_1_10, t, "5", 5),
                 assignation(a_1_10, "4", True, {a_1_10: 4}),
                 assignation(a_1_10, "3", False, {a_1_10: 3}),
             ],
@@ -123,7 +123,7 @@ with open("test_001.cpp", "w") as f:
         generate_test_case(
             f,
             [
-                declaration("let", a_1_10, t, "-5", -5),
+                let(a_1_10, t, "-5", -5),
                 assignation(a_1_10, "-4", True, {a_1_10: -4}),
                 assignation(a_1_10, "-3", False, {a_1_10: -3}),
             ],
@@ -133,7 +133,7 @@ with open("test_001.cpp", "w") as f:
         generate_test_case(
             f,
             [
-                declaration("let", [a_1, b_9], t, "5", 5),
+                let([a_1, b_9], t, "5", 5),
                 assignation(a_1, "4", True, {a_1: 4}),
                 assignation(a_1, "3", False, {a_1: 3}),
                 assignation(b_9, "2", True, {b_9: 2}),
@@ -145,7 +145,7 @@ with open("test_001.cpp", "w") as f:
         generate_test_case(
             f,
             [
-                declaration("let", [a_1, b_9], t, "-5", -5),
+                let([a_1, b_9], t, "-5", -5),
                 assignation(a_1, "-4", True, {a_1: -4}),
                 assignation(a_1, "-3", False, {a_1: -3}),
                 assignation(b_9, "-2", True, {b_9: -2}),
@@ -157,7 +157,7 @@ with open("test_001.cpp", "w") as f:
         generate_test_case(
             f,
             [
-                declaration("let", [a_1_10, b_9], t, "5", 5),
+                let([a_1_10, b_9], t, "5", 5),
                 assignation(a_1_10, "4", True, {a_1_10: 4}),
                 assignation(a_1_10, "3", False, {a_1_10: 3}),
                 assignation(b_9, "2", True, {b_9: 2}),
@@ -169,7 +169,7 @@ with open("test_001.cpp", "w") as f:
         generate_test_case(
             f,
             [
-                declaration("let", [a_1_10, b_9], t, "-5", -5),
+                let([a_1_10, b_9], t, "-5", -5),
                 assignation(a_1_10, "-4", True, {a_1_10: -4}),
                 assignation(a_1_10, "-3", False, {a_1_10: -3}),
                 assignation(b_9, "-2", True, {b_9: -2}),

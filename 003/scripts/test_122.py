@@ -99,7 +99,7 @@ with open("test_122.cpp", "w") as f:
 
     for t in all_utypes:
         actions = [
-            declaration("declare", sA, t, None, None),
+            declare(sA, t, None, None),
             assignation(sA, "10, 12, 14, 16, 18", braces5, {a_1: 10, a_2: 12, a_3: 14, a_4: 16, a_5: 18}),
             assignation(s_sub, "20, 23, 26", braces3, {a_2: 20, a_3: 23, a_4: 26}),
         ]
@@ -107,7 +107,7 @@ with open("test_122.cpp", "w") as f:
 
     for t in all_itypes:
         actions = [
-            declaration("declare", sA, t, None, None),
+            declare(sA, t, None, None),
             assignation(sA, "-10, -12, -14, -16, -18", braces5, {a_1: -10, a_2: -12, a_3: -14, a_4: -16, a_5: -18}),
             assignation(s_sub, "-20, -23, -26", braces3, {a_2: -20, a_3: -23, a_4: -26}),
         ]

@@ -89,14 +89,14 @@ with open("test_100.cpp", "w") as f:
 
     for t in all_utypes:
         generate_test_case(f, [
-            declaration("declare", a, t, None, None),
+            declare(a, t, None, None),
             assignation(a, "4", True, {a: 4})
         ]
         )
 
     for t in all_itypes:
         generate_test_case(f, [
-            declaration("declare", a, t, None, None),
+            declare(a, t, None, None),
             assignation(a, "-4", True, {a: -4})
         ]
         )

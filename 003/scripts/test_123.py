@@ -93,7 +93,7 @@ with open("test_123.cpp", "w") as f:
 
     for t in all_utypes:
         generate_test_case(f, [
-            declaration("declare", [a, b, c], t, None, None),
+            declare([a, b, c], t, None, None),
             assignation([a, b, c], "2, 1, 0", braces, {a: 2, b: 1, c: 0}),
             assignation([b, a, c], "7, 8, 9", braces, {a: 7, b: 8, c: 9})
         ]
@@ -101,7 +101,7 @@ with open("test_123.cpp", "w") as f:
 
     for t in all_itypes:
         generate_test_case(f, [
-            declaration("declare", [a, b, c], t, None, None),
+            declare([a, b, c], t, None, None),
             assignation([a, b, c], "-2, -1, 0", braces, {a: -2, b: -1, c: 0}),
             assignation([b, a, c], "-7, -8, -9", braces, {a: -7, b: -8, c: -9})
         ]
