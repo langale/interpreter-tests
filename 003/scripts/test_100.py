@@ -5,14 +5,18 @@ sys.path.append("../..")
 from gen_utils.utils import *
 
 
-def generate_test_case(f, decl_type, ale_type, assign_value):
+def generate_test_case(f, decl, assig):
     a = variable("a")
 
-    declaration = make_declaration_line(decl_type, a, ale_type)
-    assignation = make_assignation_line(a, assign_value)
+    declaration = make_declaration_line(decl)
+    assignation = make_assignation_line(assig)
+
+    variable_pool = variables_values()
+    variable_pool.update(decl)
 
     test_case_line = f"{declaration} {assignation}"
-    test_case = f"""{test_title_string(test_case_line)}
+    f.write(
+        f"""{test_title_string(test_case_line)}
     {{
         intlib::memory::Memory mem;
         mem.initialize();
@@ -27,8 +31,14 @@ def generate_test_case(f, decl_type, ale_type, assign_value):
         CHECK(eval_decl.has_value());
         CHECK(intlib::detail::is_type<void>(*eval_decl));
 
-        {make_check_valueless_variable(a, False, ale_type)}
+        {make_declaration_check(decl)}
+    """
+    )
 
+    variable_pool.apply_consequences(assig.get_consequences())
+
+    f.write(
+        f"""
         auto assignation = build_ast_test("{assignation}", ale::parser::rule_e::Parse_Assignation);
         REQUIRE(assignation.has_value());
         auto assignation_node = std::move(*assignation);
@@ -37,33 +47,29 @@ def generate_test_case(f, decl_type, ale_type, assign_value):
         CHECK(eval_ass.has_value());
         CHECK(intlib::detail::is_type<void>(*eval_ass));
 
-        {make_check_valued_variable(a, False, ale_type, assign_value)}
+        {make_variable_checks_from_consequences(variable_pool)}
     }}
     
     """
-
-    f.write(test_case)
+    )
 
 
 ################################################################################
 
 
-test_params = [
-    ("u64", "5", "4"),
-    ("u32", "5", "4"),
-    ("u16", "5", "4"),
-    ("u8", "5", "4"),
-    ("i64", "-5", "-4"),
-    ("i32", "-5", "-4"),
-    ("i16", "-5", "-4"),
-    ("i8", "-5", "-4"),
-]
-
 with open("test_100.cpp", "w") as f:
     print_header(f)
 
+    for t in all_utypes:
+        a = variable("a", [])
+        decl = declaration("declare", a, t, None, None)
+        assig = assignation(a, "4", True, {a: 4})
+        generate_test_case(f, decl, assig)
 
-    for ale_type, init_value, assign_value in test_params:
-        generate_test_case(f, "declare", ale_type, assign_value)
+    for t in all_itypes:
+        a = variable("a", [])
+        decl = declaration("declare", a, t, None, None)
+        assig = assignation(a, "-4", True, {a: -4})
+        generate_test_case(f, decl, assig)
 
     f.write("MAIN_TESTS;\n")
