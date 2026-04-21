@@ -70,17 +70,21 @@ val_p1_to_p10 = list(range(1, 11))
 seq_m10_to_m1 = sequence(-10, ",", -1, [i for i in range(-10, -1)])
 val_m10_to_m1 = list(range(-10, 0))
 
-all_utypes = ["u64", "u32", "u16", "u8"]
-all_itypes = ["i64", "i32", "i16", "i8"]
+plus_even = [2,4,6,8,10, 12,14,16,18,20]
+minus_even = [-x for x in plus_even]
 
 test_params = [
     [declaration("const", sA, t, seq_p1_to_p10, val_p1_to_p10)] for t in all_utypes
 ] + [
     [declaration("const", sA, t, seq_m10_to_m1, val_m10_to_m1)] for t in all_itypes
 ] + [
-    [declaration("gitst", sA, t, seq_p1_to_p10, val_p1_to_p10), declaration("const", sD, t, sA, val_p1_to_p10)] for t in all_utypes
+    [declaration("const", sA, t, seq_p1_to_p10, val_p1_to_p10), declaration("const", sD, t, sA, val_p1_to_p10)] for t in all_utypes
 ] + [
     [declaration("const", sA, t, seq_m10_to_m1, val_m10_to_m1), declaration("const", sD, t, sA, val_m10_to_m1)] for t in all_itypes
+] + [
+    [declaration("const", sA, t, plus_even, plus_even), declaration("const", sD, t, sA, plus_even)] for t in all_utypes
+] + [
+    [declaration("const", sA, t, minus_even, minus_even), declaration("const", sD, t, sA, minus_even)] for t in all_itypes
 ]
 
 with open("test_206.cpp", "w") as f:
