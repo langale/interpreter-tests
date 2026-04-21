@@ -431,7 +431,7 @@ def __retrieve_values_assignation_line(unit):
             list(map(lambda v: isinstance(v, int) or isinstance(v, float), vals))
         )
     elif isinstance(unit, variable):
-        assert False
+        return [unit.name_braces()]
     else:
         vals = [unit]
     return vals
