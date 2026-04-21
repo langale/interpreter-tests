@@ -40,14 +40,14 @@ p1_to_p10 = [i for i in range(1, 11)]
 m1_to_m10 = [i for i in range(-10, 0)]
 
 test_params = [
-    declaration("let", s, "u64", p1_to_p10, p1_to_p10),
-    declaration("let", s, "u32", p1_to_p10, p1_to_p10),
-    declaration("let", s, "u16", p1_to_p10, p1_to_p10),
-    declaration("let", s, "u8", p1_to_p10, p1_to_p10),
-    declaration("let", s, "i64", m1_to_m10, m1_to_m10),
-    declaration("let", s, "i32", m1_to_m10, m1_to_m10),
-    declaration("let", s, "i16", m1_to_m10, m1_to_m10),
-    declaration("let", s, "i8", m1_to_m10, m1_to_m10),
+    let(s, "u64", p1_to_p10, p1_to_p10),
+    let(s, "u32", p1_to_p10, p1_to_p10),
+    let(s, "u16", p1_to_p10, p1_to_p10),
+    let(s, "u8", p1_to_p10, p1_to_p10),
+    let(s, "i64", m1_to_m10, m1_to_m10),
+    let(s, "i32", m1_to_m10, m1_to_m10),
+    let(s, "i16", m1_to_m10, m1_to_m10),
+    let(s, "i8", m1_to_m10, m1_to_m10),
 ]
 
 with open("test_004.cpp", "w") as f:

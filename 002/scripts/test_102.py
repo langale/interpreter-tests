@@ -40,14 +40,14 @@ a_10 = variable("a", [10])
 s = sequence(a_1, ",", a_10, [variable("a", [i]) for i in range(1, 11)])
 
 test_params = [
-    declaration("declare", s, "u64", None, None),
-    declaration("declare", s, "u32", None, None),
-    declaration("declare", s, "u16", None, None),
-    declaration("declare", s, "u8", None, None),
-    declaration("declare", s, "i64", None, None),
-    declaration("declare", s, "i32", None, None),
-    declaration("declare", s, "i16", None, None),
-    declaration("declare", s, "i8", None, None),
+    declare(s, "u64", None, None),
+    declare(s, "u32", None, None),
+    declare(s, "u16", None, None),
+    declare(s, "u8", None, None),
+    declare(s, "i64", None, None),
+    declare(s, "i32", None, None),
+    declare(s, "i16", None, None),
+    declare(s, "i8", None, None),
 ]
 
 with open("test_102.cpp", "w") as f:

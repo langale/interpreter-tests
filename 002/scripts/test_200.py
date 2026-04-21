@@ -39,14 +39,14 @@ def generate_test_case(f, decl):
 a = variable("a", [])
 
 test_params = [
-    declaration("const", a, "u64", "5", 5),
-    declaration("const", a, "u32", "5", 5),
-    declaration("const", a, "u16", "5", 5),
-    declaration("const", a, "u8", "5", 5),
-    declaration("const", a, "i64", "-5", -5),
-    declaration("const", a, "i32", "-5", -5),
-    declaration("const", a, "i16", "-5", -5),
-    declaration("const", a, "i8", "-5", -5),
+    const(a, "u64", "5", 5),
+    const(a, "u32", "5", 5),
+    const(a, "u16", "5", 5),
+    const(a, "u8", "5", 5),
+    const(a, "i64", "-5", -5),
+    const(a, "i32", "-5", -5),
+    const(a, "i16", "-5", -5),
+    const(a, "i8", "-5", -5),
 ]
 
 with open("test_200.cpp", "w") as f:

@@ -41,14 +41,14 @@ with open("test_101.cpp", "w") as f:
 
     a_1 = variable("a", [1])
     test_params = [
-        declaration("declare", a_1, "u64", None, None),
-        declaration("declare", a_1, "u32", None, None),
-        declaration("declare", a_1, "u16", None, None),
-        declaration("declare", a_1, "u8", None, None),
-        declaration("declare", a_1, "i64", None, None),
-        declaration("declare", a_1, "i32", None, None),
-        declaration("declare", a_1, "i16", None, None),
-        declaration("declare", a_1, "i8", None, None),
+        declare(a_1, "u64", None, None),
+        declare(a_1, "u32", None, None),
+        declare(a_1, "u16", None, None),
+        declare(a_1, "u8", None, None),
+        declare(a_1, "i64", None, None),
+        declare(a_1, "i32", None, None),
+        declare(a_1, "i16", None, None),
+        declare(a_1, "i8", None, None),
     ]
 
     for decl in test_params:
@@ -58,14 +58,14 @@ with open("test_101.cpp", "w") as f:
 
     a_1_2 = variable("a", [1, 2])
     test_params = [
-        declaration("declare", a_1_2, "u64", None, None),
-        declaration("declare", a_1_2, "u32", None, None),
-        declaration("declare", a_1_2, "u16", None, None),
-        declaration("declare", a_1_2, "u8", None, None),
-        declaration("declare", a_1_2, "i64", None, None),
-        declaration("declare", a_1_2, "i32", None, None),
-        declaration("declare", a_1_2, "i16", None, None),
-        declaration("declare", a_1_2, "i8", None, None),
+        declare(a_1_2, "u64", None, None),
+        declare(a_1_2, "u32", None, None),
+        declare(a_1_2, "u16", None, None),
+        declare(a_1_2, "u8", None, None),
+        declare(a_1_2, "i64", None, None),
+        declare(a_1_2, "i32", None, None),
+        declare(a_1_2, "i16", None, None),
+        declare(a_1_2, "i8", None, None),
     ]
 
     for decl in test_params:

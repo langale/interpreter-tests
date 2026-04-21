@@ -74,17 +74,17 @@ plus_even = [2,4,6,8,10, 12,14,16,18,20]
 minus_even = [-x for x in plus_even]
 
 test_params = [
-    [declaration("const", sA, t, seq_p1_to_p10, val_p1_to_p10)] for t in all_utypes
+    [const(sA, t, seq_p1_to_p10, val_p1_to_p10)] for t in all_utypes
 ] + [
-    [declaration("const", sA, t, seq_m10_to_m1, val_m10_to_m1)] for t in all_itypes
+    [const(sA, t, seq_m10_to_m1, val_m10_to_m1)] for t in all_itypes
 ] + [
-    [declaration("const", sA, t, seq_p1_to_p10, val_p1_to_p10), declaration("const", sD, t, sA, val_p1_to_p10)] for t in all_utypes
+    [const(sA, t, seq_p1_to_p10, val_p1_to_p10), const(sD, t, sA, val_p1_to_p10)] for t in all_utypes
 ] + [
-    [declaration("const", sA, t, seq_m10_to_m1, val_m10_to_m1), declaration("const", sD, t, sA, val_m10_to_m1)] for t in all_itypes
+    [const(sA, t, seq_m10_to_m1, val_m10_to_m1), const(sD, t, sA, val_m10_to_m1)] for t in all_itypes
 ] + [
-    [declaration("const", sA, t, plus_even, plus_even), declaration("const", sD, t, sA, plus_even)] for t in all_utypes
+    [const(sA, t, plus_even, plus_even), const(sD, t, sA, plus_even)] for t in all_utypes
 ] + [
-    [declaration("const", sA, t, minus_even, minus_even), declaration("const", sD, t, sA, minus_even)] for t in all_itypes
+    [const(sA, t, minus_even, minus_even), const(sD, t, sA, minus_even)] for t in all_itypes
 ]
 
 with open("test_206.cpp", "w") as f:

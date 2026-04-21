@@ -38,14 +38,14 @@ with open("test_001.cpp", "w") as f:
 
     a_1 = variable("a", [1])
     test_params = [
-        declaration("let", a_1, "u64", "5", 5),
-        declaration("let", a_1, "u32", "5", 5),
-        declaration("let", a_1, "u16", "5", 5),
-        declaration("let", a_1, "u8", "5", 5),
-        declaration("let", a_1, "i64", "-5", -5),
-        declaration("let", a_1, "i32", "-5", -5),
-        declaration("let", a_1, "i16", "-5", -5),
-        declaration("let", a_1, "i8", "-5", -5),
+        let(a_1, "u64", "5", 5),
+        let(a_1, "u32", "5", 5),
+        let(a_1, "u16", "5", 5),
+        let(a_1, "u8", "5", 5),
+        let(a_1, "i64", "-5", -5),
+        let(a_1, "i32", "-5", -5),
+        let(a_1, "i16", "-5", -5),
+        let(a_1, "i8", "-5", -5),
     ]
 
     for decl in test_params:
@@ -53,14 +53,14 @@ with open("test_001.cpp", "w") as f:
 
     a_1_2 = variable("a", [1, 2])
     test_params = [
-        declaration("let", a_1_2, "u64", "5", 5),
-        declaration("let", a_1_2, "u32", "5", 5),
-        declaration("let", a_1_2, "u16", "5", 5),
-        declaration("let", a_1_2, "u8", "5", 5),
-        declaration("let", a_1_2, "i64", "-5", -5),
-        declaration("let", a_1_2, "i32", "-5", -5),
-        declaration("let", a_1_2, "i16", "-5", -5),
-        declaration("let", a_1_2, "i8", "-5", -5),
+        let(a_1_2, "u64", "5", 5),
+        let(a_1_2, "u32", "5", 5),
+        let(a_1_2, "u16", "5", 5),
+        let(a_1_2, "u8", "5", 5),
+        let(a_1_2, "i64", "-5", -5),
+        let(a_1_2, "i32", "-5", -5),
+        let(a_1_2, "i16", "-5", -5),
+        let(a_1_2, "i8", "-5", -5),
     ]
 
     for decl in test_params:

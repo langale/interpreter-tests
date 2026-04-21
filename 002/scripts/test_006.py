@@ -74,17 +74,17 @@ plus_even = [2,4,6,8,10, 12,14,16,18,20]
 minus_even = [-x for x in plus_even]
 
 test_params = [
-    [declaration("let", sA, t, seq_p1_to_p10, val_p1_to_p10)] for t in all_utypes
+    [let(sA, t, seq_p1_to_p10, val_p1_to_p10)] for t in all_utypes
 ] + [
-    [declaration("let", sA, t, seq_m10_to_m1, val_m10_to_m1)] for t in all_itypes
+    [let(sA, t, seq_m10_to_m1, val_m10_to_m1)] for t in all_itypes
 ] + [
-    [declaration("let", sA, t, seq_p1_to_p10, val_p1_to_p10), declaration("let", sD, t, sA, val_p1_to_p10)] for t in all_utypes
+    [let(sA, t, seq_p1_to_p10, val_p1_to_p10), let(sD, t, sA, val_p1_to_p10)] for t in all_utypes
 ] + [
-    [declaration("let", sA, t, seq_m10_to_m1, val_m10_to_m1), declaration("let", sD, t, sA, val_m10_to_m1)] for t in all_itypes
+    [let(sA, t, seq_m10_to_m1, val_m10_to_m1), let(sD, t, sA, val_m10_to_m1)] for t in all_itypes
 ] + [
-    [declaration("let", sA, t, plus_even, plus_even), declaration("let", sD, t, sA, plus_even)] for t in all_utypes
+    [let(sA, t, plus_even, plus_even), let(sD, t, sA, plus_even)] for t in all_utypes
 ] + [
-    [declaration("let", sA, t, minus_even, minus_even), declaration("let", sD, t, sA, minus_even)] for t in all_itypes
+    [let(sA, t, minus_even, minus_even), let(sD, t, sA, minus_even)] for t in all_itypes
 ]
 
 with open("test_006.cpp", "w") as f:

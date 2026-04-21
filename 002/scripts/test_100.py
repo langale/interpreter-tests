@@ -39,14 +39,14 @@ def generate_test_case(f, decl):
 a = variable("a", [])
 
 test_params = [
-    declaration("declare", a, "u64", None, None),
-    declaration("declare", a, "u32", None, None),
-    declaration("declare", a, "u16", None, None),
-    declaration("declare", a, "u8", None, None),
-    declaration("declare", a, "i64", None, None),
-    declaration("declare", a, "i32", None, None),
-    declaration("declare", a, "i16", None, None),
-    declaration("declare", a, "i8", None, None),
+    declare(a, "u64", None, None),
+    declare(a, "u32", None, None),
+    declare(a, "u16", None, None),
+    declare(a, "u8", None, None),
+    declare(a, "i64", None, None),
+    declare(a, "i32", None, None),
+    declare(a, "i16", None, None),
+    declare(a, "i8", None, None),
 ]
 
 with open("test_100.cpp", "w") as f:

@@ -53,31 +53,31 @@ p10_to_p14 = list(range(10, 15))
 m14_to_m10 = list(range(-14, -9))
 
 test_params = [
-    declaration("const", [a, b], t, [1, 2], [1, 2]) for t in all_utypes
+    const([a, b], t, [1, 2], [1, 2]) for t in all_utypes
 ] + [
-    declaration("const", [a, b], t, [-1, -2], [-1, -2]) for t in all_itypes
+    const([a, b], t, [-1, -2], [-1, -2]) for t in all_itypes
 ] + [
-    declaration("const", [a, b, c], t, [1, 2, 3], [1, 2, 3]) for t in all_utypes
+    const([a, b, c], t, [1, 2, 3], [1, 2, 3]) for t in all_utypes
 ] + [
-    declaration("const", [a, b, c], t, [-1, -2, -3], [-1, -2, -3]) for t in all_itypes
+    const([a, b, c], t, [-1, -2, -3], [-1, -2, -3]) for t in all_itypes
 ] + [
-    declaration("const", [a, b, sD, c], t, [-1, -2, m14_to_m10, -3], [-1, -2, m14_to_m10, -3]) for t in all_itypes
+    const([a, b, sD, c], t, [-1, -2, m14_to_m10, -3], [-1, -2, m14_to_m10, -3]) for t in all_itypes
 ] + [
-    declaration("const", [a_1, b_9], t, [1, 2], [1, 2]) for t in all_utypes
+    const([a_1, b_9], t, [1, 2], [1, 2]) for t in all_utypes
 ] + [
-    declaration("const", [a_1, b_9], t, [-2, -1], [-2, -1]) for t in all_itypes
+    const([a_1, b_9], t, [-2, -1], [-2, -1]) for t in all_itypes
 ] + [
-    declaration("const", [a_1_10, b_9], t, [1, 2], [1, 2]) for t in all_utypes
+    const([a_1_10, b_9], t, [1, 2], [1, 2]) for t in all_utypes
 ] + [
-    declaration("const", [a_1_10, b_9], t, [-2, -1], [-2, -1]) for t in all_itypes
+    const([a_1_10, b_9], t, [-2, -1], [-2, -1]) for t in all_itypes
 ] + [
-    declaration("const", [a, sD, b], t, [1, p10_to_p14, 2], [1, p10_to_p14, 2]) for t in all_utypes
+    const([a, sD, b], t, [1, p10_to_p14, 2], [1, p10_to_p14, 2]) for t in all_utypes
 ] + [
-    declaration("const", [a, sD, b], t, [-1, m14_to_m10, -2], [-1, m14_to_m10, -2]) for t in all_itypes
+    const([a, sD, b], t, [-1, m14_to_m10, -2], [-1, m14_to_m10, -2]) for t in all_itypes
 ] + [
-    declaration("const", [a, b, sD, c], t, [1, 2, p10_to_p14, 3], [1, 2, p10_to_p14, 3]) for t in all_utypes
+    const([a, b, sD, c], t, [1, 2, p10_to_p14, 3], [1, 2, p10_to_p14, 3]) for t in all_utypes
 ] + [
-    declaration("const", [a, b, sD, c], t, [-1, -2, m14_to_m10, -3], [-1, -2, m14_to_m10, -3]) for t in all_itypes
+    const([a, b, sD, c], t, [-1, -2, m14_to_m10, -3], [-1, -2, m14_to_m10, -3]) for t in all_itypes
 ]
 
 with open("test_205.cpp", "w") as f:

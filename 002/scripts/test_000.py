@@ -36,14 +36,14 @@ def generate_test_case(f, decl):
 a = variable("a", [])
 
 test_params = [
-    declaration("let", a, "u64", "5", 5),
-    declaration("let", a, "u32", "5", 5),
-    declaration("let", a, "u16", "5", 5),
-    declaration("let", a, "u8", "5", 5),
-    declaration("let", a, "i64", "-5", -5),
-    declaration("let", a, "i32", "-5", -5),
-    declaration("let", a, "i16", "-5", -5),
-    declaration("let", a, "i8", "-5", -5),
+    let(a, "u64", "5", 5),
+    let(a, "u32", "5", 5),
+    let(a, "u16", "5", 5),
+    let(a, "u8", "5", 5),
+    let(a, "i64", "-5", -5),
+    let(a, "i32", "-5", -5),
+    let(a, "i16", "-5", -5),
+    let(a, "i8", "-5", -5),
 ]
 
 with open("test_000.cpp", "w") as f:

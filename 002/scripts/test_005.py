@@ -53,31 +53,31 @@ p10_to_p14 = list(range(10, 15))
 m14_to_m10 = list(range(-14, -9))
 
 test_params = [
-    declaration("let", [a, b], t, [1, 2], [1, 2]) for t in all_utypes
+    let([a, b], t, [1, 2], [1, 2]) for t in all_utypes
 ] + [
-    declaration("let", [a, b], t, [-1, -2], [-1, -2]) for t in all_itypes
+    let([a, b], t, [-1, -2], [-1, -2]) for t in all_itypes
 ] + [
-    declaration("let", [a, b, c], t, [1, 2, 3], [1, 2, 3]) for t in all_utypes
+    let([a, b, c], t, [1, 2, 3], [1, 2, 3]) for t in all_utypes
 ] + [
-    declaration("let", [a, b, c], t, [-1, -2, -3], [-1, -2, -3]) for t in all_itypes
+    let([a, b, c], t, [-1, -2, -3], [-1, -2, -3]) for t in all_itypes
 ] + [
-    declaration("let", [a, b, sD, c], t, [-1, -2, m14_to_m10, -3], [-1, -2, m14_to_m10, -3]) for t in all_itypes
+    let([a, b, sD, c], t, [-1, -2, m14_to_m10, -3], [-1, -2, m14_to_m10, -3]) for t in all_itypes
 ] + [
-    declaration("let", [a_1, b_9], t, [1, 2], [1, 2]) for t in all_utypes
+    let([a_1, b_9], t, [1, 2], [1, 2]) for t in all_utypes
 ] + [
-    declaration("let", [a_1, b_9], t, [-2, -1], [-2, -1]) for t in all_itypes
+    let([a_1, b_9], t, [-2, -1], [-2, -1]) for t in all_itypes
 ] + [
-    declaration("let", [a_1_10, b_9], t, [1, 2], [1, 2]) for t in all_utypes
+    let([a_1_10, b_9], t, [1, 2], [1, 2]) for t in all_utypes
 ] + [
-    declaration("let", [a_1_10, b_9], t, [-2, -1], [-2, -1]) for t in all_itypes
+    let([a_1_10, b_9], t, [-2, -1], [-2, -1]) for t in all_itypes
 ] + [
-    declaration("let", [a, sD, b], t, [1, p10_to_p14, 2], [1, p10_to_p14, 2]) for t in all_utypes
+    let([a, sD, b], t, [1, p10_to_p14, 2], [1, p10_to_p14, 2]) for t in all_utypes
 ] + [
-    declaration("let", [a, sD, b], t, [-1, m14_to_m10, -2], [-1, m14_to_m10, -2]) for t in all_itypes
+    let([a, sD, b], t, [-1, m14_to_m10, -2], [-1, m14_to_m10, -2]) for t in all_itypes
 ] + [
-    declaration("let", [a, b, sD, c], t, [1, 2, p10_to_p14, 3], [1, 2, p10_to_p14, 3]) for t in all_utypes
+    let([a, b, sD, c], t, [1, 2, p10_to_p14, 3], [1, 2, p10_to_p14, 3]) for t in all_utypes
 ] + [
-    declaration("let", [a, b, sD, c], t, [-1, -2, m14_to_m10, -3], [-1, -2, m14_to_m10, -3]) for t in all_itypes
+    let([a, b, sD, c], t, [-1, -2, m14_to_m10, -3], [-1, -2, m14_to_m10, -3]) for t in all_itypes
 ]
 
 with open("test_005.cpp", "w") as f:

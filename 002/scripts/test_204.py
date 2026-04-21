@@ -43,14 +43,14 @@ p1_to_p10 = [i for i in range(1, 11)]
 m1_to_m10 = [i for i in range(-10, 0)]
 
 test_params = [
-    declaration("const", s, "u64", p1_to_p10, p1_to_p10),
-    declaration("const", s, "u32", p1_to_p10, p1_to_p10),
-    declaration("const", s, "u16", p1_to_p10, p1_to_p10),
-    declaration("const", s, "u8", p1_to_p10, p1_to_p10),
-    declaration("const", s, "i64", m1_to_m10, m1_to_m10),
-    declaration("const", s, "i32", m1_to_m10, m1_to_m10),
-    declaration("const", s, "i16", m1_to_m10, m1_to_m10),
-    declaration("const", s, "i8", m1_to_m10, m1_to_m10),
+    const(s, "u64", p1_to_p10, p1_to_p10),
+    const(s, "u32", p1_to_p10, p1_to_p10),
+    const(s, "u16", p1_to_p10, p1_to_p10),
+    const(s, "u8", p1_to_p10, p1_to_p10),
+    const(s, "i64", m1_to_m10, m1_to_m10),
+    const(s, "i32", m1_to_m10, m1_to_m10),
+    const(s, "i16", m1_to_m10, m1_to_m10),
+    const(s, "i8", m1_to_m10, m1_to_m10),
 ]
 
 with open("test_204.cpp", "w") as f:
