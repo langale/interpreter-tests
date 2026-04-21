@@ -86,29 +86,29 @@ def generate_test_case(f, actions):
 
 a = variable("a", [])
 b = variable("b", [])
-
-brace_combination = [(True, True), (True, False), (False, True), (False, False)]
-
-test_params = [
-    [
-        declaration("let", [a, b], t, "5", 5),
-        assignation([a, b], "3", [braces1, braces2], {a: 3, b: 3}),
-    ]
-    for t in all_utypes
-    for braces1, braces2 in brace_combination
-] + [
-    [
-        declaration("let", [a, b], t, "-5", -5),
-        assignation([a, b], "-3", [braces1, braces2], {a: -3, b: -3}),
-    ]
-    for t in all_itypes
-    for braces1, braces2 in brace_combination
-]
+c = variable("c", [])
 
 with open("test_013.cpp", "w") as f:
     print_header(f)
-
-    for actions in test_params:
+    
+    for t in all_utypes:
+        actions = [
+            declaration("let", [a, b], t, "5", 5),
+            declaration("let", [c], t, "4", 4),
+            assignation([a, b], c, [True, True], {a: 4, b: 4}),
+            assignation(c, "3", True, {c: 3}),
+            assignation([a, b], c, [True, True], {a: 3, b: 3}),
+        ]
         generate_test_case(f, actions)
-
+    
+    for t in all_itypes:
+        actions = [
+            declaration("let", [a, b], t, "-5", -5),
+            declaration("let", [c], t, "-4", -4),
+            assignation([a, b], c, [True, True], {a: -4, b: -4}),
+            assignation(c, "-3", True, {c: -3}),
+            assignation([a, b], c, [True, True], {a: -3, b: -3}),
+        ]
+        generate_test_case(f, actions)
+    
     f.write("MAIN_TESTS;\n")

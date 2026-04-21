@@ -1,5 +1,4 @@
 import sys
-
 sys.path.append("../..")
 
 from gen_utils.utils import *
@@ -84,31 +83,46 @@ def generate_test_case(f, actions):
 
 ################################################################################
 
-a = variable("a", [])
-b = variable("b", [])
+w = variable("w", [])
+x = variable("x", [])
+y = variable("y", [])
+z = variable("z", [])
 
-brace_combination = [(True, True), (True, False), (False, True), (False, False)]
+a_1 = variable("a", [1])
+a_2 = variable("a", [2])
+a_3 = variable("a", [3])
+a_4 = variable("a", [4])
+sA = sequence(a_1, ",", a_4, [variable("a", [i]) for i in range(1, 5)])
 
-test_params = [
-    [
-        declaration("declare", [a, b], t, None, None),
-        assignation([a, b], "3", [braces1, braces2], {a: 3, b: 3}),
-    ]
-    for t in all_utypes
-    for braces1, braces2 in brace_combination
-] + [
-    [
-        declaration("declare", [a, b], t, None, None),
-        assignation([a, b], "-3", [braces1, braces2], {a: -3, b: -3}),
-    ]
-    for t in all_itypes
-    for braces1, braces2 in brace_combination
-]
+braces4 = [True, True, True, True]
 
-with open("test_113.cpp", "w") as f:
+with open("test_032.cpp", "w") as f:
     print_header(f)
 
-    for actions in test_params:
+    for t in all_utypes:
+        actions = [
+            declaration("let", [w, x, y, z], t, "1, 2, 3, 4", [1, 2, 3, 4]),
+            declaration("let", sA, t, "5", 5),
+            assignation(sA, " w,  x,  y,  z", braces4, {a_1:  1, a_2:  2, a_3:  3, a_4:  4}),
+            assignation(w,  "10", True, {w: 10}),
+            assignation(x,  "12", True, {x: 12}),
+            assignation(y,  "14", True, {y: 14}),
+            assignation(z,  "16", True, {z: 16}),
+            assignation(sA, " w, 22,  y, 33", braces4, {a_1:  1, a_2: 22, a_3:  3, a_4: 33}),
+        ]
+        generate_test_case(f, actions)
+
+    for t in all_itypes:
+        actions = [
+            declaration("let", [w, x, y, z], t, "-1, -2, -3, -4", [-1, -2, -3, -4]),
+            declaration("let", sA, t, "-5", -5),
+            assignation(sA, "  w,   x,   y,   z", braces4, {a_1:  -1, a_2:  -2, a_3:  -3, a_4:  -4}),
+            assignation(w,  "-10", True, {w: -10}),
+            assignation(x,  "-12", True, {x: -12}),
+            assignation(y,  "-14", True, {y: -14}),
+            assignation(z,  "-16", True, {z: -16}),
+            assignation(sA, "  w, -22,   y, -33", braces4, {a_1:  -1, a_2: -22, a_3:  -3, a_4: -33}),
+        ]
         generate_test_case(f, actions)
 
     f.write("MAIN_TESTS;\n")

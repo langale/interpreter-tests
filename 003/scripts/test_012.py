@@ -1,5 +1,4 @@
 import sys
-
 sys.path.append("../..")
 
 from gen_utils.utils import *
@@ -89,40 +88,27 @@ a_2 = variable("a", [2])
 a_3 = variable("a", [3])
 a_4 = variable("a", [4])
 a_5 = variable("a", [5])
-a_10 = variable("a", [10])
-s = sequence(a_1, ",", a_10, [variable("a", [i]) for i in range(1, 11)])
-s_half = sequence(a_1, ",", a_5, [variable("a", [i]) for i in range(1, 6)])
-
-brace_combination = [(True, True), (True, False), (False, True), (False, False)]
-
-test_params = [
-    [
-        declaration("let", s, t, "5", 5),
-        assignation(
-            s_half,
-            "3",
-            [True for _ in range(0, 5)],
-            {a_1: 3, a_2: 3, a_3: 3, a_4: 3, a_5: 3},
-        ),
-    ]
-    for t in all_utypes
-] + [
-    [
-        declaration("let", s, t, "-5", -5),
-        assignation(
-            s_half,
-            "-3",
-            [True for _ in range(0, 5)],
-            {a_1: -3, a_2: -3, a_3: -3, a_4: -3, a_5: -3},
-        ),
-    ]
-    for t in all_itypes
-]
+sA = sequence(a_1, ",", a_5, [variable("a", [i]) for i in range(1, 6)])
+s_half = sequence(a_2, ",", a_4, [variable("a", [i]) for i in range(2, 5)])
+braces = [True, True, True, True, True]
 
 with open("test_012.cpp", "w") as f:
     print_header(f)
 
-    for actions in test_params:
+    for t in all_utypes:
+        actions = [
+            declaration("let", sA, t, "5", 5),
+            assignation(sA, "4", True, {a_1: 4, a_2: 4, a_3: 4, a_4: 4, a_5: 4}),
+            assignation(s_half, "2", True, {a_2: 2, a_3: 2, a_4: 2}),
+        ]
+        generate_test_case(f, actions)
+        
+    for t in all_itypes:
+        actions = [
+            declaration("let", sA, t, "-5", -5),
+            assignation(sA, "-4", True, {a_1: -4, a_2: -4, a_3: -4, a_4: -4, a_5: -4}),
+            assignation(s_half, "-2", True, {a_2: -2, a_3: -2, a_4: -2}),
+        ]
         generate_test_case(f, actions)
 
     f.write("MAIN_TESTS;\n")

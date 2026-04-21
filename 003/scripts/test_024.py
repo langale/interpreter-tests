@@ -1,5 +1,4 @@
 import sys
-
 sys.path.append("../..")
 
 from gen_utils.utils import *
@@ -17,11 +16,10 @@ def generate_test_case(f, actions):
         elif isinstance(a, assignation):
             line = make_assignation_line(a)
             action_strs.append(line)
-
+        
     test_case_line = " ".join(action_strs)
 
-    f.write(
-        f"""{test_title_string(test_case_line)}
+    f.write(f"""{test_title_string(test_case_line)}
     {{
         intlib::memory::Memory mem;
         mem.initialize();
@@ -39,7 +37,7 @@ def generate_test_case(f, actions):
             variable_pool.update(act)
 
             f.write(
-                f"""
+            f"""
             {{
                 auto declaration = build_ast_test("{act_str}", ale::parser::rule_e::Parse_Declaration);
                 REQUIRE(declaration.has_value());
@@ -59,7 +57,7 @@ def generate_test_case(f, actions):
             variable_pool.apply_consequences(act.get_consequences())
 
             f.write(
-                f"""
+            f"""
             {{
                 auto assignation = build_ast_test("{act_str}", ale::parser::rule_e::Parse_Assignation);
                 REQUIRE(assignation.has_value());
@@ -75,54 +73,43 @@ def generate_test_case(f, actions):
             )
 
     f.write(
-        f"""
+    f"""
     }}
     
-    """
-    )
+    """)
 
 
 ################################################################################
 
+
 a_1 = variable("a", [1])
-a_2 = variable("a", [2])
-a_3 = variable("a", [3])
-a_4 = variable("a", [4])
-a_5 = variable("a", [5])
-a_10 = variable("a", [10])
-s = sequence(a_1, ",", a_10, [variable("a", [i]) for i in range(1, 11)])
-s_half = sequence(a_1, ",", a_5, [variable("a", [i]) for i in range(1, 6)])
+b_2 = variable("b", [2])
+c_3 = variable("c", [3])
 
-brace_combination = [(True, True), (True, False), (False, True), (False, False)]
+braces1 = [True, True, True]
+braces2 = [True, False, False]
 
-test_params = [
-    [
-        declaration("declare", s, t, None, None),
-        assignation(
-            s_half,
-            "3",
-            [True for _ in range(0, 5)],
-            {a_1: 3, a_2: 3, a_3: 3, a_4: 3, a_5: 3},
-        ),
-    ]
-    for t in all_utypes
-] + [
-    [
-        declaration("declare", s, t, None, None),
-        assignation(
-            s_half,
-            "-3",
-            [True for _ in range(0, 5)],
-            {a_1: -3, a_2: -3, a_3: -3, a_4: -3, a_5: -3},
-        ),
-    ]
-    for t in all_itypes
-]
-
-with open("test_112.cpp", "w") as f:
+with open("test_024.cpp", "w") as f:
     print_header(f)
 
-    for actions in test_params:
-        generate_test_case(f, actions)
+    for t in all_utypes:
+        generate_test_case(f, [
+            declaration("let", a_1, t, "5", 5),
+            declaration("let", b_2, t, "4", 4),
+            declaration("let", c_3, t, "3", 3),
+            assignation([a_1, b_2, c_3], "7, 8, 9", braces1, {a_1: 7, b_2: 8, c_3: 9}),
+            assignation([b_2, a_1, c_3], "10, 11, 12", braces2, {a_1: 10, b_2: 11, c_3: 12}),
+        ]
+        )
+
+    for t in all_itypes:
+        generate_test_case(f, [
+            declaration("let", a_1, t, "-5", -5),
+            declaration("let", b_2, t, "-4", -4),
+            declaration("let", c_3, t, "-3", -3),
+            assignation([a_1, b_2, c_3], "-2, -1, 0", braces1, {a_1: -2, b_2: -1, c_3: 0}),
+            assignation([b_2, a_1, c_3], "-10, -11, -12", braces2, {a_1: -10, b_2: -11, c_3: -12}),
+        ]
+        )
 
     f.write("MAIN_TESTS;\n")

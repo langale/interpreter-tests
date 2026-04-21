@@ -1,5 +1,4 @@
 import sys
-
 sys.path.append("../..")
 
 from gen_utils.utils import *
@@ -17,11 +16,10 @@ def generate_test_case(f, actions):
         elif isinstance(a, assignation):
             line = make_assignation_line(a)
             action_strs.append(line)
-
+        
     test_case_line = " ".join(action_strs)
 
-    f.write(
-        f"""{test_title_string(test_case_line)}
+    f.write(f"""{test_title_string(test_case_line)}
     {{
         intlib::memory::Memory mem;
         mem.initialize();
@@ -39,7 +37,7 @@ def generate_test_case(f, actions):
             variable_pool.update(act)
 
             f.write(
-                f"""
+            f"""
             {{
                 auto declaration = build_ast_test("{act_str}", ale::parser::rule_e::Parse_Declaration);
                 REQUIRE(declaration.has_value());
@@ -59,7 +57,7 @@ def generate_test_case(f, actions):
             variable_pool.apply_consequences(act.get_consequences())
 
             f.write(
-                f"""
+            f"""
             {{
                 auto assignation = build_ast_test("{act_str}", ale::parser::rule_e::Parse_Assignation);
                 REQUIRE(assignation.has_value());
@@ -75,38 +73,51 @@ def generate_test_case(f, actions):
             )
 
     f.write(
-        f"""
+    f"""
     }}
     
-    """
-    )
+    """)
 
 
 ################################################################################
 
+
 a = variable("a", [])
 b = variable("b", [])
-
-test_params = [
-    [
-        declaration("let", a, t, "5", 5),
-        declaration("let", b, t, "6", 6),
-        assignation([a, b], "3", [True, True], {a: 3, b: 3}),
-    ]
-    for t in all_utypes
-] + [
-    [
-        declaration("let", a, t, "-5", -5),
-        declaration("let", b, t, "-6", -6),
-        assignation([a, b], "-3", [True, True], {a: -3, b: -3}),
-    ]
-    for t in all_itypes
-]
+c = variable("c", [])
+d_1 = variable("d", [1])
 
 with open("test_010.cpp", "w") as f:
     print_header(f)
 
-    for actions in test_params:
-        generate_test_case(f, actions)
+    for t in all_utypes:
+        generate_test_case(f, [
+            declaration("let", a, t, "5", 5),
+            declaration("let", b, t, "4", 4),
+            assignation(a, b, True, {a: 4})
+        ]
+        )
+        
+        generate_test_case(f, [
+            declaration("let", a, t, "5", 5),
+            declaration("let", d_1, t, "4", 4),
+            assignation(a, d_1, True, {a: 4})
+        ]
+        )
+
+    for t in all_itypes:
+        generate_test_case(f, [
+            declaration("let", a, t, "-5", -5),
+            declaration("let", b, t, "-4", -4),
+            assignation(a, b, True, {a: -4})
+        ]
+        )
+        
+        generate_test_case(f, [
+            declaration("let", a, t, "-5", -5),
+            declaration("let", d_1, t, "-4", -4),
+            assignation(a, d_1, True, {a: -4})
+        ]
+        )
 
     f.write("MAIN_TESTS;\n")

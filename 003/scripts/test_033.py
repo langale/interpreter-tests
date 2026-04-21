@@ -1,5 +1,4 @@
 import sys
-
 sys.path.append("../..")
 
 from gen_utils.utils import *
@@ -87,26 +86,30 @@ def generate_test_case(f, actions):
 a = variable("a", [])
 b = variable("b", [])
 
-test_params = [
-    [
-        declaration("declare", a, t, None, None),
-        declaration("declare", b, t, None, None),
-        assignation([a, b], "3", [True, True], {a: 3, b: 3}),
-    ]
-    for t in all_utypes
-] + [
-    [
-        declaration("declare", a, t, None, None),
-        declaration("declare", b, t, None, None),
-        assignation([a, b], "-3", [True, True], {a: -3, b: -3}),
-    ]
-    for t in all_itypes
-]
+w = variable("w", [])
+x = variable("x", [])
+y = variable("y", [])
+z = variable("z", [])
 
-with open("test_110.cpp", "w") as f:
+braces4 = [True, True, True, True]
+
+with open("test_033.cpp", "w") as f:
     print_header(f)
 
-    for actions in test_params:
+    for t in all_utypes:
+        actions = [
+            declaration("let", [w, x, y, z], t, "1, 2, 3, 4", [1, 2, 3, 4]),
+            declaration("let", [a, b], t, "15, 20", [15, 20]),
+            assignation([w, x, y, z], "10, a, 14, b", braces4, {w: 10, x: 15, y: 14, z: 20}),
+        ]
+        generate_test_case(f, actions)
+
+    for t in all_itypes:
+        actions = [
+            declaration("let", [w, x, y, z], t, "-1, -2, -3, -4", [-1, -2, -3, -4]),
+            declaration("let", [a, b], t, "-15, -20", [-15, -20]),
+            assignation([w, x, y, z], "-10, a, -14, b", braces4, {w: -10, x: -15, y: -14, z: -20}),
+        ]
         generate_test_case(f, actions)
 
     f.write("MAIN_TESTS;\n")

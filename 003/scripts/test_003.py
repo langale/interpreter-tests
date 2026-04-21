@@ -86,27 +86,42 @@ def generate_test_case(f, actions):
 
 a = variable("a", [])
 b = variable("b", [])
-
-test_params = [
-    [
-        declaration("let", [a, b], t, "5", 5),
-        assignation(a, "4", True, {a: 4}),
-        assignation(b, "3", False, {b: 3}),
-    ]
-    for t in all_utypes
-] + [
-    [
-        declaration("let", [a, b], t, "-5", -5),
-        assignation(a, "-4", True, {a: -4}),
-        assignation(b, "-3", False, {b: -3}),
-    ]
-    for t in all_itypes
-]
+c = variable("c", [])
 
 with open("test_003.cpp", "w") as f:
     print_header(f)
 
-    for actions in test_params:
+    
+    for t in all_utypes:
+        actions = [
+            declaration("let", [a, b], t, "5", 5),
+            assignation([a, b], "4", [True, True], {a: 4, b: 4}),
+        ]
+        generate_test_case(f, actions)
+    
+    for t in all_itypes:
+        actions = [
+            declaration("let", [a, b], t, "-5", -5),
+            assignation([a, b], "-4", [True, True], {a: -4, b: -4}),
+        ]
+        generate_test_case(f, actions)
+    
+    for t in all_utypes:
+        actions = [
+            declaration("let", [a, b, c], t, "5", 5),
+            assignation([a, b], "4", [True, True], {a: 4, b: 4}),
+            assignation([a, c], "3", [True, True], {a: 3, b: 3}),
+            assignation([c, b], "2", [True, True], {a: 2, b: 2}),
+        ]
+        generate_test_case(f, actions)
+    
+    for t in all_itypes:
+        actions = [
+            declaration("let", [a, b, c], t, "-5", -5),
+            assignation([a, b], "-4", [True, True], {a: -4, b: -4}),
+            assignation([a, c], "-3", [True, True], {a: -3, b: -3}),
+            assignation([c, b], "-2", [True, True], {a: -2, b: -2}),
+        ]
         generate_test_case(f, actions)
 
     f.write("MAIN_TESTS;\n")
