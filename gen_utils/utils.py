@@ -465,8 +465,7 @@ def make_variable_checks_from_consequences(variable_pool: variables_values):
         cpp_type = make_cpp_type(var_type)
 
         if value is not None:
-            checks += f"""
-                CHECK_VALUED_VARIABLE(
+            checks += f"""CHECK_VALUED_VARIABLE(
                     "{name}",
                     {is_constant_str},
                     "{var_type}",
@@ -475,8 +474,7 @@ def make_variable_checks_from_consequences(variable_pool: variables_values):
                 );
                 """
         else:
-            checks += f"""
-                CHECK_VALUELESS_VARIABLE(
+            checks += f"""CHECK_VALUELESS_VARIABLE(
                     "{name}",
                     {is_constant_str},
                     "{var_type}",
