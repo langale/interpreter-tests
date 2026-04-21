@@ -84,7 +84,6 @@ TEST_CASE("declare a_{1}: u64; declare b_{1}: u64; a_{1}, b_{1} = 3;")
 		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		CHECK_VALUED_VARIABLE("a_1", false, "u64", uint64_t, 3);
-
 		CHECK_VALUED_VARIABLE("b_1", false, "u64", uint64_t, 3);
 	}
 }
@@ -139,7 +138,6 @@ TEST_CASE("declare a_{1}: u64; declare b_{1}: u64; a_{1}, b_1 = 3;")
 		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		CHECK_VALUED_VARIABLE("a_1", false, "u64", uint64_t, 3);
-
 		CHECK_VALUED_VARIABLE("b_1", false, "u64", uint64_t, 3);
 	}
 }
@@ -194,7 +192,6 @@ TEST_CASE("declare a_{1}: u64; declare b_{1}: u64; a_1, b_{1} = 3;")
 		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		CHECK_VALUED_VARIABLE("a_1", false, "u64", uint64_t, 3);
-
 		CHECK_VALUED_VARIABLE("b_1", false, "u64", uint64_t, 3);
 	}
 }
@@ -249,7 +246,6 @@ TEST_CASE("declare a_{1}: u64; declare b_{1}: u64; a_1, b_1 = 3;")
 		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		CHECK_VALUED_VARIABLE("a_1", false, "u64", uint64_t, 3);
-
 		CHECK_VALUED_VARIABLE("b_1", false, "u64", uint64_t, 3);
 	}
 }
@@ -304,7 +300,6 @@ TEST_CASE("declare a_{1}: u32; declare b_{1}: u32; a_{1}, b_{1} = 3;")
 		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		CHECK_VALUED_VARIABLE("a_1", false, "u32", uint32_t, 3);
-
 		CHECK_VALUED_VARIABLE("b_1", false, "u32", uint32_t, 3);
 	}
 }
@@ -359,7 +354,6 @@ TEST_CASE("declare a_{1}: u32; declare b_{1}: u32; a_{1}, b_1 = 3;")
 		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		CHECK_VALUED_VARIABLE("a_1", false, "u32", uint32_t, 3);
-
 		CHECK_VALUED_VARIABLE("b_1", false, "u32", uint32_t, 3);
 	}
 }
@@ -414,7 +408,6 @@ TEST_CASE("declare a_{1}: u32; declare b_{1}: u32; a_1, b_{1} = 3;")
 		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		CHECK_VALUED_VARIABLE("a_1", false, "u32", uint32_t, 3);
-
 		CHECK_VALUED_VARIABLE("b_1", false, "u32", uint32_t, 3);
 	}
 }
@@ -469,7 +462,6 @@ TEST_CASE("declare a_{1}: u32; declare b_{1}: u32; a_1, b_1 = 3;")
 		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		CHECK_VALUED_VARIABLE("a_1", false, "u32", uint32_t, 3);
-
 		CHECK_VALUED_VARIABLE("b_1", false, "u32", uint32_t, 3);
 	}
 }
@@ -524,7 +516,6 @@ TEST_CASE("declare a_{1}: u16; declare b_{1}: u16; a_{1}, b_{1} = 3;")
 		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		CHECK_VALUED_VARIABLE("a_1", false, "u16", uint16_t, 3);
-
 		CHECK_VALUED_VARIABLE("b_1", false, "u16", uint16_t, 3);
 	}
 }
@@ -579,7 +570,6 @@ TEST_CASE("declare a_{1}: u16; declare b_{1}: u16; a_{1}, b_1 = 3;")
 		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		CHECK_VALUED_VARIABLE("a_1", false, "u16", uint16_t, 3);
-
 		CHECK_VALUED_VARIABLE("b_1", false, "u16", uint16_t, 3);
 	}
 }
@@ -634,7 +624,6 @@ TEST_CASE("declare a_{1}: u16; declare b_{1}: u16; a_1, b_{1} = 3;")
 		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		CHECK_VALUED_VARIABLE("a_1", false, "u16", uint16_t, 3);
-
 		CHECK_VALUED_VARIABLE("b_1", false, "u16", uint16_t, 3);
 	}
 }
@@ -689,7 +678,6 @@ TEST_CASE("declare a_{1}: u16; declare b_{1}: u16; a_1, b_1 = 3;")
 		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		CHECK_VALUED_VARIABLE("a_1", false, "u16", uint16_t, 3);
-
 		CHECK_VALUED_VARIABLE("b_1", false, "u16", uint16_t, 3);
 	}
 }
@@ -744,7 +732,6 @@ TEST_CASE("declare a_{1}: u8; declare b_{1}: u8; a_{1}, b_{1} = 3;")
 		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		CHECK_VALUED_VARIABLE("a_1", false, "u8", uint8_t, 3);
-
 		CHECK_VALUED_VARIABLE("b_1", false, "u8", uint8_t, 3);
 	}
 }
@@ -799,7 +786,6 @@ TEST_CASE("declare a_{1}: u8; declare b_{1}: u8; a_{1}, b_1 = 3;")
 		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		CHECK_VALUED_VARIABLE("a_1", false, "u8", uint8_t, 3);
-
 		CHECK_VALUED_VARIABLE("b_1", false, "u8", uint8_t, 3);
 	}
 }
@@ -854,7 +840,6 @@ TEST_CASE("declare a_{1}: u8; declare b_{1}: u8; a_1, b_{1} = 3;")
 		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		CHECK_VALUED_VARIABLE("a_1", false, "u8", uint8_t, 3);
-
 		CHECK_VALUED_VARIABLE("b_1", false, "u8", uint8_t, 3);
 	}
 }
@@ -909,7 +894,6 @@ TEST_CASE("declare a_{1}: u8; declare b_{1}: u8; a_1, b_1 = 3;")
 		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		CHECK_VALUED_VARIABLE("a_1", false, "u8", uint8_t, 3);
-
 		CHECK_VALUED_VARIABLE("b_1", false, "u8", uint8_t, 3);
 	}
 }
@@ -964,7 +948,6 @@ TEST_CASE("declare a_{1}: i64; declare b_{1}: i64; a_{1}, b_{1} = -3;")
 		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		CHECK_VALUED_VARIABLE("a_1", false, "i64", int64_t, -3);
-
 		CHECK_VALUED_VARIABLE("b_1", false, "i64", int64_t, -3);
 	}
 }
@@ -1019,7 +1002,6 @@ TEST_CASE("declare a_{1}: i64; declare b_{1}: i64; a_{1}, b_1 = -3;")
 		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		CHECK_VALUED_VARIABLE("a_1", false, "i64", int64_t, -3);
-
 		CHECK_VALUED_VARIABLE("b_1", false, "i64", int64_t, -3);
 	}
 }
@@ -1074,7 +1056,6 @@ TEST_CASE("declare a_{1}: i64; declare b_{1}: i64; a_1, b_{1} = -3;")
 		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		CHECK_VALUED_VARIABLE("a_1", false, "i64", int64_t, -3);
-
 		CHECK_VALUED_VARIABLE("b_1", false, "i64", int64_t, -3);
 	}
 }
@@ -1129,7 +1110,6 @@ TEST_CASE("declare a_{1}: i64; declare b_{1}: i64; a_1, b_1 = -3;")
 		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		CHECK_VALUED_VARIABLE("a_1", false, "i64", int64_t, -3);
-
 		CHECK_VALUED_VARIABLE("b_1", false, "i64", int64_t, -3);
 	}
 }
@@ -1184,7 +1164,6 @@ TEST_CASE("declare a_{1}: i32; declare b_{1}: i32; a_{1}, b_{1} = -3;")
 		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		CHECK_VALUED_VARIABLE("a_1", false, "i32", int32_t, -3);
-
 		CHECK_VALUED_VARIABLE("b_1", false, "i32", int32_t, -3);
 	}
 }
@@ -1239,7 +1218,6 @@ TEST_CASE("declare a_{1}: i32; declare b_{1}: i32; a_{1}, b_1 = -3;")
 		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		CHECK_VALUED_VARIABLE("a_1", false, "i32", int32_t, -3);
-
 		CHECK_VALUED_VARIABLE("b_1", false, "i32", int32_t, -3);
 	}
 }
@@ -1294,7 +1272,6 @@ TEST_CASE("declare a_{1}: i32; declare b_{1}: i32; a_1, b_{1} = -3;")
 		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		CHECK_VALUED_VARIABLE("a_1", false, "i32", int32_t, -3);
-
 		CHECK_VALUED_VARIABLE("b_1", false, "i32", int32_t, -3);
 	}
 }
@@ -1349,7 +1326,6 @@ TEST_CASE("declare a_{1}: i32; declare b_{1}: i32; a_1, b_1 = -3;")
 		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		CHECK_VALUED_VARIABLE("a_1", false, "i32", int32_t, -3);
-
 		CHECK_VALUED_VARIABLE("b_1", false, "i32", int32_t, -3);
 	}
 }
@@ -1404,7 +1380,6 @@ TEST_CASE("declare a_{1}: i16; declare b_{1}: i16; a_{1}, b_{1} = -3;")
 		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		CHECK_VALUED_VARIABLE("a_1", false, "i16", int16_t, -3);
-
 		CHECK_VALUED_VARIABLE("b_1", false, "i16", int16_t, -3);
 	}
 }
@@ -1459,7 +1434,6 @@ TEST_CASE("declare a_{1}: i16; declare b_{1}: i16; a_{1}, b_1 = -3;")
 		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		CHECK_VALUED_VARIABLE("a_1", false, "i16", int16_t, -3);
-
 		CHECK_VALUED_VARIABLE("b_1", false, "i16", int16_t, -3);
 	}
 }
@@ -1514,7 +1488,6 @@ TEST_CASE("declare a_{1}: i16; declare b_{1}: i16; a_1, b_{1} = -3;")
 		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		CHECK_VALUED_VARIABLE("a_1", false, "i16", int16_t, -3);
-
 		CHECK_VALUED_VARIABLE("b_1", false, "i16", int16_t, -3);
 	}
 }
@@ -1569,7 +1542,6 @@ TEST_CASE("declare a_{1}: i16; declare b_{1}: i16; a_1, b_1 = -3;")
 		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		CHECK_VALUED_VARIABLE("a_1", false, "i16", int16_t, -3);
-
 		CHECK_VALUED_VARIABLE("b_1", false, "i16", int16_t, -3);
 	}
 }
@@ -1624,7 +1596,6 @@ TEST_CASE("declare a_{1}: i8; declare b_{1}: i8; a_{1}, b_{1} = -3;")
 		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		CHECK_VALUED_VARIABLE("a_1", false, "i8", int8_t, -3);
-
 		CHECK_VALUED_VARIABLE("b_1", false, "i8", int8_t, -3);
 	}
 }
@@ -1679,7 +1650,6 @@ TEST_CASE("declare a_{1}: i8; declare b_{1}: i8; a_{1}, b_1 = -3;")
 		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		CHECK_VALUED_VARIABLE("a_1", false, "i8", int8_t, -3);
-
 		CHECK_VALUED_VARIABLE("b_1", false, "i8", int8_t, -3);
 	}
 }
@@ -1734,7 +1704,6 @@ TEST_CASE("declare a_{1}: i8; declare b_{1}: i8; a_1, b_{1} = -3;")
 		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		CHECK_VALUED_VARIABLE("a_1", false, "i8", int8_t, -3);
-
 		CHECK_VALUED_VARIABLE("b_1", false, "i8", int8_t, -3);
 	}
 }
@@ -1789,7 +1758,6 @@ TEST_CASE("declare a_{1}: i8; declare b_{1}: i8; a_1, b_1 = -3;")
 		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		CHECK_VALUED_VARIABLE("a_1", false, "i8", int8_t, -3);
-
 		CHECK_VALUED_VARIABLE("b_1", false, "i8", int8_t, -3);
 	}
 }

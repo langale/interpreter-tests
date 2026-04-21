@@ -83,7 +83,6 @@ TEST_CASE("let a: u64 = 5; let b: u64 = 6; a, b = 3;")
 		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		CHECK_VALUED_VARIABLE("a", false, "u64", uint64_t, 3);
-
 		CHECK_VALUED_VARIABLE("b", false, "u64", uint64_t, 3);
 	}
 }
@@ -137,7 +136,6 @@ TEST_CASE("let a: u32 = 5; let b: u32 = 6; a, b = 3;")
 		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		CHECK_VALUED_VARIABLE("a", false, "u32", uint32_t, 3);
-
 		CHECK_VALUED_VARIABLE("b", false, "u32", uint32_t, 3);
 	}
 }
@@ -191,7 +189,6 @@ TEST_CASE("let a: u16 = 5; let b: u16 = 6; a, b = 3;")
 		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		CHECK_VALUED_VARIABLE("a", false, "u16", uint16_t, 3);
-
 		CHECK_VALUED_VARIABLE("b", false, "u16", uint16_t, 3);
 	}
 }
@@ -245,7 +242,6 @@ TEST_CASE("let a: u8 = 5; let b: u8 = 6; a, b = 3;")
 		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		CHECK_VALUED_VARIABLE("a", false, "u8", uint8_t, 3);
-
 		CHECK_VALUED_VARIABLE("b", false, "u8", uint8_t, 3);
 	}
 }
@@ -300,7 +296,6 @@ TEST_CASE("let a: i64 = -5; let b: i64 = -6; a, b = -3;")
 		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		CHECK_VALUED_VARIABLE("a", false, "i64", int64_t, -3);
-
 		CHECK_VALUED_VARIABLE("b", false, "i64", int64_t, -3);
 	}
 }
@@ -355,7 +350,6 @@ TEST_CASE("let a: i32 = -5; let b: i32 = -6; a, b = -3;")
 		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		CHECK_VALUED_VARIABLE("a", false, "i32", int32_t, -3);
-
 		CHECK_VALUED_VARIABLE("b", false, "i32", int32_t, -3);
 	}
 }
@@ -410,7 +404,6 @@ TEST_CASE("let a: i16 = -5; let b: i16 = -6; a, b = -3;")
 		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		CHECK_VALUED_VARIABLE("a", false, "i16", int16_t, -3);
-
 		CHECK_VALUED_VARIABLE("b", false, "i16", int16_t, -3);
 	}
 }
@@ -465,7 +458,6 @@ TEST_CASE("let a: i8 = -5; let b: i8 = -6; a, b = -3;")
 		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		CHECK_VALUED_VARIABLE("a", false, "i8", int8_t, -3);
-
 		CHECK_VALUED_VARIABLE("b", false, "i8", int8_t, -3);
 	}
 }

@@ -2,35 +2,63 @@
 
 ## `let` statements
 
-Single-variable assignations
+### Single-variable assignations
 
-- `000`: declaration: single variable
-- `001`: declaration: subscripted variables
-- `002`: declaration: variable sequences
-- `003`: declaration: comma-separated variable
+Right hand side: single values
 
-Multi-variable assignations
+- `000`: (lhs) single variable
+- `001`: (lhs) subscripted variables
+- `002`: (lhs) variable sequences
+- `003`: (lhs) comma-separated variable
 
-- `010`: declaration: single variable
-- `011`: declaration: subscripted variables
-- `012`: declaration: variable sequences
-- `013`: declaration: comma-separated variable
+Right hand side: comma-separated values (no variable sequences)
+
+- `004`: (lhs) variable sequences
+- `005`: (lhs) comma-separated values
+
+### Multi-variable assignations
+
+Right hand side: single values
+
+- `010`: (lhs) single variable
+- `011`: (lhs) subscripted variables
+- `012`: (lhs) variable sequences
+- `013`: (lhs) comma-separated variable
+
+Right hand side: comma-separated values (no variable sequences)
+
+- `014`: (lhs) variable sequences
+- `015`: (lhs) comma-separated values
 
 ## `declare` statements
 
-Single-variable assignations
+### Single-variable assignations
 
-- `100`: declaration: single variables
-- `101`: declaration: subscripted variables
-- `102`: declaration: variable sequences
-- `103`: declaration: comma-separated variables
+Right hand side: single values
 
-Multi-variable assignations
+- `100`: (lhs) single variables
+- `101`: (lhs) subscripted variables
+- `102`: (lhs) variable sequences
+- `103`: (lhs) comma-separated variables
 
-- `110`: declaration: single variable
-- `111`: declaration: subscripted variables
-- `112`: declaration: variable sequences
-- `113`: declaration: comma-separated variable
+Right hand side: comma-separated values (no variable sequences)
+
+- `104`: (lhs) variable sequences
+- `105`: (lhs) comma-separated values
+
+### Multi-variable assignations
+
+Right hand side: single values
+
+- `110`: (lhs) single variable
+- `111`: (lhs) subscripted variables
+- `112`: (lhs) variable sequences
+- `113`: (lhs) comma-separated variable
+
+Right hand side: comma-separated values (no variable sequences)
+
+- `114`: (lhs) variable sequences
+- `115`: (lhs) comma-separated values
 
 ## Errors
 
