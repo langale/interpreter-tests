@@ -35,7 +35,7 @@ def generate_test_case(f, declarations):
         REQUIRE(res.has_value());
 
         auto n = std::move(*res);
-        let auto eval = intlib::ast::interpret_node(ctx, n);
+        const auto eval = intlib::ast::interpret_node(ctx, n);
         REQUIRE(eval.has_value());
         CHECK(intlib::detail::is_type<void>(*eval));
         }}
