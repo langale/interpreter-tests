@@ -1,5 +1,5 @@
 from itertools import product
-
+import copy
 
 # ----------------------------------------------------------------------
 
@@ -124,6 +124,7 @@ def _construct_raw_variables_list(unit):
         vars = unit.get_unfolded()
     elif isinstance(unit, variable):
         vars = [unit]
+    
     return vars
 
 
@@ -148,7 +149,7 @@ def _construct_values_list(unit):
 
 
 class variable:
-    def __init__(self, name, indices=[]):
+    def __init__(self, name: str, indices=[]):
         self.name = name
         self.indices = indices
 
@@ -169,6 +170,18 @@ class variable:
         for i in self.indices:
             s += "_" + str(i)
         return s
+
+    def set_constant(self, const):
+        self.const = const
+
+    def get_constant_string(self):
+        return "true" if self.const else "false"
+
+    def set_type(self, type):
+        self.type = type
+
+    def get_type(self):
+        return self.type
 
     def __str__(self):
         return self.name_braces()
@@ -216,12 +229,17 @@ class sequence:
 
 
 class declaration:
-    def __init__(self, decl_type, lhs, var_type, rhs, values_to_check):
+    def __init__(self, decl_type: str, lhs, var_type: str, rhs, values_to_check):
         self.decl_type = decl_type
-        self.lhs = lhs
+        self.lhs = copy.deepcopy(lhs)
         self.var_type = var_type
-        self.rhs = rhs
+        self.rhs = copy.deepcopy(rhs)
         self.values_to_check = values_to_check
+
+        vars = _construct_raw_variables_list(self.lhs)
+        for var in vars:
+            var.set_constant(self.is_constant())
+            var.set_type(var_type)
 
     def get_type(self):
         return self.decl_type
@@ -265,19 +283,31 @@ class assignation:
     def get_consequences(self): return self.consequences
 
 
-class vars_and_their_values:
+class variables_values:
 
-    def __init__(self, vars, values):
+    def __init__(self):
         self.map = dict([])
-        self.initialize(vars, values)
 
-    def initialize(self, vars, values):
-        for var, value in zip(vars, values):
-            self.map[var] = value
+    def update(self, decl: declaration):
+        vars = decl.make_raw_variable_list()
+        values = decl.make_asserting_values_list()
+
+        if len(vars) == len(values):
+            
+            for var, value in zip(vars, values):
+                var_copy = copy.deepcopy(var)
+                self.map[var.name_braces()] = [var_copy, value]
+
+        else:
+            assert len(values) == 1
+            value = values[0]
+            for var in vars:
+                var_copy = copy.deepcopy(var)
+                self.map[var.name_braces()] = [var_copy, value]
 
     def apply_consequences(self, consequences):
         for var, value in consequences.items():
-            self.map[var] = value
+            self.map[var.name_braces()][1] = value
 
     def items(self):
         return self.map.items()
@@ -300,7 +330,7 @@ def __declaration_line_unit_string(unit):
     return str(unit)
 
 
-def make_declaration_line(decl):
+def make_declaration_line(decl: declaration):
     decl_type = decl.get_type()
     variables = decl.get_lhs()
     var_type = decl.get_var_type()
@@ -348,13 +378,11 @@ def __make_declaration_check_base(decl):
     return f'CHECK_VALUED_VARIABLE({name}, {is_constant_str}, "{var_type}", {cpp_type}, {value});'
 
 
-def make_declaration_check(decl):
+def make_declaration_check(decl: declaration):
     type = decl.get_type()
     var_type = decl.get_var_type()
     
     all_variables = decl.make_raw_variable_list()
-    all_variables = list(map(lambda v: f'"{v.name_braceless()}"', all_variables))
-
     all_values = decl.make_asserting_values_list()
 
     checks = ""
@@ -383,11 +411,7 @@ def __retrieve_variables_assignation_line(unit, braces):
         for u, b in zip(unit, braces):
             vars += __retrieve_variables_assignation_line(u, b)
     elif isinstance(unit, sequence):
-        vars_raw = unit.get_unfolded()
-        vars = [
-            __retrieve_variables_assignation_line(raw, b)[0]
-            for raw, b in zip(vars_raw, braces)
-        ]
+        vars = [str(unit)]
     elif isinstance(unit, variable):
         if braces:
             vars = [f"{unit.name_braces()}"]
@@ -413,7 +437,7 @@ def __retrieve_values_assignation_line(unit):
     return vals
 
 
-def make_assignation_line(assign):
+def make_assignation_line(assign: assignation):
     vars = assign.get_lhs()
     values = assign.get_rhs()
     braces_usage = assign.get_braces()
@@ -429,17 +453,35 @@ def make_assignation_line(assign):
 
 # ------------------------------------------------------------------------------
 
-def make_variable_checks_from_consequences(vars_and_values):
+
+def make_variable_checks_from_consequences(variable_pool: variables_values):
     checks = ""
-    for var, value in vars_and_values.items():
+    for _, (var, value) in variable_pool.items():
+        assert isinstance(var, variable)
+
         name = var.name_braceless()
-        is_constant_str = var.get_constant_str()
-        var_type = var.get_var_type()
+        is_constant_str = var.get_constant_string()
+        var_type = var.get_type()
         cpp_type = make_cpp_type(var_type)
 
         if value is not None:
-            checks += f'CHECK_VALUED_VARIABLE({name}, {is_constant_str}, "{var_type}", {cpp_type}, {value});'
+            checks += f"""
+                CHECK_VALUED_VARIABLE(
+                    "{name}",
+                    {is_constant_str},
+                    "{var_type}",
+                    {cpp_type},
+                    {value}
+                );
+                """
         else:
-            checks += f'CHECK_VALUELESS_VARIABLE({name}, {is_constant_str}, "{var_type}", {cpp_type});'
-    
+            checks += f"""
+                CHECK_VALUELESS_VARIABLE(
+                    "{name}",
+                    {is_constant_str},
+                    "{var_type}",
+                    {cpp_type}
+                );
+                """
+
     return checks
