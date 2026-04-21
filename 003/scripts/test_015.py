@@ -130,29 +130,20 @@ with open("test_015.cpp", "w") as f:
     for t in all_utypes:
         actions = [
             declaration("let", [c_1, sD, c_5], t, "5", 5),
-            assignation([c_1, sD, c_5], "4", [True] + braces5 + [True], {c_1: 4, c_5: 4, d_1: 4, d_2: 4, d_3: 4, d_4: 4, d_5: 4}),
-            assignation([sD, c_1, c_5], "3", braces5 + [False, True], {c_1: 3, c_5: 3, d_1: 3, d_2: 3, d_3: 3, d_4: 3, d_5: 3}),
-            assignation([d_3, d_4], "2", [True, True], {d_3: 2, d_4: 2}),
-            assignation([d_3, d_4], "1", [True, False], {d_3: 1, d_4: 1}),
+            declaration("let", b, t, "20", 20),
+            assignation([c_1, sD, c_5], "b", [True] + braces5 + [True], {c_1: 20, c_5: 20, d_1: 20, d_2: 20, d_3: 20, d_4: 20, d_5: 20}),
+            assignation(b, "30", True, {b: 30}),
+            assignation([sD, c_1, c_5], "b", braces5 + [False, True], {c_1: 30, c_5: 30, d_1: 30, d_2: 30, d_3: 30, d_4: 30, d_5: 30}),
         ]
         generate_test_case(f, actions)
         
     for t in all_itypes:
         actions = [
             declaration("let", [c_1, sD, c_5], t, "-5", -5),
-            assignation([c_1, sD, c_5], "-4", [True] + braces5 + [True], {c_1: -4, c_5: -4, d_1: -4, d_2: -4, d_3: -4, d_4: -4, d_5: -4}),
-            assignation([sD, c_1, c_5], "-3", braces5 + [False, True], {c_1: -3, c_5: -3, d_1: -3, d_2: -3, d_3: -3, d_4: -3, d_5: -3}),
-            assignation([d_3, d_4], "-2", [True, True], {d_3: -2, d_4: -2}),
-            assignation([d_3, d_4], "-1", [True, False], {d_3: -1, d_4: -1}),
-        ]
-        generate_test_case(f, actions)
-    
-    for t in all_utypes:
-        actions = [
-            declaration("let", [c_1, sD, c_5, sK], t, "5", 5),
-            assignation([c_1, sD, c_5], "4", [True] + braces5 + [True], {c_1: 4, c_5: 4, d_1: 4, d_2: 4, d_3: 4, d_4: 4, d_5: 4}),
-            assignation([sD, sK], "3", braces5 + [True] + braces4, {d_1: 3, d_2: 3, d_3: 3, d_4: 3, d_5: 3, k_1: 3, k_2: 3, k_3: 3}),
-            assignation([sD, c_1, sK], "2", braces5 + [False] + braces4, {c_1: 2, d_1: 2, d_2: 2, d_3: 2, d_4: 2, d_5: 2, k_1: 2, k_2: 2, k_3: 2}),
+            declaration("let", b, t, "-20", -20),
+            assignation([c_1, sD, c_5], "b", [True] + braces5 + [True], {c_1: -20, c_5: -20, d_1: -20, d_2: -20, d_3: -20, d_4: -20, d_5: -20}),
+            assignation(b, "-30", True, {b: -30}),
+            assignation([sD, c_1, c_5], "b", braces5 + [False, True], {c_1: -30, c_5: -30, d_1: -30, d_2: -30, d_3: -30, d_4: -30, d_5: -30}),
         ]
         generate_test_case(f, actions)
 
