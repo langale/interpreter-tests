@@ -270,6 +270,17 @@ class declaration:
     def make_asserting_values_list(self):
         return _construct_values_list(self.values_to_check)
 
+
+def let(lhs, var_type: str, rhs, values_to_check):
+    return declaration("let", lhs, var_type, rhs, values_to_check)
+
+def const(lhs, var_type: str, rhs, values_to_check):
+    return declaration("const", lhs, var_type, rhs, values_to_check)
+
+def declare(lhs, var_type: str, rhs, values_to_check):
+    return declaration("declare", lhs, var_type, rhs, values_to_check)
+
+
 class assignation:
     def __init__(self, lhs, rhs, braces, consequences):
         self.lhs = lhs
