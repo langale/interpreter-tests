@@ -35,7 +35,7 @@
 #include "lib/utils.hpp"
 
 // clang-format off
-TEST_CASE("let a_{1} , ... , a_{10}: u64 = 5; a_{1} = 4; a_1 = 3;")
+TEST_CASE("let a_{1} , ... , a_{5}: u64 = 5; a_{1} , ... , a_{5} = 4; a_{2} , ... , a_{4} = 3;")
 // clang-format on
 {
 	intlib::memory::Memory mem;
@@ -45,7 +45,7 @@ TEST_CASE("let a_{1} , ... , a_{10}: u64 = 5; a_{1} = 4; a_1 = 3;")
 
 	{
 		auto declaration = build_ast_test(
-			"let a_{1} , ... , a_{10}: u64 = 5;",
+			"let a_{1} , ... , a_{5}: u64 = 5;",
 			ale::parser::rule_e::Parse_Declaration
 		);
 		REQUIRE(declaration.has_value());
@@ -60,16 +60,11 @@ TEST_CASE("let a_{1} , ... , a_{10}: u64 = 5; a_{1} = 4; a_1 = 3;")
 		CHECK_VALUED_VARIABLE("a_3", false, "u64", uint64_t, 5);
 		CHECK_VALUED_VARIABLE("a_4", false, "u64", uint64_t, 5);
 		CHECK_VALUED_VARIABLE("a_5", false, "u64", uint64_t, 5);
-		CHECK_VALUED_VARIABLE("a_6", false, "u64", uint64_t, 5);
-		CHECK_VALUED_VARIABLE("a_7", false, "u64", uint64_t, 5);
-		CHECK_VALUED_VARIABLE("a_8", false, "u64", uint64_t, 5);
-		CHECK_VALUED_VARIABLE("a_9", false, "u64", uint64_t, 5);
-		CHECK_VALUED_VARIABLE("a_10", false, "u64", uint64_t, 5);
 	}
 
 	{
 		auto assignation = build_ast_test(
-			"a_{1} = 4;", ale::parser::rule_e::Parse_Assignation
+			"a_{1} , ... , a_{5} = 4;", ale::parser::rule_e::Parse_Assignation
 		);
 		REQUIRE(assignation.has_value());
 		auto assignation_node = std::move(*assignation);
@@ -80,20 +75,16 @@ TEST_CASE("let a_{1} , ... , a_{10}: u64 = 5; a_{1} = 4; a_1 = 3;")
 		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		CHECK_VALUED_VARIABLE("a_1", false, "u64", uint64_t, 4);
-		CHECK_VALUED_VARIABLE("a_2", false, "u64", uint64_t, 5);
-		CHECK_VALUED_VARIABLE("a_3", false, "u64", uint64_t, 5);
-		CHECK_VALUED_VARIABLE("a_4", false, "u64", uint64_t, 5);
-		CHECK_VALUED_VARIABLE("a_5", false, "u64", uint64_t, 5);
-		CHECK_VALUED_VARIABLE("a_6", false, "u64", uint64_t, 5);
-		CHECK_VALUED_VARIABLE("a_7", false, "u64", uint64_t, 5);
-		CHECK_VALUED_VARIABLE("a_8", false, "u64", uint64_t, 5);
-		CHECK_VALUED_VARIABLE("a_9", false, "u64", uint64_t, 5);
-		CHECK_VALUED_VARIABLE("a_10", false, "u64", uint64_t, 5);
+		CHECK_VALUED_VARIABLE("a_2", false, "u64", uint64_t, 4);
+		CHECK_VALUED_VARIABLE("a_3", false, "u64", uint64_t, 4);
+		CHECK_VALUED_VARIABLE("a_4", false, "u64", uint64_t, 4);
+		CHECK_VALUED_VARIABLE("a_5", false, "u64", uint64_t, 4);
 	}
 
 	{
-		auto assignation =
-			build_ast_test("a_1 = 3;", ale::parser::rule_e::Parse_Assignation);
+		auto assignation = build_ast_test(
+			"a_{2} , ... , a_{4} = 3;", ale::parser::rule_e::Parse_Assignation
+		);
 		REQUIRE(assignation.has_value());
 		auto assignation_node = std::move(*assignation);
 
@@ -102,21 +93,16 @@ TEST_CASE("let a_{1} , ... , a_{10}: u64 = 5; a_{1} = 4; a_1 = 3;")
 		REQUIRE(eval_ass.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
-		CHECK_VALUED_VARIABLE("a_1", false, "u64", uint64_t, 3);
-		CHECK_VALUED_VARIABLE("a_2", false, "u64", uint64_t, 5);
-		CHECK_VALUED_VARIABLE("a_3", false, "u64", uint64_t, 5);
-		CHECK_VALUED_VARIABLE("a_4", false, "u64", uint64_t, 5);
-		CHECK_VALUED_VARIABLE("a_5", false, "u64", uint64_t, 5);
-		CHECK_VALUED_VARIABLE("a_6", false, "u64", uint64_t, 5);
-		CHECK_VALUED_VARIABLE("a_7", false, "u64", uint64_t, 5);
-		CHECK_VALUED_VARIABLE("a_8", false, "u64", uint64_t, 5);
-		CHECK_VALUED_VARIABLE("a_9", false, "u64", uint64_t, 5);
-		CHECK_VALUED_VARIABLE("a_10", false, "u64", uint64_t, 5);
+		CHECK_VALUED_VARIABLE("a_1", false, "u64", uint64_t, 4);
+		CHECK_VALUED_VARIABLE("a_2", false, "u64", uint64_t, 3);
+		CHECK_VALUED_VARIABLE("a_3", false, "u64", uint64_t, 3);
+		CHECK_VALUED_VARIABLE("a_4", false, "u64", uint64_t, 3);
+		CHECK_VALUED_VARIABLE("a_5", false, "u64", uint64_t, 4);
 	}
 }
 
 // clang-format off
-TEST_CASE("let a_{1} , ... , a_{10}: u32 = 5; a_{1} = 4; a_1 = 3;")
+TEST_CASE("let a_{1} , ... , a_{5}: u32 = 5; a_{1} , ... , a_{5} = 4; a_{2} , ... , a_{4} = 3;")
 // clang-format on
 {
 	intlib::memory::Memory mem;
@@ -126,7 +112,7 @@ TEST_CASE("let a_{1} , ... , a_{10}: u32 = 5; a_{1} = 4; a_1 = 3;")
 
 	{
 		auto declaration = build_ast_test(
-			"let a_{1} , ... , a_{10}: u32 = 5;",
+			"let a_{1} , ... , a_{5}: u32 = 5;",
 			ale::parser::rule_e::Parse_Declaration
 		);
 		REQUIRE(declaration.has_value());
@@ -141,16 +127,11 @@ TEST_CASE("let a_{1} , ... , a_{10}: u32 = 5; a_{1} = 4; a_1 = 3;")
 		CHECK_VALUED_VARIABLE("a_3", false, "u32", uint32_t, 5);
 		CHECK_VALUED_VARIABLE("a_4", false, "u32", uint32_t, 5);
 		CHECK_VALUED_VARIABLE("a_5", false, "u32", uint32_t, 5);
-		CHECK_VALUED_VARIABLE("a_6", false, "u32", uint32_t, 5);
-		CHECK_VALUED_VARIABLE("a_7", false, "u32", uint32_t, 5);
-		CHECK_VALUED_VARIABLE("a_8", false, "u32", uint32_t, 5);
-		CHECK_VALUED_VARIABLE("a_9", false, "u32", uint32_t, 5);
-		CHECK_VALUED_VARIABLE("a_10", false, "u32", uint32_t, 5);
 	}
 
 	{
 		auto assignation = build_ast_test(
-			"a_{1} = 4;", ale::parser::rule_e::Parse_Assignation
+			"a_{1} , ... , a_{5} = 4;", ale::parser::rule_e::Parse_Assignation
 		);
 		REQUIRE(assignation.has_value());
 		auto assignation_node = std::move(*assignation);
@@ -161,20 +142,16 @@ TEST_CASE("let a_{1} , ... , a_{10}: u32 = 5; a_{1} = 4; a_1 = 3;")
 		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		CHECK_VALUED_VARIABLE("a_1", false, "u32", uint32_t, 4);
-		CHECK_VALUED_VARIABLE("a_2", false, "u32", uint32_t, 5);
-		CHECK_VALUED_VARIABLE("a_3", false, "u32", uint32_t, 5);
-		CHECK_VALUED_VARIABLE("a_4", false, "u32", uint32_t, 5);
-		CHECK_VALUED_VARIABLE("a_5", false, "u32", uint32_t, 5);
-		CHECK_VALUED_VARIABLE("a_6", false, "u32", uint32_t, 5);
-		CHECK_VALUED_VARIABLE("a_7", false, "u32", uint32_t, 5);
-		CHECK_VALUED_VARIABLE("a_8", false, "u32", uint32_t, 5);
-		CHECK_VALUED_VARIABLE("a_9", false, "u32", uint32_t, 5);
-		CHECK_VALUED_VARIABLE("a_10", false, "u32", uint32_t, 5);
+		CHECK_VALUED_VARIABLE("a_2", false, "u32", uint32_t, 4);
+		CHECK_VALUED_VARIABLE("a_3", false, "u32", uint32_t, 4);
+		CHECK_VALUED_VARIABLE("a_4", false, "u32", uint32_t, 4);
+		CHECK_VALUED_VARIABLE("a_5", false, "u32", uint32_t, 4);
 	}
 
 	{
-		auto assignation =
-			build_ast_test("a_1 = 3;", ale::parser::rule_e::Parse_Assignation);
+		auto assignation = build_ast_test(
+			"a_{2} , ... , a_{4} = 3;", ale::parser::rule_e::Parse_Assignation
+		);
 		REQUIRE(assignation.has_value());
 		auto assignation_node = std::move(*assignation);
 
@@ -183,21 +160,16 @@ TEST_CASE("let a_{1} , ... , a_{10}: u32 = 5; a_{1} = 4; a_1 = 3;")
 		REQUIRE(eval_ass.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
-		CHECK_VALUED_VARIABLE("a_1", false, "u32", uint32_t, 3);
-		CHECK_VALUED_VARIABLE("a_2", false, "u32", uint32_t, 5);
-		CHECK_VALUED_VARIABLE("a_3", false, "u32", uint32_t, 5);
-		CHECK_VALUED_VARIABLE("a_4", false, "u32", uint32_t, 5);
-		CHECK_VALUED_VARIABLE("a_5", false, "u32", uint32_t, 5);
-		CHECK_VALUED_VARIABLE("a_6", false, "u32", uint32_t, 5);
-		CHECK_VALUED_VARIABLE("a_7", false, "u32", uint32_t, 5);
-		CHECK_VALUED_VARIABLE("a_8", false, "u32", uint32_t, 5);
-		CHECK_VALUED_VARIABLE("a_9", false, "u32", uint32_t, 5);
-		CHECK_VALUED_VARIABLE("a_10", false, "u32", uint32_t, 5);
+		CHECK_VALUED_VARIABLE("a_1", false, "u32", uint32_t, 4);
+		CHECK_VALUED_VARIABLE("a_2", false, "u32", uint32_t, 3);
+		CHECK_VALUED_VARIABLE("a_3", false, "u32", uint32_t, 3);
+		CHECK_VALUED_VARIABLE("a_4", false, "u32", uint32_t, 3);
+		CHECK_VALUED_VARIABLE("a_5", false, "u32", uint32_t, 4);
 	}
 }
 
 // clang-format off
-TEST_CASE("let a_{1} , ... , a_{10}: u16 = 5; a_{1} = 4; a_1 = 3;")
+TEST_CASE("let a_{1} , ... , a_{5}: u16 = 5; a_{1} , ... , a_{5} = 4; a_{2} , ... , a_{4} = 3;")
 // clang-format on
 {
 	intlib::memory::Memory mem;
@@ -207,7 +179,7 @@ TEST_CASE("let a_{1} , ... , a_{10}: u16 = 5; a_{1} = 4; a_1 = 3;")
 
 	{
 		auto declaration = build_ast_test(
-			"let a_{1} , ... , a_{10}: u16 = 5;",
+			"let a_{1} , ... , a_{5}: u16 = 5;",
 			ale::parser::rule_e::Parse_Declaration
 		);
 		REQUIRE(declaration.has_value());
@@ -222,16 +194,11 @@ TEST_CASE("let a_{1} , ... , a_{10}: u16 = 5; a_{1} = 4; a_1 = 3;")
 		CHECK_VALUED_VARIABLE("a_3", false, "u16", uint16_t, 5);
 		CHECK_VALUED_VARIABLE("a_4", false, "u16", uint16_t, 5);
 		CHECK_VALUED_VARIABLE("a_5", false, "u16", uint16_t, 5);
-		CHECK_VALUED_VARIABLE("a_6", false, "u16", uint16_t, 5);
-		CHECK_VALUED_VARIABLE("a_7", false, "u16", uint16_t, 5);
-		CHECK_VALUED_VARIABLE("a_8", false, "u16", uint16_t, 5);
-		CHECK_VALUED_VARIABLE("a_9", false, "u16", uint16_t, 5);
-		CHECK_VALUED_VARIABLE("a_10", false, "u16", uint16_t, 5);
 	}
 
 	{
 		auto assignation = build_ast_test(
-			"a_{1} = 4;", ale::parser::rule_e::Parse_Assignation
+			"a_{1} , ... , a_{5} = 4;", ale::parser::rule_e::Parse_Assignation
 		);
 		REQUIRE(assignation.has_value());
 		auto assignation_node = std::move(*assignation);
@@ -242,20 +209,16 @@ TEST_CASE("let a_{1} , ... , a_{10}: u16 = 5; a_{1} = 4; a_1 = 3;")
 		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		CHECK_VALUED_VARIABLE("a_1", false, "u16", uint16_t, 4);
-		CHECK_VALUED_VARIABLE("a_2", false, "u16", uint16_t, 5);
-		CHECK_VALUED_VARIABLE("a_3", false, "u16", uint16_t, 5);
-		CHECK_VALUED_VARIABLE("a_4", false, "u16", uint16_t, 5);
-		CHECK_VALUED_VARIABLE("a_5", false, "u16", uint16_t, 5);
-		CHECK_VALUED_VARIABLE("a_6", false, "u16", uint16_t, 5);
-		CHECK_VALUED_VARIABLE("a_7", false, "u16", uint16_t, 5);
-		CHECK_VALUED_VARIABLE("a_8", false, "u16", uint16_t, 5);
-		CHECK_VALUED_VARIABLE("a_9", false, "u16", uint16_t, 5);
-		CHECK_VALUED_VARIABLE("a_10", false, "u16", uint16_t, 5);
+		CHECK_VALUED_VARIABLE("a_2", false, "u16", uint16_t, 4);
+		CHECK_VALUED_VARIABLE("a_3", false, "u16", uint16_t, 4);
+		CHECK_VALUED_VARIABLE("a_4", false, "u16", uint16_t, 4);
+		CHECK_VALUED_VARIABLE("a_5", false, "u16", uint16_t, 4);
 	}
 
 	{
-		auto assignation =
-			build_ast_test("a_1 = 3;", ale::parser::rule_e::Parse_Assignation);
+		auto assignation = build_ast_test(
+			"a_{2} , ... , a_{4} = 3;", ale::parser::rule_e::Parse_Assignation
+		);
 		REQUIRE(assignation.has_value());
 		auto assignation_node = std::move(*assignation);
 
@@ -264,21 +227,16 @@ TEST_CASE("let a_{1} , ... , a_{10}: u16 = 5; a_{1} = 4; a_1 = 3;")
 		REQUIRE(eval_ass.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
-		CHECK_VALUED_VARIABLE("a_1", false, "u16", uint16_t, 3);
-		CHECK_VALUED_VARIABLE("a_2", false, "u16", uint16_t, 5);
-		CHECK_VALUED_VARIABLE("a_3", false, "u16", uint16_t, 5);
-		CHECK_VALUED_VARIABLE("a_4", false, "u16", uint16_t, 5);
-		CHECK_VALUED_VARIABLE("a_5", false, "u16", uint16_t, 5);
-		CHECK_VALUED_VARIABLE("a_6", false, "u16", uint16_t, 5);
-		CHECK_VALUED_VARIABLE("a_7", false, "u16", uint16_t, 5);
-		CHECK_VALUED_VARIABLE("a_8", false, "u16", uint16_t, 5);
-		CHECK_VALUED_VARIABLE("a_9", false, "u16", uint16_t, 5);
-		CHECK_VALUED_VARIABLE("a_10", false, "u16", uint16_t, 5);
+		CHECK_VALUED_VARIABLE("a_1", false, "u16", uint16_t, 4);
+		CHECK_VALUED_VARIABLE("a_2", false, "u16", uint16_t, 3);
+		CHECK_VALUED_VARIABLE("a_3", false, "u16", uint16_t, 3);
+		CHECK_VALUED_VARIABLE("a_4", false, "u16", uint16_t, 3);
+		CHECK_VALUED_VARIABLE("a_5", false, "u16", uint16_t, 4);
 	}
 }
 
 // clang-format off
-TEST_CASE("let a_{1} , ... , a_{10}: u8 = 5; a_{1} = 4; a_1 = 3;")
+TEST_CASE("let a_{1} , ... , a_{5}: u8 = 5; a_{1} , ... , a_{5} = 4; a_{2} , ... , a_{4} = 3;")
 // clang-format on
 {
 	intlib::memory::Memory mem;
@@ -288,7 +246,7 @@ TEST_CASE("let a_{1} , ... , a_{10}: u8 = 5; a_{1} = 4; a_1 = 3;")
 
 	{
 		auto declaration = build_ast_test(
-			"let a_{1} , ... , a_{10}: u8 = 5;",
+			"let a_{1} , ... , a_{5}: u8 = 5;",
 			ale::parser::rule_e::Parse_Declaration
 		);
 		REQUIRE(declaration.has_value());
@@ -303,16 +261,11 @@ TEST_CASE("let a_{1} , ... , a_{10}: u8 = 5; a_{1} = 4; a_1 = 3;")
 		CHECK_VALUED_VARIABLE("a_3", false, "u8", uint8_t, 5);
 		CHECK_VALUED_VARIABLE("a_4", false, "u8", uint8_t, 5);
 		CHECK_VALUED_VARIABLE("a_5", false, "u8", uint8_t, 5);
-		CHECK_VALUED_VARIABLE("a_6", false, "u8", uint8_t, 5);
-		CHECK_VALUED_VARIABLE("a_7", false, "u8", uint8_t, 5);
-		CHECK_VALUED_VARIABLE("a_8", false, "u8", uint8_t, 5);
-		CHECK_VALUED_VARIABLE("a_9", false, "u8", uint8_t, 5);
-		CHECK_VALUED_VARIABLE("a_10", false, "u8", uint8_t, 5);
 	}
 
 	{
 		auto assignation = build_ast_test(
-			"a_{1} = 4;", ale::parser::rule_e::Parse_Assignation
+			"a_{1} , ... , a_{5} = 4;", ale::parser::rule_e::Parse_Assignation
 		);
 		REQUIRE(assignation.has_value());
 		auto assignation_node = std::move(*assignation);
@@ -323,20 +276,16 @@ TEST_CASE("let a_{1} , ... , a_{10}: u8 = 5; a_{1} = 4; a_1 = 3;")
 		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		CHECK_VALUED_VARIABLE("a_1", false, "u8", uint8_t, 4);
-		CHECK_VALUED_VARIABLE("a_2", false, "u8", uint8_t, 5);
-		CHECK_VALUED_VARIABLE("a_3", false, "u8", uint8_t, 5);
-		CHECK_VALUED_VARIABLE("a_4", false, "u8", uint8_t, 5);
-		CHECK_VALUED_VARIABLE("a_5", false, "u8", uint8_t, 5);
-		CHECK_VALUED_VARIABLE("a_6", false, "u8", uint8_t, 5);
-		CHECK_VALUED_VARIABLE("a_7", false, "u8", uint8_t, 5);
-		CHECK_VALUED_VARIABLE("a_8", false, "u8", uint8_t, 5);
-		CHECK_VALUED_VARIABLE("a_9", false, "u8", uint8_t, 5);
-		CHECK_VALUED_VARIABLE("a_10", false, "u8", uint8_t, 5);
+		CHECK_VALUED_VARIABLE("a_2", false, "u8", uint8_t, 4);
+		CHECK_VALUED_VARIABLE("a_3", false, "u8", uint8_t, 4);
+		CHECK_VALUED_VARIABLE("a_4", false, "u8", uint8_t, 4);
+		CHECK_VALUED_VARIABLE("a_5", false, "u8", uint8_t, 4);
 	}
 
 	{
-		auto assignation =
-			build_ast_test("a_1 = 3;", ale::parser::rule_e::Parse_Assignation);
+		auto assignation = build_ast_test(
+			"a_{2} , ... , a_{4} = 3;", ale::parser::rule_e::Parse_Assignation
+		);
 		REQUIRE(assignation.has_value());
 		auto assignation_node = std::move(*assignation);
 
@@ -345,21 +294,16 @@ TEST_CASE("let a_{1} , ... , a_{10}: u8 = 5; a_{1} = 4; a_1 = 3;")
 		REQUIRE(eval_ass.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
-		CHECK_VALUED_VARIABLE("a_1", false, "u8", uint8_t, 3);
-		CHECK_VALUED_VARIABLE("a_2", false, "u8", uint8_t, 5);
-		CHECK_VALUED_VARIABLE("a_3", false, "u8", uint8_t, 5);
-		CHECK_VALUED_VARIABLE("a_4", false, "u8", uint8_t, 5);
-		CHECK_VALUED_VARIABLE("a_5", false, "u8", uint8_t, 5);
-		CHECK_VALUED_VARIABLE("a_6", false, "u8", uint8_t, 5);
-		CHECK_VALUED_VARIABLE("a_7", false, "u8", uint8_t, 5);
-		CHECK_VALUED_VARIABLE("a_8", false, "u8", uint8_t, 5);
-		CHECK_VALUED_VARIABLE("a_9", false, "u8", uint8_t, 5);
-		CHECK_VALUED_VARIABLE("a_10", false, "u8", uint8_t, 5);
+		CHECK_VALUED_VARIABLE("a_1", false, "u8", uint8_t, 4);
+		CHECK_VALUED_VARIABLE("a_2", false, "u8", uint8_t, 3);
+		CHECK_VALUED_VARIABLE("a_3", false, "u8", uint8_t, 3);
+		CHECK_VALUED_VARIABLE("a_4", false, "u8", uint8_t, 3);
+		CHECK_VALUED_VARIABLE("a_5", false, "u8", uint8_t, 4);
 	}
 }
 
 // clang-format off
-TEST_CASE("let a_{1} , ... , a_{10}: i64 = -5; a_{1} = -4; a_1 = -3;")
+TEST_CASE("let a_{1} , ... , a_{5}: i64 = -5; a_{1} , ... , a_{5} = -4; a_{2} , ... , a_{4} = -3;")
 // clang-format on
 {
 	intlib::memory::Memory mem;
@@ -369,7 +313,7 @@ TEST_CASE("let a_{1} , ... , a_{10}: i64 = -5; a_{1} = -4; a_1 = -3;")
 
 	{
 		auto declaration = build_ast_test(
-			"let a_{1} , ... , a_{10}: i64 = -5;",
+			"let a_{1} , ... , a_{5}: i64 = -5;",
 			ale::parser::rule_e::Parse_Declaration
 		);
 		REQUIRE(declaration.has_value());
@@ -384,16 +328,11 @@ TEST_CASE("let a_{1} , ... , a_{10}: i64 = -5; a_{1} = -4; a_1 = -3;")
 		CHECK_VALUED_VARIABLE("a_3", false, "i64", int64_t, -5);
 		CHECK_VALUED_VARIABLE("a_4", false, "i64", int64_t, -5);
 		CHECK_VALUED_VARIABLE("a_5", false, "i64", int64_t, -5);
-		CHECK_VALUED_VARIABLE("a_6", false, "i64", int64_t, -5);
-		CHECK_VALUED_VARIABLE("a_7", false, "i64", int64_t, -5);
-		CHECK_VALUED_VARIABLE("a_8", false, "i64", int64_t, -5);
-		CHECK_VALUED_VARIABLE("a_9", false, "i64", int64_t, -5);
-		CHECK_VALUED_VARIABLE("a_10", false, "i64", int64_t, -5);
 	}
 
 	{
 		auto assignation = build_ast_test(
-			"a_{1} = -4;", ale::parser::rule_e::Parse_Assignation
+			"a_{1} , ... , a_{5} = -4;", ale::parser::rule_e::Parse_Assignation
 		);
 		REQUIRE(assignation.has_value());
 		auto assignation_node = std::move(*assignation);
@@ -404,20 +343,16 @@ TEST_CASE("let a_{1} , ... , a_{10}: i64 = -5; a_{1} = -4; a_1 = -3;")
 		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		CHECK_VALUED_VARIABLE("a_1", false, "i64", int64_t, -4);
-		CHECK_VALUED_VARIABLE("a_2", false, "i64", int64_t, -5);
-		CHECK_VALUED_VARIABLE("a_3", false, "i64", int64_t, -5);
-		CHECK_VALUED_VARIABLE("a_4", false, "i64", int64_t, -5);
-		CHECK_VALUED_VARIABLE("a_5", false, "i64", int64_t, -5);
-		CHECK_VALUED_VARIABLE("a_6", false, "i64", int64_t, -5);
-		CHECK_VALUED_VARIABLE("a_7", false, "i64", int64_t, -5);
-		CHECK_VALUED_VARIABLE("a_8", false, "i64", int64_t, -5);
-		CHECK_VALUED_VARIABLE("a_9", false, "i64", int64_t, -5);
-		CHECK_VALUED_VARIABLE("a_10", false, "i64", int64_t, -5);
+		CHECK_VALUED_VARIABLE("a_2", false, "i64", int64_t, -4);
+		CHECK_VALUED_VARIABLE("a_3", false, "i64", int64_t, -4);
+		CHECK_VALUED_VARIABLE("a_4", false, "i64", int64_t, -4);
+		CHECK_VALUED_VARIABLE("a_5", false, "i64", int64_t, -4);
 	}
 
 	{
-		auto assignation =
-			build_ast_test("a_1 = -3;", ale::parser::rule_e::Parse_Assignation);
+		auto assignation = build_ast_test(
+			"a_{2} , ... , a_{4} = -3;", ale::parser::rule_e::Parse_Assignation
+		);
 		REQUIRE(assignation.has_value());
 		auto assignation_node = std::move(*assignation);
 
@@ -426,21 +361,16 @@ TEST_CASE("let a_{1} , ... , a_{10}: i64 = -5; a_{1} = -4; a_1 = -3;")
 		REQUIRE(eval_ass.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
-		CHECK_VALUED_VARIABLE("a_1", false, "i64", int64_t, -3);
-		CHECK_VALUED_VARIABLE("a_2", false, "i64", int64_t, -5);
-		CHECK_VALUED_VARIABLE("a_3", false, "i64", int64_t, -5);
-		CHECK_VALUED_VARIABLE("a_4", false, "i64", int64_t, -5);
-		CHECK_VALUED_VARIABLE("a_5", false, "i64", int64_t, -5);
-		CHECK_VALUED_VARIABLE("a_6", false, "i64", int64_t, -5);
-		CHECK_VALUED_VARIABLE("a_7", false, "i64", int64_t, -5);
-		CHECK_VALUED_VARIABLE("a_8", false, "i64", int64_t, -5);
-		CHECK_VALUED_VARIABLE("a_9", false, "i64", int64_t, -5);
-		CHECK_VALUED_VARIABLE("a_10", false, "i64", int64_t, -5);
+		CHECK_VALUED_VARIABLE("a_1", false, "i64", int64_t, -4);
+		CHECK_VALUED_VARIABLE("a_2", false, "i64", int64_t, -3);
+		CHECK_VALUED_VARIABLE("a_3", false, "i64", int64_t, -3);
+		CHECK_VALUED_VARIABLE("a_4", false, "i64", int64_t, -3);
+		CHECK_VALUED_VARIABLE("a_5", false, "i64", int64_t, -4);
 	}
 }
 
 // clang-format off
-TEST_CASE("let a_{1} , ... , a_{10}: i32 = -5; a_{1} = -4; a_1 = -3;")
+TEST_CASE("let a_{1} , ... , a_{5}: i32 = -5; a_{1} , ... , a_{5} = -4; a_{2} , ... , a_{4} = -3;")
 // clang-format on
 {
 	intlib::memory::Memory mem;
@@ -450,7 +380,7 @@ TEST_CASE("let a_{1} , ... , a_{10}: i32 = -5; a_{1} = -4; a_1 = -3;")
 
 	{
 		auto declaration = build_ast_test(
-			"let a_{1} , ... , a_{10}: i32 = -5;",
+			"let a_{1} , ... , a_{5}: i32 = -5;",
 			ale::parser::rule_e::Parse_Declaration
 		);
 		REQUIRE(declaration.has_value());
@@ -465,16 +395,11 @@ TEST_CASE("let a_{1} , ... , a_{10}: i32 = -5; a_{1} = -4; a_1 = -3;")
 		CHECK_VALUED_VARIABLE("a_3", false, "i32", int32_t, -5);
 		CHECK_VALUED_VARIABLE("a_4", false, "i32", int32_t, -5);
 		CHECK_VALUED_VARIABLE("a_5", false, "i32", int32_t, -5);
-		CHECK_VALUED_VARIABLE("a_6", false, "i32", int32_t, -5);
-		CHECK_VALUED_VARIABLE("a_7", false, "i32", int32_t, -5);
-		CHECK_VALUED_VARIABLE("a_8", false, "i32", int32_t, -5);
-		CHECK_VALUED_VARIABLE("a_9", false, "i32", int32_t, -5);
-		CHECK_VALUED_VARIABLE("a_10", false, "i32", int32_t, -5);
 	}
 
 	{
 		auto assignation = build_ast_test(
-			"a_{1} = -4;", ale::parser::rule_e::Parse_Assignation
+			"a_{1} , ... , a_{5} = -4;", ale::parser::rule_e::Parse_Assignation
 		);
 		REQUIRE(assignation.has_value());
 		auto assignation_node = std::move(*assignation);
@@ -485,20 +410,16 @@ TEST_CASE("let a_{1} , ... , a_{10}: i32 = -5; a_{1} = -4; a_1 = -3;")
 		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		CHECK_VALUED_VARIABLE("a_1", false, "i32", int32_t, -4);
-		CHECK_VALUED_VARIABLE("a_2", false, "i32", int32_t, -5);
-		CHECK_VALUED_VARIABLE("a_3", false, "i32", int32_t, -5);
-		CHECK_VALUED_VARIABLE("a_4", false, "i32", int32_t, -5);
-		CHECK_VALUED_VARIABLE("a_5", false, "i32", int32_t, -5);
-		CHECK_VALUED_VARIABLE("a_6", false, "i32", int32_t, -5);
-		CHECK_VALUED_VARIABLE("a_7", false, "i32", int32_t, -5);
-		CHECK_VALUED_VARIABLE("a_8", false, "i32", int32_t, -5);
-		CHECK_VALUED_VARIABLE("a_9", false, "i32", int32_t, -5);
-		CHECK_VALUED_VARIABLE("a_10", false, "i32", int32_t, -5);
+		CHECK_VALUED_VARIABLE("a_2", false, "i32", int32_t, -4);
+		CHECK_VALUED_VARIABLE("a_3", false, "i32", int32_t, -4);
+		CHECK_VALUED_VARIABLE("a_4", false, "i32", int32_t, -4);
+		CHECK_VALUED_VARIABLE("a_5", false, "i32", int32_t, -4);
 	}
 
 	{
-		auto assignation =
-			build_ast_test("a_1 = -3;", ale::parser::rule_e::Parse_Assignation);
+		auto assignation = build_ast_test(
+			"a_{2} , ... , a_{4} = -3;", ale::parser::rule_e::Parse_Assignation
+		);
 		REQUIRE(assignation.has_value());
 		auto assignation_node = std::move(*assignation);
 
@@ -507,21 +428,16 @@ TEST_CASE("let a_{1} , ... , a_{10}: i32 = -5; a_{1} = -4; a_1 = -3;")
 		REQUIRE(eval_ass.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
-		CHECK_VALUED_VARIABLE("a_1", false, "i32", int32_t, -3);
-		CHECK_VALUED_VARIABLE("a_2", false, "i32", int32_t, -5);
-		CHECK_VALUED_VARIABLE("a_3", false, "i32", int32_t, -5);
-		CHECK_VALUED_VARIABLE("a_4", false, "i32", int32_t, -5);
-		CHECK_VALUED_VARIABLE("a_5", false, "i32", int32_t, -5);
-		CHECK_VALUED_VARIABLE("a_6", false, "i32", int32_t, -5);
-		CHECK_VALUED_VARIABLE("a_7", false, "i32", int32_t, -5);
-		CHECK_VALUED_VARIABLE("a_8", false, "i32", int32_t, -5);
-		CHECK_VALUED_VARIABLE("a_9", false, "i32", int32_t, -5);
-		CHECK_VALUED_VARIABLE("a_10", false, "i32", int32_t, -5);
+		CHECK_VALUED_VARIABLE("a_1", false, "i32", int32_t, -4);
+		CHECK_VALUED_VARIABLE("a_2", false, "i32", int32_t, -3);
+		CHECK_VALUED_VARIABLE("a_3", false, "i32", int32_t, -3);
+		CHECK_VALUED_VARIABLE("a_4", false, "i32", int32_t, -3);
+		CHECK_VALUED_VARIABLE("a_5", false, "i32", int32_t, -4);
 	}
 }
 
 // clang-format off
-TEST_CASE("let a_{1} , ... , a_{10}: i16 = -5; a_{1} = -4; a_1 = -3;")
+TEST_CASE("let a_{1} , ... , a_{5}: i16 = -5; a_{1} , ... , a_{5} = -4; a_{2} , ... , a_{4} = -3;")
 // clang-format on
 {
 	intlib::memory::Memory mem;
@@ -531,7 +447,7 @@ TEST_CASE("let a_{1} , ... , a_{10}: i16 = -5; a_{1} = -4; a_1 = -3;")
 
 	{
 		auto declaration = build_ast_test(
-			"let a_{1} , ... , a_{10}: i16 = -5;",
+			"let a_{1} , ... , a_{5}: i16 = -5;",
 			ale::parser::rule_e::Parse_Declaration
 		);
 		REQUIRE(declaration.has_value());
@@ -546,16 +462,11 @@ TEST_CASE("let a_{1} , ... , a_{10}: i16 = -5; a_{1} = -4; a_1 = -3;")
 		CHECK_VALUED_VARIABLE("a_3", false, "i16", int16_t, -5);
 		CHECK_VALUED_VARIABLE("a_4", false, "i16", int16_t, -5);
 		CHECK_VALUED_VARIABLE("a_5", false, "i16", int16_t, -5);
-		CHECK_VALUED_VARIABLE("a_6", false, "i16", int16_t, -5);
-		CHECK_VALUED_VARIABLE("a_7", false, "i16", int16_t, -5);
-		CHECK_VALUED_VARIABLE("a_8", false, "i16", int16_t, -5);
-		CHECK_VALUED_VARIABLE("a_9", false, "i16", int16_t, -5);
-		CHECK_VALUED_VARIABLE("a_10", false, "i16", int16_t, -5);
 	}
 
 	{
 		auto assignation = build_ast_test(
-			"a_{1} = -4;", ale::parser::rule_e::Parse_Assignation
+			"a_{1} , ... , a_{5} = -4;", ale::parser::rule_e::Parse_Assignation
 		);
 		REQUIRE(assignation.has_value());
 		auto assignation_node = std::move(*assignation);
@@ -566,20 +477,16 @@ TEST_CASE("let a_{1} , ... , a_{10}: i16 = -5; a_{1} = -4; a_1 = -3;")
 		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		CHECK_VALUED_VARIABLE("a_1", false, "i16", int16_t, -4);
-		CHECK_VALUED_VARIABLE("a_2", false, "i16", int16_t, -5);
-		CHECK_VALUED_VARIABLE("a_3", false, "i16", int16_t, -5);
-		CHECK_VALUED_VARIABLE("a_4", false, "i16", int16_t, -5);
-		CHECK_VALUED_VARIABLE("a_5", false, "i16", int16_t, -5);
-		CHECK_VALUED_VARIABLE("a_6", false, "i16", int16_t, -5);
-		CHECK_VALUED_VARIABLE("a_7", false, "i16", int16_t, -5);
-		CHECK_VALUED_VARIABLE("a_8", false, "i16", int16_t, -5);
-		CHECK_VALUED_VARIABLE("a_9", false, "i16", int16_t, -5);
-		CHECK_VALUED_VARIABLE("a_10", false, "i16", int16_t, -5);
+		CHECK_VALUED_VARIABLE("a_2", false, "i16", int16_t, -4);
+		CHECK_VALUED_VARIABLE("a_3", false, "i16", int16_t, -4);
+		CHECK_VALUED_VARIABLE("a_4", false, "i16", int16_t, -4);
+		CHECK_VALUED_VARIABLE("a_5", false, "i16", int16_t, -4);
 	}
 
 	{
-		auto assignation =
-			build_ast_test("a_1 = -3;", ale::parser::rule_e::Parse_Assignation);
+		auto assignation = build_ast_test(
+			"a_{2} , ... , a_{4} = -3;", ale::parser::rule_e::Parse_Assignation
+		);
 		REQUIRE(assignation.has_value());
 		auto assignation_node = std::move(*assignation);
 
@@ -588,21 +495,16 @@ TEST_CASE("let a_{1} , ... , a_{10}: i16 = -5; a_{1} = -4; a_1 = -3;")
 		REQUIRE(eval_ass.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
-		CHECK_VALUED_VARIABLE("a_1", false, "i16", int16_t, -3);
-		CHECK_VALUED_VARIABLE("a_2", false, "i16", int16_t, -5);
-		CHECK_VALUED_VARIABLE("a_3", false, "i16", int16_t, -5);
-		CHECK_VALUED_VARIABLE("a_4", false, "i16", int16_t, -5);
-		CHECK_VALUED_VARIABLE("a_5", false, "i16", int16_t, -5);
-		CHECK_VALUED_VARIABLE("a_6", false, "i16", int16_t, -5);
-		CHECK_VALUED_VARIABLE("a_7", false, "i16", int16_t, -5);
-		CHECK_VALUED_VARIABLE("a_8", false, "i16", int16_t, -5);
-		CHECK_VALUED_VARIABLE("a_9", false, "i16", int16_t, -5);
-		CHECK_VALUED_VARIABLE("a_10", false, "i16", int16_t, -5);
+		CHECK_VALUED_VARIABLE("a_1", false, "i16", int16_t, -4);
+		CHECK_VALUED_VARIABLE("a_2", false, "i16", int16_t, -3);
+		CHECK_VALUED_VARIABLE("a_3", false, "i16", int16_t, -3);
+		CHECK_VALUED_VARIABLE("a_4", false, "i16", int16_t, -3);
+		CHECK_VALUED_VARIABLE("a_5", false, "i16", int16_t, -4);
 	}
 }
 
 // clang-format off
-TEST_CASE("let a_{1} , ... , a_{10}: i8 = -5; a_{1} = -4; a_1 = -3;")
+TEST_CASE("let a_{1} , ... , a_{5}: i8 = -5; a_{1} , ... , a_{5} = -4; a_{2} , ... , a_{4} = -3;")
 // clang-format on
 {
 	intlib::memory::Memory mem;
@@ -612,7 +514,7 @@ TEST_CASE("let a_{1} , ... , a_{10}: i8 = -5; a_{1} = -4; a_1 = -3;")
 
 	{
 		auto declaration = build_ast_test(
-			"let a_{1} , ... , a_{10}: i8 = -5;",
+			"let a_{1} , ... , a_{5}: i8 = -5;",
 			ale::parser::rule_e::Parse_Declaration
 		);
 		REQUIRE(declaration.has_value());
@@ -627,16 +529,11 @@ TEST_CASE("let a_{1} , ... , a_{10}: i8 = -5; a_{1} = -4; a_1 = -3;")
 		CHECK_VALUED_VARIABLE("a_3", false, "i8", int8_t, -5);
 		CHECK_VALUED_VARIABLE("a_4", false, "i8", int8_t, -5);
 		CHECK_VALUED_VARIABLE("a_5", false, "i8", int8_t, -5);
-		CHECK_VALUED_VARIABLE("a_6", false, "i8", int8_t, -5);
-		CHECK_VALUED_VARIABLE("a_7", false, "i8", int8_t, -5);
-		CHECK_VALUED_VARIABLE("a_8", false, "i8", int8_t, -5);
-		CHECK_VALUED_VARIABLE("a_9", false, "i8", int8_t, -5);
-		CHECK_VALUED_VARIABLE("a_10", false, "i8", int8_t, -5);
 	}
 
 	{
 		auto assignation = build_ast_test(
-			"a_{1} = -4;", ale::parser::rule_e::Parse_Assignation
+			"a_{1} , ... , a_{5} = -4;", ale::parser::rule_e::Parse_Assignation
 		);
 		REQUIRE(assignation.has_value());
 		auto assignation_node = std::move(*assignation);
@@ -647,20 +544,16 @@ TEST_CASE("let a_{1} , ... , a_{10}: i8 = -5; a_{1} = -4; a_1 = -3;")
 		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		CHECK_VALUED_VARIABLE("a_1", false, "i8", int8_t, -4);
-		CHECK_VALUED_VARIABLE("a_2", false, "i8", int8_t, -5);
-		CHECK_VALUED_VARIABLE("a_3", false, "i8", int8_t, -5);
-		CHECK_VALUED_VARIABLE("a_4", false, "i8", int8_t, -5);
-		CHECK_VALUED_VARIABLE("a_5", false, "i8", int8_t, -5);
-		CHECK_VALUED_VARIABLE("a_6", false, "i8", int8_t, -5);
-		CHECK_VALUED_VARIABLE("a_7", false, "i8", int8_t, -5);
-		CHECK_VALUED_VARIABLE("a_8", false, "i8", int8_t, -5);
-		CHECK_VALUED_VARIABLE("a_9", false, "i8", int8_t, -5);
-		CHECK_VALUED_VARIABLE("a_10", false, "i8", int8_t, -5);
+		CHECK_VALUED_VARIABLE("a_2", false, "i8", int8_t, -4);
+		CHECK_VALUED_VARIABLE("a_3", false, "i8", int8_t, -4);
+		CHECK_VALUED_VARIABLE("a_4", false, "i8", int8_t, -4);
+		CHECK_VALUED_VARIABLE("a_5", false, "i8", int8_t, -4);
 	}
 
 	{
-		auto assignation =
-			build_ast_test("a_1 = -3;", ale::parser::rule_e::Parse_Assignation);
+		auto assignation = build_ast_test(
+			"a_{2} , ... , a_{4} = -3;", ale::parser::rule_e::Parse_Assignation
+		);
 		REQUIRE(assignation.has_value());
 		auto assignation_node = std::move(*assignation);
 
@@ -669,16 +562,11 @@ TEST_CASE("let a_{1} , ... , a_{10}: i8 = -5; a_{1} = -4; a_1 = -3;")
 		REQUIRE(eval_ass.has_value());
 		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
-		CHECK_VALUED_VARIABLE("a_1", false, "i8", int8_t, -3);
-		CHECK_VALUED_VARIABLE("a_2", false, "i8", int8_t, -5);
-		CHECK_VALUED_VARIABLE("a_3", false, "i8", int8_t, -5);
-		CHECK_VALUED_VARIABLE("a_4", false, "i8", int8_t, -5);
-		CHECK_VALUED_VARIABLE("a_5", false, "i8", int8_t, -5);
-		CHECK_VALUED_VARIABLE("a_6", false, "i8", int8_t, -5);
-		CHECK_VALUED_VARIABLE("a_7", false, "i8", int8_t, -5);
-		CHECK_VALUED_VARIABLE("a_8", false, "i8", int8_t, -5);
-		CHECK_VALUED_VARIABLE("a_9", false, "i8", int8_t, -5);
-		CHECK_VALUED_VARIABLE("a_10", false, "i8", int8_t, -5);
+		CHECK_VALUED_VARIABLE("a_1", false, "i8", int8_t, -4);
+		CHECK_VALUED_VARIABLE("a_2", false, "i8", int8_t, -3);
+		CHECK_VALUED_VARIABLE("a_3", false, "i8", int8_t, -3);
+		CHECK_VALUED_VARIABLE("a_4", false, "i8", int8_t, -3);
+		CHECK_VALUED_VARIABLE("a_5", false, "i8", int8_t, -4);
 	}
 }
 
