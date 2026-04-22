@@ -6,6 +6,9 @@ from oo2_utils import *
 
 ################################################################################
 
+a = variable("a")
+b = variable("b")
+
 a_1 = variable("a", [1])
 a_5 = variable("a", [5])
 sA = sequence(a_1, ",", a_5, [variable("a", [i]) for i in range(1, 6)])
@@ -62,4 +65,14 @@ with open("test_042.cpp", "w") as f:
         decl_sB = let(sB, t, [-100, "-5, ..., -1", -200, -300], [-100, [-5, -4, -3, -2, -1], -200, -300])
         generate_test_case(f, [decl_sB])
 
+    for t in all_utypes:
+        decl_sA = let([a, b], t, "1, 5", [1, 5])
+        decl_sD = let(sD, t, "a, ..., b", [1, 2, 3, 4, 5])
+        generate_test_case(f, [decl_sA, decl_sD])
+    
+    for t in all_itypes:
+        decl_sA = let([a, b], t, "-5, -1", [-5, -1])
+        decl_sD = let(sD, t, "a, ..., b", [-5, -4, -3, -2, -1])
+        generate_test_case(f, [decl_sA, decl_sD])
+    
     f.write("MAIN_TESTS;\n")

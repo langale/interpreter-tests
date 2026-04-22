@@ -6,6 +6,9 @@ from oo2_utils import *
 
 ################################################################################
 
+a = variable("a")
+b = variable("b")
+
 a_1 = variable("a", [1])
 a_5 = variable("a", [5])
 sA = sequence(a_1, ",", a_5, [variable("a", [i]) for i in range(1, 6)])
@@ -25,41 +28,52 @@ with open("test_242.cpp", "w") as f:
     print_header(f)
 
     for t in all_utypes:
-        decl_sA = let(sA, t, plus_values, plus_values)
-        decl_sD = let(sD, t, sA, plus_values)
+        decl_sA = const(sA, t, plus_values, plus_values)
+        decl_sD = const(sD, t, sA, plus_values)
         generate_test_case(f, [decl_sA, decl_sD])
     
     for t in all_itypes:
-        decl_sA = let(sA, t, minus_values, minus_values)
-        decl_sD = let(sD, t, sA, minus_values)
+        decl_sA = const(sA, t, minus_values, minus_values)
+        decl_sD = const(sD, t, sA, minus_values)
         generate_test_case(f, [decl_sA, decl_sD])
     
     for t in all_utypes:
-        decl_sA = let(sA, t, "1, ..., 5", [1, 2, 3, 4, 5])
-        decl_sD = let(sD, t, sA, [1, 2, 3, 4, 5])
+        decl_sA = const(sA, t, "1, ..., 5", [1, 2, 3, 4, 5])
+        decl_sD = const(sD, t, sA, [1, 2, 3, 4, 5])
         generate_test_case(f, [decl_sA, decl_sD])
     
     for t in all_itypes:
-        decl_sA = let(sA, t, "-5, ..., -1", [-5, -4, -3, -2, -1])
-        decl_sD = let(sD, t, sA, [-5, -4, -3, -2, -1])
+        decl_sA = const(sA, t, "-5, ..., -1", [-5, -4, -3, -2, -1])
+        decl_sD = const(sD, t, sA, [-5, -4, -3, -2, -1])
         generate_test_case(f, [decl_sA, decl_sD])
     
     for t in all_utypes:
-        decl_sA = let(sA, t, plus_values, plus_values)
-        decl_sB = let(sB, t, [100, sA, 200, 300], [100, plus_values, 200, 300])
+        decl_sA = const(sA, t, plus_values, plus_values)
+        decl_sB = const(sB, t, [100, sA, 200, 300], [100, plus_values, 200, 300])
         generate_test_case(f, [decl_sA, decl_sB])
     
     for t in all_itypes:
-        decl_sA = let(sA, t, minus_values, minus_values)
-        decl_sB = let(sB, t, [-100, sA, -200, -300], [-100, minus_values, -200, -300])
+        decl_sA = const(sA, t, minus_values, minus_values)
+        decl_sB = const(sB, t, [-100, sA, -200, -300], [-100, minus_values, -200, -300])
         generate_test_case(f, [decl_sA, decl_sB])
 
     for t in all_utypes:
-        decl_sB = let(sB, t, [100, "1, ..., 5", 200, 300], [100, [1, 2, 3, 4, 5], 200, 300])
+        decl_sB = const(sB, t, [100, "1, ..., 5", 200, 300], [100, [1, 2, 3, 4, 5], 200, 300])
         generate_test_case(f, [decl_sB])
     
     for t in all_itypes:
-        decl_sB = let(sB, t, [-100, "-5, ..., -1", -200, -300], [-100, [-5, -4, -3, -2, -1], -200, -300])
+        decl_sB = const(sB, t, [-100, "-5, ..., -1", -200, -300], [-100, [-5, -4, -3, -2, -1], -200, -300])
         generate_test_case(f, [decl_sB])
 
+    for t in all_utypes:
+        decl_sA = const([a, b], t, "1, 5", [1, 5])
+        decl_sD = const(sD, t, "a, ..., b", [1, 2, 3, 4, 5])
+        generate_test_case(f, [decl_sA, decl_sD])
+    
+    for t in all_itypes:
+        decl_sA = const([a, b], t, "-5, -1", [-5, -1])
+        decl_sD = const(sD, t, "a, ..., b", [-5, -4, -3, -2, -1])
+        decl_sD = const(sD, t, "a, ..., b", [-5, -4, -3, -2, -1])
+        generate_test_case(f, [decl_sA, decl_sD])
+    
     f.write("MAIN_TESTS;\n")
