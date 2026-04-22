@@ -9,9 +9,9 @@ from oo2_utils import *
 k = variable("k")
 z = variable("z")
 
-a_1 = variable("a_1", [1])
-b_5_6 = variable("b_5_6", [5, 6])
-c_9_10_1 = variable("c_9_10_1", [9, 10, 1])
+a_1 = variable("a", [1])
+b_5_6 = variable("b", [5, 6])
+c_9_10_1 = variable("c", [9, 10, 1])
 
 with open("test_234.cpp", "w") as f:
     print_header(f)
