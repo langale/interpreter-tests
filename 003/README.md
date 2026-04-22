@@ -42,6 +42,48 @@ Variables at the right hand side
 
 
 
+## `declare` statements
+
+
+### Right hand side: single values
+
+Literal values at the right hand side
+
+- `100`: (lhs) one simple variable
+- `101`: (lhs) one subscripted variable
+- `102`: (lhs) one variable sequence
+- `103`: (lhs) comma-separated simple variables
+- `104`: (lhs) comma-separated subscripted variables
+- `105`: (lhs) comma-separated variables plus sequences
+
+Variables at the right hand side
+
+- `110`: (lhs) one simple variable
+- `111`: (lhs) one subscripted variable
+- `112`: (lhs) one variable sequence
+- `113`: (lhs) comma-separated simple variables
+- `114`: (lhs) comma-separated subscripted variables
+- `115`: (lhs) comma-separated variables plus sequences
+
+
+### Right hand side: multiple values
+
+Literal values at the right hand side
+
+- `122`: (lhs) one variable sequence
+- `123`: (lhs) comma-separated simple variables
+- `124`: (lhs) comma-separated subscripted variables
+- `125`: (lhs) comma-separated variables plus sequences
+
+Variables at the right hand side
+
+- `132`: (lhs) one variable sequence
+- `133`: (lhs) comma-separated simple variables
+- `134`: (lhs) comma-separated subscripted variables
+- `135`: (lhs) comma-separated variables plus sequences
+
+
+
 
 
 
