@@ -2,46 +2,102 @@
 
 ## `let` statements
 
-Right hand side: single values
+### Right hand side: single values
 
-- `000`: (lhs) single variables
-- `001`: (lhs) subscripted variables
-- `002`: (lhs) variable sequences
-- `003`: (lhs) comma-separated values
+Literal values at the right hand side
 
-Right hand side: comma-separated values (no variable sequences)
+- `000`: (lhs) one simple variable
+- `001`: (lhs) one subscripted variable
+- `002`: (lhs) one variable sequence
+- `003`: (lhs) comma-separated simple variables
+- `004`: (lhs) comma-separated subscripted variables
+- `005`: (lhs) comma-separated variables plus sequences
 
-- `004`: (lhs) variable sequences
-- `005`: (lhs) comma-separated values
+Variables at the right hand side
 
-Right hand side: contains sequences
+- `010`: (lhs) one simple variable
+- `011`: (lhs) one subscripted variable
+- `012`: (lhs) one variable sequence
+- `013`: (lhs) comma-separated simple variables
+- `014`: (lhs) comma-separated subscripted variables
+- `015`: (lhs) comma-separated variables plus sequences
 
-- `006`: (lhs) variable sequences
-- `007`: (lhs) comma-separated values
+
+### Right hand side: multiple values
+
+Literal values at the right hand side
+
+- `022`: (lhs) one variable sequence
+- `023`: (lhs) comma-separated simple variables
+- `024`: (lhs) comma-separated subscripted variables
+- `025`: (lhs) comma-separated variables plus sequences
+
+Variables at the right hand side
+
+- `032`: (lhs) one variable sequence
+- `033`: (lhs) comma-separated simple variables
+- `034`: (lhs) comma-separated subscripted variables
+- `035`: (lhs) comma-separated variables plus sequences
+
+
+
 
 ## `declare` statements
 
-- `100`: (lhs) single variables
-- `101`: (lhs) subscripted variables
-- `102`: (lhs) variable sequences
-- `103`: (lhs) comma-separated values
+- `000`: (lhs) one simple variable
+- `001`: (lhs) one subscripted variable
+- `002`: (lhs) one variable sequence
+- `003`: (lhs) comma-separated simple variables
+- `004`: (lhs) comma-separated subscripted variables
+- `005`: (lhs) comma-separated variables plus sequences
+
+
+
+
+
 
 ## `const` statements
 
-- `200`: (lhs) single variables
-- `201`: (lhs) subscripted variables
-- `202`: (lhs) variable sequences
-- `203`: (lhs) comma-separated values
+### Right hand side: single values
 
-Right hand side: comma-separated values
+Literal values at the right hand side
 
-- `204`: (lhs) variable sequences
-- `205`: (lhs) comma-separated values
+- `200`: (lhs) one simple variable
+- `201`: (lhs) one subscripted variable
+- `202`: (lhs) one variable sequence
+- `203`: (lhs) comma-separated simple variables
+- `204`: (lhs) comma-separated subscripted variables
+- `205`: (lhs) comma-separated variables plus sequences
 
-Right hand side: sequences
+Variables at the right hand side
 
-- `206`: (lhs) contains variable sequences
-- `207`: (lhs) comma-separated values
+- `210`: (lhs) one simple variable
+- `211`: (lhs) one subscripted variable
+- `212`: (lhs) one variable sequence
+- `213`: (lhs) comma-separated simple variables
+- `214`: (lhs) comma-separated subscripted variables
+- `215`: (lhs) comma-separated variables plus sequences
+
+
+### Right hand side: multiple values
+
+Literal values at the right hand side
+
+- `222`: (lhs) one variable sequence
+- `223`: (lhs) comma-separated simple variables
+- `224`: (lhs) comma-separated subscripted variables
+- `225`: (lhs) comma-separated variables plus sequences
+
+Variables at the right hand side
+
+- `232`: (lhs) one variable sequence
+- `233`: (lhs) comma-separated simple variables
+- `234`: (lhs) comma-separated subscripted variables
+- `235`: (lhs) comma-separated variables plus sequences
+
+
+
+
 
 ## Errors
 

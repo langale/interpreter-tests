@@ -1,0 +1,43 @@
+import sys
+sys.path.append("../..")
+
+from gen_utils.utils import *
+
+def generate_test_case(f, decls):
+    decls_str = list(map(lambda d: make_declaration_line(d), decls))
+    test_case_line = " ".join(decls_str)
+    
+    f.write(
+    f"""{test_title_string(test_case_line)}
+    {{
+        intlib::memory::Memory mem;
+        mem.initialize();
+        intlib::ast::EvaluationContext ctx{{.memory = mem}};
+        CHECK(mem.is_current_scope_global());
+    """
+    )
+    
+    for i, decl in enumerate(decls):
+        
+        decl_line = decls_str[i]
+        f.write(f"""
+        {{
+        auto res = build_ast_test("{decl_line}", ale::parser::rule_e::Parse_Declaration);
+        REQUIRE(res.has_value());
+
+        auto n = std::move(*res);
+        const auto eval = intlib::ast::interpret_node(ctx, n);
+        REQUIRE(eval.has_value());
+
+        CHECK(intlib::detail::is_type<void>(*eval));
+
+        {make_declaration_check(decl)}
+        }}
+        """
+        )
+    
+    f.write(f"""
+    }}
+    
+    """
+    )

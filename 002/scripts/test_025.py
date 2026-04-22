@@ -1,0 +1,53 @@
+import sys
+sys.path.append("../..")
+
+from gen_utils.utils import *
+from oo2_utils import *
+
+################################################################################
+
+a = variable("a")
+a_1 = variable("a", [1])
+a_1_10 = variable("a", [1, 10])
+
+d_1 = variable("d", [1])
+d_5 = variable("d", [5])
+sD = sequence(d_1, ",", d_5, [variable("d", [i]) for i in range(1, 6)])
+
+b = variable("b")
+b_9 = variable("b", [9])
+
+c = variable("c")
+k_3_4 = variable("k", [3, 4])
+
+p10_to_p14 = list(range(10, 15))
+m14_to_m10 = list(range(-14, -9))
+
+with open("test_025.cpp", "w") as f:
+    print_header(f)
+
+    for t in all_utypes:
+        decl = let([a, sD, b], t, [1, p10_to_p14, 2], [1, p10_to_p14, 2])
+        generate_test_case(f, [decl])
+    
+    for t in all_itypes:
+        decl = let([a, sD, b], t, [-1, m14_to_m10, -2], [-1, m14_to_m10, -2])
+        generate_test_case(f, [decl])
+    
+    for t in all_utypes:
+        decl = let([a, b, sD, c], t, [1, 2, p10_to_p14, 3], [1, 2, p10_to_p14, 3])
+        generate_test_case(f, [decl])
+    
+    for t in all_itypes:
+        decl = let([a, b, sD, c], t, [-1, -2, m14_to_m10, -3], [-1, -2, m14_to_m10, -3])
+        generate_test_case(f, [decl])
+    
+    for t in all_utypes:
+        decl = let([k_3_4, b, sD, c], t, [1, 2, p10_to_p14, 3], [1, 2, p10_to_p14, 3])
+        generate_test_case(f, [decl])
+    
+    for t in all_itypes:
+        decl = let([k_3_4, b, sD, c], t, [-1, -2, m14_to_m10, -3], [-1, -2, m14_to_m10, -3])
+        generate_test_case(f, [decl])
+
+    f.write("MAIN_TESTS;\n")
