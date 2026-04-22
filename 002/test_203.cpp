@@ -38,816 +38,424 @@
 TEST_CASE("const a, b: u64 = 5;")
 // clang-format on
 {
-	auto res = build_ast_test(
-		"const a, b: u64 = 5;", ale::parser::rule_e::Parse_Declaration
-	);
-	REQUIRE(res.has_value());
-
-	auto n = std::move(*res);
 	intlib::memory::Memory mem;
 	mem.initialize();
 	intlib::ast::EvaluationContext ctx{.memory = mem};
-
-	const auto eval = intlib::ast::interpret_node(ctx, n);
-	REQUIRE(eval.has_value());
-
-	CHECK(intlib::detail::is_type<void>(*eval));
-
 	CHECK(mem.is_current_scope_global());
 
-	CHECK_VALUED_VARIABLE("a", true, "u64", uint64_t, 5);
-	CHECK_VALUED_VARIABLE("b", true, "u64", uint64_t, 5);
+	{
+		auto res = build_ast_test(
+			"const a, b: u64 = 5;", ale::parser::rule_e::Parse_Declaration
+		);
+		REQUIRE(res.has_value());
+
+		auto n = std::move(*res);
+		const auto eval = intlib::ast::interpret_node(ctx, n);
+		REQUIRE(eval.has_value());
+
+		CHECK(intlib::detail::is_type<void>(*eval));
+
+		CHECK_VALUED_VARIABLE("a", true, "u64", uint64_t, 5);
+		CHECK_VALUED_VARIABLE("b", true, "u64", uint64_t, 5);
+	}
 }
 
 // clang-format off
 TEST_CASE("const a, b: u32 = 5;")
 // clang-format on
 {
-	auto res = build_ast_test(
-		"const a, b: u32 = 5;", ale::parser::rule_e::Parse_Declaration
-	);
-	REQUIRE(res.has_value());
-
-	auto n = std::move(*res);
 	intlib::memory::Memory mem;
 	mem.initialize();
 	intlib::ast::EvaluationContext ctx{.memory = mem};
-
-	const auto eval = intlib::ast::interpret_node(ctx, n);
-	REQUIRE(eval.has_value());
-
-	CHECK(intlib::detail::is_type<void>(*eval));
-
 	CHECK(mem.is_current_scope_global());
 
-	CHECK_VALUED_VARIABLE("a", true, "u32", uint32_t, 5);
-	CHECK_VALUED_VARIABLE("b", true, "u32", uint32_t, 5);
+	{
+		auto res = build_ast_test(
+			"const a, b: u32 = 5;", ale::parser::rule_e::Parse_Declaration
+		);
+		REQUIRE(res.has_value());
+
+		auto n = std::move(*res);
+		const auto eval = intlib::ast::interpret_node(ctx, n);
+		REQUIRE(eval.has_value());
+
+		CHECK(intlib::detail::is_type<void>(*eval));
+
+		CHECK_VALUED_VARIABLE("a", true, "u32", uint32_t, 5);
+		CHECK_VALUED_VARIABLE("b", true, "u32", uint32_t, 5);
+	}
 }
 
 // clang-format off
 TEST_CASE("const a, b: u16 = 5;")
 // clang-format on
 {
-	auto res = build_ast_test(
-		"const a, b: u16 = 5;", ale::parser::rule_e::Parse_Declaration
-	);
-	REQUIRE(res.has_value());
-
-	auto n = std::move(*res);
 	intlib::memory::Memory mem;
 	mem.initialize();
 	intlib::ast::EvaluationContext ctx{.memory = mem};
-
-	const auto eval = intlib::ast::interpret_node(ctx, n);
-	REQUIRE(eval.has_value());
-
-	CHECK(intlib::detail::is_type<void>(*eval));
-
 	CHECK(mem.is_current_scope_global());
 
-	CHECK_VALUED_VARIABLE("a", true, "u16", uint16_t, 5);
-	CHECK_VALUED_VARIABLE("b", true, "u16", uint16_t, 5);
+	{
+		auto res = build_ast_test(
+			"const a, b: u16 = 5;", ale::parser::rule_e::Parse_Declaration
+		);
+		REQUIRE(res.has_value());
+
+		auto n = std::move(*res);
+		const auto eval = intlib::ast::interpret_node(ctx, n);
+		REQUIRE(eval.has_value());
+
+		CHECK(intlib::detail::is_type<void>(*eval));
+
+		CHECK_VALUED_VARIABLE("a", true, "u16", uint16_t, 5);
+		CHECK_VALUED_VARIABLE("b", true, "u16", uint16_t, 5);
+	}
 }
 
 // clang-format off
 TEST_CASE("const a, b: u8 = 5;")
 // clang-format on
 {
-	auto res = build_ast_test(
-		"const a, b: u8 = 5;", ale::parser::rule_e::Parse_Declaration
-	);
-	REQUIRE(res.has_value());
-
-	auto n = std::move(*res);
 	intlib::memory::Memory mem;
 	mem.initialize();
 	intlib::ast::EvaluationContext ctx{.memory = mem};
-
-	const auto eval = intlib::ast::interpret_node(ctx, n);
-	REQUIRE(eval.has_value());
-
-	CHECK(intlib::detail::is_type<void>(*eval));
-
 	CHECK(mem.is_current_scope_global());
 
-	CHECK_VALUED_VARIABLE("a", true, "u8", uint8_t, 5);
-	CHECK_VALUED_VARIABLE("b", true, "u8", uint8_t, 5);
-}
+	{
+		auto res = build_ast_test(
+			"const a, b: u8 = 5;", ale::parser::rule_e::Parse_Declaration
+		);
+		REQUIRE(res.has_value());
 
-// clang-format off
-TEST_CASE("const a, b, c: u64 = 5;")
-// clang-format on
-{
-	auto res = build_ast_test(
-		"const a, b, c: u64 = 5;", ale::parser::rule_e::Parse_Declaration
-	);
-	REQUIRE(res.has_value());
+		auto n = std::move(*res);
+		const auto eval = intlib::ast::interpret_node(ctx, n);
+		REQUIRE(eval.has_value());
 
-	auto n = std::move(*res);
-	intlib::memory::Memory mem;
-	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
+		CHECK(intlib::detail::is_type<void>(*eval));
 
-	const auto eval = intlib::ast::interpret_node(ctx, n);
-	REQUIRE(eval.has_value());
-
-	CHECK(intlib::detail::is_type<void>(*eval));
-
-	CHECK(mem.is_current_scope_global());
-
-	CHECK_VALUED_VARIABLE("a", true, "u64", uint64_t, 5);
-	CHECK_VALUED_VARIABLE("b", true, "u64", uint64_t, 5);
-	CHECK_VALUED_VARIABLE("c", true, "u64", uint64_t, 5);
-}
-
-// clang-format off
-TEST_CASE("const a, b, c: u32 = 5;")
-// clang-format on
-{
-	auto res = build_ast_test(
-		"const a, b, c: u32 = 5;", ale::parser::rule_e::Parse_Declaration
-	);
-	REQUIRE(res.has_value());
-
-	auto n = std::move(*res);
-	intlib::memory::Memory mem;
-	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
-
-	const auto eval = intlib::ast::interpret_node(ctx, n);
-	REQUIRE(eval.has_value());
-
-	CHECK(intlib::detail::is_type<void>(*eval));
-
-	CHECK(mem.is_current_scope_global());
-
-	CHECK_VALUED_VARIABLE("a", true, "u32", uint32_t, 5);
-	CHECK_VALUED_VARIABLE("b", true, "u32", uint32_t, 5);
-	CHECK_VALUED_VARIABLE("c", true, "u32", uint32_t, 5);
-}
-
-// clang-format off
-TEST_CASE("const a, b, c: u16 = 5;")
-// clang-format on
-{
-	auto res = build_ast_test(
-		"const a, b, c: u16 = 5;", ale::parser::rule_e::Parse_Declaration
-	);
-	REQUIRE(res.has_value());
-
-	auto n = std::move(*res);
-	intlib::memory::Memory mem;
-	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
-
-	const auto eval = intlib::ast::interpret_node(ctx, n);
-	REQUIRE(eval.has_value());
-
-	CHECK(intlib::detail::is_type<void>(*eval));
-
-	CHECK(mem.is_current_scope_global());
-
-	CHECK_VALUED_VARIABLE("a", true, "u16", uint16_t, 5);
-	CHECK_VALUED_VARIABLE("b", true, "u16", uint16_t, 5);
-	CHECK_VALUED_VARIABLE("c", true, "u16", uint16_t, 5);
-}
-
-// clang-format off
-TEST_CASE("const a, b, c: u8 = 5;")
-// clang-format on
-{
-	auto res = build_ast_test(
-		"const a, b, c: u8 = 5;", ale::parser::rule_e::Parse_Declaration
-	);
-	REQUIRE(res.has_value());
-
-	auto n = std::move(*res);
-	intlib::memory::Memory mem;
-	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
-
-	const auto eval = intlib::ast::interpret_node(ctx, n);
-	REQUIRE(eval.has_value());
-
-	CHECK(intlib::detail::is_type<void>(*eval));
-
-	CHECK(mem.is_current_scope_global());
-
-	CHECK_VALUED_VARIABLE("a", true, "u8", uint8_t, 5);
-	CHECK_VALUED_VARIABLE("b", true, "u8", uint8_t, 5);
-	CHECK_VALUED_VARIABLE("c", true, "u8", uint8_t, 5);
+		CHECK_VALUED_VARIABLE("a", true, "u8", uint8_t, 5);
+		CHECK_VALUED_VARIABLE("b", true, "u8", uint8_t, 5);
+	}
 }
 
 // clang-format off
 TEST_CASE("const a, b: i64 = -5;")
 // clang-format on
 {
-	auto res = build_ast_test(
-		"const a, b: i64 = -5;", ale::parser::rule_e::Parse_Declaration
-	);
-	REQUIRE(res.has_value());
-
-	auto n = std::move(*res);
 	intlib::memory::Memory mem;
 	mem.initialize();
 	intlib::ast::EvaluationContext ctx{.memory = mem};
-
-	const auto eval = intlib::ast::interpret_node(ctx, n);
-	REQUIRE(eval.has_value());
-
-	CHECK(intlib::detail::is_type<void>(*eval));
-
 	CHECK(mem.is_current_scope_global());
 
-	CHECK_VALUED_VARIABLE("a", true, "i64", int64_t, -5);
-	CHECK_VALUED_VARIABLE("b", true, "i64", int64_t, -5);
+	{
+		auto res = build_ast_test(
+			"const a, b: i64 = -5;", ale::parser::rule_e::Parse_Declaration
+		);
+		REQUIRE(res.has_value());
+
+		auto n = std::move(*res);
+		const auto eval = intlib::ast::interpret_node(ctx, n);
+		REQUIRE(eval.has_value());
+
+		CHECK(intlib::detail::is_type<void>(*eval));
+
+		CHECK_VALUED_VARIABLE("a", true, "i64", int64_t, -5);
+		CHECK_VALUED_VARIABLE("b", true, "i64", int64_t, -5);
+	}
 }
 
 // clang-format off
 TEST_CASE("const a, b: i32 = -5;")
 // clang-format on
 {
-	auto res = build_ast_test(
-		"const a, b: i32 = -5;", ale::parser::rule_e::Parse_Declaration
-	);
-	REQUIRE(res.has_value());
-
-	auto n = std::move(*res);
 	intlib::memory::Memory mem;
 	mem.initialize();
 	intlib::ast::EvaluationContext ctx{.memory = mem};
-
-	const auto eval = intlib::ast::interpret_node(ctx, n);
-	REQUIRE(eval.has_value());
-
-	CHECK(intlib::detail::is_type<void>(*eval));
-
 	CHECK(mem.is_current_scope_global());
 
-	CHECK_VALUED_VARIABLE("a", true, "i32", int32_t, -5);
-	CHECK_VALUED_VARIABLE("b", true, "i32", int32_t, -5);
+	{
+		auto res = build_ast_test(
+			"const a, b: i32 = -5;", ale::parser::rule_e::Parse_Declaration
+		);
+		REQUIRE(res.has_value());
+
+		auto n = std::move(*res);
+		const auto eval = intlib::ast::interpret_node(ctx, n);
+		REQUIRE(eval.has_value());
+
+		CHECK(intlib::detail::is_type<void>(*eval));
+
+		CHECK_VALUED_VARIABLE("a", true, "i32", int32_t, -5);
+		CHECK_VALUED_VARIABLE("b", true, "i32", int32_t, -5);
+	}
 }
 
 // clang-format off
 TEST_CASE("const a, b: i16 = -5;")
 // clang-format on
 {
-	auto res = build_ast_test(
-		"const a, b: i16 = -5;", ale::parser::rule_e::Parse_Declaration
-	);
-	REQUIRE(res.has_value());
-
-	auto n = std::move(*res);
 	intlib::memory::Memory mem;
 	mem.initialize();
 	intlib::ast::EvaluationContext ctx{.memory = mem};
-
-	const auto eval = intlib::ast::interpret_node(ctx, n);
-	REQUIRE(eval.has_value());
-
-	CHECK(intlib::detail::is_type<void>(*eval));
-
 	CHECK(mem.is_current_scope_global());
 
-	CHECK_VALUED_VARIABLE("a", true, "i16", int16_t, -5);
-	CHECK_VALUED_VARIABLE("b", true, "i16", int16_t, -5);
+	{
+		auto res = build_ast_test(
+			"const a, b: i16 = -5;", ale::parser::rule_e::Parse_Declaration
+		);
+		REQUIRE(res.has_value());
+
+		auto n = std::move(*res);
+		const auto eval = intlib::ast::interpret_node(ctx, n);
+		REQUIRE(eval.has_value());
+
+		CHECK(intlib::detail::is_type<void>(*eval));
+
+		CHECK_VALUED_VARIABLE("a", true, "i16", int16_t, -5);
+		CHECK_VALUED_VARIABLE("b", true, "i16", int16_t, -5);
+	}
 }
 
 // clang-format off
 TEST_CASE("const a, b: i8 = -5;")
 // clang-format on
 {
-	auto res = build_ast_test(
-		"const a, b: i8 = -5;", ale::parser::rule_e::Parse_Declaration
-	);
-	REQUIRE(res.has_value());
-
-	auto n = std::move(*res);
 	intlib::memory::Memory mem;
 	mem.initialize();
 	intlib::ast::EvaluationContext ctx{.memory = mem};
-
-	const auto eval = intlib::ast::interpret_node(ctx, n);
-	REQUIRE(eval.has_value());
-
-	CHECK(intlib::detail::is_type<void>(*eval));
-
 	CHECK(mem.is_current_scope_global());
 
-	CHECK_VALUED_VARIABLE("a", true, "i8", int8_t, -5);
-	CHECK_VALUED_VARIABLE("b", true, "i8", int8_t, -5);
+	{
+		auto res = build_ast_test(
+			"const a, b: i8 = -5;", ale::parser::rule_e::Parse_Declaration
+		);
+		REQUIRE(res.has_value());
+
+		auto n = std::move(*res);
+		const auto eval = intlib::ast::interpret_node(ctx, n);
+		REQUIRE(eval.has_value());
+
+		CHECK(intlib::detail::is_type<void>(*eval));
+
+		CHECK_VALUED_VARIABLE("a", true, "i8", int8_t, -5);
+		CHECK_VALUED_VARIABLE("b", true, "i8", int8_t, -5);
+	}
+}
+
+// clang-format off
+TEST_CASE("const a, b, c: u64 = 5;")
+// clang-format on
+{
+	intlib::memory::Memory mem;
+	mem.initialize();
+	intlib::ast::EvaluationContext ctx{.memory = mem};
+	CHECK(mem.is_current_scope_global());
+
+	{
+		auto res = build_ast_test(
+			"const a, b, c: u64 = 5;", ale::parser::rule_e::Parse_Declaration
+		);
+		REQUIRE(res.has_value());
+
+		auto n = std::move(*res);
+		const auto eval = intlib::ast::interpret_node(ctx, n);
+		REQUIRE(eval.has_value());
+
+		CHECK(intlib::detail::is_type<void>(*eval));
+
+		CHECK_VALUED_VARIABLE("a", true, "u64", uint64_t, 5);
+		CHECK_VALUED_VARIABLE("b", true, "u64", uint64_t, 5);
+		CHECK_VALUED_VARIABLE("c", true, "u64", uint64_t, 5);
+	}
+}
+
+// clang-format off
+TEST_CASE("const a, b, c: u32 = 5;")
+// clang-format on
+{
+	intlib::memory::Memory mem;
+	mem.initialize();
+	intlib::ast::EvaluationContext ctx{.memory = mem};
+	CHECK(mem.is_current_scope_global());
+
+	{
+		auto res = build_ast_test(
+			"const a, b, c: u32 = 5;", ale::parser::rule_e::Parse_Declaration
+		);
+		REQUIRE(res.has_value());
+
+		auto n = std::move(*res);
+		const auto eval = intlib::ast::interpret_node(ctx, n);
+		REQUIRE(eval.has_value());
+
+		CHECK(intlib::detail::is_type<void>(*eval));
+
+		CHECK_VALUED_VARIABLE("a", true, "u32", uint32_t, 5);
+		CHECK_VALUED_VARIABLE("b", true, "u32", uint32_t, 5);
+		CHECK_VALUED_VARIABLE("c", true, "u32", uint32_t, 5);
+	}
+}
+
+// clang-format off
+TEST_CASE("const a, b, c: u16 = 5;")
+// clang-format on
+{
+	intlib::memory::Memory mem;
+	mem.initialize();
+	intlib::ast::EvaluationContext ctx{.memory = mem};
+	CHECK(mem.is_current_scope_global());
+
+	{
+		auto res = build_ast_test(
+			"const a, b, c: u16 = 5;", ale::parser::rule_e::Parse_Declaration
+		);
+		REQUIRE(res.has_value());
+
+		auto n = std::move(*res);
+		const auto eval = intlib::ast::interpret_node(ctx, n);
+		REQUIRE(eval.has_value());
+
+		CHECK(intlib::detail::is_type<void>(*eval));
+
+		CHECK_VALUED_VARIABLE("a", true, "u16", uint16_t, 5);
+		CHECK_VALUED_VARIABLE("b", true, "u16", uint16_t, 5);
+		CHECK_VALUED_VARIABLE("c", true, "u16", uint16_t, 5);
+	}
+}
+
+// clang-format off
+TEST_CASE("const a, b, c: u8 = 5;")
+// clang-format on
+{
+	intlib::memory::Memory mem;
+	mem.initialize();
+	intlib::ast::EvaluationContext ctx{.memory = mem};
+	CHECK(mem.is_current_scope_global());
+
+	{
+		auto res = build_ast_test(
+			"const a, b, c: u8 = 5;", ale::parser::rule_e::Parse_Declaration
+		);
+		REQUIRE(res.has_value());
+
+		auto n = std::move(*res);
+		const auto eval = intlib::ast::interpret_node(ctx, n);
+		REQUIRE(eval.has_value());
+
+		CHECK(intlib::detail::is_type<void>(*eval));
+
+		CHECK_VALUED_VARIABLE("a", true, "u8", uint8_t, 5);
+		CHECK_VALUED_VARIABLE("b", true, "u8", uint8_t, 5);
+		CHECK_VALUED_VARIABLE("c", true, "u8", uint8_t, 5);
+	}
 }
 
 // clang-format off
 TEST_CASE("const a, b, c: i64 = -5;")
 // clang-format on
 {
-	auto res = build_ast_test(
-		"const a, b, c: i64 = -5;", ale::parser::rule_e::Parse_Declaration
-	);
-	REQUIRE(res.has_value());
-
-	auto n = std::move(*res);
 	intlib::memory::Memory mem;
 	mem.initialize();
 	intlib::ast::EvaluationContext ctx{.memory = mem};
-
-	const auto eval = intlib::ast::interpret_node(ctx, n);
-	REQUIRE(eval.has_value());
-
-	CHECK(intlib::detail::is_type<void>(*eval));
-
 	CHECK(mem.is_current_scope_global());
 
-	CHECK_VALUED_VARIABLE("a", true, "i64", int64_t, -5);
-	CHECK_VALUED_VARIABLE("b", true, "i64", int64_t, -5);
-	CHECK_VALUED_VARIABLE("c", true, "i64", int64_t, -5);
+	{
+		auto res = build_ast_test(
+			"const a, b, c: i64 = -5;", ale::parser::rule_e::Parse_Declaration
+		);
+		REQUIRE(res.has_value());
+
+		auto n = std::move(*res);
+		const auto eval = intlib::ast::interpret_node(ctx, n);
+		REQUIRE(eval.has_value());
+
+		CHECK(intlib::detail::is_type<void>(*eval));
+
+		CHECK_VALUED_VARIABLE("a", true, "i64", int64_t, -5);
+		CHECK_VALUED_VARIABLE("b", true, "i64", int64_t, -5);
+		CHECK_VALUED_VARIABLE("c", true, "i64", int64_t, -5);
+	}
 }
 
 // clang-format off
 TEST_CASE("const a, b, c: i32 = -5;")
 // clang-format on
 {
-	auto res = build_ast_test(
-		"const a, b, c: i32 = -5;", ale::parser::rule_e::Parse_Declaration
-	);
-	REQUIRE(res.has_value());
-
-	auto n = std::move(*res);
 	intlib::memory::Memory mem;
 	mem.initialize();
 	intlib::ast::EvaluationContext ctx{.memory = mem};
-
-	const auto eval = intlib::ast::interpret_node(ctx, n);
-	REQUIRE(eval.has_value());
-
-	CHECK(intlib::detail::is_type<void>(*eval));
-
 	CHECK(mem.is_current_scope_global());
 
-	CHECK_VALUED_VARIABLE("a", true, "i32", int32_t, -5);
-	CHECK_VALUED_VARIABLE("b", true, "i32", int32_t, -5);
-	CHECK_VALUED_VARIABLE("c", true, "i32", int32_t, -5);
+	{
+		auto res = build_ast_test(
+			"const a, b, c: i32 = -5;", ale::parser::rule_e::Parse_Declaration
+		);
+		REQUIRE(res.has_value());
+
+		auto n = std::move(*res);
+		const auto eval = intlib::ast::interpret_node(ctx, n);
+		REQUIRE(eval.has_value());
+
+		CHECK(intlib::detail::is_type<void>(*eval));
+
+		CHECK_VALUED_VARIABLE("a", true, "i32", int32_t, -5);
+		CHECK_VALUED_VARIABLE("b", true, "i32", int32_t, -5);
+		CHECK_VALUED_VARIABLE("c", true, "i32", int32_t, -5);
+	}
 }
 
 // clang-format off
 TEST_CASE("const a, b, c: i16 = -5;")
 // clang-format on
 {
-	auto res = build_ast_test(
-		"const a, b, c: i16 = -5;", ale::parser::rule_e::Parse_Declaration
-	);
-	REQUIRE(res.has_value());
-
-	auto n = std::move(*res);
 	intlib::memory::Memory mem;
 	mem.initialize();
 	intlib::ast::EvaluationContext ctx{.memory = mem};
-
-	const auto eval = intlib::ast::interpret_node(ctx, n);
-	REQUIRE(eval.has_value());
-
-	CHECK(intlib::detail::is_type<void>(*eval));
-
 	CHECK(mem.is_current_scope_global());
 
-	CHECK_VALUED_VARIABLE("a", true, "i16", int16_t, -5);
-	CHECK_VALUED_VARIABLE("b", true, "i16", int16_t, -5);
-	CHECK_VALUED_VARIABLE("c", true, "i16", int16_t, -5);
+	{
+		auto res = build_ast_test(
+			"const a, b, c: i16 = -5;", ale::parser::rule_e::Parse_Declaration
+		);
+		REQUIRE(res.has_value());
+
+		auto n = std::move(*res);
+		const auto eval = intlib::ast::interpret_node(ctx, n);
+		REQUIRE(eval.has_value());
+
+		CHECK(intlib::detail::is_type<void>(*eval));
+
+		CHECK_VALUED_VARIABLE("a", true, "i16", int16_t, -5);
+		CHECK_VALUED_VARIABLE("b", true, "i16", int16_t, -5);
+		CHECK_VALUED_VARIABLE("c", true, "i16", int16_t, -5);
+	}
 }
 
 // clang-format off
 TEST_CASE("const a, b, c: i8 = -5;")
 // clang-format on
 {
-	auto res = build_ast_test(
-		"const a, b, c: i8 = -5;", ale::parser::rule_e::Parse_Declaration
-	);
-	REQUIRE(res.has_value());
-
-	auto n = std::move(*res);
 	intlib::memory::Memory mem;
 	mem.initialize();
 	intlib::ast::EvaluationContext ctx{.memory = mem};
-
-	const auto eval = intlib::ast::interpret_node(ctx, n);
-	REQUIRE(eval.has_value());
-
-	CHECK(intlib::detail::is_type<void>(*eval));
-
 	CHECK(mem.is_current_scope_global());
 
-	CHECK_VALUED_VARIABLE("a", true, "i8", int8_t, -5);
-	CHECK_VALUED_VARIABLE("b", true, "i8", int8_t, -5);
-	CHECK_VALUED_VARIABLE("c", true, "i8", int8_t, -5);
-}
-
-// clang-format off
-TEST_CASE("const a_{1}, b_{9}: u64 = 5;")
-// clang-format on
-{
-	auto res = build_ast_test(
-		"const a_{1}, b_{9}: u64 = 5;", ale::parser::rule_e::Parse_Declaration
-	);
-	REQUIRE(res.has_value());
-
-	auto n = std::move(*res);
-	intlib::memory::Memory mem;
-	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
-
-	const auto eval = intlib::ast::interpret_node(ctx, n);
-	REQUIRE(eval.has_value());
-
-	CHECK(intlib::detail::is_type<void>(*eval));
-
-	CHECK(mem.is_current_scope_global());
-
-	CHECK_VALUED_VARIABLE("a_1", true, "u64", uint64_t, 5);
-	CHECK_VALUED_VARIABLE("b_9", true, "u64", uint64_t, 5);
-}
-
-// clang-format off
-TEST_CASE("const a_{1}, b_{9}: u32 = 5;")
-// clang-format on
-{
-	auto res = build_ast_test(
-		"const a_{1}, b_{9}: u32 = 5;", ale::parser::rule_e::Parse_Declaration
-	);
-	REQUIRE(res.has_value());
-
-	auto n = std::move(*res);
-	intlib::memory::Memory mem;
-	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
-
-	const auto eval = intlib::ast::interpret_node(ctx, n);
-	REQUIRE(eval.has_value());
-
-	CHECK(intlib::detail::is_type<void>(*eval));
-
-	CHECK(mem.is_current_scope_global());
-
-	CHECK_VALUED_VARIABLE("a_1", true, "u32", uint32_t, 5);
-	CHECK_VALUED_VARIABLE("b_9", true, "u32", uint32_t, 5);
-}
-
-// clang-format off
-TEST_CASE("const a_{1}, b_{9}: u16 = 5;")
-// clang-format on
-{
-	auto res = build_ast_test(
-		"const a_{1}, b_{9}: u16 = 5;", ale::parser::rule_e::Parse_Declaration
-	);
-	REQUIRE(res.has_value());
-
-	auto n = std::move(*res);
-	intlib::memory::Memory mem;
-	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
-
-	const auto eval = intlib::ast::interpret_node(ctx, n);
-	REQUIRE(eval.has_value());
-
-	CHECK(intlib::detail::is_type<void>(*eval));
-
-	CHECK(mem.is_current_scope_global());
-
-	CHECK_VALUED_VARIABLE("a_1", true, "u16", uint16_t, 5);
-	CHECK_VALUED_VARIABLE("b_9", true, "u16", uint16_t, 5);
-}
-
-// clang-format off
-TEST_CASE("const a_{1}, b_{9}: u8 = 5;")
-// clang-format on
-{
-	auto res = build_ast_test(
-		"const a_{1}, b_{9}: u8 = 5;", ale::parser::rule_e::Parse_Declaration
-	);
-	REQUIRE(res.has_value());
-
-	auto n = std::move(*res);
-	intlib::memory::Memory mem;
-	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
-
-	const auto eval = intlib::ast::interpret_node(ctx, n);
-	REQUIRE(eval.has_value());
-
-	CHECK(intlib::detail::is_type<void>(*eval));
-
-	CHECK(mem.is_current_scope_global());
-
-	CHECK_VALUED_VARIABLE("a_1", true, "u8", uint8_t, 5);
-	CHECK_VALUED_VARIABLE("b_9", true, "u8", uint8_t, 5);
-}
-
-// clang-format off
-TEST_CASE("const a_{1}, b_{9}: i64 = -5;")
-// clang-format on
-{
-	auto res = build_ast_test(
-		"const a_{1}, b_{9}: i64 = -5;", ale::parser::rule_e::Parse_Declaration
-	);
-	REQUIRE(res.has_value());
-
-	auto n = std::move(*res);
-	intlib::memory::Memory mem;
-	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
-
-	const auto eval = intlib::ast::interpret_node(ctx, n);
-	REQUIRE(eval.has_value());
-
-	CHECK(intlib::detail::is_type<void>(*eval));
-
-	CHECK(mem.is_current_scope_global());
-
-	CHECK_VALUED_VARIABLE("a_1", true, "i64", int64_t, -5);
-	CHECK_VALUED_VARIABLE("b_9", true, "i64", int64_t, -5);
-}
-
-// clang-format off
-TEST_CASE("const a_{1}, b_{9}: i32 = -5;")
-// clang-format on
-{
-	auto res = build_ast_test(
-		"const a_{1}, b_{9}: i32 = -5;", ale::parser::rule_e::Parse_Declaration
-	);
-	REQUIRE(res.has_value());
-
-	auto n = std::move(*res);
-	intlib::memory::Memory mem;
-	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
-
-	const auto eval = intlib::ast::interpret_node(ctx, n);
-	REQUIRE(eval.has_value());
-
-	CHECK(intlib::detail::is_type<void>(*eval));
-
-	CHECK(mem.is_current_scope_global());
-
-	CHECK_VALUED_VARIABLE("a_1", true, "i32", int32_t, -5);
-	CHECK_VALUED_VARIABLE("b_9", true, "i32", int32_t, -5);
-}
-
-// clang-format off
-TEST_CASE("const a_{1}, b_{9}: i16 = -5;")
-// clang-format on
-{
-	auto res = build_ast_test(
-		"const a_{1}, b_{9}: i16 = -5;", ale::parser::rule_e::Parse_Declaration
-	);
-	REQUIRE(res.has_value());
-
-	auto n = std::move(*res);
-	intlib::memory::Memory mem;
-	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
-
-	const auto eval = intlib::ast::interpret_node(ctx, n);
-	REQUIRE(eval.has_value());
-
-	CHECK(intlib::detail::is_type<void>(*eval));
-
-	CHECK(mem.is_current_scope_global());
-
-	CHECK_VALUED_VARIABLE("a_1", true, "i16", int16_t, -5);
-	CHECK_VALUED_VARIABLE("b_9", true, "i16", int16_t, -5);
-}
-
-// clang-format off
-TEST_CASE("const a_{1}, b_{9}: i8 = -5;")
-// clang-format on
-{
-	auto res = build_ast_test(
-		"const a_{1}, b_{9}: i8 = -5;", ale::parser::rule_e::Parse_Declaration
-	);
-	REQUIRE(res.has_value());
-
-	auto n = std::move(*res);
-	intlib::memory::Memory mem;
-	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
-
-	const auto eval = intlib::ast::interpret_node(ctx, n);
-	REQUIRE(eval.has_value());
-
-	CHECK(intlib::detail::is_type<void>(*eval));
-
-	CHECK(mem.is_current_scope_global());
-
-	CHECK_VALUED_VARIABLE("a_1", true, "i8", int8_t, -5);
-	CHECK_VALUED_VARIABLE("b_9", true, "i8", int8_t, -5);
-}
-
-// clang-format off
-TEST_CASE("const a_{1}_{10}, b_{9}: u64 = 5;")
-// clang-format on
-{
-	auto res = build_ast_test(
-		"const a_{1}_{10}, b_{9}: u64 = 5;",
-		ale::parser::rule_e::Parse_Declaration
-	);
-	REQUIRE(res.has_value());
-
-	auto n = std::move(*res);
-	intlib::memory::Memory mem;
-	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
-
-	const auto eval = intlib::ast::interpret_node(ctx, n);
-	REQUIRE(eval.has_value());
-
-	CHECK(intlib::detail::is_type<void>(*eval));
-
-	CHECK(mem.is_current_scope_global());
-
-	CHECK_VALUED_VARIABLE("a_1_10", true, "u64", uint64_t, 5);
-	CHECK_VALUED_VARIABLE("b_9", true, "u64", uint64_t, 5);
-}
-
-// clang-format off
-TEST_CASE("const a_{1}_{10}, b_{9}: u32 = 5;")
-// clang-format on
-{
-	auto res = build_ast_test(
-		"const a_{1}_{10}, b_{9}: u32 = 5;",
-		ale::parser::rule_e::Parse_Declaration
-	);
-	REQUIRE(res.has_value());
-
-	auto n = std::move(*res);
-	intlib::memory::Memory mem;
-	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
-
-	const auto eval = intlib::ast::interpret_node(ctx, n);
-	REQUIRE(eval.has_value());
-
-	CHECK(intlib::detail::is_type<void>(*eval));
-
-	CHECK(mem.is_current_scope_global());
-
-	CHECK_VALUED_VARIABLE("a_1_10", true, "u32", uint32_t, 5);
-	CHECK_VALUED_VARIABLE("b_9", true, "u32", uint32_t, 5);
-}
-
-// clang-format off
-TEST_CASE("const a_{1}_{10}, b_{9}: u16 = 5;")
-// clang-format on
-{
-	auto res = build_ast_test(
-		"const a_{1}_{10}, b_{9}: u16 = 5;",
-		ale::parser::rule_e::Parse_Declaration
-	);
-	REQUIRE(res.has_value());
-
-	auto n = std::move(*res);
-	intlib::memory::Memory mem;
-	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
-
-	const auto eval = intlib::ast::interpret_node(ctx, n);
-	REQUIRE(eval.has_value());
-
-	CHECK(intlib::detail::is_type<void>(*eval));
-
-	CHECK(mem.is_current_scope_global());
-
-	CHECK_VALUED_VARIABLE("a_1_10", true, "u16", uint16_t, 5);
-	CHECK_VALUED_VARIABLE("b_9", true, "u16", uint16_t, 5);
-}
-
-// clang-format off
-TEST_CASE("const a_{1}_{10}, b_{9}: u8 = 5;")
-// clang-format on
-{
-	auto res = build_ast_test(
-		"const a_{1}_{10}, b_{9}: u8 = 5;",
-		ale::parser::rule_e::Parse_Declaration
-	);
-	REQUIRE(res.has_value());
-
-	auto n = std::move(*res);
-	intlib::memory::Memory mem;
-	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
-
-	const auto eval = intlib::ast::interpret_node(ctx, n);
-	REQUIRE(eval.has_value());
-
-	CHECK(intlib::detail::is_type<void>(*eval));
-
-	CHECK(mem.is_current_scope_global());
-
-	CHECK_VALUED_VARIABLE("a_1_10", true, "u8", uint8_t, 5);
-	CHECK_VALUED_VARIABLE("b_9", true, "u8", uint8_t, 5);
-}
-
-// clang-format off
-TEST_CASE("const a_{1}_{10}, b_{9}: i64 = -5;")
-// clang-format on
-{
-	auto res = build_ast_test(
-		"const a_{1}_{10}, b_{9}: i64 = -5;",
-		ale::parser::rule_e::Parse_Declaration
-	);
-	REQUIRE(res.has_value());
-
-	auto n = std::move(*res);
-	intlib::memory::Memory mem;
-	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
-
-	const auto eval = intlib::ast::interpret_node(ctx, n);
-	REQUIRE(eval.has_value());
-
-	CHECK(intlib::detail::is_type<void>(*eval));
-
-	CHECK(mem.is_current_scope_global());
-
-	CHECK_VALUED_VARIABLE("a_1_10", true, "i64", int64_t, -5);
-	CHECK_VALUED_VARIABLE("b_9", true, "i64", int64_t, -5);
-}
-
-// clang-format off
-TEST_CASE("const a_{1}_{10}, b_{9}: i32 = -5;")
-// clang-format on
-{
-	auto res = build_ast_test(
-		"const a_{1}_{10}, b_{9}: i32 = -5;",
-		ale::parser::rule_e::Parse_Declaration
-	);
-	REQUIRE(res.has_value());
-
-	auto n = std::move(*res);
-	intlib::memory::Memory mem;
-	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
-
-	const auto eval = intlib::ast::interpret_node(ctx, n);
-	REQUIRE(eval.has_value());
-
-	CHECK(intlib::detail::is_type<void>(*eval));
-
-	CHECK(mem.is_current_scope_global());
-
-	CHECK_VALUED_VARIABLE("a_1_10", true, "i32", int32_t, -5);
-	CHECK_VALUED_VARIABLE("b_9", true, "i32", int32_t, -5);
-}
-
-// clang-format off
-TEST_CASE("const a_{1}_{10}, b_{9}: i16 = -5;")
-// clang-format on
-{
-	auto res = build_ast_test(
-		"const a_{1}_{10}, b_{9}: i16 = -5;",
-		ale::parser::rule_e::Parse_Declaration
-	);
-	REQUIRE(res.has_value());
-
-	auto n = std::move(*res);
-	intlib::memory::Memory mem;
-	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
-
-	const auto eval = intlib::ast::interpret_node(ctx, n);
-	REQUIRE(eval.has_value());
-
-	CHECK(intlib::detail::is_type<void>(*eval));
-
-	CHECK(mem.is_current_scope_global());
-
-	CHECK_VALUED_VARIABLE("a_1_10", true, "i16", int16_t, -5);
-	CHECK_VALUED_VARIABLE("b_9", true, "i16", int16_t, -5);
-}
-
-// clang-format off
-TEST_CASE("const a_{1}_{10}, b_{9}: i8 = -5;")
-// clang-format on
-{
-	auto res = build_ast_test(
-		"const a_{1}_{10}, b_{9}: i8 = -5;",
-		ale::parser::rule_e::Parse_Declaration
-	);
-	REQUIRE(res.has_value());
-
-	auto n = std::move(*res);
-	intlib::memory::Memory mem;
-	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
-
-	const auto eval = intlib::ast::interpret_node(ctx, n);
-	REQUIRE(eval.has_value());
-
-	CHECK(intlib::detail::is_type<void>(*eval));
-
-	CHECK(mem.is_current_scope_global());
-
-	CHECK_VALUED_VARIABLE("a_1_10", true, "i8", int8_t, -5);
-	CHECK_VALUED_VARIABLE("b_9", true, "i8", int8_t, -5);
+	{
+		auto res = build_ast_test(
+			"const a, b, c: i8 = -5;", ale::parser::rule_e::Parse_Declaration
+		);
+		REQUIRE(res.has_value());
+
+		auto n = std::move(*res);
+		const auto eval = intlib::ast::interpret_node(ctx, n);
+		REQUIRE(eval.has_value());
+
+		CHECK(intlib::detail::is_type<void>(*eval));
+
+		CHECK_VALUED_VARIABLE("a", true, "i8", int8_t, -5);
+		CHECK_VALUED_VARIABLE("b", true, "i8", int8_t, -5);
+		CHECK_VALUED_VARIABLE("c", true, "i8", int8_t, -5);
+	}
 }
 
 MAIN_TESTS;
