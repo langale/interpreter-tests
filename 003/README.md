@@ -40,6 +40,13 @@ Variables at the right hand side
 - `034`: (lhs) comma-separated subscripted variables
 - `035`: (lhs) comma-separated variables plus sequences
 
+Sequences at the right hand side
+
+- `042`: (lhs) one variable sequence
+- `043`: (lhs) comma-separated simple variables
+- `044`: (lhs) comma-separated subscripted variables
+- `045`: (lhs) comma-separated variables plus sequences
+
 
 
 ## `declare` statements
@@ -82,6 +89,12 @@ Variables at the right hand side
 - `134`: (lhs) comma-separated subscripted variables
 - `135`: (lhs) comma-separated variables plus sequences
 
+Sequences at the right hand side
+
+- `142`: (lhs) one variable sequence
+- `143`: (lhs) comma-separated simple variables
+- `144`: (lhs) comma-separated subscripted variables
+- `145`: (lhs) comma-separated variables plus sequences
 
 
 
