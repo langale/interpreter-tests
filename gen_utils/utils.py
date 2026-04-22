@@ -4,18 +4,6 @@ import copy
 # ----------------------------------------------------------------------
 
 
-def COMPARISON():
-    return "comparison"
-
-
-def ARITHMETIC():
-    return "arithmetic"
-
-
-def LOGICAL():
-    return "logical"
-
-
 def print_header(f):
     f.write(
         """/*********************************************************************
@@ -149,7 +137,8 @@ def _construct_values_list(unit):
 
 
 class variable:
-    def __init__(self, name: str, indices=[]):
+    def __init__(self, name: str, indices: list = []):
+        assert isinstance(indices, list)
         self.name = name
         self.indices = indices
 
@@ -161,14 +150,14 @@ class variable:
 
     def name_braces(self):
         s = self.name
-        for i in self.indices:
-            s += "_{" + str(i) + "}"
+        if len(self.indices) > 0:
+            s += "_" + "_".join([f"{{{i}}}" for i in self.indices])
         return s
 
     def name_braceless(self):
         s = self.name
-        for i in self.indices:
-            s += "_" + str(i)
+        if len(self.indices) > 0:
+            s += "_" + "_".join([f"{i}" for i in self.indices])
         return s
 
     def set_constant(self, const):
