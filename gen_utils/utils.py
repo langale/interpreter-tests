@@ -427,13 +427,13 @@ def __retrieve_values_assignation_line(unit):
             vals += __retrieve_values_assignation_line(u)
     elif isinstance(unit, sequence):
         vals = unit.get_unfolded()
-        assert all(
-            list(map(lambda v: isinstance(v, int) or isinstance(v, float), vals))
-        )
+        vals_ = list(map(lambda v: __retrieve_values_assignation_line(v)[0], vals))
+        vals = vals_
+        
     elif isinstance(unit, variable):
         return [unit.name_braces()]
     else:
-        vals = [unit]
+        vals = [str(unit)]
     return vals
 
 
@@ -444,7 +444,7 @@ def make_assignation_line(assign: assignation):
 
     all_vars = __retrieve_variables_assignation_line(vars, braces_usage)
     all_values = __retrieve_values_assignation_line(values)
-
+    
     vars_assignation = ", ".join(all_vars)
     values_assignation = ", ".join(all_values)
 
