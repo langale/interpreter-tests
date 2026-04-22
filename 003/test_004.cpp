@@ -38,10 +38,10 @@
 TEST_CASE("let a_{6}, b_{9}: u64 = 5; a_{6}, b_{9} = 4;")
 // clang-format on
 {
-	intlib_9::memory::Memory mem;
+	intlib::memory::Memory mem;
 	mem.initialize();
 	CHECK(mem.is_current_scope_global());
-	intlib_9::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx{.memory = mem};
 
 	{
 		auto declaration = build_ast_test(
@@ -50,9 +50,9 @@ TEST_CASE("let a_{6}, b_{9}: u64 = 5; a_{6}, b_{9} = 4;")
 		REQUIRE(declaration.has_value());
 		auto decl_node = std::move(*declaration);
 
-		const auto eval_decl = intlib_9::ast::interpret_node(ctx, decl_node);
+		const auto eval_decl = intlib::ast::interpret_node(ctx, decl_node);
 		CHECK(eval_decl.has_value());
-		CHECK(intlib_9::detail::is_type<void>(*eval_decl));
+		CHECK(intlib::detail::is_type<void>(*eval_decl));
 
 		CHECK_VALUED_VARIABLE("a_6", false, "u64", uint64_t, 5);
 		CHECK_VALUED_VARIABLE("b_9", false, "u64", uint64_t, 5);
@@ -66,9 +66,9 @@ TEST_CASE("let a_{6}, b_{9}: u64 = 5; a_{6}, b_{9} = 4;")
 		auto assignation_node = std::move(*assignation);
 
 		const auto eval_ass =
-			intlib_9::ast::interpret_node(ctx, assignation_node);
+			intlib::ast::interpret_node(ctx, assignation_node);
 		REQUIRE(eval_ass.has_value());
-		CHECK(intlib_9::detail::is_type<void>(*eval_ass));
+		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		CHECK_VALUED_VARIABLE("a_6", false, "u64", uint64_t, 4);
 		CHECK_VALUED_VARIABLE("b_9", false, "u64", uint64_t, 4);
@@ -79,10 +79,10 @@ TEST_CASE("let a_{6}, b_{9}: u64 = 5; a_{6}, b_{9} = 4;")
 TEST_CASE("let a_{6}, b_{9}: u32 = 5; a_{6}, b_{9} = 4;")
 // clang-format on
 {
-	intlib_9::memory::Memory mem;
+	intlib::memory::Memory mem;
 	mem.initialize();
 	CHECK(mem.is_current_scope_global());
-	intlib_9::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx{.memory = mem};
 
 	{
 		auto declaration = build_ast_test(
@@ -91,9 +91,9 @@ TEST_CASE("let a_{6}, b_{9}: u32 = 5; a_{6}, b_{9} = 4;")
 		REQUIRE(declaration.has_value());
 		auto decl_node = std::move(*declaration);
 
-		const auto eval_decl = intlib_9::ast::interpret_node(ctx, decl_node);
+		const auto eval_decl = intlib::ast::interpret_node(ctx, decl_node);
 		CHECK(eval_decl.has_value());
-		CHECK(intlib_9::detail::is_type<void>(*eval_decl));
+		CHECK(intlib::detail::is_type<void>(*eval_decl));
 
 		CHECK_VALUED_VARIABLE("a_6", false, "u32", uint32_t, 5);
 		CHECK_VALUED_VARIABLE("b_9", false, "u32", uint32_t, 5);
@@ -107,9 +107,9 @@ TEST_CASE("let a_{6}, b_{9}: u32 = 5; a_{6}, b_{9} = 4;")
 		auto assignation_node = std::move(*assignation);
 
 		const auto eval_ass =
-			intlib_9::ast::interpret_node(ctx, assignation_node);
+			intlib::ast::interpret_node(ctx, assignation_node);
 		REQUIRE(eval_ass.has_value());
-		CHECK(intlib_9::detail::is_type<void>(*eval_ass));
+		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		CHECK_VALUED_VARIABLE("a_6", false, "u32", uint32_t, 4);
 		CHECK_VALUED_VARIABLE("b_9", false, "u32", uint32_t, 4);
@@ -120,10 +120,10 @@ TEST_CASE("let a_{6}, b_{9}: u32 = 5; a_{6}, b_{9} = 4;")
 TEST_CASE("let a_{6}, b_{9}: u16 = 5; a_{6}, b_{9} = 4;")
 // clang-format on
 {
-	intlib_9::memory::Memory mem;
+	intlib::memory::Memory mem;
 	mem.initialize();
 	CHECK(mem.is_current_scope_global());
-	intlib_9::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx{.memory = mem};
 
 	{
 		auto declaration = build_ast_test(
@@ -132,9 +132,9 @@ TEST_CASE("let a_{6}, b_{9}: u16 = 5; a_{6}, b_{9} = 4;")
 		REQUIRE(declaration.has_value());
 		auto decl_node = std::move(*declaration);
 
-		const auto eval_decl = intlib_9::ast::interpret_node(ctx, decl_node);
+		const auto eval_decl = intlib::ast::interpret_node(ctx, decl_node);
 		CHECK(eval_decl.has_value());
-		CHECK(intlib_9::detail::is_type<void>(*eval_decl));
+		CHECK(intlib::detail::is_type<void>(*eval_decl));
 
 		CHECK_VALUED_VARIABLE("a_6", false, "u16", uint16_t, 5);
 		CHECK_VALUED_VARIABLE("b_9", false, "u16", uint16_t, 5);
@@ -148,9 +148,9 @@ TEST_CASE("let a_{6}, b_{9}: u16 = 5; a_{6}, b_{9} = 4;")
 		auto assignation_node = std::move(*assignation);
 
 		const auto eval_ass =
-			intlib_9::ast::interpret_node(ctx, assignation_node);
+			intlib::ast::interpret_node(ctx, assignation_node);
 		REQUIRE(eval_ass.has_value());
-		CHECK(intlib_9::detail::is_type<void>(*eval_ass));
+		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		CHECK_VALUED_VARIABLE("a_6", false, "u16", uint16_t, 4);
 		CHECK_VALUED_VARIABLE("b_9", false, "u16", uint16_t, 4);
@@ -161,10 +161,10 @@ TEST_CASE("let a_{6}, b_{9}: u16 = 5; a_{6}, b_{9} = 4;")
 TEST_CASE("let a_{6}, b_{9}: u8 = 5; a_{6}, b_{9} = 4;")
 // clang-format on
 {
-	intlib_9::memory::Memory mem;
+	intlib::memory::Memory mem;
 	mem.initialize();
 	CHECK(mem.is_current_scope_global());
-	intlib_9::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx{.memory = mem};
 
 	{
 		auto declaration = build_ast_test(
@@ -173,9 +173,9 @@ TEST_CASE("let a_{6}, b_{9}: u8 = 5; a_{6}, b_{9} = 4;")
 		REQUIRE(declaration.has_value());
 		auto decl_node = std::move(*declaration);
 
-		const auto eval_decl = intlib_9::ast::interpret_node(ctx, decl_node);
+		const auto eval_decl = intlib::ast::interpret_node(ctx, decl_node);
 		CHECK(eval_decl.has_value());
-		CHECK(intlib_9::detail::is_type<void>(*eval_decl));
+		CHECK(intlib::detail::is_type<void>(*eval_decl));
 
 		CHECK_VALUED_VARIABLE("a_6", false, "u8", uint8_t, 5);
 		CHECK_VALUED_VARIABLE("b_9", false, "u8", uint8_t, 5);
@@ -189,9 +189,9 @@ TEST_CASE("let a_{6}, b_{9}: u8 = 5; a_{6}, b_{9} = 4;")
 		auto assignation_node = std::move(*assignation);
 
 		const auto eval_ass =
-			intlib_9::ast::interpret_node(ctx, assignation_node);
+			intlib::ast::interpret_node(ctx, assignation_node);
 		REQUIRE(eval_ass.has_value());
-		CHECK(intlib_9::detail::is_type<void>(*eval_ass));
+		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		CHECK_VALUED_VARIABLE("a_6", false, "u8", uint8_t, 4);
 		CHECK_VALUED_VARIABLE("b_9", false, "u8", uint8_t, 4);
@@ -202,10 +202,10 @@ TEST_CASE("let a_{6}, b_{9}: u8 = 5; a_{6}, b_{9} = 4;")
 TEST_CASE("let a_{6}, b_{9}: i64 = -5; a_{6}, b_{9} = -4;")
 // clang-format on
 {
-	intlib_9::memory::Memory mem;
+	intlib::memory::Memory mem;
 	mem.initialize();
 	CHECK(mem.is_current_scope_global());
-	intlib_9::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx{.memory = mem};
 
 	{
 		auto declaration = build_ast_test(
@@ -215,9 +215,9 @@ TEST_CASE("let a_{6}, b_{9}: i64 = -5; a_{6}, b_{9} = -4;")
 		REQUIRE(declaration.has_value());
 		auto decl_node = std::move(*declaration);
 
-		const auto eval_decl = intlib_9::ast::interpret_node(ctx, decl_node);
+		const auto eval_decl = intlib::ast::interpret_node(ctx, decl_node);
 		CHECK(eval_decl.has_value());
-		CHECK(intlib_9::detail::is_type<void>(*eval_decl));
+		CHECK(intlib::detail::is_type<void>(*eval_decl));
 
 		CHECK_VALUED_VARIABLE("a_6", false, "i64", int64_t, -5);
 		CHECK_VALUED_VARIABLE("b_9", false, "i64", int64_t, -5);
@@ -231,9 +231,9 @@ TEST_CASE("let a_{6}, b_{9}: i64 = -5; a_{6}, b_{9} = -4;")
 		auto assignation_node = std::move(*assignation);
 
 		const auto eval_ass =
-			intlib_9::ast::interpret_node(ctx, assignation_node);
+			intlib::ast::interpret_node(ctx, assignation_node);
 		REQUIRE(eval_ass.has_value());
-		CHECK(intlib_9::detail::is_type<void>(*eval_ass));
+		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		CHECK_VALUED_VARIABLE("a_6", false, "i64", int64_t, -4);
 		CHECK_VALUED_VARIABLE("b_9", false, "i64", int64_t, -4);
@@ -244,10 +244,10 @@ TEST_CASE("let a_{6}, b_{9}: i64 = -5; a_{6}, b_{9} = -4;")
 TEST_CASE("let a_{6}, b_{9}: i32 = -5; a_{6}, b_{9} = -4;")
 // clang-format on
 {
-	intlib_9::memory::Memory mem;
+	intlib::memory::Memory mem;
 	mem.initialize();
 	CHECK(mem.is_current_scope_global());
-	intlib_9::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx{.memory = mem};
 
 	{
 		auto declaration = build_ast_test(
@@ -257,9 +257,9 @@ TEST_CASE("let a_{6}, b_{9}: i32 = -5; a_{6}, b_{9} = -4;")
 		REQUIRE(declaration.has_value());
 		auto decl_node = std::move(*declaration);
 
-		const auto eval_decl = intlib_9::ast::interpret_node(ctx, decl_node);
+		const auto eval_decl = intlib::ast::interpret_node(ctx, decl_node);
 		CHECK(eval_decl.has_value());
-		CHECK(intlib_9::detail::is_type<void>(*eval_decl));
+		CHECK(intlib::detail::is_type<void>(*eval_decl));
 
 		CHECK_VALUED_VARIABLE("a_6", false, "i32", int32_t, -5);
 		CHECK_VALUED_VARIABLE("b_9", false, "i32", int32_t, -5);
@@ -273,9 +273,9 @@ TEST_CASE("let a_{6}, b_{9}: i32 = -5; a_{6}, b_{9} = -4;")
 		auto assignation_node = std::move(*assignation);
 
 		const auto eval_ass =
-			intlib_9::ast::interpret_node(ctx, assignation_node);
+			intlib::ast::interpret_node(ctx, assignation_node);
 		REQUIRE(eval_ass.has_value());
-		CHECK(intlib_9::detail::is_type<void>(*eval_ass));
+		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		CHECK_VALUED_VARIABLE("a_6", false, "i32", int32_t, -4);
 		CHECK_VALUED_VARIABLE("b_9", false, "i32", int32_t, -4);
@@ -286,10 +286,10 @@ TEST_CASE("let a_{6}, b_{9}: i32 = -5; a_{6}, b_{9} = -4;")
 TEST_CASE("let a_{6}, b_{9}: i16 = -5; a_{6}, b_{9} = -4;")
 // clang-format on
 {
-	intlib_9::memory::Memory mem;
+	intlib::memory::Memory mem;
 	mem.initialize();
 	CHECK(mem.is_current_scope_global());
-	intlib_9::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx{.memory = mem};
 
 	{
 		auto declaration = build_ast_test(
@@ -299,9 +299,9 @@ TEST_CASE("let a_{6}, b_{9}: i16 = -5; a_{6}, b_{9} = -4;")
 		REQUIRE(declaration.has_value());
 		auto decl_node = std::move(*declaration);
 
-		const auto eval_decl = intlib_9::ast::interpret_node(ctx, decl_node);
+		const auto eval_decl = intlib::ast::interpret_node(ctx, decl_node);
 		CHECK(eval_decl.has_value());
-		CHECK(intlib_9::detail::is_type<void>(*eval_decl));
+		CHECK(intlib::detail::is_type<void>(*eval_decl));
 
 		CHECK_VALUED_VARIABLE("a_6", false, "i16", int16_t, -5);
 		CHECK_VALUED_VARIABLE("b_9", false, "i16", int16_t, -5);
@@ -315,9 +315,9 @@ TEST_CASE("let a_{6}, b_{9}: i16 = -5; a_{6}, b_{9} = -4;")
 		auto assignation_node = std::move(*assignation);
 
 		const auto eval_ass =
-			intlib_9::ast::interpret_node(ctx, assignation_node);
+			intlib::ast::interpret_node(ctx, assignation_node);
 		REQUIRE(eval_ass.has_value());
-		CHECK(intlib_9::detail::is_type<void>(*eval_ass));
+		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		CHECK_VALUED_VARIABLE("a_6", false, "i16", int16_t, -4);
 		CHECK_VALUED_VARIABLE("b_9", false, "i16", int16_t, -4);
@@ -328,10 +328,10 @@ TEST_CASE("let a_{6}, b_{9}: i16 = -5; a_{6}, b_{9} = -4;")
 TEST_CASE("let a_{6}, b_{9}: i8 = -5; a_{6}, b_{9} = -4;")
 // clang-format on
 {
-	intlib_9::memory::Memory mem;
+	intlib::memory::Memory mem;
 	mem.initialize();
 	CHECK(mem.is_current_scope_global());
-	intlib_9::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx{.memory = mem};
 
 	{
 		auto declaration = build_ast_test(
@@ -340,9 +340,9 @@ TEST_CASE("let a_{6}, b_{9}: i8 = -5; a_{6}, b_{9} = -4;")
 		REQUIRE(declaration.has_value());
 		auto decl_node = std::move(*declaration);
 
-		const auto eval_decl = intlib_9::ast::interpret_node(ctx, decl_node);
+		const auto eval_decl = intlib::ast::interpret_node(ctx, decl_node);
 		CHECK(eval_decl.has_value());
-		CHECK(intlib_9::detail::is_type<void>(*eval_decl));
+		CHECK(intlib::detail::is_type<void>(*eval_decl));
 
 		CHECK_VALUED_VARIABLE("a_6", false, "i8", int8_t, -5);
 		CHECK_VALUED_VARIABLE("b_9", false, "i8", int8_t, -5);
@@ -356,9 +356,9 @@ TEST_CASE("let a_{6}, b_{9}: i8 = -5; a_{6}, b_{9} = -4;")
 		auto assignation_node = std::move(*assignation);
 
 		const auto eval_ass =
-			intlib_9::ast::interpret_node(ctx, assignation_node);
+			intlib::ast::interpret_node(ctx, assignation_node);
 		REQUIRE(eval_ass.has_value());
-		CHECK(intlib_9::detail::is_type<void>(*eval_ass));
+		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		CHECK_VALUED_VARIABLE("a_6", false, "i8", int8_t, -4);
 		CHECK_VALUED_VARIABLE("b_9", false, "i8", int8_t, -4);
@@ -369,10 +369,10 @@ TEST_CASE("let a_{6}, b_{9}: i8 = -5; a_{6}, b_{9} = -4;")
 TEST_CASE("let a_{6}, b_{9}, c_{1}: u64 = 5; a_{6}, b_{9} = 4; a_{6}, c_1 = 3; c_1, b_{9} = 2; a_6, c_1 = 1;")
 // clang-format on
 {
-	intlib_9::memory::Memory mem;
+	intlib::memory::Memory mem;
 	mem.initialize();
 	CHECK(mem.is_current_scope_global());
-	intlib_9::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx{.memory = mem};
 
 	{
 		auto declaration = build_ast_test(
@@ -382,9 +382,9 @@ TEST_CASE("let a_{6}, b_{9}, c_{1}: u64 = 5; a_{6}, b_{9} = 4; a_{6}, c_1 = 3; c
 		REQUIRE(declaration.has_value());
 		auto decl_node = std::move(*declaration);
 
-		const auto eval_decl = intlib_9::ast::interpret_node(ctx, decl_node);
+		const auto eval_decl = intlib::ast::interpret_node(ctx, decl_node);
 		CHECK(eval_decl.has_value());
-		CHECK(intlib_9::detail::is_type<void>(*eval_decl));
+		CHECK(intlib::detail::is_type<void>(*eval_decl));
 
 		CHECK_VALUED_VARIABLE("a_6", false, "u64", uint64_t, 5);
 		CHECK_VALUED_VARIABLE("b_9", false, "u64", uint64_t, 5);
@@ -399,9 +399,9 @@ TEST_CASE("let a_{6}, b_{9}, c_{1}: u64 = 5; a_{6}, b_{9} = 4; a_{6}, c_1 = 3; c
 		auto assignation_node = std::move(*assignation);
 
 		const auto eval_ass =
-			intlib_9::ast::interpret_node(ctx, assignation_node);
+			intlib::ast::interpret_node(ctx, assignation_node);
 		REQUIRE(eval_ass.has_value());
-		CHECK(intlib_9::detail::is_type<void>(*eval_ass));
+		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		CHECK_VALUED_VARIABLE("a_6", false, "u64", uint64_t, 4);
 		CHECK_VALUED_VARIABLE("b_9", false, "u64", uint64_t, 4);
@@ -416,9 +416,9 @@ TEST_CASE("let a_{6}, b_{9}, c_{1}: u64 = 5; a_{6}, b_{9} = 4; a_{6}, c_1 = 3; c
 		auto assignation_node = std::move(*assignation);
 
 		const auto eval_ass =
-			intlib_9::ast::interpret_node(ctx, assignation_node);
+			intlib::ast::interpret_node(ctx, assignation_node);
 		REQUIRE(eval_ass.has_value());
-		CHECK(intlib_9::detail::is_type<void>(*eval_ass));
+		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		CHECK_VALUED_VARIABLE("a_6", false, "u64", uint64_t, 3);
 		CHECK_VALUED_VARIABLE("b_9", false, "u64", uint64_t, 4);
@@ -433,9 +433,9 @@ TEST_CASE("let a_{6}, b_{9}, c_{1}: u64 = 5; a_{6}, b_{9} = 4; a_{6}, c_1 = 3; c
 		auto assignation_node = std::move(*assignation);
 
 		const auto eval_ass =
-			intlib_9::ast::interpret_node(ctx, assignation_node);
+			intlib::ast::interpret_node(ctx, assignation_node);
 		REQUIRE(eval_ass.has_value());
-		CHECK(intlib_9::detail::is_type<void>(*eval_ass));
+		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		CHECK_VALUED_VARIABLE("a_6", false, "u64", uint64_t, 3);
 		CHECK_VALUED_VARIABLE("b_9", false, "u64", uint64_t, 2);
@@ -450,9 +450,9 @@ TEST_CASE("let a_{6}, b_{9}, c_{1}: u64 = 5; a_{6}, b_{9} = 4; a_{6}, c_1 = 3; c
 		auto assignation_node = std::move(*assignation);
 
 		const auto eval_ass =
-			intlib_9::ast::interpret_node(ctx, assignation_node);
+			intlib::ast::interpret_node(ctx, assignation_node);
 		REQUIRE(eval_ass.has_value());
-		CHECK(intlib_9::detail::is_type<void>(*eval_ass));
+		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		CHECK_VALUED_VARIABLE("a_6", false, "u64", uint64_t, 1);
 		CHECK_VALUED_VARIABLE("b_9", false, "u64", uint64_t, 1);
@@ -464,10 +464,10 @@ TEST_CASE("let a_{6}, b_{9}, c_{1}: u64 = 5; a_{6}, b_{9} = 4; a_{6}, c_1 = 3; c
 TEST_CASE("let a_{6}, b_{9}, c_{1}: u32 = 5; a_{6}, b_{9} = 4; a_{6}, c_1 = 3; c_1, b_{9} = 2; a_6, c_1 = 1;")
 // clang-format on
 {
-	intlib_9::memory::Memory mem;
+	intlib::memory::Memory mem;
 	mem.initialize();
 	CHECK(mem.is_current_scope_global());
-	intlib_9::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx{.memory = mem};
 
 	{
 		auto declaration = build_ast_test(
@@ -477,9 +477,9 @@ TEST_CASE("let a_{6}, b_{9}, c_{1}: u32 = 5; a_{6}, b_{9} = 4; a_{6}, c_1 = 3; c
 		REQUIRE(declaration.has_value());
 		auto decl_node = std::move(*declaration);
 
-		const auto eval_decl = intlib_9::ast::interpret_node(ctx, decl_node);
+		const auto eval_decl = intlib::ast::interpret_node(ctx, decl_node);
 		CHECK(eval_decl.has_value());
-		CHECK(intlib_9::detail::is_type<void>(*eval_decl));
+		CHECK(intlib::detail::is_type<void>(*eval_decl));
 
 		CHECK_VALUED_VARIABLE("a_6", false, "u32", uint32_t, 5);
 		CHECK_VALUED_VARIABLE("b_9", false, "u32", uint32_t, 5);
@@ -494,9 +494,9 @@ TEST_CASE("let a_{6}, b_{9}, c_{1}: u32 = 5; a_{6}, b_{9} = 4; a_{6}, c_1 = 3; c
 		auto assignation_node = std::move(*assignation);
 
 		const auto eval_ass =
-			intlib_9::ast::interpret_node(ctx, assignation_node);
+			intlib::ast::interpret_node(ctx, assignation_node);
 		REQUIRE(eval_ass.has_value());
-		CHECK(intlib_9::detail::is_type<void>(*eval_ass));
+		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		CHECK_VALUED_VARIABLE("a_6", false, "u32", uint32_t, 4);
 		CHECK_VALUED_VARIABLE("b_9", false, "u32", uint32_t, 4);
@@ -511,9 +511,9 @@ TEST_CASE("let a_{6}, b_{9}, c_{1}: u32 = 5; a_{6}, b_{9} = 4; a_{6}, c_1 = 3; c
 		auto assignation_node = std::move(*assignation);
 
 		const auto eval_ass =
-			intlib_9::ast::interpret_node(ctx, assignation_node);
+			intlib::ast::interpret_node(ctx, assignation_node);
 		REQUIRE(eval_ass.has_value());
-		CHECK(intlib_9::detail::is_type<void>(*eval_ass));
+		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		CHECK_VALUED_VARIABLE("a_6", false, "u32", uint32_t, 3);
 		CHECK_VALUED_VARIABLE("b_9", false, "u32", uint32_t, 4);
@@ -528,9 +528,9 @@ TEST_CASE("let a_{6}, b_{9}, c_{1}: u32 = 5; a_{6}, b_{9} = 4; a_{6}, c_1 = 3; c
 		auto assignation_node = std::move(*assignation);
 
 		const auto eval_ass =
-			intlib_9::ast::interpret_node(ctx, assignation_node);
+			intlib::ast::interpret_node(ctx, assignation_node);
 		REQUIRE(eval_ass.has_value());
-		CHECK(intlib_9::detail::is_type<void>(*eval_ass));
+		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		CHECK_VALUED_VARIABLE("a_6", false, "u32", uint32_t, 3);
 		CHECK_VALUED_VARIABLE("b_9", false, "u32", uint32_t, 2);
@@ -545,9 +545,9 @@ TEST_CASE("let a_{6}, b_{9}, c_{1}: u32 = 5; a_{6}, b_{9} = 4; a_{6}, c_1 = 3; c
 		auto assignation_node = std::move(*assignation);
 
 		const auto eval_ass =
-			intlib_9::ast::interpret_node(ctx, assignation_node);
+			intlib::ast::interpret_node(ctx, assignation_node);
 		REQUIRE(eval_ass.has_value());
-		CHECK(intlib_9::detail::is_type<void>(*eval_ass));
+		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		CHECK_VALUED_VARIABLE("a_6", false, "u32", uint32_t, 1);
 		CHECK_VALUED_VARIABLE("b_9", false, "u32", uint32_t, 1);
@@ -559,10 +559,10 @@ TEST_CASE("let a_{6}, b_{9}, c_{1}: u32 = 5; a_{6}, b_{9} = 4; a_{6}, c_1 = 3; c
 TEST_CASE("let a_{6}, b_{9}, c_{1}: u16 = 5; a_{6}, b_{9} = 4; a_{6}, c_1 = 3; c_1, b_{9} = 2; a_6, c_1 = 1;")
 // clang-format on
 {
-	intlib_9::memory::Memory mem;
+	intlib::memory::Memory mem;
 	mem.initialize();
 	CHECK(mem.is_current_scope_global());
-	intlib_9::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx{.memory = mem};
 
 	{
 		auto declaration = build_ast_test(
@@ -572,9 +572,9 @@ TEST_CASE("let a_{6}, b_{9}, c_{1}: u16 = 5; a_{6}, b_{9} = 4; a_{6}, c_1 = 3; c
 		REQUIRE(declaration.has_value());
 		auto decl_node = std::move(*declaration);
 
-		const auto eval_decl = intlib_9::ast::interpret_node(ctx, decl_node);
+		const auto eval_decl = intlib::ast::interpret_node(ctx, decl_node);
 		CHECK(eval_decl.has_value());
-		CHECK(intlib_9::detail::is_type<void>(*eval_decl));
+		CHECK(intlib::detail::is_type<void>(*eval_decl));
 
 		CHECK_VALUED_VARIABLE("a_6", false, "u16", uint16_t, 5);
 		CHECK_VALUED_VARIABLE("b_9", false, "u16", uint16_t, 5);
@@ -589,9 +589,9 @@ TEST_CASE("let a_{6}, b_{9}, c_{1}: u16 = 5; a_{6}, b_{9} = 4; a_{6}, c_1 = 3; c
 		auto assignation_node = std::move(*assignation);
 
 		const auto eval_ass =
-			intlib_9::ast::interpret_node(ctx, assignation_node);
+			intlib::ast::interpret_node(ctx, assignation_node);
 		REQUIRE(eval_ass.has_value());
-		CHECK(intlib_9::detail::is_type<void>(*eval_ass));
+		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		CHECK_VALUED_VARIABLE("a_6", false, "u16", uint16_t, 4);
 		CHECK_VALUED_VARIABLE("b_9", false, "u16", uint16_t, 4);
@@ -606,9 +606,9 @@ TEST_CASE("let a_{6}, b_{9}, c_{1}: u16 = 5; a_{6}, b_{9} = 4; a_{6}, c_1 = 3; c
 		auto assignation_node = std::move(*assignation);
 
 		const auto eval_ass =
-			intlib_9::ast::interpret_node(ctx, assignation_node);
+			intlib::ast::interpret_node(ctx, assignation_node);
 		REQUIRE(eval_ass.has_value());
-		CHECK(intlib_9::detail::is_type<void>(*eval_ass));
+		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		CHECK_VALUED_VARIABLE("a_6", false, "u16", uint16_t, 3);
 		CHECK_VALUED_VARIABLE("b_9", false, "u16", uint16_t, 4);
@@ -623,9 +623,9 @@ TEST_CASE("let a_{6}, b_{9}, c_{1}: u16 = 5; a_{6}, b_{9} = 4; a_{6}, c_1 = 3; c
 		auto assignation_node = std::move(*assignation);
 
 		const auto eval_ass =
-			intlib_9::ast::interpret_node(ctx, assignation_node);
+			intlib::ast::interpret_node(ctx, assignation_node);
 		REQUIRE(eval_ass.has_value());
-		CHECK(intlib_9::detail::is_type<void>(*eval_ass));
+		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		CHECK_VALUED_VARIABLE("a_6", false, "u16", uint16_t, 3);
 		CHECK_VALUED_VARIABLE("b_9", false, "u16", uint16_t, 2);
@@ -640,9 +640,9 @@ TEST_CASE("let a_{6}, b_{9}, c_{1}: u16 = 5; a_{6}, b_{9} = 4; a_{6}, c_1 = 3; c
 		auto assignation_node = std::move(*assignation);
 
 		const auto eval_ass =
-			intlib_9::ast::interpret_node(ctx, assignation_node);
+			intlib::ast::interpret_node(ctx, assignation_node);
 		REQUIRE(eval_ass.has_value());
-		CHECK(intlib_9::detail::is_type<void>(*eval_ass));
+		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		CHECK_VALUED_VARIABLE("a_6", false, "u16", uint16_t, 1);
 		CHECK_VALUED_VARIABLE("b_9", false, "u16", uint16_t, 1);
@@ -654,10 +654,10 @@ TEST_CASE("let a_{6}, b_{9}, c_{1}: u16 = 5; a_{6}, b_{9} = 4; a_{6}, c_1 = 3; c
 TEST_CASE("let a_{6}, b_{9}, c_{1}: u8 = 5; a_{6}, b_{9} = 4; a_{6}, c_1 = 3; c_1, b_{9} = 2; a_6, c_1 = 1;")
 // clang-format on
 {
-	intlib_9::memory::Memory mem;
+	intlib::memory::Memory mem;
 	mem.initialize();
 	CHECK(mem.is_current_scope_global());
-	intlib_9::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx{.memory = mem};
 
 	{
 		auto declaration = build_ast_test(
@@ -667,9 +667,9 @@ TEST_CASE("let a_{6}, b_{9}, c_{1}: u8 = 5; a_{6}, b_{9} = 4; a_{6}, c_1 = 3; c_
 		REQUIRE(declaration.has_value());
 		auto decl_node = std::move(*declaration);
 
-		const auto eval_decl = intlib_9::ast::interpret_node(ctx, decl_node);
+		const auto eval_decl = intlib::ast::interpret_node(ctx, decl_node);
 		CHECK(eval_decl.has_value());
-		CHECK(intlib_9::detail::is_type<void>(*eval_decl));
+		CHECK(intlib::detail::is_type<void>(*eval_decl));
 
 		CHECK_VALUED_VARIABLE("a_6", false, "u8", uint8_t, 5);
 		CHECK_VALUED_VARIABLE("b_9", false, "u8", uint8_t, 5);
@@ -684,9 +684,9 @@ TEST_CASE("let a_{6}, b_{9}, c_{1}: u8 = 5; a_{6}, b_{9} = 4; a_{6}, c_1 = 3; c_
 		auto assignation_node = std::move(*assignation);
 
 		const auto eval_ass =
-			intlib_9::ast::interpret_node(ctx, assignation_node);
+			intlib::ast::interpret_node(ctx, assignation_node);
 		REQUIRE(eval_ass.has_value());
-		CHECK(intlib_9::detail::is_type<void>(*eval_ass));
+		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		CHECK_VALUED_VARIABLE("a_6", false, "u8", uint8_t, 4);
 		CHECK_VALUED_VARIABLE("b_9", false, "u8", uint8_t, 4);
@@ -701,9 +701,9 @@ TEST_CASE("let a_{6}, b_{9}, c_{1}: u8 = 5; a_{6}, b_{9} = 4; a_{6}, c_1 = 3; c_
 		auto assignation_node = std::move(*assignation);
 
 		const auto eval_ass =
-			intlib_9::ast::interpret_node(ctx, assignation_node);
+			intlib::ast::interpret_node(ctx, assignation_node);
 		REQUIRE(eval_ass.has_value());
-		CHECK(intlib_9::detail::is_type<void>(*eval_ass));
+		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		CHECK_VALUED_VARIABLE("a_6", false, "u8", uint8_t, 3);
 		CHECK_VALUED_VARIABLE("b_9", false, "u8", uint8_t, 4);
@@ -718,9 +718,9 @@ TEST_CASE("let a_{6}, b_{9}, c_{1}: u8 = 5; a_{6}, b_{9} = 4; a_{6}, c_1 = 3; c_
 		auto assignation_node = std::move(*assignation);
 
 		const auto eval_ass =
-			intlib_9::ast::interpret_node(ctx, assignation_node);
+			intlib::ast::interpret_node(ctx, assignation_node);
 		REQUIRE(eval_ass.has_value());
-		CHECK(intlib_9::detail::is_type<void>(*eval_ass));
+		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		CHECK_VALUED_VARIABLE("a_6", false, "u8", uint8_t, 3);
 		CHECK_VALUED_VARIABLE("b_9", false, "u8", uint8_t, 2);
@@ -735,9 +735,9 @@ TEST_CASE("let a_{6}, b_{9}, c_{1}: u8 = 5; a_{6}, b_{9} = 4; a_{6}, c_1 = 3; c_
 		auto assignation_node = std::move(*assignation);
 
 		const auto eval_ass =
-			intlib_9::ast::interpret_node(ctx, assignation_node);
+			intlib::ast::interpret_node(ctx, assignation_node);
 		REQUIRE(eval_ass.has_value());
-		CHECK(intlib_9::detail::is_type<void>(*eval_ass));
+		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		CHECK_VALUED_VARIABLE("a_6", false, "u8", uint8_t, 1);
 		CHECK_VALUED_VARIABLE("b_9", false, "u8", uint8_t, 1);
@@ -749,10 +749,10 @@ TEST_CASE("let a_{6}, b_{9}, c_{1}: u8 = 5; a_{6}, b_{9} = 4; a_{6}, c_1 = 3; c_
 TEST_CASE("let a_{6}, b_{9}, c_{1}: i64 = -5; a_{6}, b_{9} = -4; a_{6}, c_1 = -3; c_1, b_{9} = -2; a_6, c_1 = -1;")
 // clang-format on
 {
-	intlib_9::memory::Memory mem;
+	intlib::memory::Memory mem;
 	mem.initialize();
 	CHECK(mem.is_current_scope_global());
-	intlib_9::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx{.memory = mem};
 
 	{
 		auto declaration = build_ast_test(
@@ -762,9 +762,9 @@ TEST_CASE("let a_{6}, b_{9}, c_{1}: i64 = -5; a_{6}, b_{9} = -4; a_{6}, c_1 = -3
 		REQUIRE(declaration.has_value());
 		auto decl_node = std::move(*declaration);
 
-		const auto eval_decl = intlib_9::ast::interpret_node(ctx, decl_node);
+		const auto eval_decl = intlib::ast::interpret_node(ctx, decl_node);
 		CHECK(eval_decl.has_value());
-		CHECK(intlib_9::detail::is_type<void>(*eval_decl));
+		CHECK(intlib::detail::is_type<void>(*eval_decl));
 
 		CHECK_VALUED_VARIABLE("a_6", false, "i64", int64_t, -5);
 		CHECK_VALUED_VARIABLE("b_9", false, "i64", int64_t, -5);
@@ -779,9 +779,9 @@ TEST_CASE("let a_{6}, b_{9}, c_{1}: i64 = -5; a_{6}, b_{9} = -4; a_{6}, c_1 = -3
 		auto assignation_node = std::move(*assignation);
 
 		const auto eval_ass =
-			intlib_9::ast::interpret_node(ctx, assignation_node);
+			intlib::ast::interpret_node(ctx, assignation_node);
 		REQUIRE(eval_ass.has_value());
-		CHECK(intlib_9::detail::is_type<void>(*eval_ass));
+		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		CHECK_VALUED_VARIABLE("a_6", false, "i64", int64_t, -4);
 		CHECK_VALUED_VARIABLE("b_9", false, "i64", int64_t, -4);
@@ -796,9 +796,9 @@ TEST_CASE("let a_{6}, b_{9}, c_{1}: i64 = -5; a_{6}, b_{9} = -4; a_{6}, c_1 = -3
 		auto assignation_node = std::move(*assignation);
 
 		const auto eval_ass =
-			intlib_9::ast::interpret_node(ctx, assignation_node);
+			intlib::ast::interpret_node(ctx, assignation_node);
 		REQUIRE(eval_ass.has_value());
-		CHECK(intlib_9::detail::is_type<void>(*eval_ass));
+		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		CHECK_VALUED_VARIABLE("a_6", false, "i64", int64_t, -3);
 		CHECK_VALUED_VARIABLE("b_9", false, "i64", int64_t, -4);
@@ -813,9 +813,9 @@ TEST_CASE("let a_{6}, b_{9}, c_{1}: i64 = -5; a_{6}, b_{9} = -4; a_{6}, c_1 = -3
 		auto assignation_node = std::move(*assignation);
 
 		const auto eval_ass =
-			intlib_9::ast::interpret_node(ctx, assignation_node);
+			intlib::ast::interpret_node(ctx, assignation_node);
 		REQUIRE(eval_ass.has_value());
-		CHECK(intlib_9::detail::is_type<void>(*eval_ass));
+		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		CHECK_VALUED_VARIABLE("a_6", false, "i64", int64_t, -3);
 		CHECK_VALUED_VARIABLE("b_9", false, "i64", int64_t, -2);
@@ -830,9 +830,9 @@ TEST_CASE("let a_{6}, b_{9}, c_{1}: i64 = -5; a_{6}, b_{9} = -4; a_{6}, c_1 = -3
 		auto assignation_node = std::move(*assignation);
 
 		const auto eval_ass =
-			intlib_9::ast::interpret_node(ctx, assignation_node);
+			intlib::ast::interpret_node(ctx, assignation_node);
 		REQUIRE(eval_ass.has_value());
-		CHECK(intlib_9::detail::is_type<void>(*eval_ass));
+		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		CHECK_VALUED_VARIABLE("a_6", false, "i64", int64_t, -1);
 		CHECK_VALUED_VARIABLE("b_9", false, "i64", int64_t, -1);
@@ -844,10 +844,10 @@ TEST_CASE("let a_{6}, b_{9}, c_{1}: i64 = -5; a_{6}, b_{9} = -4; a_{6}, c_1 = -3
 TEST_CASE("let a_{6}, b_{9}, c_{1}: i32 = -5; a_{6}, b_{9} = -4; a_{6}, c_1 = -3; c_1, b_{9} = -2; a_6, c_1 = -1;")
 // clang-format on
 {
-	intlib_9::memory::Memory mem;
+	intlib::memory::Memory mem;
 	mem.initialize();
 	CHECK(mem.is_current_scope_global());
-	intlib_9::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx{.memory = mem};
 
 	{
 		auto declaration = build_ast_test(
@@ -857,9 +857,9 @@ TEST_CASE("let a_{6}, b_{9}, c_{1}: i32 = -5; a_{6}, b_{9} = -4; a_{6}, c_1 = -3
 		REQUIRE(declaration.has_value());
 		auto decl_node = std::move(*declaration);
 
-		const auto eval_decl = intlib_9::ast::interpret_node(ctx, decl_node);
+		const auto eval_decl = intlib::ast::interpret_node(ctx, decl_node);
 		CHECK(eval_decl.has_value());
-		CHECK(intlib_9::detail::is_type<void>(*eval_decl));
+		CHECK(intlib::detail::is_type<void>(*eval_decl));
 
 		CHECK_VALUED_VARIABLE("a_6", false, "i32", int32_t, -5);
 		CHECK_VALUED_VARIABLE("b_9", false, "i32", int32_t, -5);
@@ -874,9 +874,9 @@ TEST_CASE("let a_{6}, b_{9}, c_{1}: i32 = -5; a_{6}, b_{9} = -4; a_{6}, c_1 = -3
 		auto assignation_node = std::move(*assignation);
 
 		const auto eval_ass =
-			intlib_9::ast::interpret_node(ctx, assignation_node);
+			intlib::ast::interpret_node(ctx, assignation_node);
 		REQUIRE(eval_ass.has_value());
-		CHECK(intlib_9::detail::is_type<void>(*eval_ass));
+		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		CHECK_VALUED_VARIABLE("a_6", false, "i32", int32_t, -4);
 		CHECK_VALUED_VARIABLE("b_9", false, "i32", int32_t, -4);
@@ -891,9 +891,9 @@ TEST_CASE("let a_{6}, b_{9}, c_{1}: i32 = -5; a_{6}, b_{9} = -4; a_{6}, c_1 = -3
 		auto assignation_node = std::move(*assignation);
 
 		const auto eval_ass =
-			intlib_9::ast::interpret_node(ctx, assignation_node);
+			intlib::ast::interpret_node(ctx, assignation_node);
 		REQUIRE(eval_ass.has_value());
-		CHECK(intlib_9::detail::is_type<void>(*eval_ass));
+		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		CHECK_VALUED_VARIABLE("a_6", false, "i32", int32_t, -3);
 		CHECK_VALUED_VARIABLE("b_9", false, "i32", int32_t, -4);
@@ -908,9 +908,9 @@ TEST_CASE("let a_{6}, b_{9}, c_{1}: i32 = -5; a_{6}, b_{9} = -4; a_{6}, c_1 = -3
 		auto assignation_node = std::move(*assignation);
 
 		const auto eval_ass =
-			intlib_9::ast::interpret_node(ctx, assignation_node);
+			intlib::ast::interpret_node(ctx, assignation_node);
 		REQUIRE(eval_ass.has_value());
-		CHECK(intlib_9::detail::is_type<void>(*eval_ass));
+		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		CHECK_VALUED_VARIABLE("a_6", false, "i32", int32_t, -3);
 		CHECK_VALUED_VARIABLE("b_9", false, "i32", int32_t, -2);
@@ -925,9 +925,9 @@ TEST_CASE("let a_{6}, b_{9}, c_{1}: i32 = -5; a_{6}, b_{9} = -4; a_{6}, c_1 = -3
 		auto assignation_node = std::move(*assignation);
 
 		const auto eval_ass =
-			intlib_9::ast::interpret_node(ctx, assignation_node);
+			intlib::ast::interpret_node(ctx, assignation_node);
 		REQUIRE(eval_ass.has_value());
-		CHECK(intlib_9::detail::is_type<void>(*eval_ass));
+		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		CHECK_VALUED_VARIABLE("a_6", false, "i32", int32_t, -1);
 		CHECK_VALUED_VARIABLE("b_9", false, "i32", int32_t, -1);
@@ -939,10 +939,10 @@ TEST_CASE("let a_{6}, b_{9}, c_{1}: i32 = -5; a_{6}, b_{9} = -4; a_{6}, c_1 = -3
 TEST_CASE("let a_{6}, b_{9}, c_{1}: i16 = -5; a_{6}, b_{9} = -4; a_{6}, c_1 = -3; c_1, b_{9} = -2; a_6, c_1 = -1;")
 // clang-format on
 {
-	intlib_9::memory::Memory mem;
+	intlib::memory::Memory mem;
 	mem.initialize();
 	CHECK(mem.is_current_scope_global());
-	intlib_9::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx{.memory = mem};
 
 	{
 		auto declaration = build_ast_test(
@@ -952,9 +952,9 @@ TEST_CASE("let a_{6}, b_{9}, c_{1}: i16 = -5; a_{6}, b_{9} = -4; a_{6}, c_1 = -3
 		REQUIRE(declaration.has_value());
 		auto decl_node = std::move(*declaration);
 
-		const auto eval_decl = intlib_9::ast::interpret_node(ctx, decl_node);
+		const auto eval_decl = intlib::ast::interpret_node(ctx, decl_node);
 		CHECK(eval_decl.has_value());
-		CHECK(intlib_9::detail::is_type<void>(*eval_decl));
+		CHECK(intlib::detail::is_type<void>(*eval_decl));
 
 		CHECK_VALUED_VARIABLE("a_6", false, "i16", int16_t, -5);
 		CHECK_VALUED_VARIABLE("b_9", false, "i16", int16_t, -5);
@@ -969,9 +969,9 @@ TEST_CASE("let a_{6}, b_{9}, c_{1}: i16 = -5; a_{6}, b_{9} = -4; a_{6}, c_1 = -3
 		auto assignation_node = std::move(*assignation);
 
 		const auto eval_ass =
-			intlib_9::ast::interpret_node(ctx, assignation_node);
+			intlib::ast::interpret_node(ctx, assignation_node);
 		REQUIRE(eval_ass.has_value());
-		CHECK(intlib_9::detail::is_type<void>(*eval_ass));
+		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		CHECK_VALUED_VARIABLE("a_6", false, "i16", int16_t, -4);
 		CHECK_VALUED_VARIABLE("b_9", false, "i16", int16_t, -4);
@@ -986,9 +986,9 @@ TEST_CASE("let a_{6}, b_{9}, c_{1}: i16 = -5; a_{6}, b_{9} = -4; a_{6}, c_1 = -3
 		auto assignation_node = std::move(*assignation);
 
 		const auto eval_ass =
-			intlib_9::ast::interpret_node(ctx, assignation_node);
+			intlib::ast::interpret_node(ctx, assignation_node);
 		REQUIRE(eval_ass.has_value());
-		CHECK(intlib_9::detail::is_type<void>(*eval_ass));
+		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		CHECK_VALUED_VARIABLE("a_6", false, "i16", int16_t, -3);
 		CHECK_VALUED_VARIABLE("b_9", false, "i16", int16_t, -4);
@@ -1003,9 +1003,9 @@ TEST_CASE("let a_{6}, b_{9}, c_{1}: i16 = -5; a_{6}, b_{9} = -4; a_{6}, c_1 = -3
 		auto assignation_node = std::move(*assignation);
 
 		const auto eval_ass =
-			intlib_9::ast::interpret_node(ctx, assignation_node);
+			intlib::ast::interpret_node(ctx, assignation_node);
 		REQUIRE(eval_ass.has_value());
-		CHECK(intlib_9::detail::is_type<void>(*eval_ass));
+		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		CHECK_VALUED_VARIABLE("a_6", false, "i16", int16_t, -3);
 		CHECK_VALUED_VARIABLE("b_9", false, "i16", int16_t, -2);
@@ -1020,9 +1020,9 @@ TEST_CASE("let a_{6}, b_{9}, c_{1}: i16 = -5; a_{6}, b_{9} = -4; a_{6}, c_1 = -3
 		auto assignation_node = std::move(*assignation);
 
 		const auto eval_ass =
-			intlib_9::ast::interpret_node(ctx, assignation_node);
+			intlib::ast::interpret_node(ctx, assignation_node);
 		REQUIRE(eval_ass.has_value());
-		CHECK(intlib_9::detail::is_type<void>(*eval_ass));
+		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		CHECK_VALUED_VARIABLE("a_6", false, "i16", int16_t, -1);
 		CHECK_VALUED_VARIABLE("b_9", false, "i16", int16_t, -1);
@@ -1034,10 +1034,10 @@ TEST_CASE("let a_{6}, b_{9}, c_{1}: i16 = -5; a_{6}, b_{9} = -4; a_{6}, c_1 = -3
 TEST_CASE("let a_{6}, b_{9}, c_{1}: i8 = -5; a_{6}, b_{9} = -4; a_{6}, c_1 = -3; c_1, b_{9} = -2; a_6, c_1 = -1;")
 // clang-format on
 {
-	intlib_9::memory::Memory mem;
+	intlib::memory::Memory mem;
 	mem.initialize();
 	CHECK(mem.is_current_scope_global());
-	intlib_9::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx{.memory = mem};
 
 	{
 		auto declaration = build_ast_test(
@@ -1047,9 +1047,9 @@ TEST_CASE("let a_{6}, b_{9}, c_{1}: i8 = -5; a_{6}, b_{9} = -4; a_{6}, c_1 = -3;
 		REQUIRE(declaration.has_value());
 		auto decl_node = std::move(*declaration);
 
-		const auto eval_decl = intlib_9::ast::interpret_node(ctx, decl_node);
+		const auto eval_decl = intlib::ast::interpret_node(ctx, decl_node);
 		CHECK(eval_decl.has_value());
-		CHECK(intlib_9::detail::is_type<void>(*eval_decl));
+		CHECK(intlib::detail::is_type<void>(*eval_decl));
 
 		CHECK_VALUED_VARIABLE("a_6", false, "i8", int8_t, -5);
 		CHECK_VALUED_VARIABLE("b_9", false, "i8", int8_t, -5);
@@ -1064,9 +1064,9 @@ TEST_CASE("let a_{6}, b_{9}, c_{1}: i8 = -5; a_{6}, b_{9} = -4; a_{6}, c_1 = -3;
 		auto assignation_node = std::move(*assignation);
 
 		const auto eval_ass =
-			intlib_9::ast::interpret_node(ctx, assignation_node);
+			intlib::ast::interpret_node(ctx, assignation_node);
 		REQUIRE(eval_ass.has_value());
-		CHECK(intlib_9::detail::is_type<void>(*eval_ass));
+		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		CHECK_VALUED_VARIABLE("a_6", false, "i8", int8_t, -4);
 		CHECK_VALUED_VARIABLE("b_9", false, "i8", int8_t, -4);
@@ -1081,9 +1081,9 @@ TEST_CASE("let a_{6}, b_{9}, c_{1}: i8 = -5; a_{6}, b_{9} = -4; a_{6}, c_1 = -3;
 		auto assignation_node = std::move(*assignation);
 
 		const auto eval_ass =
-			intlib_9::ast::interpret_node(ctx, assignation_node);
+			intlib::ast::interpret_node(ctx, assignation_node);
 		REQUIRE(eval_ass.has_value());
-		CHECK(intlib_9::detail::is_type<void>(*eval_ass));
+		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		CHECK_VALUED_VARIABLE("a_6", false, "i8", int8_t, -3);
 		CHECK_VALUED_VARIABLE("b_9", false, "i8", int8_t, -4);
@@ -1098,9 +1098,9 @@ TEST_CASE("let a_{6}, b_{9}, c_{1}: i8 = -5; a_{6}, b_{9} = -4; a_{6}, c_1 = -3;
 		auto assignation_node = std::move(*assignation);
 
 		const auto eval_ass =
-			intlib_9::ast::interpret_node(ctx, assignation_node);
+			intlib::ast::interpret_node(ctx, assignation_node);
 		REQUIRE(eval_ass.has_value());
-		CHECK(intlib_9::detail::is_type<void>(*eval_ass));
+		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		CHECK_VALUED_VARIABLE("a_6", false, "i8", int8_t, -3);
 		CHECK_VALUED_VARIABLE("b_9", false, "i8", int8_t, -2);
@@ -1115,9 +1115,9 @@ TEST_CASE("let a_{6}, b_{9}, c_{1}: i8 = -5; a_{6}, b_{9} = -4; a_{6}, c_1 = -3;
 		auto assignation_node = std::move(*assignation);
 
 		const auto eval_ass =
-			intlib_9::ast::interpret_node(ctx, assignation_node);
+			intlib::ast::interpret_node(ctx, assignation_node);
 		REQUIRE(eval_ass.has_value());
-		CHECK(intlib_9::detail::is_type<void>(*eval_ass));
+		CHECK(intlib::detail::is_type<void>(*eval_ass));
 
 		CHECK_VALUED_VARIABLE("a_6", false, "i8", int8_t, -1);
 		CHECK_VALUED_VARIABLE("b_9", false, "i8", int8_t, -1);
