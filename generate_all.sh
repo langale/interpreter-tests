@@ -37,12 +37,12 @@ for dir in "${dirs[@]}"; do
         clang-format -style=file -i "$cpp_file"
 
         if [[ ! -f ../$cpp_file ]]; then
-            echo "      File $cpp_file is new"
+            echo "      File $dir/$cpp_file is new"
             mv $cpp_file ..
         else
             cmp --silent $cpp_file ../$cpp_file
             if [[ $? -eq 1 ]]; then
-                echo "      File $cpp_file is new"
+                echo "      File $dir/$cpp_file is new"
                 mv $cpp_file ..
             fi
         fi
