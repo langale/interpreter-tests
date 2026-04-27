@@ -40,7 +40,8 @@ TEST_CASE("let a, d_{1} , ... , d_{5}, b: u64 = 1, 10, 11, 12, 13, 14, 2;")
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx =
+		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
 	{
@@ -72,7 +73,8 @@ TEST_CASE("let a, d_{1} , ... , d_{5}, b: u32 = 1, 10, 11, 12, 13, 14, 2;")
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx =
+		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
 	{
@@ -104,7 +106,8 @@ TEST_CASE("let a, d_{1} , ... , d_{5}, b: u16 = 1, 10, 11, 12, 13, 14, 2;")
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx =
+		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
 	{
@@ -136,7 +139,8 @@ TEST_CASE("let a, d_{1} , ... , d_{5}, b: u8 = 1, 10, 11, 12, 13, 14, 2;")
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx =
+		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
 	{
@@ -168,7 +172,8 @@ TEST_CASE("let a, d_{1} , ... , d_{5}, b: i64 = -1, -14, -13, -12, -11, -10, -2;
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx =
+		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
 	{
@@ -201,7 +206,8 @@ TEST_CASE("let a, d_{1} , ... , d_{5}, b: i32 = -1, -14, -13, -12, -11, -10, -2;
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx =
+		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
 	{
@@ -234,7 +240,8 @@ TEST_CASE("let a, d_{1} , ... , d_{5}, b: i16 = -1, -14, -13, -12, -11, -10, -2;
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx =
+		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
 	{
@@ -267,7 +274,8 @@ TEST_CASE("let a, d_{1} , ... , d_{5}, b: i8 = -1, -14, -13, -12, -11, -10, -2;"
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx =
+		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
 	{
@@ -300,7 +308,8 @@ TEST_CASE("let a, b, d_{1} , ... , d_{5}, c: u64 = 1, 2, 10, 11, 12, 13, 14, 3;"
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx =
+		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
 	{
@@ -334,7 +343,8 @@ TEST_CASE("let a, b, d_{1} , ... , d_{5}, c: u32 = 1, 2, 10, 11, 12, 13, 14, 3;"
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx =
+		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
 	{
@@ -368,7 +378,8 @@ TEST_CASE("let a, b, d_{1} , ... , d_{5}, c: u16 = 1, 2, 10, 11, 12, 13, 14, 3;"
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx =
+		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
 	{
@@ -402,7 +413,8 @@ TEST_CASE("let a, b, d_{1} , ... , d_{5}, c: u8 = 1, 2, 10, 11, 12, 13, 14, 3;")
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx =
+		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
 	{
@@ -436,7 +448,8 @@ TEST_CASE("let a, b, d_{1} , ... , d_{5}, c: i64 = -1, -2, -14, -13, -12, -11, -
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx =
+		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
 	{
@@ -470,7 +483,8 @@ TEST_CASE("let a, b, d_{1} , ... , d_{5}, c: i32 = -1, -2, -14, -13, -12, -11, -
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx =
+		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
 	{
@@ -504,7 +518,8 @@ TEST_CASE("let a, b, d_{1} , ... , d_{5}, c: i16 = -1, -2, -14, -13, -12, -11, -
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx =
+		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
 	{
@@ -538,7 +553,8 @@ TEST_CASE("let a, b, d_{1} , ... , d_{5}, c: i8 = -1, -2, -14, -13, -12, -11, -1
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx =
+		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
 	{
@@ -572,7 +588,8 @@ TEST_CASE("let k_{3}_{4}, b, d_{1} , ... , d_{5}, c: u64 = 1, 2, 10, 11, 12, 13,
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx =
+		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
 	{
@@ -606,7 +623,8 @@ TEST_CASE("let k_{3}_{4}, b, d_{1} , ... , d_{5}, c: u32 = 1, 2, 10, 11, 12, 13,
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx =
+		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
 	{
@@ -640,7 +658,8 @@ TEST_CASE("let k_{3}_{4}, b, d_{1} , ... , d_{5}, c: u16 = 1, 2, 10, 11, 12, 13,
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx =
+		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
 	{
@@ -674,7 +693,8 @@ TEST_CASE("let k_{3}_{4}, b, d_{1} , ... , d_{5}, c: u8 = 1, 2, 10, 11, 12, 13, 
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx =
+		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
 	{
@@ -708,7 +728,8 @@ TEST_CASE("let k_{3}_{4}, b, d_{1} , ... , d_{5}, c: i64 = -1, -2, -14, -13, -12
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx =
+		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
 	{
@@ -742,7 +763,8 @@ TEST_CASE("let k_{3}_{4}, b, d_{1} , ... , d_{5}, c: i32 = -1, -2, -14, -13, -12
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx =
+		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
 	{
@@ -776,7 +798,8 @@ TEST_CASE("let k_{3}_{4}, b, d_{1} , ... , d_{5}, c: i16 = -1, -2, -14, -13, -12
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx =
+		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
 	{
@@ -810,7 +833,8 @@ TEST_CASE("let k_{3}_{4}, b, d_{1} , ... , d_{5}, c: i8 = -1, -2, -14, -13, -12,
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx =
+		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
 	{

@@ -40,7 +40,8 @@ TEST_CASE("declare a: u64;")
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx =
+		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
 	{
@@ -65,7 +66,8 @@ TEST_CASE("declare a: u32;")
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx =
+		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
 	{
@@ -90,7 +92,8 @@ TEST_CASE("declare a: u16;")
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx =
+		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
 	{
@@ -115,7 +118,8 @@ TEST_CASE("declare a: u8;")
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx =
+		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
 	{
@@ -140,7 +144,8 @@ TEST_CASE("declare a: i64;")
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx =
+		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
 	{
@@ -165,7 +170,8 @@ TEST_CASE("declare a: i32;")
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx =
+		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
 	{
@@ -190,7 +196,8 @@ TEST_CASE("declare a: i16;")
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx =
+		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
 	{
@@ -215,7 +222,8 @@ TEST_CASE("declare a: i8;")
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx =
+		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
 	{

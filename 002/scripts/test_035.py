@@ -31,7 +31,7 @@ with open("test_035.cpp", "w") as f:
     
     for t in all_itypes:
         declk = let(k, t, "-100", -100)
-        decl = let([a, sD, b], t, [-1, [-14, -13, -12, -11, -10], "k"], [-1, [-14, -13, -100, -11, -10], -100])
+        decl = let([a, sD, b], t, [-1, [-14, -13, "k", -11, -10], "k"], [-1, [-14, -13, -100, -11, -10], -100])
         generate_test_case(f, [declk, decl])
     
     for t in all_utypes:
@@ -41,17 +41,17 @@ with open("test_035.cpp", "w") as f:
     
     for t in all_itypes:
         declk = let(k, t, "-100", -100)
-        decl = let([a, b, sD, c], t, ["k", -2, [-14, -13, "k", -11, -10], -3], [-100, -2, [-14, -13, -100, -11, -10], -3])
+        decl = let([a, b, sD, c], t, ["k", -2, [-14, -13, "k", -11, -10], "k"], [-100, -2, [-14, -13, -100, -11, -10], -100])
         generate_test_case(f, [declk, decl])
     
     for t in all_utypes:
         declk = let(k, t, "100", 100)
-        decl = let([k_3_4, b, sD, c], t, ["k", 2, [10, 11, "k", 13, 14], 3], [100, 2, [10, 11, 100, 13, 14], 3])
+        decl = let([k_3_4, b, sD, c], t, ["k", 2, [10, 11, "k", 13, 14], "k"], [100, 2, [10, 11, 100, 13, 14], 100])
         generate_test_case(f, [declk, decl])
     
     for t in all_itypes:
         declk = let(k, t, "-100", -100)
-        decl = let([k_3_4, b, sD, c], t, ["k", -2, [-14, -13, "k", -11, -10], -3], [-100, -2, [-14, -13, -100, -11, -10], -3])
+        decl = let([k_3_4, b, sD, c], t, ["k", -2, [-14, -13, "k", -11, -10], "k"], [-100, -2, [-14, -13, -100, -11, -10], -100])
         generate_test_case(f, [declk, decl])
 
     f.write("MAIN_TESTS;\n")

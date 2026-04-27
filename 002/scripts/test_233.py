@@ -35,7 +35,7 @@ with open("test_233.cpp", "w") as f:
     for t in all_itypes:
         declk = const(k, t, "-3", -3)
         declz = const(z, t, "-5", -5)
-        decl = const([a, b, c], t, ["k", 0, "z"], [3, 0, 5])
+        decl = const([a, b, c], t, ["k", 0, "z"], [-3, 0, -5])
         generate_test_case(f, [declk, declz, decl])
 
     f.write("MAIN_TESTS;\n")

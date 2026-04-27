@@ -35,12 +35,13 @@
 #include "lib/utils.hpp"
 
 // clang-format off
-TEST_CASE("const a: u64 = 5; const b: u64 = b;")
+TEST_CASE("const a: u64 = 5; const b: u64 = a;")
 // clang-format on
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx =
+		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
 	{
@@ -60,7 +61,7 @@ TEST_CASE("const a: u64 = 5; const b: u64 = b;")
 
 	{
 		auto res = build_ast_test(
-			"const b: u64 = b;", ale::parser::rule_e::Parse_Declaration
+			"const b: u64 = a;", ale::parser::rule_e::Parse_Declaration
 		);
 		REQUIRE(res.has_value());
 
@@ -75,12 +76,13 @@ TEST_CASE("const a: u64 = 5; const b: u64 = b;")
 }
 
 // clang-format off
-TEST_CASE("const a: u32 = 5; const b: u32 = b;")
+TEST_CASE("const a: u32 = 5; const b: u32 = a;")
 // clang-format on
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx =
+		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
 	{
@@ -100,7 +102,7 @@ TEST_CASE("const a: u32 = 5; const b: u32 = b;")
 
 	{
 		auto res = build_ast_test(
-			"const b: u32 = b;", ale::parser::rule_e::Parse_Declaration
+			"const b: u32 = a;", ale::parser::rule_e::Parse_Declaration
 		);
 		REQUIRE(res.has_value());
 
@@ -115,12 +117,13 @@ TEST_CASE("const a: u32 = 5; const b: u32 = b;")
 }
 
 // clang-format off
-TEST_CASE("const a: u16 = 5; const b: u16 = b;")
+TEST_CASE("const a: u16 = 5; const b: u16 = a;")
 // clang-format on
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx =
+		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
 	{
@@ -140,7 +143,7 @@ TEST_CASE("const a: u16 = 5; const b: u16 = b;")
 
 	{
 		auto res = build_ast_test(
-			"const b: u16 = b;", ale::parser::rule_e::Parse_Declaration
+			"const b: u16 = a;", ale::parser::rule_e::Parse_Declaration
 		);
 		REQUIRE(res.has_value());
 
@@ -155,12 +158,13 @@ TEST_CASE("const a: u16 = 5; const b: u16 = b;")
 }
 
 // clang-format off
-TEST_CASE("const a: u8 = 5; const b: u8 = b;")
+TEST_CASE("const a: u8 = 5; const b: u8 = a;")
 // clang-format on
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx =
+		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
 	{
@@ -180,7 +184,7 @@ TEST_CASE("const a: u8 = 5; const b: u8 = b;")
 
 	{
 		auto res = build_ast_test(
-			"const b: u8 = b;", ale::parser::rule_e::Parse_Declaration
+			"const b: u8 = a;", ale::parser::rule_e::Parse_Declaration
 		);
 		REQUIRE(res.has_value());
 
@@ -195,12 +199,13 @@ TEST_CASE("const a: u8 = 5; const b: u8 = b;")
 }
 
 // clang-format off
-TEST_CASE("const a: i64 = -5; const b: i64 = b;")
+TEST_CASE("const a: i64 = -5; const b: i64 = a;")
 // clang-format on
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx =
+		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
 	{
@@ -220,7 +225,7 @@ TEST_CASE("const a: i64 = -5; const b: i64 = b;")
 
 	{
 		auto res = build_ast_test(
-			"const b: i64 = b;", ale::parser::rule_e::Parse_Declaration
+			"const b: i64 = a;", ale::parser::rule_e::Parse_Declaration
 		);
 		REQUIRE(res.has_value());
 
@@ -235,12 +240,13 @@ TEST_CASE("const a: i64 = -5; const b: i64 = b;")
 }
 
 // clang-format off
-TEST_CASE("const a: i32 = -5; const b: i32 = b;")
+TEST_CASE("const a: i32 = -5; const b: i32 = a;")
 // clang-format on
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx =
+		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
 	{
@@ -260,7 +266,7 @@ TEST_CASE("const a: i32 = -5; const b: i32 = b;")
 
 	{
 		auto res = build_ast_test(
-			"const b: i32 = b;", ale::parser::rule_e::Parse_Declaration
+			"const b: i32 = a;", ale::parser::rule_e::Parse_Declaration
 		);
 		REQUIRE(res.has_value());
 
@@ -275,12 +281,13 @@ TEST_CASE("const a: i32 = -5; const b: i32 = b;")
 }
 
 // clang-format off
-TEST_CASE("const a: i16 = -5; const b: i16 = b;")
+TEST_CASE("const a: i16 = -5; const b: i16 = a;")
 // clang-format on
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx =
+		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
 	{
@@ -300,7 +307,7 @@ TEST_CASE("const a: i16 = -5; const b: i16 = b;")
 
 	{
 		auto res = build_ast_test(
-			"const b: i16 = b;", ale::parser::rule_e::Parse_Declaration
+			"const b: i16 = a;", ale::parser::rule_e::Parse_Declaration
 		);
 		REQUIRE(res.has_value());
 
@@ -315,12 +322,13 @@ TEST_CASE("const a: i16 = -5; const b: i16 = b;")
 }
 
 // clang-format off
-TEST_CASE("const a: i8 = -5; const b: i8 = b;")
+TEST_CASE("const a: i8 = -5; const b: i8 = a;")
 // clang-format on
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx =
+		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
 	{
@@ -340,7 +348,7 @@ TEST_CASE("const a: i8 = -5; const b: i8 = b;")
 
 	{
 		auto res = build_ast_test(
-			"const b: i8 = b;", ale::parser::rule_e::Parse_Declaration
+			"const b: i8 = a;", ale::parser::rule_e::Parse_Declaration
 		);
 		REQUIRE(res.has_value());
 

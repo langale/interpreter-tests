@@ -40,7 +40,8 @@ TEST_CASE("let a_{1} , ... , a_{5}: u64 = 0, 2, 4, 6, 8; let d_{1} , ... , d_{5}
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx =
+		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
 	{
@@ -90,7 +91,8 @@ TEST_CASE("let a_{1} , ... , a_{5}: u32 = 0, 2, 4, 6, 8; let d_{1} , ... , d_{5}
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx =
+		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
 	{
@@ -140,7 +142,8 @@ TEST_CASE("let a_{1} , ... , a_{5}: u16 = 0, 2, 4, 6, 8; let d_{1} , ... , d_{5}
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx =
+		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
 	{
@@ -190,7 +193,8 @@ TEST_CASE("let a_{1} , ... , a_{5}: u8 = 0, 2, 4, 6, 8; let d_{1} , ... , d_{5}:
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx =
+		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
 	{
@@ -240,7 +244,8 @@ TEST_CASE("let a_{1} , ... , a_{5}: i64 = -8, -6, -4, -2, 0; let d_{1} , ... , d
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx =
+		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
 	{
@@ -290,7 +295,8 @@ TEST_CASE("let a_{1} , ... , a_{5}: i32 = -8, -6, -4, -2, 0; let d_{1} , ... , d
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx =
+		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
 	{
@@ -340,7 +346,8 @@ TEST_CASE("let a_{1} , ... , a_{5}: i16 = -8, -6, -4, -2, 0; let d_{1} , ... , d
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx =
+		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
 	{
@@ -390,7 +397,8 @@ TEST_CASE("let a_{1} , ... , a_{5}: i8 = -8, -6, -4, -2, 0; let d_{1} , ... , d_
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx =
+		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
 	{
@@ -440,7 +448,8 @@ TEST_CASE("let a_{1} , ... , a_{5}: u64 = 1, ..., 5; let d_{1} , ... , d_{5}: u6
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx =
+		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
 	{
@@ -490,7 +499,8 @@ TEST_CASE("let a_{1} , ... , a_{5}: u32 = 1, ..., 5; let d_{1} , ... , d_{5}: u3
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx =
+		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
 	{
@@ -540,7 +550,8 @@ TEST_CASE("let a_{1} , ... , a_{5}: u16 = 1, ..., 5; let d_{1} , ... , d_{5}: u1
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx =
+		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
 	{
@@ -590,7 +601,8 @@ TEST_CASE("let a_{1} , ... , a_{5}: u8 = 1, ..., 5; let d_{1} , ... , d_{5}: u8 
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx =
+		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
 	{
@@ -640,7 +652,8 @@ TEST_CASE("let a_{1} , ... , a_{5}: i64 = -5, ..., -1; let d_{1} , ... , d_{5}: 
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx =
+		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
 	{
@@ -690,7 +703,8 @@ TEST_CASE("let a_{1} , ... , a_{5}: i32 = -5, ..., -1; let d_{1} , ... , d_{5}: 
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx =
+		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
 	{
@@ -740,7 +754,8 @@ TEST_CASE("let a_{1} , ... , a_{5}: i16 = -5, ..., -1; let d_{1} , ... , d_{5}: 
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx =
+		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
 	{
@@ -790,7 +805,8 @@ TEST_CASE("let a_{1} , ... , a_{5}: i8 = -5, ..., -1; let d_{1} , ... , d_{5}: i
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx =
+		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
 	{
@@ -835,12 +851,13 @@ TEST_CASE("let a_{1} , ... , a_{5}: i8 = -5, ..., -1; let d_{1} , ... , d_{5}: i
 }
 
 // clang-format off
-TEST_CASE("let a_{1} , ... , a_{5}: u64 = 0, 2, 4, 6, 8; let b_{1} , ... , b_{8}: u64 = 100, a_{1} , ... , a_{5}, 200, 300;")
+TEST_CASE("let a_{1} , ... , a_{5}: u64 = 0, 2, 4, 6, 8; let b_{1} , ... , b_{8}: u64 = 100, a_{1} , ... , a_{5}, 200, 230;")
 // clang-format on
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx =
+		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
 	{
@@ -866,7 +883,7 @@ TEST_CASE("let a_{1} , ... , a_{5}: u64 = 0, 2, 4, 6, 8; let b_{1} , ... , b_{8}
 	{
 		auto res = build_ast_test(
 			"let b_{1} , ... , b_{8}: u64 = 100, a_{1} , ... , a_{5}, 200, "
-			"300;",
+			"230;",
 			ale::parser::rule_e::Parse_Declaration
 		);
 		REQUIRE(res.has_value());
@@ -884,17 +901,18 @@ TEST_CASE("let a_{1} , ... , a_{5}: u64 = 0, 2, 4, 6, 8; let b_{1} , ... , b_{8}
 		CHECK_VALUED_VARIABLE("b_5", false, "u64", uint64_t, 6);
 		CHECK_VALUED_VARIABLE("b_6", false, "u64", uint64_t, 8);
 		CHECK_VALUED_VARIABLE("b_7", false, "u64", uint64_t, 200);
-		CHECK_VALUED_VARIABLE("b_8", false, "u64", uint64_t, 300);
+		CHECK_VALUED_VARIABLE("b_8", false, "u64", uint64_t, 230);
 	}
 }
 
 // clang-format off
-TEST_CASE("let a_{1} , ... , a_{5}: u32 = 0, 2, 4, 6, 8; let b_{1} , ... , b_{8}: u32 = 100, a_{1} , ... , a_{5}, 200, 300;")
+TEST_CASE("let a_{1} , ... , a_{5}: u32 = 0, 2, 4, 6, 8; let b_{1} , ... , b_{8}: u32 = 100, a_{1} , ... , a_{5}, 200, 230;")
 // clang-format on
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx =
+		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
 	{
@@ -920,7 +938,7 @@ TEST_CASE("let a_{1} , ... , a_{5}: u32 = 0, 2, 4, 6, 8; let b_{1} , ... , b_{8}
 	{
 		auto res = build_ast_test(
 			"let b_{1} , ... , b_{8}: u32 = 100, a_{1} , ... , a_{5}, 200, "
-			"300;",
+			"230;",
 			ale::parser::rule_e::Parse_Declaration
 		);
 		REQUIRE(res.has_value());
@@ -938,17 +956,18 @@ TEST_CASE("let a_{1} , ... , a_{5}: u32 = 0, 2, 4, 6, 8; let b_{1} , ... , b_{8}
 		CHECK_VALUED_VARIABLE("b_5", false, "u32", uint32_t, 6);
 		CHECK_VALUED_VARIABLE("b_6", false, "u32", uint32_t, 8);
 		CHECK_VALUED_VARIABLE("b_7", false, "u32", uint32_t, 200);
-		CHECK_VALUED_VARIABLE("b_8", false, "u32", uint32_t, 300);
+		CHECK_VALUED_VARIABLE("b_8", false, "u32", uint32_t, 230);
 	}
 }
 
 // clang-format off
-TEST_CASE("let a_{1} , ... , a_{5}: u16 = 0, 2, 4, 6, 8; let b_{1} , ... , b_{8}: u16 = 100, a_{1} , ... , a_{5}, 200, 300;")
+TEST_CASE("let a_{1} , ... , a_{5}: u16 = 0, 2, 4, 6, 8; let b_{1} , ... , b_{8}: u16 = 100, a_{1} , ... , a_{5}, 200, 230;")
 // clang-format on
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx =
+		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
 	{
@@ -974,7 +993,7 @@ TEST_CASE("let a_{1} , ... , a_{5}: u16 = 0, 2, 4, 6, 8; let b_{1} , ... , b_{8}
 	{
 		auto res = build_ast_test(
 			"let b_{1} , ... , b_{8}: u16 = 100, a_{1} , ... , a_{5}, 200, "
-			"300;",
+			"230;",
 			ale::parser::rule_e::Parse_Declaration
 		);
 		REQUIRE(res.has_value());
@@ -992,17 +1011,18 @@ TEST_CASE("let a_{1} , ... , a_{5}: u16 = 0, 2, 4, 6, 8; let b_{1} , ... , b_{8}
 		CHECK_VALUED_VARIABLE("b_5", false, "u16", uint16_t, 6);
 		CHECK_VALUED_VARIABLE("b_6", false, "u16", uint16_t, 8);
 		CHECK_VALUED_VARIABLE("b_7", false, "u16", uint16_t, 200);
-		CHECK_VALUED_VARIABLE("b_8", false, "u16", uint16_t, 300);
+		CHECK_VALUED_VARIABLE("b_8", false, "u16", uint16_t, 230);
 	}
 }
 
 // clang-format off
-TEST_CASE("let a_{1} , ... , a_{5}: u8 = 0, 2, 4, 6, 8; let b_{1} , ... , b_{8}: u8 = 100, a_{1} , ... , a_{5}, 200, 300;")
+TEST_CASE("let a_{1} , ... , a_{5}: u8 = 0, 2, 4, 6, 8; let b_{1} , ... , b_{8}: u8 = 100, a_{1} , ... , a_{5}, 200, 230;")
 // clang-format on
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx =
+		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
 	{
@@ -1027,7 +1047,7 @@ TEST_CASE("let a_{1} , ... , a_{5}: u8 = 0, 2, 4, 6, 8; let b_{1} , ... , b_{8}:
 
 	{
 		auto res = build_ast_test(
-			"let b_{1} , ... , b_{8}: u8 = 100, a_{1} , ... , a_{5}, 200, 300;",
+			"let b_{1} , ... , b_{8}: u8 = 100, a_{1} , ... , a_{5}, 200, 230;",
 			ale::parser::rule_e::Parse_Declaration
 		);
 		REQUIRE(res.has_value());
@@ -1045,17 +1065,18 @@ TEST_CASE("let a_{1} , ... , a_{5}: u8 = 0, 2, 4, 6, 8; let b_{1} , ... , b_{8}:
 		CHECK_VALUED_VARIABLE("b_5", false, "u8", uint8_t, 6);
 		CHECK_VALUED_VARIABLE("b_6", false, "u8", uint8_t, 8);
 		CHECK_VALUED_VARIABLE("b_7", false, "u8", uint8_t, 200);
-		CHECK_VALUED_VARIABLE("b_8", false, "u8", uint8_t, 300);
+		CHECK_VALUED_VARIABLE("b_8", false, "u8", uint8_t, 230);
 	}
 }
 
 // clang-format off
-TEST_CASE("let a_{1} , ... , a_{5}: i64 = -8, -6, -4, -2, 0; let b_{1} , ... , b_{8}: i64 = -100, a_{1} , ... , a_{5}, -200, -300;")
+TEST_CASE("let a_{1} , ... , a_{5}: i64 = -8, -6, -4, -2, 0; let b_{1} , ... , b_{8}: i64 = -100, a_{1} , ... , a_{5}, -111, -121;")
 // clang-format on
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx =
+		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
 	{
@@ -1080,8 +1101,8 @@ TEST_CASE("let a_{1} , ... , a_{5}: i64 = -8, -6, -4, -2, 0; let b_{1} , ... , b
 
 	{
 		auto res = build_ast_test(
-			"let b_{1} , ... , b_{8}: i64 = -100, a_{1} , ... , a_{5}, -200, "
-			"-300;",
+			"let b_{1} , ... , b_{8}: i64 = -100, a_{1} , ... , a_{5}, -111, "
+			"-121;",
 			ale::parser::rule_e::Parse_Declaration
 		);
 		REQUIRE(res.has_value());
@@ -1098,18 +1119,19 @@ TEST_CASE("let a_{1} , ... , a_{5}: i64 = -8, -6, -4, -2, 0; let b_{1} , ... , b
 		CHECK_VALUED_VARIABLE("b_4", false, "i64", int64_t, -4);
 		CHECK_VALUED_VARIABLE("b_5", false, "i64", int64_t, -2);
 		CHECK_VALUED_VARIABLE("b_6", false, "i64", int64_t, 0);
-		CHECK_VALUED_VARIABLE("b_7", false, "i64", int64_t, -200);
-		CHECK_VALUED_VARIABLE("b_8", false, "i64", int64_t, -300);
+		CHECK_VALUED_VARIABLE("b_7", false, "i64", int64_t, -111);
+		CHECK_VALUED_VARIABLE("b_8", false, "i64", int64_t, -121);
 	}
 }
 
 // clang-format off
-TEST_CASE("let a_{1} , ... , a_{5}: i32 = -8, -6, -4, -2, 0; let b_{1} , ... , b_{8}: i32 = -100, a_{1} , ... , a_{5}, -200, -300;")
+TEST_CASE("let a_{1} , ... , a_{5}: i32 = -8, -6, -4, -2, 0; let b_{1} , ... , b_{8}: i32 = -100, a_{1} , ... , a_{5}, -111, -121;")
 // clang-format on
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx =
+		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
 	{
@@ -1134,8 +1156,8 @@ TEST_CASE("let a_{1} , ... , a_{5}: i32 = -8, -6, -4, -2, 0; let b_{1} , ... , b
 
 	{
 		auto res = build_ast_test(
-			"let b_{1} , ... , b_{8}: i32 = -100, a_{1} , ... , a_{5}, -200, "
-			"-300;",
+			"let b_{1} , ... , b_{8}: i32 = -100, a_{1} , ... , a_{5}, -111, "
+			"-121;",
 			ale::parser::rule_e::Parse_Declaration
 		);
 		REQUIRE(res.has_value());
@@ -1152,18 +1174,19 @@ TEST_CASE("let a_{1} , ... , a_{5}: i32 = -8, -6, -4, -2, 0; let b_{1} , ... , b
 		CHECK_VALUED_VARIABLE("b_4", false, "i32", int32_t, -4);
 		CHECK_VALUED_VARIABLE("b_5", false, "i32", int32_t, -2);
 		CHECK_VALUED_VARIABLE("b_6", false, "i32", int32_t, 0);
-		CHECK_VALUED_VARIABLE("b_7", false, "i32", int32_t, -200);
-		CHECK_VALUED_VARIABLE("b_8", false, "i32", int32_t, -300);
+		CHECK_VALUED_VARIABLE("b_7", false, "i32", int32_t, -111);
+		CHECK_VALUED_VARIABLE("b_8", false, "i32", int32_t, -121);
 	}
 }
 
 // clang-format off
-TEST_CASE("let a_{1} , ... , a_{5}: i16 = -8, -6, -4, -2, 0; let b_{1} , ... , b_{8}: i16 = -100, a_{1} , ... , a_{5}, -200, -300;")
+TEST_CASE("let a_{1} , ... , a_{5}: i16 = -8, -6, -4, -2, 0; let b_{1} , ... , b_{8}: i16 = -100, a_{1} , ... , a_{5}, -111, -121;")
 // clang-format on
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx =
+		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
 	{
@@ -1188,8 +1211,8 @@ TEST_CASE("let a_{1} , ... , a_{5}: i16 = -8, -6, -4, -2, 0; let b_{1} , ... , b
 
 	{
 		auto res = build_ast_test(
-			"let b_{1} , ... , b_{8}: i16 = -100, a_{1} , ... , a_{5}, -200, "
-			"-300;",
+			"let b_{1} , ... , b_{8}: i16 = -100, a_{1} , ... , a_{5}, -111, "
+			"-121;",
 			ale::parser::rule_e::Parse_Declaration
 		);
 		REQUIRE(res.has_value());
@@ -1206,18 +1229,19 @@ TEST_CASE("let a_{1} , ... , a_{5}: i16 = -8, -6, -4, -2, 0; let b_{1} , ... , b
 		CHECK_VALUED_VARIABLE("b_4", false, "i16", int16_t, -4);
 		CHECK_VALUED_VARIABLE("b_5", false, "i16", int16_t, -2);
 		CHECK_VALUED_VARIABLE("b_6", false, "i16", int16_t, 0);
-		CHECK_VALUED_VARIABLE("b_7", false, "i16", int16_t, -200);
-		CHECK_VALUED_VARIABLE("b_8", false, "i16", int16_t, -300);
+		CHECK_VALUED_VARIABLE("b_7", false, "i16", int16_t, -111);
+		CHECK_VALUED_VARIABLE("b_8", false, "i16", int16_t, -121);
 	}
 }
 
 // clang-format off
-TEST_CASE("let a_{1} , ... , a_{5}: i8 = -8, -6, -4, -2, 0; let b_{1} , ... , b_{8}: i8 = -100, a_{1} , ... , a_{5}, -200, -300;")
+TEST_CASE("let a_{1} , ... , a_{5}: i8 = -8, -6, -4, -2, 0; let b_{1} , ... , b_{8}: i8 = -100, a_{1} , ... , a_{5}, -111, -121;")
 // clang-format on
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx =
+		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
 	{
@@ -1242,8 +1266,8 @@ TEST_CASE("let a_{1} , ... , a_{5}: i8 = -8, -6, -4, -2, 0; let b_{1} , ... , b_
 
 	{
 		auto res = build_ast_test(
-			"let b_{1} , ... , b_{8}: i8 = -100, a_{1} , ... , a_{5}, -200, "
-			"-300;",
+			"let b_{1} , ... , b_{8}: i8 = -100, a_{1} , ... , a_{5}, -111, "
+			"-121;",
 			ale::parser::rule_e::Parse_Declaration
 		);
 		REQUIRE(res.has_value());
@@ -1260,23 +1284,24 @@ TEST_CASE("let a_{1} , ... , a_{5}: i8 = -8, -6, -4, -2, 0; let b_{1} , ... , b_
 		CHECK_VALUED_VARIABLE("b_4", false, "i8", int8_t, -4);
 		CHECK_VALUED_VARIABLE("b_5", false, "i8", int8_t, -2);
 		CHECK_VALUED_VARIABLE("b_6", false, "i8", int8_t, 0);
-		CHECK_VALUED_VARIABLE("b_7", false, "i8", int8_t, -200);
-		CHECK_VALUED_VARIABLE("b_8", false, "i8", int8_t, -300);
+		CHECK_VALUED_VARIABLE("b_7", false, "i8", int8_t, -111);
+		CHECK_VALUED_VARIABLE("b_8", false, "i8", int8_t, -121);
 	}
 }
 
 // clang-format off
-TEST_CASE("let b_{1} , ... , b_{8}: u64 = 100, 1, ..., 5, 200, 300;")
+TEST_CASE("let b_{1} , ... , b_{8}: u64 = 100, 1, ..., 5, 200, 230;")
 // clang-format on
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx =
+		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
 	{
 		auto res = build_ast_test(
-			"let b_{1} , ... , b_{8}: u64 = 100, 1, ..., 5, 200, 300;",
+			"let b_{1} , ... , b_{8}: u64 = 100, 1, ..., 5, 200, 230;",
 			ale::parser::rule_e::Parse_Declaration
 		);
 		REQUIRE(res.has_value());
@@ -1294,22 +1319,23 @@ TEST_CASE("let b_{1} , ... , b_{8}: u64 = 100, 1, ..., 5, 200, 300;")
 		CHECK_VALUED_VARIABLE("b_5", false, "u64", uint64_t, 4);
 		CHECK_VALUED_VARIABLE("b_6", false, "u64", uint64_t, 5);
 		CHECK_VALUED_VARIABLE("b_7", false, "u64", uint64_t, 200);
-		CHECK_VALUED_VARIABLE("b_8", false, "u64", uint64_t, 300);
+		CHECK_VALUED_VARIABLE("b_8", false, "u64", uint64_t, 230);
 	}
 }
 
 // clang-format off
-TEST_CASE("let b_{1} , ... , b_{8}: u32 = 100, 1, ..., 5, 200, 300;")
+TEST_CASE("let b_{1} , ... , b_{8}: u32 = 100, 1, ..., 5, 200, 230;")
 // clang-format on
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx =
+		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
 	{
 		auto res = build_ast_test(
-			"let b_{1} , ... , b_{8}: u32 = 100, 1, ..., 5, 200, 300;",
+			"let b_{1} , ... , b_{8}: u32 = 100, 1, ..., 5, 200, 230;",
 			ale::parser::rule_e::Parse_Declaration
 		);
 		REQUIRE(res.has_value());
@@ -1327,22 +1353,23 @@ TEST_CASE("let b_{1} , ... , b_{8}: u32 = 100, 1, ..., 5, 200, 300;")
 		CHECK_VALUED_VARIABLE("b_5", false, "u32", uint32_t, 4);
 		CHECK_VALUED_VARIABLE("b_6", false, "u32", uint32_t, 5);
 		CHECK_VALUED_VARIABLE("b_7", false, "u32", uint32_t, 200);
-		CHECK_VALUED_VARIABLE("b_8", false, "u32", uint32_t, 300);
+		CHECK_VALUED_VARIABLE("b_8", false, "u32", uint32_t, 230);
 	}
 }
 
 // clang-format off
-TEST_CASE("let b_{1} , ... , b_{8}: u16 = 100, 1, ..., 5, 200, 300;")
+TEST_CASE("let b_{1} , ... , b_{8}: u16 = 100, 1, ..., 5, 200, 230;")
 // clang-format on
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx =
+		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
 	{
 		auto res = build_ast_test(
-			"let b_{1} , ... , b_{8}: u16 = 100, 1, ..., 5, 200, 300;",
+			"let b_{1} , ... , b_{8}: u16 = 100, 1, ..., 5, 200, 230;",
 			ale::parser::rule_e::Parse_Declaration
 		);
 		REQUIRE(res.has_value());
@@ -1360,22 +1387,23 @@ TEST_CASE("let b_{1} , ... , b_{8}: u16 = 100, 1, ..., 5, 200, 300;")
 		CHECK_VALUED_VARIABLE("b_5", false, "u16", uint16_t, 4);
 		CHECK_VALUED_VARIABLE("b_6", false, "u16", uint16_t, 5);
 		CHECK_VALUED_VARIABLE("b_7", false, "u16", uint16_t, 200);
-		CHECK_VALUED_VARIABLE("b_8", false, "u16", uint16_t, 300);
+		CHECK_VALUED_VARIABLE("b_8", false, "u16", uint16_t, 230);
 	}
 }
 
 // clang-format off
-TEST_CASE("let b_{1} , ... , b_{8}: u8 = 100, 1, ..., 5, 200, 300;")
+TEST_CASE("let b_{1} , ... , b_{8}: u8 = 100, 1, ..., 5, 200, 230;")
 // clang-format on
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx =
+		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
 	{
 		auto res = build_ast_test(
-			"let b_{1} , ... , b_{8}: u8 = 100, 1, ..., 5, 200, 300;",
+			"let b_{1} , ... , b_{8}: u8 = 100, 1, ..., 5, 200, 230;",
 			ale::parser::rule_e::Parse_Declaration
 		);
 		REQUIRE(res.has_value());
@@ -1393,22 +1421,23 @@ TEST_CASE("let b_{1} , ... , b_{8}: u8 = 100, 1, ..., 5, 200, 300;")
 		CHECK_VALUED_VARIABLE("b_5", false, "u8", uint8_t, 4);
 		CHECK_VALUED_VARIABLE("b_6", false, "u8", uint8_t, 5);
 		CHECK_VALUED_VARIABLE("b_7", false, "u8", uint8_t, 200);
-		CHECK_VALUED_VARIABLE("b_8", false, "u8", uint8_t, 300);
+		CHECK_VALUED_VARIABLE("b_8", false, "u8", uint8_t, 230);
 	}
 }
 
 // clang-format off
-TEST_CASE("let b_{1} , ... , b_{8}: i64 = -100, -5, ..., -1, -200, -300;")
+TEST_CASE("let b_{1} , ... , b_{8}: i64 = -100, -5, ..., -1, -111, -121;")
 // clang-format on
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx =
+		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
 	{
 		auto res = build_ast_test(
-			"let b_{1} , ... , b_{8}: i64 = -100, -5, ..., -1, -200, -300;",
+			"let b_{1} , ... , b_{8}: i64 = -100, -5, ..., -1, -111, -121;",
 			ale::parser::rule_e::Parse_Declaration
 		);
 		REQUIRE(res.has_value());
@@ -1425,23 +1454,24 @@ TEST_CASE("let b_{1} , ... , b_{8}: i64 = -100, -5, ..., -1, -200, -300;")
 		CHECK_VALUED_VARIABLE("b_4", false, "i64", int64_t, -3);
 		CHECK_VALUED_VARIABLE("b_5", false, "i64", int64_t, -2);
 		CHECK_VALUED_VARIABLE("b_6", false, "i64", int64_t, -1);
-		CHECK_VALUED_VARIABLE("b_7", false, "i64", int64_t, -200);
-		CHECK_VALUED_VARIABLE("b_8", false, "i64", int64_t, -300);
+		CHECK_VALUED_VARIABLE("b_7", false, "i64", int64_t, -111);
+		CHECK_VALUED_VARIABLE("b_8", false, "i64", int64_t, -121);
 	}
 }
 
 // clang-format off
-TEST_CASE("let b_{1} , ... , b_{8}: i32 = -100, -5, ..., -1, -200, -300;")
+TEST_CASE("let b_{1} , ... , b_{8}: i32 = -100, -5, ..., -1, -111, -121;")
 // clang-format on
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx =
+		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
 	{
 		auto res = build_ast_test(
-			"let b_{1} , ... , b_{8}: i32 = -100, -5, ..., -1, -200, -300;",
+			"let b_{1} , ... , b_{8}: i32 = -100, -5, ..., -1, -111, -121;",
 			ale::parser::rule_e::Parse_Declaration
 		);
 		REQUIRE(res.has_value());
@@ -1458,23 +1488,24 @@ TEST_CASE("let b_{1} , ... , b_{8}: i32 = -100, -5, ..., -1, -200, -300;")
 		CHECK_VALUED_VARIABLE("b_4", false, "i32", int32_t, -3);
 		CHECK_VALUED_VARIABLE("b_5", false, "i32", int32_t, -2);
 		CHECK_VALUED_VARIABLE("b_6", false, "i32", int32_t, -1);
-		CHECK_VALUED_VARIABLE("b_7", false, "i32", int32_t, -200);
-		CHECK_VALUED_VARIABLE("b_8", false, "i32", int32_t, -300);
+		CHECK_VALUED_VARIABLE("b_7", false, "i32", int32_t, -111);
+		CHECK_VALUED_VARIABLE("b_8", false, "i32", int32_t, -121);
 	}
 }
 
 // clang-format off
-TEST_CASE("let b_{1} , ... , b_{8}: i16 = -100, -5, ..., -1, -200, -300;")
+TEST_CASE("let b_{1} , ... , b_{8}: i16 = -100, -5, ..., -1, -111, -121;")
 // clang-format on
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx =
+		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
 	{
 		auto res = build_ast_test(
-			"let b_{1} , ... , b_{8}: i16 = -100, -5, ..., -1, -200, -300;",
+			"let b_{1} , ... , b_{8}: i16 = -100, -5, ..., -1, -111, -121;",
 			ale::parser::rule_e::Parse_Declaration
 		);
 		REQUIRE(res.has_value());
@@ -1491,23 +1522,24 @@ TEST_CASE("let b_{1} , ... , b_{8}: i16 = -100, -5, ..., -1, -200, -300;")
 		CHECK_VALUED_VARIABLE("b_4", false, "i16", int16_t, -3);
 		CHECK_VALUED_VARIABLE("b_5", false, "i16", int16_t, -2);
 		CHECK_VALUED_VARIABLE("b_6", false, "i16", int16_t, -1);
-		CHECK_VALUED_VARIABLE("b_7", false, "i16", int16_t, -200);
-		CHECK_VALUED_VARIABLE("b_8", false, "i16", int16_t, -300);
+		CHECK_VALUED_VARIABLE("b_7", false, "i16", int16_t, -111);
+		CHECK_VALUED_VARIABLE("b_8", false, "i16", int16_t, -121);
 	}
 }
 
 // clang-format off
-TEST_CASE("let b_{1} , ... , b_{8}: i8 = -100, -5, ..., -1, -200, -300;")
+TEST_CASE("let b_{1} , ... , b_{8}: i8 = -100, -5, ..., -1, -111, -121;")
 // clang-format on
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx =
+		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
 	{
 		auto res = build_ast_test(
-			"let b_{1} , ... , b_{8}: i8 = -100, -5, ..., -1, -200, -300;",
+			"let b_{1} , ... , b_{8}: i8 = -100, -5, ..., -1, -111, -121;",
 			ale::parser::rule_e::Parse_Declaration
 		);
 		REQUIRE(res.has_value());
@@ -1524,8 +1556,8 @@ TEST_CASE("let b_{1} , ... , b_{8}: i8 = -100, -5, ..., -1, -200, -300;")
 		CHECK_VALUED_VARIABLE("b_4", false, "i8", int8_t, -3);
 		CHECK_VALUED_VARIABLE("b_5", false, "i8", int8_t, -2);
 		CHECK_VALUED_VARIABLE("b_6", false, "i8", int8_t, -1);
-		CHECK_VALUED_VARIABLE("b_7", false, "i8", int8_t, -200);
-		CHECK_VALUED_VARIABLE("b_8", false, "i8", int8_t, -300);
+		CHECK_VALUED_VARIABLE("b_7", false, "i8", int8_t, -111);
+		CHECK_VALUED_VARIABLE("b_8", false, "i8", int8_t, -121);
 	}
 }
 
@@ -1535,7 +1567,8 @@ TEST_CASE("let a, b: u64 = 1, 5; let d_{1} , ... , d_{5}: u64 = a, ..., b;")
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx =
+		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
 	{
@@ -1581,7 +1614,8 @@ TEST_CASE("let a, b: u32 = 1, 5; let d_{1} , ... , d_{5}: u32 = a, ..., b;")
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx =
+		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
 	{
@@ -1627,7 +1661,8 @@ TEST_CASE("let a, b: u16 = 1, 5; let d_{1} , ... , d_{5}: u16 = a, ..., b;")
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx =
+		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
 	{
@@ -1673,7 +1708,8 @@ TEST_CASE("let a, b: u8 = 1, 5; let d_{1} , ... , d_{5}: u8 = a, ..., b;")
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx =
+		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
 	{
@@ -1719,7 +1755,8 @@ TEST_CASE("let a, b: i64 = -5, -1; let d_{1} , ... , d_{5}: i64 = a, ..., b;")
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx =
+		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
 	{
@@ -1765,7 +1802,8 @@ TEST_CASE("let a, b: i32 = -5, -1; let d_{1} , ... , d_{5}: i32 = a, ..., b;")
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx =
+		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
 	{
@@ -1811,7 +1849,8 @@ TEST_CASE("let a, b: i16 = -5, -1; let d_{1} , ... , d_{5}: i16 = a, ..., b;")
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx =
+		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
 	{
@@ -1857,7 +1896,8 @@ TEST_CASE("let a, b: i8 = -5, -1; let d_{1} , ... , d_{5}: i8 = a, ..., b;")
 {
 	intlib::memory::Memory mem;
 	mem.initialize();
-	intlib::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx =
+		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
 	{

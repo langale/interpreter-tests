@@ -6,7 +6,7 @@ from oo2_utils import *
 
 ################################################################################
 
-b = variable("a", [1])
+b = variable("b")
 k_3_4 = variable("k", [3, 4])
 a_1 = variable("a", [1])
 a_5 = variable("a", [5])

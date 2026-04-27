@@ -12,7 +12,7 @@ def generate_test_case(f, decls):
     {{
         intlib::memory::Memory mem;
         mem.initialize();
-        intlib::ast::EvaluationContext ctx{{.memory = mem}};
+        intlib::ast::EvaluationContext ctx = intlib::ast::new_evaluation_context(mem);
         CHECK(mem.is_current_scope_global());
     """
     )
