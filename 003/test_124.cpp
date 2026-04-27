@@ -41,7 +41,8 @@ TEST_CASE("declare a_{1}: u64; declare b_{2}: u64; declare c_{3}: u64; a_{1}, b_
 	intlib::memory::Memory mem;
 	mem.initialize();
 	CHECK(mem.is_current_scope_global());
-	intlib::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx =
+		intlib::ast::new_evaluation_context(mem);
 
 	{
 		auto declaration = build_ast_test(
@@ -129,7 +130,8 @@ TEST_CASE("declare a_{1}: u32; declare b_{2}: u32; declare c_{3}: u32; a_{1}, b_
 	intlib::memory::Memory mem;
 	mem.initialize();
 	CHECK(mem.is_current_scope_global());
-	intlib::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx =
+		intlib::ast::new_evaluation_context(mem);
 
 	{
 		auto declaration = build_ast_test(
@@ -217,7 +219,8 @@ TEST_CASE("declare a_{1}: u16; declare b_{2}: u16; declare c_{3}: u16; a_{1}, b_
 	intlib::memory::Memory mem;
 	mem.initialize();
 	CHECK(mem.is_current_scope_global());
-	intlib::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx =
+		intlib::ast::new_evaluation_context(mem);
 
 	{
 		auto declaration = build_ast_test(
@@ -305,7 +308,8 @@ TEST_CASE("declare a_{1}: u8; declare b_{2}: u8; declare c_{3}: u8; a_{1}, b_{2}
 	intlib::memory::Memory mem;
 	mem.initialize();
 	CHECK(mem.is_current_scope_global());
-	intlib::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx =
+		intlib::ast::new_evaluation_context(mem);
 
 	{
 		auto declaration = build_ast_test(
@@ -393,7 +397,8 @@ TEST_CASE("declare a_{1}: i64; declare b_{2}: i64; declare c_{3}: i64; a_{1}, b_
 	intlib::memory::Memory mem;
 	mem.initialize();
 	CHECK(mem.is_current_scope_global());
-	intlib::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx =
+		intlib::ast::new_evaluation_context(mem);
 
 	{
 		auto declaration = build_ast_test(
@@ -481,7 +486,8 @@ TEST_CASE("declare a_{1}: i32; declare b_{2}: i32; declare c_{3}: i32; a_{1}, b_
 	intlib::memory::Memory mem;
 	mem.initialize();
 	CHECK(mem.is_current_scope_global());
-	intlib::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx =
+		intlib::ast::new_evaluation_context(mem);
 
 	{
 		auto declaration = build_ast_test(
@@ -569,7 +575,8 @@ TEST_CASE("declare a_{1}: i16; declare b_{2}: i16; declare c_{3}: i16; a_{1}, b_
 	intlib::memory::Memory mem;
 	mem.initialize();
 	CHECK(mem.is_current_scope_global());
-	intlib::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx =
+		intlib::ast::new_evaluation_context(mem);
 
 	{
 		auto declaration = build_ast_test(
@@ -657,7 +664,8 @@ TEST_CASE("declare a_{1}: i8; declare b_{2}: i8; declare c_{3}: i8; a_{1}, b_{2}
 	intlib::memory::Memory mem;
 	mem.initialize();
 	CHECK(mem.is_current_scope_global());
-	intlib::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx =
+		intlib::ast::new_evaluation_context(mem);
 
 	{
 		auto declaration = build_ast_test(

@@ -40,7 +40,7 @@ TEST_CASE("const a: u64 = 5; a = 4;")
 	intlib::memory::Memory mem;
 	mem.initialize();
 	CHECK(mem.is_current_scope_global());
-	intlib::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx = intlib::ast::new_evaluation_context(mem);
 
 	// declaration
 
@@ -72,7 +72,7 @@ TEST_CASE("const a: u64 = 5; a = 4;")
 
 	const auto& err = eval_assignation.error();
 	CHECK_EQ(
-		err.error.at(0),
+		err.errors.at(0),
 		intlib::ast::evaluation_error_e::
 			Memory_Attempt_To_Assign_Value_To_Constant_Variable
 	);
@@ -83,7 +83,7 @@ TEST_CASE("const a: u32 = 5; a = 4;")
 	intlib::memory::Memory mem;
 	mem.initialize();
 	CHECK(mem.is_current_scope_global());
-	intlib::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx = intlib::ast::new_evaluation_context(mem);
 
 	// declaration
 
@@ -115,7 +115,7 @@ TEST_CASE("const a: u32 = 5; a = 4;")
 
 	const auto& err = eval_assignation.error();
 	CHECK_EQ(
-		err.error.at(0),
+		err.errors.at(0),
 		intlib::ast::evaluation_error_e::
 			Memory_Attempt_To_Assign_Value_To_Constant_Variable
 	);
@@ -126,7 +126,7 @@ TEST_CASE("const a: u16 = 5; a = 4;")
 	intlib::memory::Memory mem;
 	mem.initialize();
 	CHECK(mem.is_current_scope_global());
-	intlib::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx = intlib::ast::new_evaluation_context(mem);
 
 	// declaration
 
@@ -158,7 +158,7 @@ TEST_CASE("const a: u16 = 5; a = 4;")
 
 	const auto& err = eval_assignation.error();
 	CHECK_EQ(
-		err.error.at(0),
+		err.errors.at(0),
 		intlib::ast::evaluation_error_e::
 			Memory_Attempt_To_Assign_Value_To_Constant_Variable
 	);
@@ -169,7 +169,7 @@ TEST_CASE("const a: u8 = 5; a = 4;")
 	intlib::memory::Memory mem;
 	mem.initialize();
 	CHECK(mem.is_current_scope_global());
-	intlib::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx = intlib::ast::new_evaluation_context(mem);
 
 	// declaration
 
@@ -201,7 +201,7 @@ TEST_CASE("const a: u8 = 5; a = 4;")
 
 	const auto& err = eval_assignation.error();
 	CHECK_EQ(
-		err.error.at(0),
+		err.errors.at(0),
 		intlib::ast::evaluation_error_e::
 			Memory_Attempt_To_Assign_Value_To_Constant_Variable
 	);
@@ -212,7 +212,7 @@ TEST_CASE("const a: i64 = -5; a = -4;")
 	intlib::memory::Memory mem;
 	mem.initialize();
 	CHECK(mem.is_current_scope_global());
-	intlib::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx = intlib::ast::new_evaluation_context(mem);
 
 	// declaration
 
@@ -244,7 +244,7 @@ TEST_CASE("const a: i64 = -5; a = -4;")
 
 	const auto& err = eval_assignation.error();
 	CHECK_EQ(
-		err.error.at(0),
+		err.errors.at(0),
 		intlib::ast::evaluation_error_e::
 			Memory_Attempt_To_Assign_Value_To_Constant_Variable
 	);
@@ -255,7 +255,7 @@ TEST_CASE("const a: i32 = -5; a = -4;")
 	intlib::memory::Memory mem;
 	mem.initialize();
 	CHECK(mem.is_current_scope_global());
-	intlib::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx = intlib::ast::new_evaluation_context(mem);
 
 	// declaration
 
@@ -287,7 +287,7 @@ TEST_CASE("const a: i32 = -5; a = -4;")
 
 	const auto& err = eval_assignation.error();
 	CHECK_EQ(
-		err.error.at(0),
+		err.errors.at(0),
 		intlib::ast::evaluation_error_e::
 			Memory_Attempt_To_Assign_Value_To_Constant_Variable
 	);
@@ -298,7 +298,7 @@ TEST_CASE("const a: i16 = -5; a = -4;")
 	intlib::memory::Memory mem;
 	mem.initialize();
 	CHECK(mem.is_current_scope_global());
-	intlib::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx = intlib::ast::new_evaluation_context(mem);
 
 	// declaration
 
@@ -330,7 +330,7 @@ TEST_CASE("const a: i16 = -5; a = -4;")
 
 	const auto& err = eval_assignation.error();
 	CHECK_EQ(
-		err.error.at(0),
+		err.errors.at(0),
 		intlib::ast::evaluation_error_e::
 			Memory_Attempt_To_Assign_Value_To_Constant_Variable
 	);
@@ -341,7 +341,7 @@ TEST_CASE("const a: i8 = -5; a = -4;")
 	intlib::memory::Memory mem;
 	mem.initialize();
 	CHECK(mem.is_current_scope_global());
-	intlib::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx = intlib::ast::new_evaluation_context(mem);
 
 	// declaration
 
@@ -373,7 +373,7 @@ TEST_CASE("const a: i8 = -5; a = -4;")
 
 	const auto& err = eval_assignation.error();
 	CHECK_EQ(
-		err.error.at(0),
+		err.errors.at(0),
 		intlib::ast::evaluation_error_e::
 			Memory_Attempt_To_Assign_Value_To_Constant_Variable
 	);
