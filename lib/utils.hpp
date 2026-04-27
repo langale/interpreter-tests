@@ -84,7 +84,7 @@ build_ast_test(const std::string& s, ale::parser::rule_e rule);
 	auto n = std::move(*res_m);                                                \
 	intlib::memory::Memory mem;                                                \
 	mem.initialize();                                                          \
-	intlib::ast::EvaluationContext ctx{.memory = mem};
+	intlib::ast::EvaluationContext ctx = intlib::ast::new_evaluation_context(mem);
 
 #define CHECK_VALUED_VARIABLE(                                                 \
 	var_name_, is_constant_, type_str_, type_, value_                          \
