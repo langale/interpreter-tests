@@ -6,10 +6,10 @@ from oo3_utils import *
 
 ################################################################################
 
-w = variable("w", [])
-x = variable("x", [])
-y = variable("y", [])
-z = variable("z", [])
+w = variable("w")
+x = variable("x")
+y = variable("y")
+z = variable("z")
 
 a_1 = variable("a", [1])
 a_2 = variable("a", [2])
@@ -31,7 +31,7 @@ with open("test_032.cpp", "w") as f:
             assignation(x,  "12", True, {x: 12}),
             assignation(y,  "14", True, {y: 14}),
             assignation(z,  "16", True, {z: 16}),
-            assignation(sA, " w, 22,  y, 33", braces4, {a_1:  1, a_2: 22, a_3:  3, a_4: 33}),
+            assignation(sA, " w, 22,  y, 33", braces4, {a_1: 10, a_2: 22, a_3: 14, a_4: 33}),
         ]
         generate_test_case(f, actions)
 
@@ -44,7 +44,7 @@ with open("test_032.cpp", "w") as f:
             assignation(x,  "-12", True, {x: -12}),
             assignation(y,  "-14", True, {y: -14}),
             assignation(z,  "-16", True, {z: -16}),
-            assignation(sA, "  w, -22,   y, -33", braces4, {a_1:  -1, a_2: -22, a_3:  -3, a_4: -33}),
+            assignation(sA, "  w, -22,   y, -33", braces4, {a_1: -10, a_2: -22, a_3: -14, a_4: -33}),
         ]
         generate_test_case(f, actions)
 

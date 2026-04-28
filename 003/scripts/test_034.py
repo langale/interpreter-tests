@@ -6,8 +6,8 @@ from oo3_utils import *
 
 ################################################################################
 
-a = variable("a", [])
-b = variable("b", [])
+a = variable("a")
+b = variable("b")
 
 w_1 = variable("w_1", [1])
 x_2 = variable("x_2", [2])

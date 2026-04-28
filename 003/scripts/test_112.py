@@ -6,7 +6,7 @@ from oo3_utils import *
 
 ################################################################################
 
-b = variable("b", [])
+b = variable("b")
 
 a_1 = variable("a", [1])
 a_2 = variable("a", [2])
@@ -34,7 +34,7 @@ with open("test_112.cpp", "w") as f:
         actions = [
             declare(sA, t, None, None),
             let(b, t, "-4", -4),
-            assignation(sA, "b", True, {a_1: 4, a_2: -4, a_3: -4, a_4: -4, a_5: -4}),
+            assignation(sA, "b", True, {a_1: -4, a_2: -4, a_3: -4, a_4: -4, a_5: -4}),
             assignation(b, "-2", True, {b: -2}),
             assignation(s_half, "b", True, {a_2: -2, a_3: -2, a_4: -2}),
         ]

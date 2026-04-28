@@ -6,7 +6,7 @@ from oo3_utils import *
 
 ################################################################################
 
-k = variable("k", [])
+k = variable("k")
 a_6 = variable("a_6", [6])
 b_9 = variable("b_9", [9])
 c_4 = variable("c_4", [4])

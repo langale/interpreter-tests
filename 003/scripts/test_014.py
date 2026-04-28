@@ -39,7 +39,7 @@ with open("test_014.cpp", "w") as f:
             assignation(a_6,        "3", True,          {a_6: 3}),
             assignation([c_1, b_9], a_6, [False, True], {b_9: 3, c_1: 3}),
             assignation(b_9,        "2", False,         {b_9: 2}),
-            assignation([a_6, c_1], b_9, [False, True], {b_9: 2, c_1: 2}),
+            assignation([a_6, c_1], b_9, [False, True], {a_6: 2, c_1: 2}),
         ]
         generate_test_case(f, actions)
     
@@ -51,7 +51,7 @@ with open("test_014.cpp", "w") as f:
             assignation(a_6,        "-3", True,          {a_6: -3}),
             assignation([c_1, b_9], a_6,  [False, True], {b_9: -3, c_1: -3}),
             assignation(b_9,        "-2", False,         {b_9: -2}),
-            assignation([a_6, c_1], b_9,  [False, True], {b_9: -2, c_1: -2}),
+            assignation([a_6, c_1], b_9,  [False, True], {a_6: -2, c_1: -2}),
         ]
         generate_test_case(f, actions)
 

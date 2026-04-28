@@ -7,9 +7,9 @@ from oo3_utils import *
 ################################################################################
 
 
-a = variable("a", [])
-b = variable("b", [])
-c = variable("c", [])
+a = variable("a")
+b = variable("b")
+c = variable("c")
 d_1 = variable("d", [1])
 
 with open("test_110.cpp", "w") as f:

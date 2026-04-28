@@ -40,7 +40,7 @@ with open("test_042.cpp", "w") as f:
     for t in all_utypes:
         actions = [
             let(sA, t, "5", 5),
-            assignation(sA, " 11, ..., 15", braces4, {a_1: 11, a_2: 12, a_3: 13, a_4: 14}),
+            assignation(sA, " 11, ..., 14", braces4, {a_1: 11, a_2: 12, a_3: 13, a_4: 14}),
         ]
         generate_test_case(f, actions)
 

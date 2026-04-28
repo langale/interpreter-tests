@@ -7,8 +7,8 @@ from oo3_utils import *
 
 ################################################################################
 
-a = variable("a", [])
-b = variable("b", [])
+a = variable("a")
+b = variable("b")
 c_1 = variable("c", [1])
 c_5 = variable("c", [5])
 
@@ -25,38 +25,40 @@ k_3 = variable("k", [3])
 sK = sequence(k_1, ",", k_3, [variable("k", [i]) for i in range(1, 4)])
 braces3 = [True, True, True]
 
+braces5 = braces4 + [False]
+
 with open("test_045.cpp", "w") as f:
     print_header(f)
 
     for t in all_utypes:
         actions = [
             let([sD, a, b], t, "1, ..., 6", [1, 2, 3, 4, 5, 6]),
-            assignation([sD, b], "a, 10, ..., 13", braces4 + [False], {d_1: 5, d_2: 10, d_3: 11, d_4: 12, b: 13}),
-            assignation([a, sD], "20, ..., 23, b", braces4 + [False], {a: 20, d_1: 21, d_2: 22, d_3: 23, d_4: 13}),
+            assignation([sD, b], "a, 10, ..., 13", braces5, {d_1: 5, d_2: 10, d_3: 11, d_4: 12, b: 13}),
+            assignation([a, sD], "20, ..., 23, b", braces5, {a: 20, d_1: 21, d_2: 22, d_3: 23, d_4: 13}),
         ]
         generate_test_case(f, actions)
     
     for t in all_itypes:
         actions = [
             let([sD, a, b], t, "-6, ..., -1", [-6, -5, -4, -3, -2, -1]),
-            assignation([sD, b], "a, -13, ..., -10", braces4 + [False], {d_1: -2, d_2: -13, d_3: -12, d_4: -11, b: -10}),
-            assignation([a, sD], "-23, ..., -20, b", braces4 + [False], {a: -23, d_1: -22, d_2: -21, d_3: -20, d_4: -10}),
+            assignation([sD, b], "a, -13, ..., -10", braces5, {d_1: -2, d_2: -13, d_3: -12, d_4: -11, b: -10}),
+            assignation([a, sD], "-23, ..., -20, b", braces5, {a: -23, d_1: -22, d_2: -21, d_3: -20, d_4: -10}),
         ]
         generate_test_case(f, actions)
     
     for t in all_utypes:
         actions = [
             let([sD, c_1, k_3], t, "1, ..., 6", [1, 2, 3, 4, 5, 6]),
-            assignation([sD, k_3], [c_1, "10, ..., 13"], braces4 + [False], {d_1: 5, d_2: 10, d_3: 11, d_4: 12, k_3: 13}),
-            assignation([c_1, sD], ["20, ..., 23", k_3], braces4 + [False], {c_1: 20, d_1: 21, d_2: 22, d_3: 23, d_4: 13}),
+            assignation([sD, k_3], [c_1, "10, ..., 13"], braces5, {d_1: 5, d_2: 10, d_3: 11, d_4: 12, k_3: 13}),
+            assignation([c_1, sD], ["20, ..., 23", k_3], braces5, {c_1: 20, d_1: 21, d_2: 22, d_3: 23, d_4: 13}),
         ]
         generate_test_case(f, actions)
     
     for t in all_itypes:
         actions = [
             let([sD, c_1, k_3], t, "-6, ..., -1", [-6, -5, -4, -3, -2, -1]),
-            assignation([sD, k_3], [c_1, "10, ..., 13"], braces4 + [False], {d_1: -2, d_2: -13, d_3: -12, d_4: -11, k_3: -10}),
-            assignation([c_1, sD], ["20, ..., 23", k_3], braces4 + [False], {c_1: -23, d_1: -22, d_2: -21, d_3: -20, d_4: -10}),
+            assignation([sD, k_3], [c_1, "-13, ..., -10"], braces5, {d_1: -2, d_2: -13, d_3: -12, d_4: -11, k_3: -10}),
+            assignation([c_1, sD], ["-23, ..., -20", k_3], braces5, {c_1: -23, d_1: -22, d_2: -21, d_3: -20, d_4: -10}),
         ]
         generate_test_case(f, actions)
     

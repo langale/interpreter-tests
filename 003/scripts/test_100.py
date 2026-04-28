@@ -7,7 +7,7 @@ from oo3_utils import *
 ################################################################################
 
 
-a = variable("a", [])
+a = variable("a")
 
 with open("test_100.cpp", "w") as f:
     print_header(f)

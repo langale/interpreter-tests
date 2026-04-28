@@ -39,62 +39,68 @@ with open("test_142.cpp", "w") as f:
 
     for t in all_utypes:
         actions = [
-            const(sA, t, "5", 5),
-            assignation(sA, " 11, ..., 15", braces4, {a_1: 11, a_2: 12, a_3: 13, a_4: 14}),
+            declare(sA, t, None, None),
+            assignation(sA, " 11, ..., 14", braces4, {a_1: 11, a_2: 12, a_3: 13, a_4: 14}),
         ]
         generate_test_case(f, actions)
 
     for t in all_itypes:
         actions = [
-            const(sA, t, "-10", -10),
+            declare(sA, t, None, None),
             assignation(sA, " -3, ..., 0", braces4, {a_1: -3, a_2: -2, a_3: -1, a_4: 0}),
         ]
         generate_test_case(f, actions)
 
     for t in all_utypes:
         actions = [
-            const(sA, t, "5", 5),
-            const(sB, t, "4", 4),
+            declare(sA, t, None, None),
+            assignation(sA, "5", braces4, {a_1: 5, a_2: 5, a_3: 5, a_4: 5}),
+            declare(sB, t, None, None),
             assignation(sB, [sA, 11, 22, 33], braces7, {b_1: 5, b_2: 5, b_3: 5, b_4: 5, b_5: 11, b_6: 22, b_7: 33}),
         ]
         generate_test_case(f, actions)
 
     for t in all_itypes:
         actions = [
-            const(sA, t, "-5", -5),
-            const(sB, t, "-4", -4),
+            declare(sA, t, None, None),
+            assignation(sA, "-5", braces4, {a_1: -5, a_2: -5, a_3: -5, a_4: -5}),
+            declare(sB, t, None, None),
             assignation(sB, [sA, -11, -22, -33], braces7, {b_1: -5, b_2: -5, b_3: -5, b_4: -5, b_5: -11, b_6: -22, b_7: -33}),
         ]
         generate_test_case(f, actions)
 
     for t in all_utypes:
         actions = [
-            const(sA, t, "5", 5),
-            const(sB, t, "4", 4),
+            declare(sA, t, None, None),
+            assignation(sA, "5", braces4, {a_1: 5, a_2: 5, a_3: 5, a_4: 5}),
+            declare(sB, t, None, None),
             assignation(sB, [11, sA, 22, 33], braces7, {b_1: 11, b_2: 5, b_3: 5, b_4: 5, b_5: 5, b_6: 22, b_7: 33}),
         ]
         generate_test_case(f, actions)
 
     for t in all_itypes:
         actions = [
-            const(sA, t, "-5", -5),
-            const(sB, t, "-4", -4),
+            declare(sA, t, None, None),
+            assignation(sA, "-5", braces4, {a_1: -5, a_2: -5, a_3: -5, a_4: -5}),
+            declare(sB, t, None, None),
             assignation(sB, [-11, sA, -22, -33], braces7, {b_1: -11, b_2: -5, b_3: -5, b_4: -5, b_5: -5, b_6: -22, b_7: -33}),
         ]
         generate_test_case(f, actions)
 
     for t in all_utypes:
         actions = [
-            const([a, b], t, "1, 5", [1, 5]),
-            const(sD, t, "11, ..., 15", [11, 12, 13, 14, 15]),
+            declare([a, b], t, None, None),
+            assignation([a, b], "1, 5", braces4, {a: 1, b: 5}),
+            declare(sD, t, None, None),
             assignation(sD, "a, ..., b", braces7, {d_1: 1, d_2: 2, d_3: 3, d_4: 4, d_5: 5}),
         ]
         generate_test_case(f, actions)
     
     for t in all_itypes:
         actions = [
-            const([a, b], t, "-5, -1", [-5, -1]),
-            const(sD, t, "11, ..., 15", [11, 12, 13, 14, 15]),
+            declare([a, b], t, None, None),
+            assignation([a, b], "-5, -1", braces4, {a: -5, b: -1}),
+            declare(sD, t, None, None),
             assignation(sD, "a, ..., b", braces7, {d_1: -5, d_2: -4, d_3: -3, d_4: -2, d_5: -1}),
         ]
         generate_test_case(f, actions)

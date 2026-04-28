@@ -6,13 +6,13 @@ from oo3_utils import *
 
 ################################################################################
 
-a = variable("a", [])
-b = variable("b", [])
+a = variable("a")
+b = variable("b")
 
-w = variable("w", [])
-x = variable("x", [])
-y = variable("y", [])
-z = variable("z", [])
+w = variable("w")
+x = variable("x")
+y = variable("y")
+z = variable("z")
 
 braces4 = [True, True, True, True]
 

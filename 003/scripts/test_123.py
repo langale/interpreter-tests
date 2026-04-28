@@ -7,9 +7,9 @@ from oo3_utils import *
 ################################################################################
 
 
-a = variable("a", [])
-b = variable("b", [])
-c = variable("c", [])
+a = variable("a")
+b = variable("b")
+c = variable("c")
 
 braces = [True, True, True]
 
@@ -20,7 +20,7 @@ with open("test_123.cpp", "w") as f:
         actions = [
             declare([a, b, c], t, None, None),
             assignation([a, b, c], "2, 1, 0", braces, {a: 2, b: 1, c: 0}),
-            assignation([b, a, c], "7, 8, 9", braces, {a: 7, b: 8, c: 9})
+            assignation([b, a, c], "7, 8, 9", braces, {b: 7, a: 8, c: 9})
         ]
         generate_test_case(f, actions)
 
@@ -28,7 +28,7 @@ with open("test_123.cpp", "w") as f:
         actions = [
             declare([a, b, c], t, None, None),
             assignation([a, b, c], "-2, -1, 0", braces, {a: -2, b: -1, c: 0}),
-            assignation([b, a, c], "-7, -8, -9", braces, {a: -7, b: -8, c: -9})
+            assignation([b, a, c], "-7, -8, -9", braces, {b: -7, a: -8, c: -9})
         ]
         generate_test_case(f, actions)
 

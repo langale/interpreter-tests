@@ -44,7 +44,7 @@ def generate_test_case(f, actions):
                 auto decl_node_{i} = std::move(*declaration_{i});
 
                 const auto eval_decl_{i} = intlib::ast::interpret_node(ctx, decl_node_{i});
-                CHECK(eval_decl_{i}.has_value());
+                REQUIRE(eval_decl_{i}.has_value());
                 CHECK(intlib::detail::holds_cpp_type<void>(*eval_decl_{i}));
 
                 {make_declaration_check(act)}

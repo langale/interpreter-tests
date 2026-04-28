@@ -52,7 +52,7 @@ TEST_CASE("declare a_{1} , ... , a_{5}: u64; a_{1} , ... , a_{5} = 4; a_{2} , ..
 	auto decl_node_0 = std::move(*declaration_0);
 
 	const auto eval_decl_0 = intlib::ast::interpret_node(ctx, decl_node_0);
-	CHECK(eval_decl_0.has_value());
+	REQUIRE(eval_decl_0.has_value());
 	CHECK(intlib::detail::holds_cpp_type<void>(*eval_decl_0));
 
 	CHECK_VALUELESS_VARIABLE("a_1", false, "u64", uint64_t);
@@ -114,7 +114,7 @@ TEST_CASE("declare a_{1} , ... , a_{5}: u32; a_{1} , ... , a_{5} = 4; a_{2} , ..
 	auto decl_node_0 = std::move(*declaration_0);
 
 	const auto eval_decl_0 = intlib::ast::interpret_node(ctx, decl_node_0);
-	CHECK(eval_decl_0.has_value());
+	REQUIRE(eval_decl_0.has_value());
 	CHECK(intlib::detail::holds_cpp_type<void>(*eval_decl_0));
 
 	CHECK_VALUELESS_VARIABLE("a_1", false, "u32", uint32_t);
@@ -176,7 +176,7 @@ TEST_CASE("declare a_{1} , ... , a_{5}: u16; a_{1} , ... , a_{5} = 4; a_{2} , ..
 	auto decl_node_0 = std::move(*declaration_0);
 
 	const auto eval_decl_0 = intlib::ast::interpret_node(ctx, decl_node_0);
-	CHECK(eval_decl_0.has_value());
+	REQUIRE(eval_decl_0.has_value());
 	CHECK(intlib::detail::holds_cpp_type<void>(*eval_decl_0));
 
 	CHECK_VALUELESS_VARIABLE("a_1", false, "u16", uint16_t);
@@ -238,7 +238,7 @@ TEST_CASE("declare a_{1} , ... , a_{5}: u8; a_{1} , ... , a_{5} = 4; a_{2} , ...
 	auto decl_node_0 = std::move(*declaration_0);
 
 	const auto eval_decl_0 = intlib::ast::interpret_node(ctx, decl_node_0);
-	CHECK(eval_decl_0.has_value());
+	REQUIRE(eval_decl_0.has_value());
 	CHECK(intlib::detail::holds_cpp_type<void>(*eval_decl_0));
 
 	CHECK_VALUELESS_VARIABLE("a_1", false, "u8", uint8_t);
@@ -300,7 +300,7 @@ TEST_CASE("declare a_{1} , ... , a_{5}: i64; a_{1} , ... , a_{5} = -4; a_{2} , .
 	auto decl_node_0 = std::move(*declaration_0);
 
 	const auto eval_decl_0 = intlib::ast::interpret_node(ctx, decl_node_0);
-	CHECK(eval_decl_0.has_value());
+	REQUIRE(eval_decl_0.has_value());
 	CHECK(intlib::detail::holds_cpp_type<void>(*eval_decl_0));
 
 	CHECK_VALUELESS_VARIABLE("a_1", false, "i64", int64_t);
@@ -362,7 +362,7 @@ TEST_CASE("declare a_{1} , ... , a_{5}: i32; a_{1} , ... , a_{5} = -4; a_{2} , .
 	auto decl_node_0 = std::move(*declaration_0);
 
 	const auto eval_decl_0 = intlib::ast::interpret_node(ctx, decl_node_0);
-	CHECK(eval_decl_0.has_value());
+	REQUIRE(eval_decl_0.has_value());
 	CHECK(intlib::detail::holds_cpp_type<void>(*eval_decl_0));
 
 	CHECK_VALUELESS_VARIABLE("a_1", false, "i32", int32_t);
@@ -424,7 +424,7 @@ TEST_CASE("declare a_{1} , ... , a_{5}: i16; a_{1} , ... , a_{5} = -4; a_{2} , .
 	auto decl_node_0 = std::move(*declaration_0);
 
 	const auto eval_decl_0 = intlib::ast::interpret_node(ctx, decl_node_0);
-	CHECK(eval_decl_0.has_value());
+	REQUIRE(eval_decl_0.has_value());
 	CHECK(intlib::detail::holds_cpp_type<void>(*eval_decl_0));
 
 	CHECK_VALUELESS_VARIABLE("a_1", false, "i16", int16_t);
@@ -486,7 +486,7 @@ TEST_CASE("declare a_{1} , ... , a_{5}: i8; a_{1} , ... , a_{5} = -4; a_{2} , ..
 	auto decl_node_0 = std::move(*declaration_0);
 
 	const auto eval_decl_0 = intlib::ast::interpret_node(ctx, decl_node_0);
-	CHECK(eval_decl_0.has_value());
+	REQUIRE(eval_decl_0.has_value());
 	CHECK(intlib::detail::holds_cpp_type<void>(*eval_decl_0));
 
 	CHECK_VALUELESS_VARIABLE("a_1", false, "i8", int8_t);

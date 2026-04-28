@@ -7,9 +7,9 @@ from oo3_utils import *
 
 ################################################################################
 
-a = variable("a", [])
-b = variable("b", [])
-c = variable("c", [])
+a = variable("a")
+b = variable("b")
+c = variable("c")
 
 with open("test_103.cpp", "w") as f:
     print_header(f)
@@ -33,8 +33,8 @@ with open("test_103.cpp", "w") as f:
         actions = [
             declare([a, b, c], t, None, None),
             assignation([a, b], "4", [True, True], {a: 4, b: 4}),
-            assignation([a, c], "3", [True, True], {a: 3, b: 3}),
-            assignation([c, b], "2", [True, True], {a: 2, b: 2}),
+            assignation([a, c], "3", [True, True], {a: 3, c: 3}),
+            assignation([c, b], "2", [True, True], {c: 2, b: 2}),
         ]
         generate_test_case(f, actions)
     
@@ -42,8 +42,8 @@ with open("test_103.cpp", "w") as f:
         actions = [
             declare([a, b, c], t, None, None),
             assignation([a, b], "-4", [True, True], {a: -4, b: -4}),
-            assignation([a, c], "-3", [True, True], {a: -3, b: -3}),
-            assignation([c, b], "-2", [True, True], {a: -2, b: -2}),
+            assignation([a, c], "-3", [True, True], {a: -3, c: -3}),
+            assignation([c, b], "-2", [True, True], {c: -2, b: -2}),
         ]
         generate_test_case(f, actions)
 
