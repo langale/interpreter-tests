@@ -21,18 +21,16 @@ def generate_test_case(f, decls):
         
         decl_line = decls_str[i]
         f.write(f"""
-        {{
-        auto res = build_ast_test("{decl_line}", ale::parser::rule_e::Parse_Declaration);
-        REQUIRE(res.has_value());
+        auto res_{i} = build_ast_test("{decl_line}", ale::parser::rule_e::Parse_Declaration);
+        REQUIRE(res_{i}.has_value());
 
-        auto n = std::move(*res);
-        const auto eval = intlib::ast::interpret_node(ctx, n);
-        REQUIRE(eval.has_value());
+        auto n_{i} = std::move(*res_{i});
+        const auto eval_{i} = intlib::ast::interpret_node(ctx, n_{i});
+        REQUIRE(eval_{i}.has_value());
 
-        CHECK(intlib::detail::holds_cpp_type<void>(*eval));
+        CHECK(intlib::detail::holds_cpp_type<void>(*eval_{i}));
 
         {make_declaration_check(decl)}
-        }}
         """
         )
     

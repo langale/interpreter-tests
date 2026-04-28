@@ -44,61 +44,55 @@ TEST_CASE("let k: u64 = 100; let a_{1} , ... , a_{3}: u64 = 6, 7, 8; let a, d_{1
 		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
-	{
-		auto res = build_ast_test(
-			"let k: u64 = 100;", ale::parser::rule_e::Parse_Declaration
-		);
-		REQUIRE(res.has_value());
+	auto res_0 = build_ast_test(
+		"let k: u64 = 100;", ale::parser::rule_e::Parse_Declaration
+	);
+	REQUIRE(res_0.has_value());
 
-		auto n = std::move(*res);
-		const auto eval = intlib::ast::interpret_node(ctx, n);
-		REQUIRE(eval.has_value());
+	auto n_0 = std::move(*res_0);
+	const auto eval_0 = intlib::ast::interpret_node(ctx, n_0);
+	REQUIRE(eval_0.has_value());
 
-		CHECK(intlib::detail::holds_cpp_type<void>(*eval));
+	CHECK(intlib::detail::holds_cpp_type<void>(*eval_0));
 
-		CHECK_VALUED_VARIABLE("k", false, "u64", uint64_t, 100);
-	}
+	CHECK_VALUED_VARIABLE("k", false, "u64", uint64_t, 100);
 
-	{
-		auto res = build_ast_test(
-			"let a_{1} , ... , a_{3}: u64 = 6, 7, 8;",
-			ale::parser::rule_e::Parse_Declaration
-		);
-		REQUIRE(res.has_value());
+	auto res_1 = build_ast_test(
+		"let a_{1} , ... , a_{3}: u64 = 6, 7, 8;",
+		ale::parser::rule_e::Parse_Declaration
+	);
+	REQUIRE(res_1.has_value());
 
-		auto n = std::move(*res);
-		const auto eval = intlib::ast::interpret_node(ctx, n);
-		REQUIRE(eval.has_value());
+	auto n_1 = std::move(*res_1);
+	const auto eval_1 = intlib::ast::interpret_node(ctx, n_1);
+	REQUIRE(eval_1.has_value());
 
-		CHECK(intlib::detail::holds_cpp_type<void>(*eval));
+	CHECK(intlib::detail::holds_cpp_type<void>(*eval_1));
 
-		CHECK_VALUED_VARIABLE("a_1", false, "u64", uint64_t, 6);
-		CHECK_VALUED_VARIABLE("a_2", false, "u64", uint64_t, 7);
-		CHECK_VALUED_VARIABLE("a_3", false, "u64", uint64_t, 8);
-	}
+	CHECK_VALUED_VARIABLE("a_1", false, "u64", uint64_t, 6);
+	CHECK_VALUED_VARIABLE("a_2", false, "u64", uint64_t, 7);
+	CHECK_VALUED_VARIABLE("a_3", false, "u64", uint64_t, 8);
 
-	{
-		auto res = build_ast_test(
-			"let a, d_{1} , ... , d_{5}, b: u64 = 1, k, a_{1} , ... , a_{3}, "
-			"40, k;",
-			ale::parser::rule_e::Parse_Declaration
-		);
-		REQUIRE(res.has_value());
+	auto res_2 = build_ast_test(
+		"let a, d_{1} , ... , d_{5}, b: u64 = 1, k, a_{1} , ... , a_{3}, 40, "
+		"k;",
+		ale::parser::rule_e::Parse_Declaration
+	);
+	REQUIRE(res_2.has_value());
 
-		auto n = std::move(*res);
-		const auto eval = intlib::ast::interpret_node(ctx, n);
-		REQUIRE(eval.has_value());
+	auto n_2 = std::move(*res_2);
+	const auto eval_2 = intlib::ast::interpret_node(ctx, n_2);
+	REQUIRE(eval_2.has_value());
 
-		CHECK(intlib::detail::holds_cpp_type<void>(*eval));
+	CHECK(intlib::detail::holds_cpp_type<void>(*eval_2));
 
-		CHECK_VALUED_VARIABLE("a", false, "u64", uint64_t, 1);
-		CHECK_VALUED_VARIABLE("d_1", false, "u64", uint64_t, 100);
-		CHECK_VALUED_VARIABLE("d_2", false, "u64", uint64_t, 6);
-		CHECK_VALUED_VARIABLE("d_3", false, "u64", uint64_t, 7);
-		CHECK_VALUED_VARIABLE("d_4", false, "u64", uint64_t, 8);
-		CHECK_VALUED_VARIABLE("d_5", false, "u64", uint64_t, 40);
-		CHECK_VALUED_VARIABLE("b", false, "u64", uint64_t, 100);
-	}
+	CHECK_VALUED_VARIABLE("a", false, "u64", uint64_t, 1);
+	CHECK_VALUED_VARIABLE("d_1", false, "u64", uint64_t, 100);
+	CHECK_VALUED_VARIABLE("d_2", false, "u64", uint64_t, 6);
+	CHECK_VALUED_VARIABLE("d_3", false, "u64", uint64_t, 7);
+	CHECK_VALUED_VARIABLE("d_4", false, "u64", uint64_t, 8);
+	CHECK_VALUED_VARIABLE("d_5", false, "u64", uint64_t, 40);
+	CHECK_VALUED_VARIABLE("b", false, "u64", uint64_t, 100);
 }
 
 // clang-format off
@@ -111,61 +105,55 @@ TEST_CASE("let k: u32 = 100; let a_{1} , ... , a_{3}: u32 = 6, 7, 8; let a, d_{1
 		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
-	{
-		auto res = build_ast_test(
-			"let k: u32 = 100;", ale::parser::rule_e::Parse_Declaration
-		);
-		REQUIRE(res.has_value());
+	auto res_0 = build_ast_test(
+		"let k: u32 = 100;", ale::parser::rule_e::Parse_Declaration
+	);
+	REQUIRE(res_0.has_value());
 
-		auto n = std::move(*res);
-		const auto eval = intlib::ast::interpret_node(ctx, n);
-		REQUIRE(eval.has_value());
+	auto n_0 = std::move(*res_0);
+	const auto eval_0 = intlib::ast::interpret_node(ctx, n_0);
+	REQUIRE(eval_0.has_value());
 
-		CHECK(intlib::detail::holds_cpp_type<void>(*eval));
+	CHECK(intlib::detail::holds_cpp_type<void>(*eval_0));
 
-		CHECK_VALUED_VARIABLE("k", false, "u32", uint32_t, 100);
-	}
+	CHECK_VALUED_VARIABLE("k", false, "u32", uint32_t, 100);
 
-	{
-		auto res = build_ast_test(
-			"let a_{1} , ... , a_{3}: u32 = 6, 7, 8;",
-			ale::parser::rule_e::Parse_Declaration
-		);
-		REQUIRE(res.has_value());
+	auto res_1 = build_ast_test(
+		"let a_{1} , ... , a_{3}: u32 = 6, 7, 8;",
+		ale::parser::rule_e::Parse_Declaration
+	);
+	REQUIRE(res_1.has_value());
 
-		auto n = std::move(*res);
-		const auto eval = intlib::ast::interpret_node(ctx, n);
-		REQUIRE(eval.has_value());
+	auto n_1 = std::move(*res_1);
+	const auto eval_1 = intlib::ast::interpret_node(ctx, n_1);
+	REQUIRE(eval_1.has_value());
 
-		CHECK(intlib::detail::holds_cpp_type<void>(*eval));
+	CHECK(intlib::detail::holds_cpp_type<void>(*eval_1));
 
-		CHECK_VALUED_VARIABLE("a_1", false, "u32", uint32_t, 6);
-		CHECK_VALUED_VARIABLE("a_2", false, "u32", uint32_t, 7);
-		CHECK_VALUED_VARIABLE("a_3", false, "u32", uint32_t, 8);
-	}
+	CHECK_VALUED_VARIABLE("a_1", false, "u32", uint32_t, 6);
+	CHECK_VALUED_VARIABLE("a_2", false, "u32", uint32_t, 7);
+	CHECK_VALUED_VARIABLE("a_3", false, "u32", uint32_t, 8);
 
-	{
-		auto res = build_ast_test(
-			"let a, d_{1} , ... , d_{5}, b: u32 = 1, k, a_{1} , ... , a_{3}, "
-			"40, k;",
-			ale::parser::rule_e::Parse_Declaration
-		);
-		REQUIRE(res.has_value());
+	auto res_2 = build_ast_test(
+		"let a, d_{1} , ... , d_{5}, b: u32 = 1, k, a_{1} , ... , a_{3}, 40, "
+		"k;",
+		ale::parser::rule_e::Parse_Declaration
+	);
+	REQUIRE(res_2.has_value());
 
-		auto n = std::move(*res);
-		const auto eval = intlib::ast::interpret_node(ctx, n);
-		REQUIRE(eval.has_value());
+	auto n_2 = std::move(*res_2);
+	const auto eval_2 = intlib::ast::interpret_node(ctx, n_2);
+	REQUIRE(eval_2.has_value());
 
-		CHECK(intlib::detail::holds_cpp_type<void>(*eval));
+	CHECK(intlib::detail::holds_cpp_type<void>(*eval_2));
 
-		CHECK_VALUED_VARIABLE("a", false, "u32", uint32_t, 1);
-		CHECK_VALUED_VARIABLE("d_1", false, "u32", uint32_t, 100);
-		CHECK_VALUED_VARIABLE("d_2", false, "u32", uint32_t, 6);
-		CHECK_VALUED_VARIABLE("d_3", false, "u32", uint32_t, 7);
-		CHECK_VALUED_VARIABLE("d_4", false, "u32", uint32_t, 8);
-		CHECK_VALUED_VARIABLE("d_5", false, "u32", uint32_t, 40);
-		CHECK_VALUED_VARIABLE("b", false, "u32", uint32_t, 100);
-	}
+	CHECK_VALUED_VARIABLE("a", false, "u32", uint32_t, 1);
+	CHECK_VALUED_VARIABLE("d_1", false, "u32", uint32_t, 100);
+	CHECK_VALUED_VARIABLE("d_2", false, "u32", uint32_t, 6);
+	CHECK_VALUED_VARIABLE("d_3", false, "u32", uint32_t, 7);
+	CHECK_VALUED_VARIABLE("d_4", false, "u32", uint32_t, 8);
+	CHECK_VALUED_VARIABLE("d_5", false, "u32", uint32_t, 40);
+	CHECK_VALUED_VARIABLE("b", false, "u32", uint32_t, 100);
 }
 
 // clang-format off
@@ -178,61 +166,55 @@ TEST_CASE("let k: u16 = 100; let a_{1} , ... , a_{3}: u16 = 6, 7, 8; let a, d_{1
 		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
-	{
-		auto res = build_ast_test(
-			"let k: u16 = 100;", ale::parser::rule_e::Parse_Declaration
-		);
-		REQUIRE(res.has_value());
+	auto res_0 = build_ast_test(
+		"let k: u16 = 100;", ale::parser::rule_e::Parse_Declaration
+	);
+	REQUIRE(res_0.has_value());
 
-		auto n = std::move(*res);
-		const auto eval = intlib::ast::interpret_node(ctx, n);
-		REQUIRE(eval.has_value());
+	auto n_0 = std::move(*res_0);
+	const auto eval_0 = intlib::ast::interpret_node(ctx, n_0);
+	REQUIRE(eval_0.has_value());
 
-		CHECK(intlib::detail::holds_cpp_type<void>(*eval));
+	CHECK(intlib::detail::holds_cpp_type<void>(*eval_0));
 
-		CHECK_VALUED_VARIABLE("k", false, "u16", uint16_t, 100);
-	}
+	CHECK_VALUED_VARIABLE("k", false, "u16", uint16_t, 100);
 
-	{
-		auto res = build_ast_test(
-			"let a_{1} , ... , a_{3}: u16 = 6, 7, 8;",
-			ale::parser::rule_e::Parse_Declaration
-		);
-		REQUIRE(res.has_value());
+	auto res_1 = build_ast_test(
+		"let a_{1} , ... , a_{3}: u16 = 6, 7, 8;",
+		ale::parser::rule_e::Parse_Declaration
+	);
+	REQUIRE(res_1.has_value());
 
-		auto n = std::move(*res);
-		const auto eval = intlib::ast::interpret_node(ctx, n);
-		REQUIRE(eval.has_value());
+	auto n_1 = std::move(*res_1);
+	const auto eval_1 = intlib::ast::interpret_node(ctx, n_1);
+	REQUIRE(eval_1.has_value());
 
-		CHECK(intlib::detail::holds_cpp_type<void>(*eval));
+	CHECK(intlib::detail::holds_cpp_type<void>(*eval_1));
 
-		CHECK_VALUED_VARIABLE("a_1", false, "u16", uint16_t, 6);
-		CHECK_VALUED_VARIABLE("a_2", false, "u16", uint16_t, 7);
-		CHECK_VALUED_VARIABLE("a_3", false, "u16", uint16_t, 8);
-	}
+	CHECK_VALUED_VARIABLE("a_1", false, "u16", uint16_t, 6);
+	CHECK_VALUED_VARIABLE("a_2", false, "u16", uint16_t, 7);
+	CHECK_VALUED_VARIABLE("a_3", false, "u16", uint16_t, 8);
 
-	{
-		auto res = build_ast_test(
-			"let a, d_{1} , ... , d_{5}, b: u16 = 1, k, a_{1} , ... , a_{3}, "
-			"40, k;",
-			ale::parser::rule_e::Parse_Declaration
-		);
-		REQUIRE(res.has_value());
+	auto res_2 = build_ast_test(
+		"let a, d_{1} , ... , d_{5}, b: u16 = 1, k, a_{1} , ... , a_{3}, 40, "
+		"k;",
+		ale::parser::rule_e::Parse_Declaration
+	);
+	REQUIRE(res_2.has_value());
 
-		auto n = std::move(*res);
-		const auto eval = intlib::ast::interpret_node(ctx, n);
-		REQUIRE(eval.has_value());
+	auto n_2 = std::move(*res_2);
+	const auto eval_2 = intlib::ast::interpret_node(ctx, n_2);
+	REQUIRE(eval_2.has_value());
 
-		CHECK(intlib::detail::holds_cpp_type<void>(*eval));
+	CHECK(intlib::detail::holds_cpp_type<void>(*eval_2));
 
-		CHECK_VALUED_VARIABLE("a", false, "u16", uint16_t, 1);
-		CHECK_VALUED_VARIABLE("d_1", false, "u16", uint16_t, 100);
-		CHECK_VALUED_VARIABLE("d_2", false, "u16", uint16_t, 6);
-		CHECK_VALUED_VARIABLE("d_3", false, "u16", uint16_t, 7);
-		CHECK_VALUED_VARIABLE("d_4", false, "u16", uint16_t, 8);
-		CHECK_VALUED_VARIABLE("d_5", false, "u16", uint16_t, 40);
-		CHECK_VALUED_VARIABLE("b", false, "u16", uint16_t, 100);
-	}
+	CHECK_VALUED_VARIABLE("a", false, "u16", uint16_t, 1);
+	CHECK_VALUED_VARIABLE("d_1", false, "u16", uint16_t, 100);
+	CHECK_VALUED_VARIABLE("d_2", false, "u16", uint16_t, 6);
+	CHECK_VALUED_VARIABLE("d_3", false, "u16", uint16_t, 7);
+	CHECK_VALUED_VARIABLE("d_4", false, "u16", uint16_t, 8);
+	CHECK_VALUED_VARIABLE("d_5", false, "u16", uint16_t, 40);
+	CHECK_VALUED_VARIABLE("b", false, "u16", uint16_t, 100);
 }
 
 // clang-format off
@@ -245,61 +227,54 @@ TEST_CASE("let k: u8 = 100; let a_{1} , ... , a_{3}: u8 = 6, 7, 8; let a, d_{1} 
 		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
-	{
-		auto res = build_ast_test(
-			"let k: u8 = 100;", ale::parser::rule_e::Parse_Declaration
-		);
-		REQUIRE(res.has_value());
+	auto res_0 = build_ast_test(
+		"let k: u8 = 100;", ale::parser::rule_e::Parse_Declaration
+	);
+	REQUIRE(res_0.has_value());
 
-		auto n = std::move(*res);
-		const auto eval = intlib::ast::interpret_node(ctx, n);
-		REQUIRE(eval.has_value());
+	auto n_0 = std::move(*res_0);
+	const auto eval_0 = intlib::ast::interpret_node(ctx, n_0);
+	REQUIRE(eval_0.has_value());
 
-		CHECK(intlib::detail::holds_cpp_type<void>(*eval));
+	CHECK(intlib::detail::holds_cpp_type<void>(*eval_0));
 
-		CHECK_VALUED_VARIABLE("k", false, "u8", uint8_t, 100);
-	}
+	CHECK_VALUED_VARIABLE("k", false, "u8", uint8_t, 100);
 
-	{
-		auto res = build_ast_test(
-			"let a_{1} , ... , a_{3}: u8 = 6, 7, 8;",
-			ale::parser::rule_e::Parse_Declaration
-		);
-		REQUIRE(res.has_value());
+	auto res_1 = build_ast_test(
+		"let a_{1} , ... , a_{3}: u8 = 6, 7, 8;",
+		ale::parser::rule_e::Parse_Declaration
+	);
+	REQUIRE(res_1.has_value());
 
-		auto n = std::move(*res);
-		const auto eval = intlib::ast::interpret_node(ctx, n);
-		REQUIRE(eval.has_value());
+	auto n_1 = std::move(*res_1);
+	const auto eval_1 = intlib::ast::interpret_node(ctx, n_1);
+	REQUIRE(eval_1.has_value());
 
-		CHECK(intlib::detail::holds_cpp_type<void>(*eval));
+	CHECK(intlib::detail::holds_cpp_type<void>(*eval_1));
 
-		CHECK_VALUED_VARIABLE("a_1", false, "u8", uint8_t, 6);
-		CHECK_VALUED_VARIABLE("a_2", false, "u8", uint8_t, 7);
-		CHECK_VALUED_VARIABLE("a_3", false, "u8", uint8_t, 8);
-	}
+	CHECK_VALUED_VARIABLE("a_1", false, "u8", uint8_t, 6);
+	CHECK_VALUED_VARIABLE("a_2", false, "u8", uint8_t, 7);
+	CHECK_VALUED_VARIABLE("a_3", false, "u8", uint8_t, 8);
 
-	{
-		auto res = build_ast_test(
-			"let a, d_{1} , ... , d_{5}, b: u8 = 1, k, a_{1} , ... , a_{3}, "
-			"40, k;",
-			ale::parser::rule_e::Parse_Declaration
-		);
-		REQUIRE(res.has_value());
+	auto res_2 = build_ast_test(
+		"let a, d_{1} , ... , d_{5}, b: u8 = 1, k, a_{1} , ... , a_{3}, 40, k;",
+		ale::parser::rule_e::Parse_Declaration
+	);
+	REQUIRE(res_2.has_value());
 
-		auto n = std::move(*res);
-		const auto eval = intlib::ast::interpret_node(ctx, n);
-		REQUIRE(eval.has_value());
+	auto n_2 = std::move(*res_2);
+	const auto eval_2 = intlib::ast::interpret_node(ctx, n_2);
+	REQUIRE(eval_2.has_value());
 
-		CHECK(intlib::detail::holds_cpp_type<void>(*eval));
+	CHECK(intlib::detail::holds_cpp_type<void>(*eval_2));
 
-		CHECK_VALUED_VARIABLE("a", false, "u8", uint8_t, 1);
-		CHECK_VALUED_VARIABLE("d_1", false, "u8", uint8_t, 100);
-		CHECK_VALUED_VARIABLE("d_2", false, "u8", uint8_t, 6);
-		CHECK_VALUED_VARIABLE("d_3", false, "u8", uint8_t, 7);
-		CHECK_VALUED_VARIABLE("d_4", false, "u8", uint8_t, 8);
-		CHECK_VALUED_VARIABLE("d_5", false, "u8", uint8_t, 40);
-		CHECK_VALUED_VARIABLE("b", false, "u8", uint8_t, 100);
-	}
+	CHECK_VALUED_VARIABLE("a", false, "u8", uint8_t, 1);
+	CHECK_VALUED_VARIABLE("d_1", false, "u8", uint8_t, 100);
+	CHECK_VALUED_VARIABLE("d_2", false, "u8", uint8_t, 6);
+	CHECK_VALUED_VARIABLE("d_3", false, "u8", uint8_t, 7);
+	CHECK_VALUED_VARIABLE("d_4", false, "u8", uint8_t, 8);
+	CHECK_VALUED_VARIABLE("d_5", false, "u8", uint8_t, 40);
+	CHECK_VALUED_VARIABLE("b", false, "u8", uint8_t, 100);
 }
 
 // clang-format off
@@ -312,61 +287,55 @@ TEST_CASE("let k: i64 = -100; let a_{1} , ... , a_{3}: i64 = -6, -7, -8; let a, 
 		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
-	{
-		auto res = build_ast_test(
-			"let k: i64 = -100;", ale::parser::rule_e::Parse_Declaration
-		);
-		REQUIRE(res.has_value());
+	auto res_0 = build_ast_test(
+		"let k: i64 = -100;", ale::parser::rule_e::Parse_Declaration
+	);
+	REQUIRE(res_0.has_value());
 
-		auto n = std::move(*res);
-		const auto eval = intlib::ast::interpret_node(ctx, n);
-		REQUIRE(eval.has_value());
+	auto n_0 = std::move(*res_0);
+	const auto eval_0 = intlib::ast::interpret_node(ctx, n_0);
+	REQUIRE(eval_0.has_value());
 
-		CHECK(intlib::detail::holds_cpp_type<void>(*eval));
+	CHECK(intlib::detail::holds_cpp_type<void>(*eval_0));
 
-		CHECK_VALUED_VARIABLE("k", false, "i64", int64_t, -100);
-	}
+	CHECK_VALUED_VARIABLE("k", false, "i64", int64_t, -100);
 
-	{
-		auto res = build_ast_test(
-			"let a_{1} , ... , a_{3}: i64 = -6, -7, -8;",
-			ale::parser::rule_e::Parse_Declaration
-		);
-		REQUIRE(res.has_value());
+	auto res_1 = build_ast_test(
+		"let a_{1} , ... , a_{3}: i64 = -6, -7, -8;",
+		ale::parser::rule_e::Parse_Declaration
+	);
+	REQUIRE(res_1.has_value());
 
-		auto n = std::move(*res);
-		const auto eval = intlib::ast::interpret_node(ctx, n);
-		REQUIRE(eval.has_value());
+	auto n_1 = std::move(*res_1);
+	const auto eval_1 = intlib::ast::interpret_node(ctx, n_1);
+	REQUIRE(eval_1.has_value());
 
-		CHECK(intlib::detail::holds_cpp_type<void>(*eval));
+	CHECK(intlib::detail::holds_cpp_type<void>(*eval_1));
 
-		CHECK_VALUED_VARIABLE("a_1", false, "i64", int64_t, -6);
-		CHECK_VALUED_VARIABLE("a_2", false, "i64", int64_t, -7);
-		CHECK_VALUED_VARIABLE("a_3", false, "i64", int64_t, -8);
-	}
+	CHECK_VALUED_VARIABLE("a_1", false, "i64", int64_t, -6);
+	CHECK_VALUED_VARIABLE("a_2", false, "i64", int64_t, -7);
+	CHECK_VALUED_VARIABLE("a_3", false, "i64", int64_t, -8);
 
-	{
-		auto res = build_ast_test(
-			"let a, d_{1} , ... , d_{5}, b: i64 = -1, k, a_{1} , ... , a_{3}, "
-			"-40, k;",
-			ale::parser::rule_e::Parse_Declaration
-		);
-		REQUIRE(res.has_value());
+	auto res_2 = build_ast_test(
+		"let a, d_{1} , ... , d_{5}, b: i64 = -1, k, a_{1} , ... , a_{3}, -40, "
+		"k;",
+		ale::parser::rule_e::Parse_Declaration
+	);
+	REQUIRE(res_2.has_value());
 
-		auto n = std::move(*res);
-		const auto eval = intlib::ast::interpret_node(ctx, n);
-		REQUIRE(eval.has_value());
+	auto n_2 = std::move(*res_2);
+	const auto eval_2 = intlib::ast::interpret_node(ctx, n_2);
+	REQUIRE(eval_2.has_value());
 
-		CHECK(intlib::detail::holds_cpp_type<void>(*eval));
+	CHECK(intlib::detail::holds_cpp_type<void>(*eval_2));
 
-		CHECK_VALUED_VARIABLE("a", false, "i64", int64_t, -1);
-		CHECK_VALUED_VARIABLE("d_1", false, "i64", int64_t, -100);
-		CHECK_VALUED_VARIABLE("d_2", false, "i64", int64_t, -6);
-		CHECK_VALUED_VARIABLE("d_3", false, "i64", int64_t, -7);
-		CHECK_VALUED_VARIABLE("d_4", false, "i64", int64_t, -8);
-		CHECK_VALUED_VARIABLE("d_5", false, "i64", int64_t, -40);
-		CHECK_VALUED_VARIABLE("b", false, "i64", int64_t, -100);
-	}
+	CHECK_VALUED_VARIABLE("a", false, "i64", int64_t, -1);
+	CHECK_VALUED_VARIABLE("d_1", false, "i64", int64_t, -100);
+	CHECK_VALUED_VARIABLE("d_2", false, "i64", int64_t, -6);
+	CHECK_VALUED_VARIABLE("d_3", false, "i64", int64_t, -7);
+	CHECK_VALUED_VARIABLE("d_4", false, "i64", int64_t, -8);
+	CHECK_VALUED_VARIABLE("d_5", false, "i64", int64_t, -40);
+	CHECK_VALUED_VARIABLE("b", false, "i64", int64_t, -100);
 }
 
 // clang-format off
@@ -379,61 +348,55 @@ TEST_CASE("let k: i32 = -100; let a_{1} , ... , a_{3}: i32 = -6, -7, -8; let a, 
 		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
-	{
-		auto res = build_ast_test(
-			"let k: i32 = -100;", ale::parser::rule_e::Parse_Declaration
-		);
-		REQUIRE(res.has_value());
+	auto res_0 = build_ast_test(
+		"let k: i32 = -100;", ale::parser::rule_e::Parse_Declaration
+	);
+	REQUIRE(res_0.has_value());
 
-		auto n = std::move(*res);
-		const auto eval = intlib::ast::interpret_node(ctx, n);
-		REQUIRE(eval.has_value());
+	auto n_0 = std::move(*res_0);
+	const auto eval_0 = intlib::ast::interpret_node(ctx, n_0);
+	REQUIRE(eval_0.has_value());
 
-		CHECK(intlib::detail::holds_cpp_type<void>(*eval));
+	CHECK(intlib::detail::holds_cpp_type<void>(*eval_0));
 
-		CHECK_VALUED_VARIABLE("k", false, "i32", int32_t, -100);
-	}
+	CHECK_VALUED_VARIABLE("k", false, "i32", int32_t, -100);
 
-	{
-		auto res = build_ast_test(
-			"let a_{1} , ... , a_{3}: i32 = -6, -7, -8;",
-			ale::parser::rule_e::Parse_Declaration
-		);
-		REQUIRE(res.has_value());
+	auto res_1 = build_ast_test(
+		"let a_{1} , ... , a_{3}: i32 = -6, -7, -8;",
+		ale::parser::rule_e::Parse_Declaration
+	);
+	REQUIRE(res_1.has_value());
 
-		auto n = std::move(*res);
-		const auto eval = intlib::ast::interpret_node(ctx, n);
-		REQUIRE(eval.has_value());
+	auto n_1 = std::move(*res_1);
+	const auto eval_1 = intlib::ast::interpret_node(ctx, n_1);
+	REQUIRE(eval_1.has_value());
 
-		CHECK(intlib::detail::holds_cpp_type<void>(*eval));
+	CHECK(intlib::detail::holds_cpp_type<void>(*eval_1));
 
-		CHECK_VALUED_VARIABLE("a_1", false, "i32", int32_t, -6);
-		CHECK_VALUED_VARIABLE("a_2", false, "i32", int32_t, -7);
-		CHECK_VALUED_VARIABLE("a_3", false, "i32", int32_t, -8);
-	}
+	CHECK_VALUED_VARIABLE("a_1", false, "i32", int32_t, -6);
+	CHECK_VALUED_VARIABLE("a_2", false, "i32", int32_t, -7);
+	CHECK_VALUED_VARIABLE("a_3", false, "i32", int32_t, -8);
 
-	{
-		auto res = build_ast_test(
-			"let a, d_{1} , ... , d_{5}, b: i32 = -1, k, a_{1} , ... , a_{3}, "
-			"-40, k;",
-			ale::parser::rule_e::Parse_Declaration
-		);
-		REQUIRE(res.has_value());
+	auto res_2 = build_ast_test(
+		"let a, d_{1} , ... , d_{5}, b: i32 = -1, k, a_{1} , ... , a_{3}, -40, "
+		"k;",
+		ale::parser::rule_e::Parse_Declaration
+	);
+	REQUIRE(res_2.has_value());
 
-		auto n = std::move(*res);
-		const auto eval = intlib::ast::interpret_node(ctx, n);
-		REQUIRE(eval.has_value());
+	auto n_2 = std::move(*res_2);
+	const auto eval_2 = intlib::ast::interpret_node(ctx, n_2);
+	REQUIRE(eval_2.has_value());
 
-		CHECK(intlib::detail::holds_cpp_type<void>(*eval));
+	CHECK(intlib::detail::holds_cpp_type<void>(*eval_2));
 
-		CHECK_VALUED_VARIABLE("a", false, "i32", int32_t, -1);
-		CHECK_VALUED_VARIABLE("d_1", false, "i32", int32_t, -100);
-		CHECK_VALUED_VARIABLE("d_2", false, "i32", int32_t, -6);
-		CHECK_VALUED_VARIABLE("d_3", false, "i32", int32_t, -7);
-		CHECK_VALUED_VARIABLE("d_4", false, "i32", int32_t, -8);
-		CHECK_VALUED_VARIABLE("d_5", false, "i32", int32_t, -40);
-		CHECK_VALUED_VARIABLE("b", false, "i32", int32_t, -100);
-	}
+	CHECK_VALUED_VARIABLE("a", false, "i32", int32_t, -1);
+	CHECK_VALUED_VARIABLE("d_1", false, "i32", int32_t, -100);
+	CHECK_VALUED_VARIABLE("d_2", false, "i32", int32_t, -6);
+	CHECK_VALUED_VARIABLE("d_3", false, "i32", int32_t, -7);
+	CHECK_VALUED_VARIABLE("d_4", false, "i32", int32_t, -8);
+	CHECK_VALUED_VARIABLE("d_5", false, "i32", int32_t, -40);
+	CHECK_VALUED_VARIABLE("b", false, "i32", int32_t, -100);
 }
 
 // clang-format off
@@ -446,61 +409,55 @@ TEST_CASE("let k: i16 = -100; let a_{1} , ... , a_{3}: i16 = -6, -7, -8; let a, 
 		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
-	{
-		auto res = build_ast_test(
-			"let k: i16 = -100;", ale::parser::rule_e::Parse_Declaration
-		);
-		REQUIRE(res.has_value());
+	auto res_0 = build_ast_test(
+		"let k: i16 = -100;", ale::parser::rule_e::Parse_Declaration
+	);
+	REQUIRE(res_0.has_value());
 
-		auto n = std::move(*res);
-		const auto eval = intlib::ast::interpret_node(ctx, n);
-		REQUIRE(eval.has_value());
+	auto n_0 = std::move(*res_0);
+	const auto eval_0 = intlib::ast::interpret_node(ctx, n_0);
+	REQUIRE(eval_0.has_value());
 
-		CHECK(intlib::detail::holds_cpp_type<void>(*eval));
+	CHECK(intlib::detail::holds_cpp_type<void>(*eval_0));
 
-		CHECK_VALUED_VARIABLE("k", false, "i16", int16_t, -100);
-	}
+	CHECK_VALUED_VARIABLE("k", false, "i16", int16_t, -100);
 
-	{
-		auto res = build_ast_test(
-			"let a_{1} , ... , a_{3}: i16 = -6, -7, -8;",
-			ale::parser::rule_e::Parse_Declaration
-		);
-		REQUIRE(res.has_value());
+	auto res_1 = build_ast_test(
+		"let a_{1} , ... , a_{3}: i16 = -6, -7, -8;",
+		ale::parser::rule_e::Parse_Declaration
+	);
+	REQUIRE(res_1.has_value());
 
-		auto n = std::move(*res);
-		const auto eval = intlib::ast::interpret_node(ctx, n);
-		REQUIRE(eval.has_value());
+	auto n_1 = std::move(*res_1);
+	const auto eval_1 = intlib::ast::interpret_node(ctx, n_1);
+	REQUIRE(eval_1.has_value());
 
-		CHECK(intlib::detail::holds_cpp_type<void>(*eval));
+	CHECK(intlib::detail::holds_cpp_type<void>(*eval_1));
 
-		CHECK_VALUED_VARIABLE("a_1", false, "i16", int16_t, -6);
-		CHECK_VALUED_VARIABLE("a_2", false, "i16", int16_t, -7);
-		CHECK_VALUED_VARIABLE("a_3", false, "i16", int16_t, -8);
-	}
+	CHECK_VALUED_VARIABLE("a_1", false, "i16", int16_t, -6);
+	CHECK_VALUED_VARIABLE("a_2", false, "i16", int16_t, -7);
+	CHECK_VALUED_VARIABLE("a_3", false, "i16", int16_t, -8);
 
-	{
-		auto res = build_ast_test(
-			"let a, d_{1} , ... , d_{5}, b: i16 = -1, k, a_{1} , ... , a_{3}, "
-			"-40, k;",
-			ale::parser::rule_e::Parse_Declaration
-		);
-		REQUIRE(res.has_value());
+	auto res_2 = build_ast_test(
+		"let a, d_{1} , ... , d_{5}, b: i16 = -1, k, a_{1} , ... , a_{3}, -40, "
+		"k;",
+		ale::parser::rule_e::Parse_Declaration
+	);
+	REQUIRE(res_2.has_value());
 
-		auto n = std::move(*res);
-		const auto eval = intlib::ast::interpret_node(ctx, n);
-		REQUIRE(eval.has_value());
+	auto n_2 = std::move(*res_2);
+	const auto eval_2 = intlib::ast::interpret_node(ctx, n_2);
+	REQUIRE(eval_2.has_value());
 
-		CHECK(intlib::detail::holds_cpp_type<void>(*eval));
+	CHECK(intlib::detail::holds_cpp_type<void>(*eval_2));
 
-		CHECK_VALUED_VARIABLE("a", false, "i16", int16_t, -1);
-		CHECK_VALUED_VARIABLE("d_1", false, "i16", int16_t, -100);
-		CHECK_VALUED_VARIABLE("d_2", false, "i16", int16_t, -6);
-		CHECK_VALUED_VARIABLE("d_3", false, "i16", int16_t, -7);
-		CHECK_VALUED_VARIABLE("d_4", false, "i16", int16_t, -8);
-		CHECK_VALUED_VARIABLE("d_5", false, "i16", int16_t, -40);
-		CHECK_VALUED_VARIABLE("b", false, "i16", int16_t, -100);
-	}
+	CHECK_VALUED_VARIABLE("a", false, "i16", int16_t, -1);
+	CHECK_VALUED_VARIABLE("d_1", false, "i16", int16_t, -100);
+	CHECK_VALUED_VARIABLE("d_2", false, "i16", int16_t, -6);
+	CHECK_VALUED_VARIABLE("d_3", false, "i16", int16_t, -7);
+	CHECK_VALUED_VARIABLE("d_4", false, "i16", int16_t, -8);
+	CHECK_VALUED_VARIABLE("d_5", false, "i16", int16_t, -40);
+	CHECK_VALUED_VARIABLE("b", false, "i16", int16_t, -100);
 }
 
 // clang-format off
@@ -513,61 +470,55 @@ TEST_CASE("let k: i8 = -100; let a_{1} , ... , a_{3}: i8 = -6, -7, -8; let a, d_
 		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
-	{
-		auto res = build_ast_test(
-			"let k: i8 = -100;", ale::parser::rule_e::Parse_Declaration
-		);
-		REQUIRE(res.has_value());
+	auto res_0 = build_ast_test(
+		"let k: i8 = -100;", ale::parser::rule_e::Parse_Declaration
+	);
+	REQUIRE(res_0.has_value());
 
-		auto n = std::move(*res);
-		const auto eval = intlib::ast::interpret_node(ctx, n);
-		REQUIRE(eval.has_value());
+	auto n_0 = std::move(*res_0);
+	const auto eval_0 = intlib::ast::interpret_node(ctx, n_0);
+	REQUIRE(eval_0.has_value());
 
-		CHECK(intlib::detail::holds_cpp_type<void>(*eval));
+	CHECK(intlib::detail::holds_cpp_type<void>(*eval_0));
 
-		CHECK_VALUED_VARIABLE("k", false, "i8", int8_t, -100);
-	}
+	CHECK_VALUED_VARIABLE("k", false, "i8", int8_t, -100);
 
-	{
-		auto res = build_ast_test(
-			"let a_{1} , ... , a_{3}: i8 = -6, -7, -8;",
-			ale::parser::rule_e::Parse_Declaration
-		);
-		REQUIRE(res.has_value());
+	auto res_1 = build_ast_test(
+		"let a_{1} , ... , a_{3}: i8 = -6, -7, -8;",
+		ale::parser::rule_e::Parse_Declaration
+	);
+	REQUIRE(res_1.has_value());
 
-		auto n = std::move(*res);
-		const auto eval = intlib::ast::interpret_node(ctx, n);
-		REQUIRE(eval.has_value());
+	auto n_1 = std::move(*res_1);
+	const auto eval_1 = intlib::ast::interpret_node(ctx, n_1);
+	REQUIRE(eval_1.has_value());
 
-		CHECK(intlib::detail::holds_cpp_type<void>(*eval));
+	CHECK(intlib::detail::holds_cpp_type<void>(*eval_1));
 
-		CHECK_VALUED_VARIABLE("a_1", false, "i8", int8_t, -6);
-		CHECK_VALUED_VARIABLE("a_2", false, "i8", int8_t, -7);
-		CHECK_VALUED_VARIABLE("a_3", false, "i8", int8_t, -8);
-	}
+	CHECK_VALUED_VARIABLE("a_1", false, "i8", int8_t, -6);
+	CHECK_VALUED_VARIABLE("a_2", false, "i8", int8_t, -7);
+	CHECK_VALUED_VARIABLE("a_3", false, "i8", int8_t, -8);
 
-	{
-		auto res = build_ast_test(
-			"let a, d_{1} , ... , d_{5}, b: i8 = -1, k, a_{1} , ... , a_{3}, "
-			"-40, k;",
-			ale::parser::rule_e::Parse_Declaration
-		);
-		REQUIRE(res.has_value());
+	auto res_2 = build_ast_test(
+		"let a, d_{1} , ... , d_{5}, b: i8 = -1, k, a_{1} , ... , a_{3}, -40, "
+		"k;",
+		ale::parser::rule_e::Parse_Declaration
+	);
+	REQUIRE(res_2.has_value());
 
-		auto n = std::move(*res);
-		const auto eval = intlib::ast::interpret_node(ctx, n);
-		REQUIRE(eval.has_value());
+	auto n_2 = std::move(*res_2);
+	const auto eval_2 = intlib::ast::interpret_node(ctx, n_2);
+	REQUIRE(eval_2.has_value());
 
-		CHECK(intlib::detail::holds_cpp_type<void>(*eval));
+	CHECK(intlib::detail::holds_cpp_type<void>(*eval_2));
 
-		CHECK_VALUED_VARIABLE("a", false, "i8", int8_t, -1);
-		CHECK_VALUED_VARIABLE("d_1", false, "i8", int8_t, -100);
-		CHECK_VALUED_VARIABLE("d_2", false, "i8", int8_t, -6);
-		CHECK_VALUED_VARIABLE("d_3", false, "i8", int8_t, -7);
-		CHECK_VALUED_VARIABLE("d_4", false, "i8", int8_t, -8);
-		CHECK_VALUED_VARIABLE("d_5", false, "i8", int8_t, -40);
-		CHECK_VALUED_VARIABLE("b", false, "i8", int8_t, -100);
-	}
+	CHECK_VALUED_VARIABLE("a", false, "i8", int8_t, -1);
+	CHECK_VALUED_VARIABLE("d_1", false, "i8", int8_t, -100);
+	CHECK_VALUED_VARIABLE("d_2", false, "i8", int8_t, -6);
+	CHECK_VALUED_VARIABLE("d_3", false, "i8", int8_t, -7);
+	CHECK_VALUED_VARIABLE("d_4", false, "i8", int8_t, -8);
+	CHECK_VALUED_VARIABLE("d_5", false, "i8", int8_t, -40);
+	CHECK_VALUED_VARIABLE("b", false, "i8", int8_t, -100);
 }
 
 // clang-format off
@@ -580,42 +531,38 @@ TEST_CASE("let k: u64 = 100; let a, d_{1} , ... , d_{5}, b: u64 = 1, k, 6, ..., 
 		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
-	{
-		auto res = build_ast_test(
-			"let k: u64 = 100;", ale::parser::rule_e::Parse_Declaration
-		);
-		REQUIRE(res.has_value());
+	auto res_0 = build_ast_test(
+		"let k: u64 = 100;", ale::parser::rule_e::Parse_Declaration
+	);
+	REQUIRE(res_0.has_value());
 
-		auto n = std::move(*res);
-		const auto eval = intlib::ast::interpret_node(ctx, n);
-		REQUIRE(eval.has_value());
+	auto n_0 = std::move(*res_0);
+	const auto eval_0 = intlib::ast::interpret_node(ctx, n_0);
+	REQUIRE(eval_0.has_value());
 
-		CHECK(intlib::detail::holds_cpp_type<void>(*eval));
+	CHECK(intlib::detail::holds_cpp_type<void>(*eval_0));
 
-		CHECK_VALUED_VARIABLE("k", false, "u64", uint64_t, 100);
-	}
+	CHECK_VALUED_VARIABLE("k", false, "u64", uint64_t, 100);
 
-	{
-		auto res = build_ast_test(
-			"let a, d_{1} , ... , d_{5}, b: u64 = 1, k, 6, ..., 8, 40, k;",
-			ale::parser::rule_e::Parse_Declaration
-		);
-		REQUIRE(res.has_value());
+	auto res_1 = build_ast_test(
+		"let a, d_{1} , ... , d_{5}, b: u64 = 1, k, 6, ..., 8, 40, k;",
+		ale::parser::rule_e::Parse_Declaration
+	);
+	REQUIRE(res_1.has_value());
 
-		auto n = std::move(*res);
-		const auto eval = intlib::ast::interpret_node(ctx, n);
-		REQUIRE(eval.has_value());
+	auto n_1 = std::move(*res_1);
+	const auto eval_1 = intlib::ast::interpret_node(ctx, n_1);
+	REQUIRE(eval_1.has_value());
 
-		CHECK(intlib::detail::holds_cpp_type<void>(*eval));
+	CHECK(intlib::detail::holds_cpp_type<void>(*eval_1));
 
-		CHECK_VALUED_VARIABLE("a", false, "u64", uint64_t, 1);
-		CHECK_VALUED_VARIABLE("d_1", false, "u64", uint64_t, 100);
-		CHECK_VALUED_VARIABLE("d_2", false, "u64", uint64_t, 6);
-		CHECK_VALUED_VARIABLE("d_3", false, "u64", uint64_t, 7);
-		CHECK_VALUED_VARIABLE("d_4", false, "u64", uint64_t, 8);
-		CHECK_VALUED_VARIABLE("d_5", false, "u64", uint64_t, 40);
-		CHECK_VALUED_VARIABLE("b", false, "u64", uint64_t, 100);
-	}
+	CHECK_VALUED_VARIABLE("a", false, "u64", uint64_t, 1);
+	CHECK_VALUED_VARIABLE("d_1", false, "u64", uint64_t, 100);
+	CHECK_VALUED_VARIABLE("d_2", false, "u64", uint64_t, 6);
+	CHECK_VALUED_VARIABLE("d_3", false, "u64", uint64_t, 7);
+	CHECK_VALUED_VARIABLE("d_4", false, "u64", uint64_t, 8);
+	CHECK_VALUED_VARIABLE("d_5", false, "u64", uint64_t, 40);
+	CHECK_VALUED_VARIABLE("b", false, "u64", uint64_t, 100);
 }
 
 // clang-format off
@@ -628,42 +575,38 @@ TEST_CASE("let k: u32 = 100; let a, d_{1} , ... , d_{5}, b: u32 = 1, k, 6, ..., 
 		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
-	{
-		auto res = build_ast_test(
-			"let k: u32 = 100;", ale::parser::rule_e::Parse_Declaration
-		);
-		REQUIRE(res.has_value());
+	auto res_0 = build_ast_test(
+		"let k: u32 = 100;", ale::parser::rule_e::Parse_Declaration
+	);
+	REQUIRE(res_0.has_value());
 
-		auto n = std::move(*res);
-		const auto eval = intlib::ast::interpret_node(ctx, n);
-		REQUIRE(eval.has_value());
+	auto n_0 = std::move(*res_0);
+	const auto eval_0 = intlib::ast::interpret_node(ctx, n_0);
+	REQUIRE(eval_0.has_value());
 
-		CHECK(intlib::detail::holds_cpp_type<void>(*eval));
+	CHECK(intlib::detail::holds_cpp_type<void>(*eval_0));
 
-		CHECK_VALUED_VARIABLE("k", false, "u32", uint32_t, 100);
-	}
+	CHECK_VALUED_VARIABLE("k", false, "u32", uint32_t, 100);
 
-	{
-		auto res = build_ast_test(
-			"let a, d_{1} , ... , d_{5}, b: u32 = 1, k, 6, ..., 8, 40, k;",
-			ale::parser::rule_e::Parse_Declaration
-		);
-		REQUIRE(res.has_value());
+	auto res_1 = build_ast_test(
+		"let a, d_{1} , ... , d_{5}, b: u32 = 1, k, 6, ..., 8, 40, k;",
+		ale::parser::rule_e::Parse_Declaration
+	);
+	REQUIRE(res_1.has_value());
 
-		auto n = std::move(*res);
-		const auto eval = intlib::ast::interpret_node(ctx, n);
-		REQUIRE(eval.has_value());
+	auto n_1 = std::move(*res_1);
+	const auto eval_1 = intlib::ast::interpret_node(ctx, n_1);
+	REQUIRE(eval_1.has_value());
 
-		CHECK(intlib::detail::holds_cpp_type<void>(*eval));
+	CHECK(intlib::detail::holds_cpp_type<void>(*eval_1));
 
-		CHECK_VALUED_VARIABLE("a", false, "u32", uint32_t, 1);
-		CHECK_VALUED_VARIABLE("d_1", false, "u32", uint32_t, 100);
-		CHECK_VALUED_VARIABLE("d_2", false, "u32", uint32_t, 6);
-		CHECK_VALUED_VARIABLE("d_3", false, "u32", uint32_t, 7);
-		CHECK_VALUED_VARIABLE("d_4", false, "u32", uint32_t, 8);
-		CHECK_VALUED_VARIABLE("d_5", false, "u32", uint32_t, 40);
-		CHECK_VALUED_VARIABLE("b", false, "u32", uint32_t, 100);
-	}
+	CHECK_VALUED_VARIABLE("a", false, "u32", uint32_t, 1);
+	CHECK_VALUED_VARIABLE("d_1", false, "u32", uint32_t, 100);
+	CHECK_VALUED_VARIABLE("d_2", false, "u32", uint32_t, 6);
+	CHECK_VALUED_VARIABLE("d_3", false, "u32", uint32_t, 7);
+	CHECK_VALUED_VARIABLE("d_4", false, "u32", uint32_t, 8);
+	CHECK_VALUED_VARIABLE("d_5", false, "u32", uint32_t, 40);
+	CHECK_VALUED_VARIABLE("b", false, "u32", uint32_t, 100);
 }
 
 // clang-format off
@@ -676,42 +619,38 @@ TEST_CASE("let k: u16 = 100; let a, d_{1} , ... , d_{5}, b: u16 = 1, k, 6, ..., 
 		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
-	{
-		auto res = build_ast_test(
-			"let k: u16 = 100;", ale::parser::rule_e::Parse_Declaration
-		);
-		REQUIRE(res.has_value());
+	auto res_0 = build_ast_test(
+		"let k: u16 = 100;", ale::parser::rule_e::Parse_Declaration
+	);
+	REQUIRE(res_0.has_value());
 
-		auto n = std::move(*res);
-		const auto eval = intlib::ast::interpret_node(ctx, n);
-		REQUIRE(eval.has_value());
+	auto n_0 = std::move(*res_0);
+	const auto eval_0 = intlib::ast::interpret_node(ctx, n_0);
+	REQUIRE(eval_0.has_value());
 
-		CHECK(intlib::detail::holds_cpp_type<void>(*eval));
+	CHECK(intlib::detail::holds_cpp_type<void>(*eval_0));
 
-		CHECK_VALUED_VARIABLE("k", false, "u16", uint16_t, 100);
-	}
+	CHECK_VALUED_VARIABLE("k", false, "u16", uint16_t, 100);
 
-	{
-		auto res = build_ast_test(
-			"let a, d_{1} , ... , d_{5}, b: u16 = 1, k, 6, ..., 8, 40, k;",
-			ale::parser::rule_e::Parse_Declaration
-		);
-		REQUIRE(res.has_value());
+	auto res_1 = build_ast_test(
+		"let a, d_{1} , ... , d_{5}, b: u16 = 1, k, 6, ..., 8, 40, k;",
+		ale::parser::rule_e::Parse_Declaration
+	);
+	REQUIRE(res_1.has_value());
 
-		auto n = std::move(*res);
-		const auto eval = intlib::ast::interpret_node(ctx, n);
-		REQUIRE(eval.has_value());
+	auto n_1 = std::move(*res_1);
+	const auto eval_1 = intlib::ast::interpret_node(ctx, n_1);
+	REQUIRE(eval_1.has_value());
 
-		CHECK(intlib::detail::holds_cpp_type<void>(*eval));
+	CHECK(intlib::detail::holds_cpp_type<void>(*eval_1));
 
-		CHECK_VALUED_VARIABLE("a", false, "u16", uint16_t, 1);
-		CHECK_VALUED_VARIABLE("d_1", false, "u16", uint16_t, 100);
-		CHECK_VALUED_VARIABLE("d_2", false, "u16", uint16_t, 6);
-		CHECK_VALUED_VARIABLE("d_3", false, "u16", uint16_t, 7);
-		CHECK_VALUED_VARIABLE("d_4", false, "u16", uint16_t, 8);
-		CHECK_VALUED_VARIABLE("d_5", false, "u16", uint16_t, 40);
-		CHECK_VALUED_VARIABLE("b", false, "u16", uint16_t, 100);
-	}
+	CHECK_VALUED_VARIABLE("a", false, "u16", uint16_t, 1);
+	CHECK_VALUED_VARIABLE("d_1", false, "u16", uint16_t, 100);
+	CHECK_VALUED_VARIABLE("d_2", false, "u16", uint16_t, 6);
+	CHECK_VALUED_VARIABLE("d_3", false, "u16", uint16_t, 7);
+	CHECK_VALUED_VARIABLE("d_4", false, "u16", uint16_t, 8);
+	CHECK_VALUED_VARIABLE("d_5", false, "u16", uint16_t, 40);
+	CHECK_VALUED_VARIABLE("b", false, "u16", uint16_t, 100);
 }
 
 // clang-format off
@@ -724,42 +663,38 @@ TEST_CASE("let k: u8 = 100; let a, d_{1} , ... , d_{5}, b: u8 = 1, k, 6, ..., 8,
 		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
-	{
-		auto res = build_ast_test(
-			"let k: u8 = 100;", ale::parser::rule_e::Parse_Declaration
-		);
-		REQUIRE(res.has_value());
+	auto res_0 = build_ast_test(
+		"let k: u8 = 100;", ale::parser::rule_e::Parse_Declaration
+	);
+	REQUIRE(res_0.has_value());
 
-		auto n = std::move(*res);
-		const auto eval = intlib::ast::interpret_node(ctx, n);
-		REQUIRE(eval.has_value());
+	auto n_0 = std::move(*res_0);
+	const auto eval_0 = intlib::ast::interpret_node(ctx, n_0);
+	REQUIRE(eval_0.has_value());
 
-		CHECK(intlib::detail::holds_cpp_type<void>(*eval));
+	CHECK(intlib::detail::holds_cpp_type<void>(*eval_0));
 
-		CHECK_VALUED_VARIABLE("k", false, "u8", uint8_t, 100);
-	}
+	CHECK_VALUED_VARIABLE("k", false, "u8", uint8_t, 100);
 
-	{
-		auto res = build_ast_test(
-			"let a, d_{1} , ... , d_{5}, b: u8 = 1, k, 6, ..., 8, 40, k;",
-			ale::parser::rule_e::Parse_Declaration
-		);
-		REQUIRE(res.has_value());
+	auto res_1 = build_ast_test(
+		"let a, d_{1} , ... , d_{5}, b: u8 = 1, k, 6, ..., 8, 40, k;",
+		ale::parser::rule_e::Parse_Declaration
+	);
+	REQUIRE(res_1.has_value());
 
-		auto n = std::move(*res);
-		const auto eval = intlib::ast::interpret_node(ctx, n);
-		REQUIRE(eval.has_value());
+	auto n_1 = std::move(*res_1);
+	const auto eval_1 = intlib::ast::interpret_node(ctx, n_1);
+	REQUIRE(eval_1.has_value());
 
-		CHECK(intlib::detail::holds_cpp_type<void>(*eval));
+	CHECK(intlib::detail::holds_cpp_type<void>(*eval_1));
 
-		CHECK_VALUED_VARIABLE("a", false, "u8", uint8_t, 1);
-		CHECK_VALUED_VARIABLE("d_1", false, "u8", uint8_t, 100);
-		CHECK_VALUED_VARIABLE("d_2", false, "u8", uint8_t, 6);
-		CHECK_VALUED_VARIABLE("d_3", false, "u8", uint8_t, 7);
-		CHECK_VALUED_VARIABLE("d_4", false, "u8", uint8_t, 8);
-		CHECK_VALUED_VARIABLE("d_5", false, "u8", uint8_t, 40);
-		CHECK_VALUED_VARIABLE("b", false, "u8", uint8_t, 100);
-	}
+	CHECK_VALUED_VARIABLE("a", false, "u8", uint8_t, 1);
+	CHECK_VALUED_VARIABLE("d_1", false, "u8", uint8_t, 100);
+	CHECK_VALUED_VARIABLE("d_2", false, "u8", uint8_t, 6);
+	CHECK_VALUED_VARIABLE("d_3", false, "u8", uint8_t, 7);
+	CHECK_VALUED_VARIABLE("d_4", false, "u8", uint8_t, 8);
+	CHECK_VALUED_VARIABLE("d_5", false, "u8", uint8_t, 40);
+	CHECK_VALUED_VARIABLE("b", false, "u8", uint8_t, 100);
 }
 
 // clang-format off
@@ -772,42 +707,38 @@ TEST_CASE("let k: i64 = -100; let a, d_{1} , ... , d_{5}, b: i64 = -1, k, -8, ..
 		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
-	{
-		auto res = build_ast_test(
-			"let k: i64 = -100;", ale::parser::rule_e::Parse_Declaration
-		);
-		REQUIRE(res.has_value());
+	auto res_0 = build_ast_test(
+		"let k: i64 = -100;", ale::parser::rule_e::Parse_Declaration
+	);
+	REQUIRE(res_0.has_value());
 
-		auto n = std::move(*res);
-		const auto eval = intlib::ast::interpret_node(ctx, n);
-		REQUIRE(eval.has_value());
+	auto n_0 = std::move(*res_0);
+	const auto eval_0 = intlib::ast::interpret_node(ctx, n_0);
+	REQUIRE(eval_0.has_value());
 
-		CHECK(intlib::detail::holds_cpp_type<void>(*eval));
+	CHECK(intlib::detail::holds_cpp_type<void>(*eval_0));
 
-		CHECK_VALUED_VARIABLE("k", false, "i64", int64_t, -100);
-	}
+	CHECK_VALUED_VARIABLE("k", false, "i64", int64_t, -100);
 
-	{
-		auto res = build_ast_test(
-			"let a, d_{1} , ... , d_{5}, b: i64 = -1, k, -8, ..., -6, -40, k;",
-			ale::parser::rule_e::Parse_Declaration
-		);
-		REQUIRE(res.has_value());
+	auto res_1 = build_ast_test(
+		"let a, d_{1} , ... , d_{5}, b: i64 = -1, k, -8, ..., -6, -40, k;",
+		ale::parser::rule_e::Parse_Declaration
+	);
+	REQUIRE(res_1.has_value());
 
-		auto n = std::move(*res);
-		const auto eval = intlib::ast::interpret_node(ctx, n);
-		REQUIRE(eval.has_value());
+	auto n_1 = std::move(*res_1);
+	const auto eval_1 = intlib::ast::interpret_node(ctx, n_1);
+	REQUIRE(eval_1.has_value());
 
-		CHECK(intlib::detail::holds_cpp_type<void>(*eval));
+	CHECK(intlib::detail::holds_cpp_type<void>(*eval_1));
 
-		CHECK_VALUED_VARIABLE("a", false, "i64", int64_t, -1);
-		CHECK_VALUED_VARIABLE("d_1", false, "i64", int64_t, -100);
-		CHECK_VALUED_VARIABLE("d_2", false, "i64", int64_t, -8);
-		CHECK_VALUED_VARIABLE("d_3", false, "i64", int64_t, -7);
-		CHECK_VALUED_VARIABLE("d_4", false, "i64", int64_t, -6);
-		CHECK_VALUED_VARIABLE("d_5", false, "i64", int64_t, -40);
-		CHECK_VALUED_VARIABLE("b", false, "i64", int64_t, -100);
-	}
+	CHECK_VALUED_VARIABLE("a", false, "i64", int64_t, -1);
+	CHECK_VALUED_VARIABLE("d_1", false, "i64", int64_t, -100);
+	CHECK_VALUED_VARIABLE("d_2", false, "i64", int64_t, -8);
+	CHECK_VALUED_VARIABLE("d_3", false, "i64", int64_t, -7);
+	CHECK_VALUED_VARIABLE("d_4", false, "i64", int64_t, -6);
+	CHECK_VALUED_VARIABLE("d_5", false, "i64", int64_t, -40);
+	CHECK_VALUED_VARIABLE("b", false, "i64", int64_t, -100);
 }
 
 // clang-format off
@@ -820,42 +751,38 @@ TEST_CASE("let k: i32 = -100; let a, d_{1} , ... , d_{5}, b: i32 = -1, k, -8, ..
 		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
-	{
-		auto res = build_ast_test(
-			"let k: i32 = -100;", ale::parser::rule_e::Parse_Declaration
-		);
-		REQUIRE(res.has_value());
+	auto res_0 = build_ast_test(
+		"let k: i32 = -100;", ale::parser::rule_e::Parse_Declaration
+	);
+	REQUIRE(res_0.has_value());
 
-		auto n = std::move(*res);
-		const auto eval = intlib::ast::interpret_node(ctx, n);
-		REQUIRE(eval.has_value());
+	auto n_0 = std::move(*res_0);
+	const auto eval_0 = intlib::ast::interpret_node(ctx, n_0);
+	REQUIRE(eval_0.has_value());
 
-		CHECK(intlib::detail::holds_cpp_type<void>(*eval));
+	CHECK(intlib::detail::holds_cpp_type<void>(*eval_0));
 
-		CHECK_VALUED_VARIABLE("k", false, "i32", int32_t, -100);
-	}
+	CHECK_VALUED_VARIABLE("k", false, "i32", int32_t, -100);
 
-	{
-		auto res = build_ast_test(
-			"let a, d_{1} , ... , d_{5}, b: i32 = -1, k, -8, ..., -6, -40, k;",
-			ale::parser::rule_e::Parse_Declaration
-		);
-		REQUIRE(res.has_value());
+	auto res_1 = build_ast_test(
+		"let a, d_{1} , ... , d_{5}, b: i32 = -1, k, -8, ..., -6, -40, k;",
+		ale::parser::rule_e::Parse_Declaration
+	);
+	REQUIRE(res_1.has_value());
 
-		auto n = std::move(*res);
-		const auto eval = intlib::ast::interpret_node(ctx, n);
-		REQUIRE(eval.has_value());
+	auto n_1 = std::move(*res_1);
+	const auto eval_1 = intlib::ast::interpret_node(ctx, n_1);
+	REQUIRE(eval_1.has_value());
 
-		CHECK(intlib::detail::holds_cpp_type<void>(*eval));
+	CHECK(intlib::detail::holds_cpp_type<void>(*eval_1));
 
-		CHECK_VALUED_VARIABLE("a", false, "i32", int32_t, -1);
-		CHECK_VALUED_VARIABLE("d_1", false, "i32", int32_t, -100);
-		CHECK_VALUED_VARIABLE("d_2", false, "i32", int32_t, -8);
-		CHECK_VALUED_VARIABLE("d_3", false, "i32", int32_t, -7);
-		CHECK_VALUED_VARIABLE("d_4", false, "i32", int32_t, -6);
-		CHECK_VALUED_VARIABLE("d_5", false, "i32", int32_t, -40);
-		CHECK_VALUED_VARIABLE("b", false, "i32", int32_t, -100);
-	}
+	CHECK_VALUED_VARIABLE("a", false, "i32", int32_t, -1);
+	CHECK_VALUED_VARIABLE("d_1", false, "i32", int32_t, -100);
+	CHECK_VALUED_VARIABLE("d_2", false, "i32", int32_t, -8);
+	CHECK_VALUED_VARIABLE("d_3", false, "i32", int32_t, -7);
+	CHECK_VALUED_VARIABLE("d_4", false, "i32", int32_t, -6);
+	CHECK_VALUED_VARIABLE("d_5", false, "i32", int32_t, -40);
+	CHECK_VALUED_VARIABLE("b", false, "i32", int32_t, -100);
 }
 
 // clang-format off
@@ -868,42 +795,38 @@ TEST_CASE("let k: i16 = -100; let a, d_{1} , ... , d_{5}, b: i16 = -1, k, -8, ..
 		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
-	{
-		auto res = build_ast_test(
-			"let k: i16 = -100;", ale::parser::rule_e::Parse_Declaration
-		);
-		REQUIRE(res.has_value());
+	auto res_0 = build_ast_test(
+		"let k: i16 = -100;", ale::parser::rule_e::Parse_Declaration
+	);
+	REQUIRE(res_0.has_value());
 
-		auto n = std::move(*res);
-		const auto eval = intlib::ast::interpret_node(ctx, n);
-		REQUIRE(eval.has_value());
+	auto n_0 = std::move(*res_0);
+	const auto eval_0 = intlib::ast::interpret_node(ctx, n_0);
+	REQUIRE(eval_0.has_value());
 
-		CHECK(intlib::detail::holds_cpp_type<void>(*eval));
+	CHECK(intlib::detail::holds_cpp_type<void>(*eval_0));
 
-		CHECK_VALUED_VARIABLE("k", false, "i16", int16_t, -100);
-	}
+	CHECK_VALUED_VARIABLE("k", false, "i16", int16_t, -100);
 
-	{
-		auto res = build_ast_test(
-			"let a, d_{1} , ... , d_{5}, b: i16 = -1, k, -8, ..., -6, -40, k;",
-			ale::parser::rule_e::Parse_Declaration
-		);
-		REQUIRE(res.has_value());
+	auto res_1 = build_ast_test(
+		"let a, d_{1} , ... , d_{5}, b: i16 = -1, k, -8, ..., -6, -40, k;",
+		ale::parser::rule_e::Parse_Declaration
+	);
+	REQUIRE(res_1.has_value());
 
-		auto n = std::move(*res);
-		const auto eval = intlib::ast::interpret_node(ctx, n);
-		REQUIRE(eval.has_value());
+	auto n_1 = std::move(*res_1);
+	const auto eval_1 = intlib::ast::interpret_node(ctx, n_1);
+	REQUIRE(eval_1.has_value());
 
-		CHECK(intlib::detail::holds_cpp_type<void>(*eval));
+	CHECK(intlib::detail::holds_cpp_type<void>(*eval_1));
 
-		CHECK_VALUED_VARIABLE("a", false, "i16", int16_t, -1);
-		CHECK_VALUED_VARIABLE("d_1", false, "i16", int16_t, -100);
-		CHECK_VALUED_VARIABLE("d_2", false, "i16", int16_t, -8);
-		CHECK_VALUED_VARIABLE("d_3", false, "i16", int16_t, -7);
-		CHECK_VALUED_VARIABLE("d_4", false, "i16", int16_t, -6);
-		CHECK_VALUED_VARIABLE("d_5", false, "i16", int16_t, -40);
-		CHECK_VALUED_VARIABLE("b", false, "i16", int16_t, -100);
-	}
+	CHECK_VALUED_VARIABLE("a", false, "i16", int16_t, -1);
+	CHECK_VALUED_VARIABLE("d_1", false, "i16", int16_t, -100);
+	CHECK_VALUED_VARIABLE("d_2", false, "i16", int16_t, -8);
+	CHECK_VALUED_VARIABLE("d_3", false, "i16", int16_t, -7);
+	CHECK_VALUED_VARIABLE("d_4", false, "i16", int16_t, -6);
+	CHECK_VALUED_VARIABLE("d_5", false, "i16", int16_t, -40);
+	CHECK_VALUED_VARIABLE("b", false, "i16", int16_t, -100);
 }
 
 // clang-format off
@@ -916,42 +839,38 @@ TEST_CASE("let k: i8 = -100; let a, d_{1} , ... , d_{5}, b: i8 = -1, k, -8, ...,
 		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
-	{
-		auto res = build_ast_test(
-			"let k: i8 = -100;", ale::parser::rule_e::Parse_Declaration
-		);
-		REQUIRE(res.has_value());
+	auto res_0 = build_ast_test(
+		"let k: i8 = -100;", ale::parser::rule_e::Parse_Declaration
+	);
+	REQUIRE(res_0.has_value());
 
-		auto n = std::move(*res);
-		const auto eval = intlib::ast::interpret_node(ctx, n);
-		REQUIRE(eval.has_value());
+	auto n_0 = std::move(*res_0);
+	const auto eval_0 = intlib::ast::interpret_node(ctx, n_0);
+	REQUIRE(eval_0.has_value());
 
-		CHECK(intlib::detail::holds_cpp_type<void>(*eval));
+	CHECK(intlib::detail::holds_cpp_type<void>(*eval_0));
 
-		CHECK_VALUED_VARIABLE("k", false, "i8", int8_t, -100);
-	}
+	CHECK_VALUED_VARIABLE("k", false, "i8", int8_t, -100);
 
-	{
-		auto res = build_ast_test(
-			"let a, d_{1} , ... , d_{5}, b: i8 = -1, k, -8, ..., -6, -40, k;",
-			ale::parser::rule_e::Parse_Declaration
-		);
-		REQUIRE(res.has_value());
+	auto res_1 = build_ast_test(
+		"let a, d_{1} , ... , d_{5}, b: i8 = -1, k, -8, ..., -6, -40, k;",
+		ale::parser::rule_e::Parse_Declaration
+	);
+	REQUIRE(res_1.has_value());
 
-		auto n = std::move(*res);
-		const auto eval = intlib::ast::interpret_node(ctx, n);
-		REQUIRE(eval.has_value());
+	auto n_1 = std::move(*res_1);
+	const auto eval_1 = intlib::ast::interpret_node(ctx, n_1);
+	REQUIRE(eval_1.has_value());
 
-		CHECK(intlib::detail::holds_cpp_type<void>(*eval));
+	CHECK(intlib::detail::holds_cpp_type<void>(*eval_1));
 
-		CHECK_VALUED_VARIABLE("a", false, "i8", int8_t, -1);
-		CHECK_VALUED_VARIABLE("d_1", false, "i8", int8_t, -100);
-		CHECK_VALUED_VARIABLE("d_2", false, "i8", int8_t, -8);
-		CHECK_VALUED_VARIABLE("d_3", false, "i8", int8_t, -7);
-		CHECK_VALUED_VARIABLE("d_4", false, "i8", int8_t, -6);
-		CHECK_VALUED_VARIABLE("d_5", false, "i8", int8_t, -40);
-		CHECK_VALUED_VARIABLE("b", false, "i8", int8_t, -100);
-	}
+	CHECK_VALUED_VARIABLE("a", false, "i8", int8_t, -1);
+	CHECK_VALUED_VARIABLE("d_1", false, "i8", int8_t, -100);
+	CHECK_VALUED_VARIABLE("d_2", false, "i8", int8_t, -8);
+	CHECK_VALUED_VARIABLE("d_3", false, "i8", int8_t, -7);
+	CHECK_VALUED_VARIABLE("d_4", false, "i8", int8_t, -6);
+	CHECK_VALUED_VARIABLE("d_5", false, "i8", int8_t, -40);
+	CHECK_VALUED_VARIABLE("b", false, "i8", int8_t, -100);
 }
 
 // clang-format off
@@ -964,43 +883,39 @@ TEST_CASE("let c, k: u64 = 1, 7; let a, d_{1} , ... , d_{5}, b: u64 = c, ..., k;
 		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
-	{
-		auto res = build_ast_test(
-			"let c, k: u64 = 1, 7;", ale::parser::rule_e::Parse_Declaration
-		);
-		REQUIRE(res.has_value());
+	auto res_0 = build_ast_test(
+		"let c, k: u64 = 1, 7;", ale::parser::rule_e::Parse_Declaration
+	);
+	REQUIRE(res_0.has_value());
 
-		auto n = std::move(*res);
-		const auto eval = intlib::ast::interpret_node(ctx, n);
-		REQUIRE(eval.has_value());
+	auto n_0 = std::move(*res_0);
+	const auto eval_0 = intlib::ast::interpret_node(ctx, n_0);
+	REQUIRE(eval_0.has_value());
 
-		CHECK(intlib::detail::holds_cpp_type<void>(*eval));
+	CHECK(intlib::detail::holds_cpp_type<void>(*eval_0));
 
-		CHECK_VALUED_VARIABLE("c", false, "u64", uint64_t, 1);
-		CHECK_VALUED_VARIABLE("k", false, "u64", uint64_t, 7);
-	}
+	CHECK_VALUED_VARIABLE("c", false, "u64", uint64_t, 1);
+	CHECK_VALUED_VARIABLE("k", false, "u64", uint64_t, 7);
 
-	{
-		auto res = build_ast_test(
-			"let a, d_{1} , ... , d_{5}, b: u64 = c, ..., k;",
-			ale::parser::rule_e::Parse_Declaration
-		);
-		REQUIRE(res.has_value());
+	auto res_1 = build_ast_test(
+		"let a, d_{1} , ... , d_{5}, b: u64 = c, ..., k;",
+		ale::parser::rule_e::Parse_Declaration
+	);
+	REQUIRE(res_1.has_value());
 
-		auto n = std::move(*res);
-		const auto eval = intlib::ast::interpret_node(ctx, n);
-		REQUIRE(eval.has_value());
+	auto n_1 = std::move(*res_1);
+	const auto eval_1 = intlib::ast::interpret_node(ctx, n_1);
+	REQUIRE(eval_1.has_value());
 
-		CHECK(intlib::detail::holds_cpp_type<void>(*eval));
+	CHECK(intlib::detail::holds_cpp_type<void>(*eval_1));
 
-		CHECK_VALUED_VARIABLE("a", false, "u64", uint64_t, 1);
-		CHECK_VALUED_VARIABLE("d_1", false, "u64", uint64_t, 2);
-		CHECK_VALUED_VARIABLE("d_2", false, "u64", uint64_t, 3);
-		CHECK_VALUED_VARIABLE("d_3", false, "u64", uint64_t, 4);
-		CHECK_VALUED_VARIABLE("d_4", false, "u64", uint64_t, 5);
-		CHECK_VALUED_VARIABLE("d_5", false, "u64", uint64_t, 6);
-		CHECK_VALUED_VARIABLE("b", false, "u64", uint64_t, 7);
-	}
+	CHECK_VALUED_VARIABLE("a", false, "u64", uint64_t, 1);
+	CHECK_VALUED_VARIABLE("d_1", false, "u64", uint64_t, 2);
+	CHECK_VALUED_VARIABLE("d_2", false, "u64", uint64_t, 3);
+	CHECK_VALUED_VARIABLE("d_3", false, "u64", uint64_t, 4);
+	CHECK_VALUED_VARIABLE("d_4", false, "u64", uint64_t, 5);
+	CHECK_VALUED_VARIABLE("d_5", false, "u64", uint64_t, 6);
+	CHECK_VALUED_VARIABLE("b", false, "u64", uint64_t, 7);
 }
 
 // clang-format off
@@ -1013,43 +928,39 @@ TEST_CASE("let c, k: u32 = 1, 7; let a, d_{1} , ... , d_{5}, b: u32 = c, ..., k;
 		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
-	{
-		auto res = build_ast_test(
-			"let c, k: u32 = 1, 7;", ale::parser::rule_e::Parse_Declaration
-		);
-		REQUIRE(res.has_value());
+	auto res_0 = build_ast_test(
+		"let c, k: u32 = 1, 7;", ale::parser::rule_e::Parse_Declaration
+	);
+	REQUIRE(res_0.has_value());
 
-		auto n = std::move(*res);
-		const auto eval = intlib::ast::interpret_node(ctx, n);
-		REQUIRE(eval.has_value());
+	auto n_0 = std::move(*res_0);
+	const auto eval_0 = intlib::ast::interpret_node(ctx, n_0);
+	REQUIRE(eval_0.has_value());
 
-		CHECK(intlib::detail::holds_cpp_type<void>(*eval));
+	CHECK(intlib::detail::holds_cpp_type<void>(*eval_0));
 
-		CHECK_VALUED_VARIABLE("c", false, "u32", uint32_t, 1);
-		CHECK_VALUED_VARIABLE("k", false, "u32", uint32_t, 7);
-	}
+	CHECK_VALUED_VARIABLE("c", false, "u32", uint32_t, 1);
+	CHECK_VALUED_VARIABLE("k", false, "u32", uint32_t, 7);
 
-	{
-		auto res = build_ast_test(
-			"let a, d_{1} , ... , d_{5}, b: u32 = c, ..., k;",
-			ale::parser::rule_e::Parse_Declaration
-		);
-		REQUIRE(res.has_value());
+	auto res_1 = build_ast_test(
+		"let a, d_{1} , ... , d_{5}, b: u32 = c, ..., k;",
+		ale::parser::rule_e::Parse_Declaration
+	);
+	REQUIRE(res_1.has_value());
 
-		auto n = std::move(*res);
-		const auto eval = intlib::ast::interpret_node(ctx, n);
-		REQUIRE(eval.has_value());
+	auto n_1 = std::move(*res_1);
+	const auto eval_1 = intlib::ast::interpret_node(ctx, n_1);
+	REQUIRE(eval_1.has_value());
 
-		CHECK(intlib::detail::holds_cpp_type<void>(*eval));
+	CHECK(intlib::detail::holds_cpp_type<void>(*eval_1));
 
-		CHECK_VALUED_VARIABLE("a", false, "u32", uint32_t, 1);
-		CHECK_VALUED_VARIABLE("d_1", false, "u32", uint32_t, 2);
-		CHECK_VALUED_VARIABLE("d_2", false, "u32", uint32_t, 3);
-		CHECK_VALUED_VARIABLE("d_3", false, "u32", uint32_t, 4);
-		CHECK_VALUED_VARIABLE("d_4", false, "u32", uint32_t, 5);
-		CHECK_VALUED_VARIABLE("d_5", false, "u32", uint32_t, 6);
-		CHECK_VALUED_VARIABLE("b", false, "u32", uint32_t, 7);
-	}
+	CHECK_VALUED_VARIABLE("a", false, "u32", uint32_t, 1);
+	CHECK_VALUED_VARIABLE("d_1", false, "u32", uint32_t, 2);
+	CHECK_VALUED_VARIABLE("d_2", false, "u32", uint32_t, 3);
+	CHECK_VALUED_VARIABLE("d_3", false, "u32", uint32_t, 4);
+	CHECK_VALUED_VARIABLE("d_4", false, "u32", uint32_t, 5);
+	CHECK_VALUED_VARIABLE("d_5", false, "u32", uint32_t, 6);
+	CHECK_VALUED_VARIABLE("b", false, "u32", uint32_t, 7);
 }
 
 // clang-format off
@@ -1062,43 +973,39 @@ TEST_CASE("let c, k: u16 = 1, 7; let a, d_{1} , ... , d_{5}, b: u16 = c, ..., k;
 		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
-	{
-		auto res = build_ast_test(
-			"let c, k: u16 = 1, 7;", ale::parser::rule_e::Parse_Declaration
-		);
-		REQUIRE(res.has_value());
+	auto res_0 = build_ast_test(
+		"let c, k: u16 = 1, 7;", ale::parser::rule_e::Parse_Declaration
+	);
+	REQUIRE(res_0.has_value());
 
-		auto n = std::move(*res);
-		const auto eval = intlib::ast::interpret_node(ctx, n);
-		REQUIRE(eval.has_value());
+	auto n_0 = std::move(*res_0);
+	const auto eval_0 = intlib::ast::interpret_node(ctx, n_0);
+	REQUIRE(eval_0.has_value());
 
-		CHECK(intlib::detail::holds_cpp_type<void>(*eval));
+	CHECK(intlib::detail::holds_cpp_type<void>(*eval_0));
 
-		CHECK_VALUED_VARIABLE("c", false, "u16", uint16_t, 1);
-		CHECK_VALUED_VARIABLE("k", false, "u16", uint16_t, 7);
-	}
+	CHECK_VALUED_VARIABLE("c", false, "u16", uint16_t, 1);
+	CHECK_VALUED_VARIABLE("k", false, "u16", uint16_t, 7);
 
-	{
-		auto res = build_ast_test(
-			"let a, d_{1} , ... , d_{5}, b: u16 = c, ..., k;",
-			ale::parser::rule_e::Parse_Declaration
-		);
-		REQUIRE(res.has_value());
+	auto res_1 = build_ast_test(
+		"let a, d_{1} , ... , d_{5}, b: u16 = c, ..., k;",
+		ale::parser::rule_e::Parse_Declaration
+	);
+	REQUIRE(res_1.has_value());
 
-		auto n = std::move(*res);
-		const auto eval = intlib::ast::interpret_node(ctx, n);
-		REQUIRE(eval.has_value());
+	auto n_1 = std::move(*res_1);
+	const auto eval_1 = intlib::ast::interpret_node(ctx, n_1);
+	REQUIRE(eval_1.has_value());
 
-		CHECK(intlib::detail::holds_cpp_type<void>(*eval));
+	CHECK(intlib::detail::holds_cpp_type<void>(*eval_1));
 
-		CHECK_VALUED_VARIABLE("a", false, "u16", uint16_t, 1);
-		CHECK_VALUED_VARIABLE("d_1", false, "u16", uint16_t, 2);
-		CHECK_VALUED_VARIABLE("d_2", false, "u16", uint16_t, 3);
-		CHECK_VALUED_VARIABLE("d_3", false, "u16", uint16_t, 4);
-		CHECK_VALUED_VARIABLE("d_4", false, "u16", uint16_t, 5);
-		CHECK_VALUED_VARIABLE("d_5", false, "u16", uint16_t, 6);
-		CHECK_VALUED_VARIABLE("b", false, "u16", uint16_t, 7);
-	}
+	CHECK_VALUED_VARIABLE("a", false, "u16", uint16_t, 1);
+	CHECK_VALUED_VARIABLE("d_1", false, "u16", uint16_t, 2);
+	CHECK_VALUED_VARIABLE("d_2", false, "u16", uint16_t, 3);
+	CHECK_VALUED_VARIABLE("d_3", false, "u16", uint16_t, 4);
+	CHECK_VALUED_VARIABLE("d_4", false, "u16", uint16_t, 5);
+	CHECK_VALUED_VARIABLE("d_5", false, "u16", uint16_t, 6);
+	CHECK_VALUED_VARIABLE("b", false, "u16", uint16_t, 7);
 }
 
 // clang-format off
@@ -1111,43 +1018,39 @@ TEST_CASE("let c, k: u8 = 1, 7; let a, d_{1} , ... , d_{5}, b: u8 = c, ..., k;")
 		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
-	{
-		auto res = build_ast_test(
-			"let c, k: u8 = 1, 7;", ale::parser::rule_e::Parse_Declaration
-		);
-		REQUIRE(res.has_value());
+	auto res_0 = build_ast_test(
+		"let c, k: u8 = 1, 7;", ale::parser::rule_e::Parse_Declaration
+	);
+	REQUIRE(res_0.has_value());
 
-		auto n = std::move(*res);
-		const auto eval = intlib::ast::interpret_node(ctx, n);
-		REQUIRE(eval.has_value());
+	auto n_0 = std::move(*res_0);
+	const auto eval_0 = intlib::ast::interpret_node(ctx, n_0);
+	REQUIRE(eval_0.has_value());
 
-		CHECK(intlib::detail::holds_cpp_type<void>(*eval));
+	CHECK(intlib::detail::holds_cpp_type<void>(*eval_0));
 
-		CHECK_VALUED_VARIABLE("c", false, "u8", uint8_t, 1);
-		CHECK_VALUED_VARIABLE("k", false, "u8", uint8_t, 7);
-	}
+	CHECK_VALUED_VARIABLE("c", false, "u8", uint8_t, 1);
+	CHECK_VALUED_VARIABLE("k", false, "u8", uint8_t, 7);
 
-	{
-		auto res = build_ast_test(
-			"let a, d_{1} , ... , d_{5}, b: u8 = c, ..., k;",
-			ale::parser::rule_e::Parse_Declaration
-		);
-		REQUIRE(res.has_value());
+	auto res_1 = build_ast_test(
+		"let a, d_{1} , ... , d_{5}, b: u8 = c, ..., k;",
+		ale::parser::rule_e::Parse_Declaration
+	);
+	REQUIRE(res_1.has_value());
 
-		auto n = std::move(*res);
-		const auto eval = intlib::ast::interpret_node(ctx, n);
-		REQUIRE(eval.has_value());
+	auto n_1 = std::move(*res_1);
+	const auto eval_1 = intlib::ast::interpret_node(ctx, n_1);
+	REQUIRE(eval_1.has_value());
 
-		CHECK(intlib::detail::holds_cpp_type<void>(*eval));
+	CHECK(intlib::detail::holds_cpp_type<void>(*eval_1));
 
-		CHECK_VALUED_VARIABLE("a", false, "u8", uint8_t, 1);
-		CHECK_VALUED_VARIABLE("d_1", false, "u8", uint8_t, 2);
-		CHECK_VALUED_VARIABLE("d_2", false, "u8", uint8_t, 3);
-		CHECK_VALUED_VARIABLE("d_3", false, "u8", uint8_t, 4);
-		CHECK_VALUED_VARIABLE("d_4", false, "u8", uint8_t, 5);
-		CHECK_VALUED_VARIABLE("d_5", false, "u8", uint8_t, 6);
-		CHECK_VALUED_VARIABLE("b", false, "u8", uint8_t, 7);
-	}
+	CHECK_VALUED_VARIABLE("a", false, "u8", uint8_t, 1);
+	CHECK_VALUED_VARIABLE("d_1", false, "u8", uint8_t, 2);
+	CHECK_VALUED_VARIABLE("d_2", false, "u8", uint8_t, 3);
+	CHECK_VALUED_VARIABLE("d_3", false, "u8", uint8_t, 4);
+	CHECK_VALUED_VARIABLE("d_4", false, "u8", uint8_t, 5);
+	CHECK_VALUED_VARIABLE("d_5", false, "u8", uint8_t, 6);
+	CHECK_VALUED_VARIABLE("b", false, "u8", uint8_t, 7);
 }
 
 // clang-format off
@@ -1160,43 +1063,39 @@ TEST_CASE("let c, k: i64 = -7, -1; let a, d_{1} , ... , d_{5}, b: i64 = c, ..., 
 		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
-	{
-		auto res = build_ast_test(
-			"let c, k: i64 = -7, -1;", ale::parser::rule_e::Parse_Declaration
-		);
-		REQUIRE(res.has_value());
+	auto res_0 = build_ast_test(
+		"let c, k: i64 = -7, -1;", ale::parser::rule_e::Parse_Declaration
+	);
+	REQUIRE(res_0.has_value());
 
-		auto n = std::move(*res);
-		const auto eval = intlib::ast::interpret_node(ctx, n);
-		REQUIRE(eval.has_value());
+	auto n_0 = std::move(*res_0);
+	const auto eval_0 = intlib::ast::interpret_node(ctx, n_0);
+	REQUIRE(eval_0.has_value());
 
-		CHECK(intlib::detail::holds_cpp_type<void>(*eval));
+	CHECK(intlib::detail::holds_cpp_type<void>(*eval_0));
 
-		CHECK_VALUED_VARIABLE("c", false, "i64", int64_t, -7);
-		CHECK_VALUED_VARIABLE("k", false, "i64", int64_t, -1);
-	}
+	CHECK_VALUED_VARIABLE("c", false, "i64", int64_t, -7);
+	CHECK_VALUED_VARIABLE("k", false, "i64", int64_t, -1);
 
-	{
-		auto res = build_ast_test(
-			"let a, d_{1} , ... , d_{5}, b: i64 = c, ..., k;",
-			ale::parser::rule_e::Parse_Declaration
-		);
-		REQUIRE(res.has_value());
+	auto res_1 = build_ast_test(
+		"let a, d_{1} , ... , d_{5}, b: i64 = c, ..., k;",
+		ale::parser::rule_e::Parse_Declaration
+	);
+	REQUIRE(res_1.has_value());
 
-		auto n = std::move(*res);
-		const auto eval = intlib::ast::interpret_node(ctx, n);
-		REQUIRE(eval.has_value());
+	auto n_1 = std::move(*res_1);
+	const auto eval_1 = intlib::ast::interpret_node(ctx, n_1);
+	REQUIRE(eval_1.has_value());
 
-		CHECK(intlib::detail::holds_cpp_type<void>(*eval));
+	CHECK(intlib::detail::holds_cpp_type<void>(*eval_1));
 
-		CHECK_VALUED_VARIABLE("a", false, "i64", int64_t, -7);
-		CHECK_VALUED_VARIABLE("d_1", false, "i64", int64_t, -6);
-		CHECK_VALUED_VARIABLE("d_2", false, "i64", int64_t, -5);
-		CHECK_VALUED_VARIABLE("d_3", false, "i64", int64_t, -4);
-		CHECK_VALUED_VARIABLE("d_4", false, "i64", int64_t, -3);
-		CHECK_VALUED_VARIABLE("d_5", false, "i64", int64_t, -2);
-		CHECK_VALUED_VARIABLE("b", false, "i64", int64_t, -1);
-	}
+	CHECK_VALUED_VARIABLE("a", false, "i64", int64_t, -7);
+	CHECK_VALUED_VARIABLE("d_1", false, "i64", int64_t, -6);
+	CHECK_VALUED_VARIABLE("d_2", false, "i64", int64_t, -5);
+	CHECK_VALUED_VARIABLE("d_3", false, "i64", int64_t, -4);
+	CHECK_VALUED_VARIABLE("d_4", false, "i64", int64_t, -3);
+	CHECK_VALUED_VARIABLE("d_5", false, "i64", int64_t, -2);
+	CHECK_VALUED_VARIABLE("b", false, "i64", int64_t, -1);
 }
 
 // clang-format off
@@ -1209,43 +1108,39 @@ TEST_CASE("let c, k: i32 = -7, -1; let a, d_{1} , ... , d_{5}, b: i32 = c, ..., 
 		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
-	{
-		auto res = build_ast_test(
-			"let c, k: i32 = -7, -1;", ale::parser::rule_e::Parse_Declaration
-		);
-		REQUIRE(res.has_value());
+	auto res_0 = build_ast_test(
+		"let c, k: i32 = -7, -1;", ale::parser::rule_e::Parse_Declaration
+	);
+	REQUIRE(res_0.has_value());
 
-		auto n = std::move(*res);
-		const auto eval = intlib::ast::interpret_node(ctx, n);
-		REQUIRE(eval.has_value());
+	auto n_0 = std::move(*res_0);
+	const auto eval_0 = intlib::ast::interpret_node(ctx, n_0);
+	REQUIRE(eval_0.has_value());
 
-		CHECK(intlib::detail::holds_cpp_type<void>(*eval));
+	CHECK(intlib::detail::holds_cpp_type<void>(*eval_0));
 
-		CHECK_VALUED_VARIABLE("c", false, "i32", int32_t, -7);
-		CHECK_VALUED_VARIABLE("k", false, "i32", int32_t, -1);
-	}
+	CHECK_VALUED_VARIABLE("c", false, "i32", int32_t, -7);
+	CHECK_VALUED_VARIABLE("k", false, "i32", int32_t, -1);
 
-	{
-		auto res = build_ast_test(
-			"let a, d_{1} , ... , d_{5}, b: i32 = c, ..., k;",
-			ale::parser::rule_e::Parse_Declaration
-		);
-		REQUIRE(res.has_value());
+	auto res_1 = build_ast_test(
+		"let a, d_{1} , ... , d_{5}, b: i32 = c, ..., k;",
+		ale::parser::rule_e::Parse_Declaration
+	);
+	REQUIRE(res_1.has_value());
 
-		auto n = std::move(*res);
-		const auto eval = intlib::ast::interpret_node(ctx, n);
-		REQUIRE(eval.has_value());
+	auto n_1 = std::move(*res_1);
+	const auto eval_1 = intlib::ast::interpret_node(ctx, n_1);
+	REQUIRE(eval_1.has_value());
 
-		CHECK(intlib::detail::holds_cpp_type<void>(*eval));
+	CHECK(intlib::detail::holds_cpp_type<void>(*eval_1));
 
-		CHECK_VALUED_VARIABLE("a", false, "i32", int32_t, -7);
-		CHECK_VALUED_VARIABLE("d_1", false, "i32", int32_t, -6);
-		CHECK_VALUED_VARIABLE("d_2", false, "i32", int32_t, -5);
-		CHECK_VALUED_VARIABLE("d_3", false, "i32", int32_t, -4);
-		CHECK_VALUED_VARIABLE("d_4", false, "i32", int32_t, -3);
-		CHECK_VALUED_VARIABLE("d_5", false, "i32", int32_t, -2);
-		CHECK_VALUED_VARIABLE("b", false, "i32", int32_t, -1);
-	}
+	CHECK_VALUED_VARIABLE("a", false, "i32", int32_t, -7);
+	CHECK_VALUED_VARIABLE("d_1", false, "i32", int32_t, -6);
+	CHECK_VALUED_VARIABLE("d_2", false, "i32", int32_t, -5);
+	CHECK_VALUED_VARIABLE("d_3", false, "i32", int32_t, -4);
+	CHECK_VALUED_VARIABLE("d_4", false, "i32", int32_t, -3);
+	CHECK_VALUED_VARIABLE("d_5", false, "i32", int32_t, -2);
+	CHECK_VALUED_VARIABLE("b", false, "i32", int32_t, -1);
 }
 
 // clang-format off
@@ -1258,43 +1153,39 @@ TEST_CASE("let c, k: i16 = -7, -1; let a, d_{1} , ... , d_{5}, b: i16 = c, ..., 
 		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
-	{
-		auto res = build_ast_test(
-			"let c, k: i16 = -7, -1;", ale::parser::rule_e::Parse_Declaration
-		);
-		REQUIRE(res.has_value());
+	auto res_0 = build_ast_test(
+		"let c, k: i16 = -7, -1;", ale::parser::rule_e::Parse_Declaration
+	);
+	REQUIRE(res_0.has_value());
 
-		auto n = std::move(*res);
-		const auto eval = intlib::ast::interpret_node(ctx, n);
-		REQUIRE(eval.has_value());
+	auto n_0 = std::move(*res_0);
+	const auto eval_0 = intlib::ast::interpret_node(ctx, n_0);
+	REQUIRE(eval_0.has_value());
 
-		CHECK(intlib::detail::holds_cpp_type<void>(*eval));
+	CHECK(intlib::detail::holds_cpp_type<void>(*eval_0));
 
-		CHECK_VALUED_VARIABLE("c", false, "i16", int16_t, -7);
-		CHECK_VALUED_VARIABLE("k", false, "i16", int16_t, -1);
-	}
+	CHECK_VALUED_VARIABLE("c", false, "i16", int16_t, -7);
+	CHECK_VALUED_VARIABLE("k", false, "i16", int16_t, -1);
 
-	{
-		auto res = build_ast_test(
-			"let a, d_{1} , ... , d_{5}, b: i16 = c, ..., k;",
-			ale::parser::rule_e::Parse_Declaration
-		);
-		REQUIRE(res.has_value());
+	auto res_1 = build_ast_test(
+		"let a, d_{1} , ... , d_{5}, b: i16 = c, ..., k;",
+		ale::parser::rule_e::Parse_Declaration
+	);
+	REQUIRE(res_1.has_value());
 
-		auto n = std::move(*res);
-		const auto eval = intlib::ast::interpret_node(ctx, n);
-		REQUIRE(eval.has_value());
+	auto n_1 = std::move(*res_1);
+	const auto eval_1 = intlib::ast::interpret_node(ctx, n_1);
+	REQUIRE(eval_1.has_value());
 
-		CHECK(intlib::detail::holds_cpp_type<void>(*eval));
+	CHECK(intlib::detail::holds_cpp_type<void>(*eval_1));
 
-		CHECK_VALUED_VARIABLE("a", false, "i16", int16_t, -7);
-		CHECK_VALUED_VARIABLE("d_1", false, "i16", int16_t, -6);
-		CHECK_VALUED_VARIABLE("d_2", false, "i16", int16_t, -5);
-		CHECK_VALUED_VARIABLE("d_3", false, "i16", int16_t, -4);
-		CHECK_VALUED_VARIABLE("d_4", false, "i16", int16_t, -3);
-		CHECK_VALUED_VARIABLE("d_5", false, "i16", int16_t, -2);
-		CHECK_VALUED_VARIABLE("b", false, "i16", int16_t, -1);
-	}
+	CHECK_VALUED_VARIABLE("a", false, "i16", int16_t, -7);
+	CHECK_VALUED_VARIABLE("d_1", false, "i16", int16_t, -6);
+	CHECK_VALUED_VARIABLE("d_2", false, "i16", int16_t, -5);
+	CHECK_VALUED_VARIABLE("d_3", false, "i16", int16_t, -4);
+	CHECK_VALUED_VARIABLE("d_4", false, "i16", int16_t, -3);
+	CHECK_VALUED_VARIABLE("d_5", false, "i16", int16_t, -2);
+	CHECK_VALUED_VARIABLE("b", false, "i16", int16_t, -1);
 }
 
 // clang-format off
@@ -1307,43 +1198,39 @@ TEST_CASE("let c, k: i8 = -7, -1; let a, d_{1} , ... , d_{5}, b: i8 = c, ..., k;
 		intlib::ast::new_evaluation_context(mem);
 	CHECK(mem.is_current_scope_global());
 
-	{
-		auto res = build_ast_test(
-			"let c, k: i8 = -7, -1;", ale::parser::rule_e::Parse_Declaration
-		);
-		REQUIRE(res.has_value());
+	auto res_0 = build_ast_test(
+		"let c, k: i8 = -7, -1;", ale::parser::rule_e::Parse_Declaration
+	);
+	REQUIRE(res_0.has_value());
 
-		auto n = std::move(*res);
-		const auto eval = intlib::ast::interpret_node(ctx, n);
-		REQUIRE(eval.has_value());
+	auto n_0 = std::move(*res_0);
+	const auto eval_0 = intlib::ast::interpret_node(ctx, n_0);
+	REQUIRE(eval_0.has_value());
 
-		CHECK(intlib::detail::holds_cpp_type<void>(*eval));
+	CHECK(intlib::detail::holds_cpp_type<void>(*eval_0));
 
-		CHECK_VALUED_VARIABLE("c", false, "i8", int8_t, -7);
-		CHECK_VALUED_VARIABLE("k", false, "i8", int8_t, -1);
-	}
+	CHECK_VALUED_VARIABLE("c", false, "i8", int8_t, -7);
+	CHECK_VALUED_VARIABLE("k", false, "i8", int8_t, -1);
 
-	{
-		auto res = build_ast_test(
-			"let a, d_{1} , ... , d_{5}, b: i8 = c, ..., k;",
-			ale::parser::rule_e::Parse_Declaration
-		);
-		REQUIRE(res.has_value());
+	auto res_1 = build_ast_test(
+		"let a, d_{1} , ... , d_{5}, b: i8 = c, ..., k;",
+		ale::parser::rule_e::Parse_Declaration
+	);
+	REQUIRE(res_1.has_value());
 
-		auto n = std::move(*res);
-		const auto eval = intlib::ast::interpret_node(ctx, n);
-		REQUIRE(eval.has_value());
+	auto n_1 = std::move(*res_1);
+	const auto eval_1 = intlib::ast::interpret_node(ctx, n_1);
+	REQUIRE(eval_1.has_value());
 
-		CHECK(intlib::detail::holds_cpp_type<void>(*eval));
+	CHECK(intlib::detail::holds_cpp_type<void>(*eval_1));
 
-		CHECK_VALUED_VARIABLE("a", false, "i8", int8_t, -7);
-		CHECK_VALUED_VARIABLE("d_1", false, "i8", int8_t, -6);
-		CHECK_VALUED_VARIABLE("d_2", false, "i8", int8_t, -5);
-		CHECK_VALUED_VARIABLE("d_3", false, "i8", int8_t, -4);
-		CHECK_VALUED_VARIABLE("d_4", false, "i8", int8_t, -3);
-		CHECK_VALUED_VARIABLE("d_5", false, "i8", int8_t, -2);
-		CHECK_VALUED_VARIABLE("b", false, "i8", int8_t, -1);
-	}
+	CHECK_VALUED_VARIABLE("a", false, "i8", int8_t, -7);
+	CHECK_VALUED_VARIABLE("d_1", false, "i8", int8_t, -6);
+	CHECK_VALUED_VARIABLE("d_2", false, "i8", int8_t, -5);
+	CHECK_VALUED_VARIABLE("d_3", false, "i8", int8_t, -4);
+	CHECK_VALUED_VARIABLE("d_4", false, "i8", int8_t, -3);
+	CHECK_VALUED_VARIABLE("d_5", false, "i8", int8_t, -2);
+	CHECK_VALUED_VARIABLE("b", false, "i8", int8_t, -1);
 }
 
 MAIN_TESTS;
