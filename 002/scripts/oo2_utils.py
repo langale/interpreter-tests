@@ -29,7 +29,7 @@ def generate_test_case(f, decls):
         const auto eval = intlib::ast::interpret_node(ctx, n);
         REQUIRE(eval.has_value());
 
-        CHECK(intlib::detail::is_type<void>(*eval));
+        CHECK(intlib::detail::holds_cpp_type<void>(*eval));
 
         {make_declaration_check(decl)}
         }}

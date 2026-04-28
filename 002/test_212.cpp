@@ -54,7 +54,7 @@ TEST_CASE("const b: u64 = 5; const a_{1} , ... , a_{5}: u64 = b;")
 		const auto eval = intlib::ast::interpret_node(ctx, n);
 		REQUIRE(eval.has_value());
 
-		CHECK(intlib::detail::is_type<void>(*eval));
+		CHECK(intlib::detail::holds_cpp_type<void>(*eval));
 
 		CHECK_VALUED_VARIABLE("b", true, "u64", uint64_t, 5);
 	}
@@ -70,7 +70,7 @@ TEST_CASE("const b: u64 = 5; const a_{1} , ... , a_{5}: u64 = b;")
 		const auto eval = intlib::ast::interpret_node(ctx, n);
 		REQUIRE(eval.has_value());
 
-		CHECK(intlib::detail::is_type<void>(*eval));
+		CHECK(intlib::detail::holds_cpp_type<void>(*eval));
 
 		CHECK_VALUED_VARIABLE("a_1", true, "u64", uint64_t, 5);
 		CHECK_VALUED_VARIABLE("a_2", true, "u64", uint64_t, 5);
@@ -100,7 +100,7 @@ TEST_CASE("const b: u32 = 5; const a_{1} , ... , a_{5}: u32 = b;")
 		const auto eval = intlib::ast::interpret_node(ctx, n);
 		REQUIRE(eval.has_value());
 
-		CHECK(intlib::detail::is_type<void>(*eval));
+		CHECK(intlib::detail::holds_cpp_type<void>(*eval));
 
 		CHECK_VALUED_VARIABLE("b", true, "u32", uint32_t, 5);
 	}
@@ -116,7 +116,7 @@ TEST_CASE("const b: u32 = 5; const a_{1} , ... , a_{5}: u32 = b;")
 		const auto eval = intlib::ast::interpret_node(ctx, n);
 		REQUIRE(eval.has_value());
 
-		CHECK(intlib::detail::is_type<void>(*eval));
+		CHECK(intlib::detail::holds_cpp_type<void>(*eval));
 
 		CHECK_VALUED_VARIABLE("a_1", true, "u32", uint32_t, 5);
 		CHECK_VALUED_VARIABLE("a_2", true, "u32", uint32_t, 5);
@@ -146,7 +146,7 @@ TEST_CASE("const b: u16 = 5; const a_{1} , ... , a_{5}: u16 = b;")
 		const auto eval = intlib::ast::interpret_node(ctx, n);
 		REQUIRE(eval.has_value());
 
-		CHECK(intlib::detail::is_type<void>(*eval));
+		CHECK(intlib::detail::holds_cpp_type<void>(*eval));
 
 		CHECK_VALUED_VARIABLE("b", true, "u16", uint16_t, 5);
 	}
@@ -162,7 +162,7 @@ TEST_CASE("const b: u16 = 5; const a_{1} , ... , a_{5}: u16 = b;")
 		const auto eval = intlib::ast::interpret_node(ctx, n);
 		REQUIRE(eval.has_value());
 
-		CHECK(intlib::detail::is_type<void>(*eval));
+		CHECK(intlib::detail::holds_cpp_type<void>(*eval));
 
 		CHECK_VALUED_VARIABLE("a_1", true, "u16", uint16_t, 5);
 		CHECK_VALUED_VARIABLE("a_2", true, "u16", uint16_t, 5);
@@ -192,7 +192,7 @@ TEST_CASE("const b: u8 = 5; const a_{1} , ... , a_{5}: u8 = b;")
 		const auto eval = intlib::ast::interpret_node(ctx, n);
 		REQUIRE(eval.has_value());
 
-		CHECK(intlib::detail::is_type<void>(*eval));
+		CHECK(intlib::detail::holds_cpp_type<void>(*eval));
 
 		CHECK_VALUED_VARIABLE("b", true, "u8", uint8_t, 5);
 	}
@@ -208,7 +208,7 @@ TEST_CASE("const b: u8 = 5; const a_{1} , ... , a_{5}: u8 = b;")
 		const auto eval = intlib::ast::interpret_node(ctx, n);
 		REQUIRE(eval.has_value());
 
-		CHECK(intlib::detail::is_type<void>(*eval));
+		CHECK(intlib::detail::holds_cpp_type<void>(*eval));
 
 		CHECK_VALUED_VARIABLE("a_1", true, "u8", uint8_t, 5);
 		CHECK_VALUED_VARIABLE("a_2", true, "u8", uint8_t, 5);
@@ -238,7 +238,7 @@ TEST_CASE("const b: i64 = -5; const a_{1} , ... , a_{5}: i64 = b;")
 		const auto eval = intlib::ast::interpret_node(ctx, n);
 		REQUIRE(eval.has_value());
 
-		CHECK(intlib::detail::is_type<void>(*eval));
+		CHECK(intlib::detail::holds_cpp_type<void>(*eval));
 
 		CHECK_VALUED_VARIABLE("b", true, "i64", int64_t, -5);
 	}
@@ -254,7 +254,7 @@ TEST_CASE("const b: i64 = -5; const a_{1} , ... , a_{5}: i64 = b;")
 		const auto eval = intlib::ast::interpret_node(ctx, n);
 		REQUIRE(eval.has_value());
 
-		CHECK(intlib::detail::is_type<void>(*eval));
+		CHECK(intlib::detail::holds_cpp_type<void>(*eval));
 
 		CHECK_VALUED_VARIABLE("a_1", true, "i64", int64_t, -5);
 		CHECK_VALUED_VARIABLE("a_2", true, "i64", int64_t, -5);
@@ -284,7 +284,7 @@ TEST_CASE("const b: i32 = -5; const a_{1} , ... , a_{5}: i32 = b;")
 		const auto eval = intlib::ast::interpret_node(ctx, n);
 		REQUIRE(eval.has_value());
 
-		CHECK(intlib::detail::is_type<void>(*eval));
+		CHECK(intlib::detail::holds_cpp_type<void>(*eval));
 
 		CHECK_VALUED_VARIABLE("b", true, "i32", int32_t, -5);
 	}
@@ -300,7 +300,7 @@ TEST_CASE("const b: i32 = -5; const a_{1} , ... , a_{5}: i32 = b;")
 		const auto eval = intlib::ast::interpret_node(ctx, n);
 		REQUIRE(eval.has_value());
 
-		CHECK(intlib::detail::is_type<void>(*eval));
+		CHECK(intlib::detail::holds_cpp_type<void>(*eval));
 
 		CHECK_VALUED_VARIABLE("a_1", true, "i32", int32_t, -5);
 		CHECK_VALUED_VARIABLE("a_2", true, "i32", int32_t, -5);
@@ -330,7 +330,7 @@ TEST_CASE("const b: i16 = -5; const a_{1} , ... , a_{5}: i16 = b;")
 		const auto eval = intlib::ast::interpret_node(ctx, n);
 		REQUIRE(eval.has_value());
 
-		CHECK(intlib::detail::is_type<void>(*eval));
+		CHECK(intlib::detail::holds_cpp_type<void>(*eval));
 
 		CHECK_VALUED_VARIABLE("b", true, "i16", int16_t, -5);
 	}
@@ -346,7 +346,7 @@ TEST_CASE("const b: i16 = -5; const a_{1} , ... , a_{5}: i16 = b;")
 		const auto eval = intlib::ast::interpret_node(ctx, n);
 		REQUIRE(eval.has_value());
 
-		CHECK(intlib::detail::is_type<void>(*eval));
+		CHECK(intlib::detail::holds_cpp_type<void>(*eval));
 
 		CHECK_VALUED_VARIABLE("a_1", true, "i16", int16_t, -5);
 		CHECK_VALUED_VARIABLE("a_2", true, "i16", int16_t, -5);
@@ -376,7 +376,7 @@ TEST_CASE("const b: i8 = -5; const a_{1} , ... , a_{5}: i8 = b;")
 		const auto eval = intlib::ast::interpret_node(ctx, n);
 		REQUIRE(eval.has_value());
 
-		CHECK(intlib::detail::is_type<void>(*eval));
+		CHECK(intlib::detail::holds_cpp_type<void>(*eval));
 
 		CHECK_VALUED_VARIABLE("b", true, "i8", int8_t, -5);
 	}
@@ -392,7 +392,7 @@ TEST_CASE("const b: i8 = -5; const a_{1} , ... , a_{5}: i8 = b;")
 		const auto eval = intlib::ast::interpret_node(ctx, n);
 		REQUIRE(eval.has_value());
 
-		CHECK(intlib::detail::is_type<void>(*eval));
+		CHECK(intlib::detail::holds_cpp_type<void>(*eval));
 
 		CHECK_VALUED_VARIABLE("a_1", true, "i8", int8_t, -5);
 		CHECK_VALUED_VARIABLE("a_2", true, "i8", int8_t, -5);
@@ -422,7 +422,7 @@ TEST_CASE("const k_{3}_{4}: u64 = 5; const a_{1} , ... , a_{5}: u64 = k_{3}_{4};
 		const auto eval = intlib::ast::interpret_node(ctx, n);
 		REQUIRE(eval.has_value());
 
-		CHECK(intlib::detail::is_type<void>(*eval));
+		CHECK(intlib::detail::holds_cpp_type<void>(*eval));
 
 		CHECK_VALUED_VARIABLE("k_3_4", true, "u64", uint64_t, 5);
 	}
@@ -438,7 +438,7 @@ TEST_CASE("const k_{3}_{4}: u64 = 5; const a_{1} , ... , a_{5}: u64 = k_{3}_{4};
 		const auto eval = intlib::ast::interpret_node(ctx, n);
 		REQUIRE(eval.has_value());
 
-		CHECK(intlib::detail::is_type<void>(*eval));
+		CHECK(intlib::detail::holds_cpp_type<void>(*eval));
 
 		CHECK_VALUED_VARIABLE("a_1", true, "u64", uint64_t, 5);
 		CHECK_VALUED_VARIABLE("a_2", true, "u64", uint64_t, 5);
@@ -468,7 +468,7 @@ TEST_CASE("const k_{3}_{4}: u32 = 5; const a_{1} , ... , a_{5}: u32 = k_{3}_{4};
 		const auto eval = intlib::ast::interpret_node(ctx, n);
 		REQUIRE(eval.has_value());
 
-		CHECK(intlib::detail::is_type<void>(*eval));
+		CHECK(intlib::detail::holds_cpp_type<void>(*eval));
 
 		CHECK_VALUED_VARIABLE("k_3_4", true, "u32", uint32_t, 5);
 	}
@@ -484,7 +484,7 @@ TEST_CASE("const k_{3}_{4}: u32 = 5; const a_{1} , ... , a_{5}: u32 = k_{3}_{4};
 		const auto eval = intlib::ast::interpret_node(ctx, n);
 		REQUIRE(eval.has_value());
 
-		CHECK(intlib::detail::is_type<void>(*eval));
+		CHECK(intlib::detail::holds_cpp_type<void>(*eval));
 
 		CHECK_VALUED_VARIABLE("a_1", true, "u32", uint32_t, 5);
 		CHECK_VALUED_VARIABLE("a_2", true, "u32", uint32_t, 5);
@@ -514,7 +514,7 @@ TEST_CASE("const k_{3}_{4}: u16 = 5; const a_{1} , ... , a_{5}: u16 = k_{3}_{4};
 		const auto eval = intlib::ast::interpret_node(ctx, n);
 		REQUIRE(eval.has_value());
 
-		CHECK(intlib::detail::is_type<void>(*eval));
+		CHECK(intlib::detail::holds_cpp_type<void>(*eval));
 
 		CHECK_VALUED_VARIABLE("k_3_4", true, "u16", uint16_t, 5);
 	}
@@ -530,7 +530,7 @@ TEST_CASE("const k_{3}_{4}: u16 = 5; const a_{1} , ... , a_{5}: u16 = k_{3}_{4};
 		const auto eval = intlib::ast::interpret_node(ctx, n);
 		REQUIRE(eval.has_value());
 
-		CHECK(intlib::detail::is_type<void>(*eval));
+		CHECK(intlib::detail::holds_cpp_type<void>(*eval));
 
 		CHECK_VALUED_VARIABLE("a_1", true, "u16", uint16_t, 5);
 		CHECK_VALUED_VARIABLE("a_2", true, "u16", uint16_t, 5);
@@ -560,7 +560,7 @@ TEST_CASE("const k_{3}_{4}: u8 = 5; const a_{1} , ... , a_{5}: u8 = k_{3}_{4};")
 		const auto eval = intlib::ast::interpret_node(ctx, n);
 		REQUIRE(eval.has_value());
 
-		CHECK(intlib::detail::is_type<void>(*eval));
+		CHECK(intlib::detail::holds_cpp_type<void>(*eval));
 
 		CHECK_VALUED_VARIABLE("k_3_4", true, "u8", uint8_t, 5);
 	}
@@ -576,7 +576,7 @@ TEST_CASE("const k_{3}_{4}: u8 = 5; const a_{1} , ... , a_{5}: u8 = k_{3}_{4};")
 		const auto eval = intlib::ast::interpret_node(ctx, n);
 		REQUIRE(eval.has_value());
 
-		CHECK(intlib::detail::is_type<void>(*eval));
+		CHECK(intlib::detail::holds_cpp_type<void>(*eval));
 
 		CHECK_VALUED_VARIABLE("a_1", true, "u8", uint8_t, 5);
 		CHECK_VALUED_VARIABLE("a_2", true, "u8", uint8_t, 5);
@@ -606,7 +606,7 @@ TEST_CASE("const k_{3}_{4}: i64 = -5; const a_{1} , ... , a_{5}: i64 = k_{3}_{4}
 		const auto eval = intlib::ast::interpret_node(ctx, n);
 		REQUIRE(eval.has_value());
 
-		CHECK(intlib::detail::is_type<void>(*eval));
+		CHECK(intlib::detail::holds_cpp_type<void>(*eval));
 
 		CHECK_VALUED_VARIABLE("k_3_4", true, "i64", int64_t, -5);
 	}
@@ -622,7 +622,7 @@ TEST_CASE("const k_{3}_{4}: i64 = -5; const a_{1} , ... , a_{5}: i64 = k_{3}_{4}
 		const auto eval = intlib::ast::interpret_node(ctx, n);
 		REQUIRE(eval.has_value());
 
-		CHECK(intlib::detail::is_type<void>(*eval));
+		CHECK(intlib::detail::holds_cpp_type<void>(*eval));
 
 		CHECK_VALUED_VARIABLE("a_1", true, "i64", int64_t, -5);
 		CHECK_VALUED_VARIABLE("a_2", true, "i64", int64_t, -5);
@@ -652,7 +652,7 @@ TEST_CASE("const k_{3}_{4}: i32 = -5; const a_{1} , ... , a_{5}: i32 = k_{3}_{4}
 		const auto eval = intlib::ast::interpret_node(ctx, n);
 		REQUIRE(eval.has_value());
 
-		CHECK(intlib::detail::is_type<void>(*eval));
+		CHECK(intlib::detail::holds_cpp_type<void>(*eval));
 
 		CHECK_VALUED_VARIABLE("k_3_4", true, "i32", int32_t, -5);
 	}
@@ -668,7 +668,7 @@ TEST_CASE("const k_{3}_{4}: i32 = -5; const a_{1} , ... , a_{5}: i32 = k_{3}_{4}
 		const auto eval = intlib::ast::interpret_node(ctx, n);
 		REQUIRE(eval.has_value());
 
-		CHECK(intlib::detail::is_type<void>(*eval));
+		CHECK(intlib::detail::holds_cpp_type<void>(*eval));
 
 		CHECK_VALUED_VARIABLE("a_1", true, "i32", int32_t, -5);
 		CHECK_VALUED_VARIABLE("a_2", true, "i32", int32_t, -5);
@@ -698,7 +698,7 @@ TEST_CASE("const k_{3}_{4}: i16 = -5; const a_{1} , ... , a_{5}: i16 = k_{3}_{4}
 		const auto eval = intlib::ast::interpret_node(ctx, n);
 		REQUIRE(eval.has_value());
 
-		CHECK(intlib::detail::is_type<void>(*eval));
+		CHECK(intlib::detail::holds_cpp_type<void>(*eval));
 
 		CHECK_VALUED_VARIABLE("k_3_4", true, "i16", int16_t, -5);
 	}
@@ -714,7 +714,7 @@ TEST_CASE("const k_{3}_{4}: i16 = -5; const a_{1} , ... , a_{5}: i16 = k_{3}_{4}
 		const auto eval = intlib::ast::interpret_node(ctx, n);
 		REQUIRE(eval.has_value());
 
-		CHECK(intlib::detail::is_type<void>(*eval));
+		CHECK(intlib::detail::holds_cpp_type<void>(*eval));
 
 		CHECK_VALUED_VARIABLE("a_1", true, "i16", int16_t, -5);
 		CHECK_VALUED_VARIABLE("a_2", true, "i16", int16_t, -5);
@@ -744,7 +744,7 @@ TEST_CASE("const k_{3}_{4}: i8 = -5; const a_{1} , ... , a_{5}: i8 = k_{3}_{4};"
 		const auto eval = intlib::ast::interpret_node(ctx, n);
 		REQUIRE(eval.has_value());
 
-		CHECK(intlib::detail::is_type<void>(*eval));
+		CHECK(intlib::detail::holds_cpp_type<void>(*eval));
 
 		CHECK_VALUED_VARIABLE("k_3_4", true, "i8", int8_t, -5);
 	}
@@ -760,7 +760,7 @@ TEST_CASE("const k_{3}_{4}: i8 = -5; const a_{1} , ... , a_{5}: i8 = k_{3}_{4};"
 		const auto eval = intlib::ast::interpret_node(ctx, n);
 		REQUIRE(eval.has_value());
 
-		CHECK(intlib::detail::is_type<void>(*eval));
+		CHECK(intlib::detail::holds_cpp_type<void>(*eval));
 
 		CHECK_VALUED_VARIABLE("a_1", true, "i8", int8_t, -5);
 		CHECK_VALUED_VARIABLE("a_2", true, "i8", int8_t, -5);
