@@ -46,7 +46,7 @@ TEST_CASE("8 * 6 / 4")
 	CHECK(res);
 
 	const auto& value = *res;
-	REQUIRE(intlib::detail::is_type<uint64_t>(value));
+	REQUIRE(intlib::detail::holds_cpp_type<uint64_t>(value));
 	CHECK_EQ(12, std::any_cast<uint64_t>(value));
 }
 
@@ -62,7 +62,7 @@ TEST_CASE("9 * 8 / 6")
 	CHECK(res);
 
 	const auto& value = *res;
-	REQUIRE(intlib::detail::is_type<uint64_t>(value));
+	REQUIRE(intlib::detail::holds_cpp_type<uint64_t>(value));
 	CHECK_EQ(12, std::any_cast<uint64_t>(value));
 }
 
@@ -78,7 +78,7 @@ TEST_CASE("7 * 9 / 3")
 	CHECK(res);
 
 	const auto& value = *res;
-	REQUIRE(intlib::detail::is_type<uint64_t>(value));
+	REQUIRE(intlib::detail::holds_cpp_type<uint64_t>(value));
 	CHECK_EQ(21, std::any_cast<uint64_t>(value));
 }
 
@@ -94,7 +94,7 @@ TEST_CASE("12 * 5 / 6")
 	CHECK(res);
 
 	const auto& value = *res;
-	REQUIRE(intlib::detail::is_type<uint64_t>(value));
+	REQUIRE(intlib::detail::holds_cpp_type<uint64_t>(value));
 	CHECK_EQ(10, std::any_cast<uint64_t>(value));
 }
 
@@ -110,7 +110,7 @@ TEST_CASE("(8 * 6) / 4")
 	CHECK(res);
 
 	const auto& value = *res;
-	REQUIRE(intlib::detail::is_type<uint64_t>(value));
+	REQUIRE(intlib::detail::holds_cpp_type<uint64_t>(value));
 	CHECK_EQ(12, std::any_cast<uint64_t>(value));
 }
 
@@ -126,7 +126,7 @@ TEST_CASE("9 * (8 / 4)")
 	CHECK(res);
 
 	const auto& value = *res;
-	REQUIRE(intlib::detail::is_type<uint64_t>(value));
+	REQUIRE(intlib::detail::holds_cpp_type<uint64_t>(value));
 	CHECK_EQ(18, std::any_cast<uint64_t>(value));
 }
 
@@ -142,7 +142,7 @@ TEST_CASE("(7 * 9) / 3")
 	CHECK(res);
 
 	const auto& value = *res;
-	REQUIRE(intlib::detail::is_type<uint64_t>(value));
+	REQUIRE(intlib::detail::holds_cpp_type<uint64_t>(value));
 	CHECK_EQ(21, std::any_cast<uint64_t>(value));
 }
 
@@ -158,7 +158,7 @@ TEST_CASE("12 * (6 / 3)")
 	CHECK(res);
 
 	const auto& value = *res;
-	REQUIRE(intlib::detail::is_type<uint64_t>(value));
+	REQUIRE(intlib::detail::holds_cpp_type<uint64_t>(value));
 	CHECK_EQ(24, std::any_cast<uint64_t>(value));
 }
 
@@ -174,7 +174,7 @@ TEST_CASE("12.0 * (6 / 3)")
 	CHECK(res);
 
 	const auto& value = *res;
-	REQUIRE(intlib::detail::is_type<double>(value));
+	REQUIRE(intlib::detail::holds_cpp_type<double>(value));
 	CHECK_EQ(24.0, std::any_cast<double>(value));
 }
 
@@ -190,7 +190,7 @@ TEST_CASE("12.0 * (6.6 / 3)")
 	CHECK(res);
 
 	const auto& value = *res;
-	REQUIRE(intlib::detail::is_type<double>(value));
+	REQUIRE(intlib::detail::holds_cpp_type<double>(value));
 	CHECK_EQ(26.4, std::any_cast<double>(value));
 }
 
@@ -206,7 +206,7 @@ TEST_CASE("12 * (6.6 / 3)")
 	CHECK(res);
 
 	const auto& value = *res;
-	REQUIRE(intlib::detail::is_type<double>(value));
+	REQUIRE(intlib::detail::holds_cpp_type<double>(value));
 	CHECK_EQ(26.4, std::any_cast<double>(value));
 }
 

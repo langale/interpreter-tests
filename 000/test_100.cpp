@@ -46,7 +46,7 @@ TEST_CASE("-2 + 6")
 	CHECK(res);
 
 	const auto& value = *res;
-	REQUIRE(intlib::detail::is_type<uint64_t>(value));
+	REQUIRE(intlib::detail::holds_cpp_type<uint64_t>(value));
 	CHECK_EQ(4, std::any_cast<uint64_t>(value));
 }
 
@@ -62,7 +62,7 @@ TEST_CASE("2 + -6")
 	CHECK(res);
 
 	const auto& value = *res;
-	REQUIRE(intlib::detail::is_type<int64_t>(value));
+	REQUIRE(intlib::detail::holds_cpp_type<int64_t>(value));
 	CHECK_EQ(-4, std::any_cast<int64_t>(value));
 }
 
@@ -78,7 +78,7 @@ TEST_CASE("-(2 + 6)")
 	CHECK(res);
 
 	const auto& value = *res;
-	REQUIRE(intlib::detail::is_type<int64_t>(value));
+	REQUIRE(intlib::detail::holds_cpp_type<int64_t>(value));
 	CHECK_EQ(-8, std::any_cast<int64_t>(value));
 }
 
@@ -94,7 +94,7 @@ TEST_CASE("+2 + 6")
 	CHECK(res);
 
 	const auto& value = *res;
-	REQUIRE(intlib::detail::is_type<uint64_t>(value));
+	REQUIRE(intlib::detail::holds_cpp_type<uint64_t>(value));
 	CHECK_EQ(8, std::any_cast<uint64_t>(value));
 }
 
@@ -110,7 +110,7 @@ TEST_CASE("2 + +6")
 	CHECK(res);
 
 	const auto& value = *res;
-	REQUIRE(intlib::detail::is_type<uint64_t>(value));
+	REQUIRE(intlib::detail::holds_cpp_type<uint64_t>(value));
 	CHECK_EQ(8, std::any_cast<uint64_t>(value));
 }
 
@@ -126,7 +126,7 @@ TEST_CASE("+(2 + 6)")
 	CHECK(res);
 
 	const auto& value = *res;
-	REQUIRE(intlib::detail::is_type<uint64_t>(value));
+	REQUIRE(intlib::detail::holds_cpp_type<uint64_t>(value));
 	CHECK_EQ(8, std::any_cast<uint64_t>(value));
 }
 

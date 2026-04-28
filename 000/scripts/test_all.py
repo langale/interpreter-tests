@@ -23,7 +23,7 @@ def make_test_case_string(f, expression, result, result_type):
     CHECK(res);
 
     const auto& value = *res;
-    REQUIRE(intlib::detail::is_type<{type}>(value));
+    REQUIRE(intlib::detail::holds_cpp_type<{type}>(value));
     CHECK_EQ({result}, std::any_cast<{type}>(value));
     }}
 

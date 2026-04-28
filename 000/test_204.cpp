@@ -46,7 +46,7 @@ TEST_CASE("2 ^ 6")
 	CHECK(res);
 
 	const auto& value = *res;
-	REQUIRE(intlib::detail::is_type<double>(value));
+	REQUIRE(intlib::detail::holds_cpp_type<double>(value));
 	CHECK_EQ(64.0, std::any_cast<double>(value));
 }
 
@@ -62,7 +62,7 @@ TEST_CASE("2 ^ -2")
 	CHECK(res);
 
 	const auto& value = *res;
-	REQUIRE(intlib::detail::is_type<double>(value));
+	REQUIRE(intlib::detail::holds_cpp_type<double>(value));
 	CHECK_EQ(0.25, std::any_cast<double>(value));
 }
 
@@ -78,7 +78,7 @@ TEST_CASE("2 ^ -4")
 	CHECK(res);
 
 	const auto& value = *res;
-	REQUIRE(intlib::detail::is_type<double>(value));
+	REQUIRE(intlib::detail::holds_cpp_type<double>(value));
 	CHECK_EQ(0.0625, std::any_cast<double>(value));
 }
 
@@ -94,7 +94,7 @@ TEST_CASE("-2 ^ 5")
 	CHECK(res);
 
 	const auto& value = *res;
-	REQUIRE(intlib::detail::is_type<double>(value));
+	REQUIRE(intlib::detail::holds_cpp_type<double>(value));
 	CHECK_EQ(-32.0, std::any_cast<double>(value));
 }
 
@@ -110,7 +110,7 @@ TEST_CASE("-2 ^ 6")
 	CHECK(res);
 
 	const auto& value = *res;
-	REQUIRE(intlib::detail::is_type<double>(value));
+	REQUIRE(intlib::detail::holds_cpp_type<double>(value));
 	CHECK_EQ(64.0, std::any_cast<double>(value));
 }
 
@@ -126,7 +126,7 @@ TEST_CASE("-2 ^ -2")
 	CHECK(res);
 
 	const auto& value = *res;
-	REQUIRE(intlib::detail::is_type<double>(value));
+	REQUIRE(intlib::detail::holds_cpp_type<double>(value));
 	CHECK_EQ(0.25, std::any_cast<double>(value));
 }
 
@@ -142,7 +142,7 @@ TEST_CASE("2.1 ^ 2.0")
 	CHECK(res);
 
 	const auto& value = *res;
-	REQUIRE(intlib::detail::is_type<double>(value));
+	REQUIRE(intlib::detail::holds_cpp_type<double>(value));
 	CHECK_EQ(4.41, std::any_cast<double>(value));
 }
 
@@ -158,7 +158,7 @@ TEST_CASE("2.5 ^ -2.0")
 	CHECK(res);
 
 	const auto& value = *res;
-	REQUIRE(intlib::detail::is_type<double>(value));
+	REQUIRE(intlib::detail::holds_cpp_type<double>(value));
 	CHECK_EQ(0.16, std::any_cast<double>(value));
 }
 
@@ -174,7 +174,7 @@ TEST_CASE("-2 ^ -4.0")
 	CHECK(res);
 
 	const auto& value = *res;
-	REQUIRE(intlib::detail::is_type<double>(value));
+	REQUIRE(intlib::detail::holds_cpp_type<double>(value));
 	CHECK_EQ(0.0625, std::any_cast<double>(value));
 }
 
@@ -190,7 +190,7 @@ TEST_CASE("-2.5 ^ 2.0")
 	CHECK(res);
 
 	const auto& value = *res;
-	REQUIRE(intlib::detail::is_type<double>(value));
+	REQUIRE(intlib::detail::holds_cpp_type<double>(value));
 	CHECK_EQ(6.25, std::any_cast<double>(value));
 }
 
@@ -206,7 +206,7 @@ TEST_CASE("-2.5 ^ -2")
 	CHECK(res);
 
 	const auto& value = *res;
-	REQUIRE(intlib::detail::is_type<double>(value));
+	REQUIRE(intlib::detail::holds_cpp_type<double>(value));
 	CHECK_EQ(0.16, std::any_cast<double>(value));
 }
 
@@ -222,7 +222,7 @@ TEST_CASE("-2.5 ^ 2")
 	CHECK(res);
 
 	const auto& value = *res;
-	REQUIRE(intlib::detail::is_type<double>(value));
+	REQUIRE(intlib::detail::holds_cpp_type<double>(value));
 	CHECK_EQ(6.25, std::any_cast<double>(value));
 }
 
@@ -238,7 +238,7 @@ TEST_CASE("-2.5 ^ -4")
 	CHECK(res);
 
 	const auto& value = *res;
-	REQUIRE(intlib::detail::is_type<double>(value));
+	REQUIRE(intlib::detail::holds_cpp_type<double>(value));
 	CHECK_EQ(0.0256, std::any_cast<double>(value));
 }
 
@@ -254,7 +254,7 @@ TEST_CASE("-2.5 ^ 2.0")
 	CHECK(res);
 
 	const auto& value = *res;
-	REQUIRE(intlib::detail::is_type<double>(value));
+	REQUIRE(intlib::detail::holds_cpp_type<double>(value));
 	CHECK_EQ(6.25, std::any_cast<double>(value));
 }
 
@@ -270,7 +270,7 @@ TEST_CASE("-2.5 ^ -2.0")
 	CHECK(res);
 
 	const auto& value = *res;
-	REQUIRE(intlib::detail::is_type<double>(value));
+	REQUIRE(intlib::detail::holds_cpp_type<double>(value));
 	CHECK_EQ(0.16, std::any_cast<double>(value));
 }
 
