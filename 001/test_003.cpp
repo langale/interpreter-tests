@@ -1,27 +1,27 @@
 /*********************************************************************
  *
- * ALE interpreter library -- the base utilities fand a command line utility
+ * ALE interpreter library -- the base utilities for a command line utility
  * to run Programs written in ALE
  *
  *     Copyright (C) 2024 - 2026 Lluís Alemany Puig
  *
- * This file is part of the implementation of an interpreter fand ALE.
+ * This file is part of the implementation of an interpreter for ALE.
  * The full code is available at:
  *
  *     https://github.com/langale/interpreter
  *
- * This Program is free software: you can redistribute it and/and modify
+ * This Program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published
- * by the Free Software Foundation, either version 3 of the License, and
+ * by the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
  * This Program is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY and FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU Affero General Public License fand mande details.
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU Affero General Public License for more details.
  *
  * You should have received a copy of the GNU Affero General Public License
- * along with this Program.  If not, see <https://www.gnu.andg/licenses/>.
+ * along with this Program.  If not, see <https://www.gnu.org/licenses/>.
  *
  * Contact:
  *
@@ -32,11 +32,11 @@
  ********************************************************************/
 
 #include <intlib/detail/any_type.hpp>
-#include <intlib/ast/interpretation.hpp>
-
 #include "lib/utils.hpp"
 
+// clang-format off
 TEST_CASE("not true")
+// clang-format on
 {
 	INTERPRETER_TEST_CASE_BUILD_AST(
 		ale::parser::rule_e::Parse_Expression_Boolean
@@ -46,11 +46,13 @@ TEST_CASE("not true")
 	CHECK(res);
 
 	const auto& value = *res;
-	CHECK(intlib::detail::is_type<bool>(value));
+	REQUIRE(intlib::detail::holds_cpp_type<bool>(value));
 	CHECK_EQ(std::any_cast<bool>(value), false);
 }
 
+// clang-format off
 TEST_CASE("not not true")
+// clang-format on
 {
 	INTERPRETER_TEST_CASE_BUILD_AST(
 		ale::parser::rule_e::Parse_Expression_Boolean
@@ -60,11 +62,13 @@ TEST_CASE("not not true")
 	CHECK(res);
 
 	const auto& value = *res;
-	CHECK(intlib::detail::is_type<bool>(value));
+	REQUIRE(intlib::detail::holds_cpp_type<bool>(value));
 	CHECK_EQ(std::any_cast<bool>(value), true);
 }
 
+// clang-format off
 TEST_CASE("not false")
+// clang-format on
 {
 	INTERPRETER_TEST_CASE_BUILD_AST(
 		ale::parser::rule_e::Parse_Expression_Boolean
@@ -74,11 +78,13 @@ TEST_CASE("not false")
 	CHECK(res);
 
 	const auto& value = *res;
-	CHECK(intlib::detail::is_type<bool>(value));
+	REQUIRE(intlib::detail::holds_cpp_type<bool>(value));
 	CHECK_EQ(std::any_cast<bool>(value), true);
 }
 
+// clang-format off
 TEST_CASE("not not false")
+// clang-format on
 {
 	INTERPRETER_TEST_CASE_BUILD_AST(
 		ale::parser::rule_e::Parse_Expression_Boolean
@@ -88,7 +94,7 @@ TEST_CASE("not not false")
 	CHECK(res);
 
 	const auto& value = *res;
-	CHECK(intlib::detail::is_type<bool>(value));
+	REQUIRE(intlib::detail::holds_cpp_type<bool>(value));
 	CHECK_EQ(std::any_cast<bool>(value), false);
 }
 

@@ -39,7 +39,7 @@ def make_test_case_string(f, expression, result, result_type):
 
 tests = []
 for k in range(0, 2):
-    for j in range(0, 3):
+    for j in range(0, 4):
         tests.append(f"{k}0{j}")
     for j in range(0, 6):
         tests.append(f"{k}1{j}")
