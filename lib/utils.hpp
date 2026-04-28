@@ -94,7 +94,7 @@ build_ast_test(const std::string& s, ale::parser::rule_e rule);
 		const auto& var = mem.get_variable(var_name_);                         \
 		CHECK_EQ(var.is_constant, is_constant_);                               \
 		CHECK_EQ(var.type, type_str_);                                         \
-		CHECK(intlib::detail::is_type<type_>(var.value_w));                    \
+		CHECK(intlib::detail::holds_cpp_type<type_>(var.value_w));             \
 		CHECK_EQ(std::any_cast<type_>(var.value_w), value_);                   \
 	}
 
@@ -104,7 +104,7 @@ build_ast_test(const std::string& s, ale::parser::rule_e rule);
 		const auto& var = mem.get_variable(var_name_);                         \
 		CHECK_EQ(var.is_constant, is_constant_);                               \
 		CHECK_EQ(var.type, type_str_);                                         \
-		CHECK(intlib::detail::is_type<void>(var.value_w));                     \
+		CHECK(intlib::detail::holds_cpp_type<void>(var.value_w));              \
 	}
 
 [[nodiscard]] intlib::ast::EvaluationResult parse_and_eval(
