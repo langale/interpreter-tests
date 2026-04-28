@@ -46,7 +46,7 @@ TEST_CASE("9 < 4 or 3 < 7")
 	CHECK(res);
 
 	const auto& value = *res;
-	REQUIRE(intlib::detail::is_type<bool>(value));
+	REQUIRE(intlib::detail::holds_cpp_type<bool>(value));
 	CHECK_EQ(std::any_cast<bool>(value), true);
 }
 
@@ -62,7 +62,7 @@ TEST_CASE("(9 < 4) or 3 < 7")
 	CHECK(res);
 
 	const auto& value = *res;
-	REQUIRE(intlib::detail::is_type<bool>(value));
+	REQUIRE(intlib::detail::holds_cpp_type<bool>(value));
 	CHECK_EQ(std::any_cast<bool>(value), true);
 }
 
@@ -78,7 +78,7 @@ TEST_CASE("9 < 4 or (3 < 7)")
 	CHECK(res);
 
 	const auto& value = *res;
-	REQUIRE(intlib::detail::is_type<bool>(value));
+	REQUIRE(intlib::detail::holds_cpp_type<bool>(value));
 	CHECK_EQ(std::any_cast<bool>(value), true);
 }
 
@@ -94,7 +94,7 @@ TEST_CASE("(9 < 4) or (3 < 7)")
 	CHECK(res);
 
 	const auto& value = *res;
-	REQUIRE(intlib::detail::is_type<bool>(value));
+	REQUIRE(intlib::detail::holds_cpp_type<bool>(value));
 	CHECK_EQ(std::any_cast<bool>(value), true);
 }
 
@@ -110,7 +110,7 @@ TEST_CASE("9 > 4 or 3 < 7")
 	CHECK(res);
 
 	const auto& value = *res;
-	REQUIRE(intlib::detail::is_type<bool>(value));
+	REQUIRE(intlib::detail::holds_cpp_type<bool>(value));
 	CHECK_EQ(std::any_cast<bool>(value), true);
 }
 
@@ -126,7 +126,7 @@ TEST_CASE("(9 > 4) or 3 < 7")
 	CHECK(res);
 
 	const auto& value = *res;
-	REQUIRE(intlib::detail::is_type<bool>(value));
+	REQUIRE(intlib::detail::holds_cpp_type<bool>(value));
 	CHECK_EQ(std::any_cast<bool>(value), true);
 }
 
@@ -142,7 +142,7 @@ TEST_CASE("9 > 4 or (3 < 7)")
 	CHECK(res);
 
 	const auto& value = *res;
-	REQUIRE(intlib::detail::is_type<bool>(value));
+	REQUIRE(intlib::detail::holds_cpp_type<bool>(value));
 	CHECK_EQ(std::any_cast<bool>(value), true);
 }
 
@@ -158,7 +158,7 @@ TEST_CASE("(9 > 4) or (3 < 7)")
 	CHECK(res);
 
 	const auto& value = *res;
-	REQUIRE(intlib::detail::is_type<bool>(value));
+	REQUIRE(intlib::detail::holds_cpp_type<bool>(value));
 	CHECK_EQ(std::any_cast<bool>(value), true);
 }
 

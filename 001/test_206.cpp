@@ -46,7 +46,7 @@ TEST_CASE("9 == 4 and 3 == 7")
 	CHECK(res);
 
 	const auto& value = *res;
-	REQUIRE(intlib::detail::is_type<bool>(value));
+	REQUIRE(intlib::detail::holds_cpp_type<bool>(value));
 	CHECK_EQ(std::any_cast<bool>(value), false);
 }
 
@@ -62,7 +62,7 @@ TEST_CASE("(9 == 4) and 3 == 7")
 	CHECK(res);
 
 	const auto& value = *res;
-	REQUIRE(intlib::detail::is_type<bool>(value));
+	REQUIRE(intlib::detail::holds_cpp_type<bool>(value));
 	CHECK_EQ(std::any_cast<bool>(value), false);
 }
 
@@ -78,7 +78,7 @@ TEST_CASE("9 == 4 and (3 == 7)")
 	CHECK(res);
 
 	const auto& value = *res;
-	REQUIRE(intlib::detail::is_type<bool>(value));
+	REQUIRE(intlib::detail::holds_cpp_type<bool>(value));
 	CHECK_EQ(std::any_cast<bool>(value), false);
 }
 
@@ -94,7 +94,7 @@ TEST_CASE("(9 == 4) and (3 == 7)")
 	CHECK(res);
 
 	const auto& value = *res;
-	REQUIRE(intlib::detail::is_type<bool>(value));
+	REQUIRE(intlib::detail::holds_cpp_type<bool>(value));
 	CHECK_EQ(std::any_cast<bool>(value), false);
 }
 
@@ -110,7 +110,7 @@ TEST_CASE("(1 == 1) and (3 == 7)")
 	CHECK(res);
 
 	const auto& value = *res;
-	REQUIRE(intlib::detail::is_type<bool>(value));
+	REQUIRE(intlib::detail::holds_cpp_type<bool>(value));
 	CHECK_EQ(std::any_cast<bool>(value), false);
 }
 
@@ -126,7 +126,7 @@ TEST_CASE("(1 == 1) and (2 == 2)")
 	CHECK(res);
 
 	const auto& value = *res;
-	REQUIRE(intlib::detail::is_type<bool>(value));
+	REQUIRE(intlib::detail::holds_cpp_type<bool>(value));
 	CHECK_EQ(std::any_cast<bool>(value), true);
 }
 

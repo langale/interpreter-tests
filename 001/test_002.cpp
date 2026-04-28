@@ -46,7 +46,7 @@ TEST_CASE("false and false")
 	CHECK(res);
 
 	const auto& value = *res;
-	REQUIRE(intlib::detail::is_type<bool>(value));
+	REQUIRE(intlib::detail::holds_cpp_type<bool>(value));
 	CHECK_EQ(std::any_cast<bool>(value), false);
 }
 
@@ -62,7 +62,7 @@ TEST_CASE("false and true")
 	CHECK(res);
 
 	const auto& value = *res;
-	REQUIRE(intlib::detail::is_type<bool>(value));
+	REQUIRE(intlib::detail::holds_cpp_type<bool>(value));
 	CHECK_EQ(std::any_cast<bool>(value), false);
 }
 
@@ -78,7 +78,7 @@ TEST_CASE("true and false")
 	CHECK(res);
 
 	const auto& value = *res;
-	REQUIRE(intlib::detail::is_type<bool>(value));
+	REQUIRE(intlib::detail::holds_cpp_type<bool>(value));
 	CHECK_EQ(std::any_cast<bool>(value), false);
 }
 
@@ -94,7 +94,7 @@ TEST_CASE("true and true")
 	CHECK(res);
 
 	const auto& value = *res;
-	REQUIRE(intlib::detail::is_type<bool>(value));
+	REQUIRE(intlib::detail::holds_cpp_type<bool>(value));
 	CHECK_EQ(std::any_cast<bool>(value), true);
 }
 
@@ -110,7 +110,7 @@ TEST_CASE("false and true and true and true and true and true and true")
 	CHECK(res);
 
 	const auto& value = *res;
-	REQUIRE(intlib::detail::is_type<bool>(value));
+	REQUIRE(intlib::detail::holds_cpp_type<bool>(value));
 	CHECK_EQ(std::any_cast<bool>(value), false);
 }
 
@@ -126,7 +126,7 @@ TEST_CASE("true and true and true and true and true and true and false")
 	CHECK(res);
 
 	const auto& value = *res;
-	REQUIRE(intlib::detail::is_type<bool>(value));
+	REQUIRE(intlib::detail::holds_cpp_type<bool>(value));
 	CHECK_EQ(std::any_cast<bool>(value), false);
 }
 
@@ -142,7 +142,7 @@ TEST_CASE("0 and 0")
 	CHECK(res);
 
 	const auto& value = *res;
-	REQUIRE(intlib::detail::is_type<bool>(value));
+	REQUIRE(intlib::detail::holds_cpp_type<bool>(value));
 	CHECK_EQ(std::any_cast<bool>(value), false);
 }
 
@@ -158,7 +158,7 @@ TEST_CASE("0 and 1")
 	CHECK(res);
 
 	const auto& value = *res;
-	REQUIRE(intlib::detail::is_type<bool>(value));
+	REQUIRE(intlib::detail::holds_cpp_type<bool>(value));
 	CHECK_EQ(std::any_cast<bool>(value), false);
 }
 
@@ -174,7 +174,7 @@ TEST_CASE("2 and 1")
 	CHECK(res);
 
 	const auto& value = *res;
-	REQUIRE(intlib::detail::is_type<bool>(value));
+	REQUIRE(intlib::detail::holds_cpp_type<bool>(value));
 	CHECK_EQ(std::any_cast<bool>(value), true);
 }
 
@@ -190,7 +190,7 @@ TEST_CASE("-1 and -1")
 	CHECK(res);
 
 	const auto& value = *res;
-	REQUIRE(intlib::detail::is_type<bool>(value));
+	REQUIRE(intlib::detail::holds_cpp_type<bool>(value));
 	CHECK_EQ(std::any_cast<bool>(value), true);
 }
 
