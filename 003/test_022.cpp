@@ -44,64 +44,58 @@ TEST_CASE("let a_{1} , ... , a_{5}: u64 = 1, 2, 3, 4, 5; a_{1} , ... , a_{5} = 1
 	intlib::ast::EvaluationContext ctx =
 		intlib::ast::new_evaluation_context(mem);
 
-	{
-		auto declaration = build_ast_test(
-			"let a_{1} , ... , a_{5}: u64 = 1, 2, 3, 4, 5;",
-			ale::parser::rule_e::Parse_Declaration
-		);
-		REQUIRE(declaration.has_value());
-		auto decl_node = std::move(*declaration);
+	auto declaration_0 = build_ast_test(
+		"let a_{1} , ... , a_{5}: u64 = 1, 2, 3, 4, 5;",
+		ale::parser::rule_e::Parse_Declaration
+	);
+	REQUIRE(declaration_0.has_value());
+	auto decl_node_0 = std::move(*declaration_0);
 
-		const auto eval_decl = intlib::ast::interpret_node(ctx, decl_node);
-		CHECK(eval_decl.has_value());
-		CHECK(intlib::detail::holds_cpp_type<void>(*eval_decl));
+	const auto eval_decl_0 = intlib::ast::interpret_node(ctx, decl_node_0);
+	CHECK(eval_decl_0.has_value());
+	CHECK(intlib::detail::holds_cpp_type<void>(*eval_decl_0));
 
-		CHECK_VALUED_VARIABLE("a_1", false, "u64", uint64_t, 1);
-		CHECK_VALUED_VARIABLE("a_2", false, "u64", uint64_t, 2);
-		CHECK_VALUED_VARIABLE("a_3", false, "u64", uint64_t, 3);
-		CHECK_VALUED_VARIABLE("a_4", false, "u64", uint64_t, 4);
-		CHECK_VALUED_VARIABLE("a_5", false, "u64", uint64_t, 5);
-	}
+	CHECK_VALUED_VARIABLE("a_1", false, "u64", uint64_t, 1);
+	CHECK_VALUED_VARIABLE("a_2", false, "u64", uint64_t, 2);
+	CHECK_VALUED_VARIABLE("a_3", false, "u64", uint64_t, 3);
+	CHECK_VALUED_VARIABLE("a_4", false, "u64", uint64_t, 4);
+	CHECK_VALUED_VARIABLE("a_5", false, "u64", uint64_t, 5);
 
-	{
-		auto assignation = build_ast_test(
-			"a_{1} , ... , a_{5} = 10, 12, 14, 16, 18;",
-			ale::parser::rule_e::Parse_Assignation
-		);
-		REQUIRE(assignation.has_value());
-		auto assignation_node = std::move(*assignation);
+	auto assignation_1 = build_ast_test(
+		"a_{1} , ... , a_{5} = 10, 12, 14, 16, 18;",
+		ale::parser::rule_e::Parse_Assignation
+	);
+	REQUIRE(assignation_1.has_value());
+	auto assignation_node_1 = std::move(*assignation_1);
 
-		const auto eval_ass =
-			intlib::ast::interpret_node(ctx, assignation_node);
-		REQUIRE(eval_ass.has_value());
-		CHECK(intlib::detail::holds_cpp_type<void>(*eval_ass));
+	const auto eval_ass_1 =
+		intlib::ast::interpret_node(ctx, assignation_node_1);
+	REQUIRE(eval_ass_1.has_value());
+	CHECK(intlib::detail::holds_cpp_type<void>(*eval_ass_1));
 
-		CHECK_VALUED_VARIABLE("a_1", false, "u64", uint64_t, 10);
-		CHECK_VALUED_VARIABLE("a_2", false, "u64", uint64_t, 12);
-		CHECK_VALUED_VARIABLE("a_3", false, "u64", uint64_t, 14);
-		CHECK_VALUED_VARIABLE("a_4", false, "u64", uint64_t, 16);
-		CHECK_VALUED_VARIABLE("a_5", false, "u64", uint64_t, 18);
-	}
+	CHECK_VALUED_VARIABLE("a_1", false, "u64", uint64_t, 10);
+	CHECK_VALUED_VARIABLE("a_2", false, "u64", uint64_t, 12);
+	CHECK_VALUED_VARIABLE("a_3", false, "u64", uint64_t, 14);
+	CHECK_VALUED_VARIABLE("a_4", false, "u64", uint64_t, 16);
+	CHECK_VALUED_VARIABLE("a_5", false, "u64", uint64_t, 18);
 
-	{
-		auto assignation = build_ast_test(
-			"a_{2} , ... , a_{4} = 20, 23, 26;",
-			ale::parser::rule_e::Parse_Assignation
-		);
-		REQUIRE(assignation.has_value());
-		auto assignation_node = std::move(*assignation);
+	auto assignation_2 = build_ast_test(
+		"a_{2} , ... , a_{4} = 20, 23, 26;",
+		ale::parser::rule_e::Parse_Assignation
+	);
+	REQUIRE(assignation_2.has_value());
+	auto assignation_node_2 = std::move(*assignation_2);
 
-		const auto eval_ass =
-			intlib::ast::interpret_node(ctx, assignation_node);
-		REQUIRE(eval_ass.has_value());
-		CHECK(intlib::detail::holds_cpp_type<void>(*eval_ass));
+	const auto eval_ass_2 =
+		intlib::ast::interpret_node(ctx, assignation_node_2);
+	REQUIRE(eval_ass_2.has_value());
+	CHECK(intlib::detail::holds_cpp_type<void>(*eval_ass_2));
 
-		CHECK_VALUED_VARIABLE("a_1", false, "u64", uint64_t, 10);
-		CHECK_VALUED_VARIABLE("a_2", false, "u64", uint64_t, 20);
-		CHECK_VALUED_VARIABLE("a_3", false, "u64", uint64_t, 23);
-		CHECK_VALUED_VARIABLE("a_4", false, "u64", uint64_t, 26);
-		CHECK_VALUED_VARIABLE("a_5", false, "u64", uint64_t, 18);
-	}
+	CHECK_VALUED_VARIABLE("a_1", false, "u64", uint64_t, 10);
+	CHECK_VALUED_VARIABLE("a_2", false, "u64", uint64_t, 20);
+	CHECK_VALUED_VARIABLE("a_3", false, "u64", uint64_t, 23);
+	CHECK_VALUED_VARIABLE("a_4", false, "u64", uint64_t, 26);
+	CHECK_VALUED_VARIABLE("a_5", false, "u64", uint64_t, 18);
 }
 
 // clang-format off
@@ -114,64 +108,58 @@ TEST_CASE("let a_{1} , ... , a_{5}: u32 = 1, 2, 3, 4, 5; a_{1} , ... , a_{5} = 1
 	intlib::ast::EvaluationContext ctx =
 		intlib::ast::new_evaluation_context(mem);
 
-	{
-		auto declaration = build_ast_test(
-			"let a_{1} , ... , a_{5}: u32 = 1, 2, 3, 4, 5;",
-			ale::parser::rule_e::Parse_Declaration
-		);
-		REQUIRE(declaration.has_value());
-		auto decl_node = std::move(*declaration);
+	auto declaration_0 = build_ast_test(
+		"let a_{1} , ... , a_{5}: u32 = 1, 2, 3, 4, 5;",
+		ale::parser::rule_e::Parse_Declaration
+	);
+	REQUIRE(declaration_0.has_value());
+	auto decl_node_0 = std::move(*declaration_0);
 
-		const auto eval_decl = intlib::ast::interpret_node(ctx, decl_node);
-		CHECK(eval_decl.has_value());
-		CHECK(intlib::detail::holds_cpp_type<void>(*eval_decl));
+	const auto eval_decl_0 = intlib::ast::interpret_node(ctx, decl_node_0);
+	CHECK(eval_decl_0.has_value());
+	CHECK(intlib::detail::holds_cpp_type<void>(*eval_decl_0));
 
-		CHECK_VALUED_VARIABLE("a_1", false, "u32", uint32_t, 1);
-		CHECK_VALUED_VARIABLE("a_2", false, "u32", uint32_t, 2);
-		CHECK_VALUED_VARIABLE("a_3", false, "u32", uint32_t, 3);
-		CHECK_VALUED_VARIABLE("a_4", false, "u32", uint32_t, 4);
-		CHECK_VALUED_VARIABLE("a_5", false, "u32", uint32_t, 5);
-	}
+	CHECK_VALUED_VARIABLE("a_1", false, "u32", uint32_t, 1);
+	CHECK_VALUED_VARIABLE("a_2", false, "u32", uint32_t, 2);
+	CHECK_VALUED_VARIABLE("a_3", false, "u32", uint32_t, 3);
+	CHECK_VALUED_VARIABLE("a_4", false, "u32", uint32_t, 4);
+	CHECK_VALUED_VARIABLE("a_5", false, "u32", uint32_t, 5);
 
-	{
-		auto assignation = build_ast_test(
-			"a_{1} , ... , a_{5} = 10, 12, 14, 16, 18;",
-			ale::parser::rule_e::Parse_Assignation
-		);
-		REQUIRE(assignation.has_value());
-		auto assignation_node = std::move(*assignation);
+	auto assignation_1 = build_ast_test(
+		"a_{1} , ... , a_{5} = 10, 12, 14, 16, 18;",
+		ale::parser::rule_e::Parse_Assignation
+	);
+	REQUIRE(assignation_1.has_value());
+	auto assignation_node_1 = std::move(*assignation_1);
 
-		const auto eval_ass =
-			intlib::ast::interpret_node(ctx, assignation_node);
-		REQUIRE(eval_ass.has_value());
-		CHECK(intlib::detail::holds_cpp_type<void>(*eval_ass));
+	const auto eval_ass_1 =
+		intlib::ast::interpret_node(ctx, assignation_node_1);
+	REQUIRE(eval_ass_1.has_value());
+	CHECK(intlib::detail::holds_cpp_type<void>(*eval_ass_1));
 
-		CHECK_VALUED_VARIABLE("a_1", false, "u32", uint32_t, 10);
-		CHECK_VALUED_VARIABLE("a_2", false, "u32", uint32_t, 12);
-		CHECK_VALUED_VARIABLE("a_3", false, "u32", uint32_t, 14);
-		CHECK_VALUED_VARIABLE("a_4", false, "u32", uint32_t, 16);
-		CHECK_VALUED_VARIABLE("a_5", false, "u32", uint32_t, 18);
-	}
+	CHECK_VALUED_VARIABLE("a_1", false, "u32", uint32_t, 10);
+	CHECK_VALUED_VARIABLE("a_2", false, "u32", uint32_t, 12);
+	CHECK_VALUED_VARIABLE("a_3", false, "u32", uint32_t, 14);
+	CHECK_VALUED_VARIABLE("a_4", false, "u32", uint32_t, 16);
+	CHECK_VALUED_VARIABLE("a_5", false, "u32", uint32_t, 18);
 
-	{
-		auto assignation = build_ast_test(
-			"a_{2} , ... , a_{4} = 20, 23, 26;",
-			ale::parser::rule_e::Parse_Assignation
-		);
-		REQUIRE(assignation.has_value());
-		auto assignation_node = std::move(*assignation);
+	auto assignation_2 = build_ast_test(
+		"a_{2} , ... , a_{4} = 20, 23, 26;",
+		ale::parser::rule_e::Parse_Assignation
+	);
+	REQUIRE(assignation_2.has_value());
+	auto assignation_node_2 = std::move(*assignation_2);
 
-		const auto eval_ass =
-			intlib::ast::interpret_node(ctx, assignation_node);
-		REQUIRE(eval_ass.has_value());
-		CHECK(intlib::detail::holds_cpp_type<void>(*eval_ass));
+	const auto eval_ass_2 =
+		intlib::ast::interpret_node(ctx, assignation_node_2);
+	REQUIRE(eval_ass_2.has_value());
+	CHECK(intlib::detail::holds_cpp_type<void>(*eval_ass_2));
 
-		CHECK_VALUED_VARIABLE("a_1", false, "u32", uint32_t, 10);
-		CHECK_VALUED_VARIABLE("a_2", false, "u32", uint32_t, 20);
-		CHECK_VALUED_VARIABLE("a_3", false, "u32", uint32_t, 23);
-		CHECK_VALUED_VARIABLE("a_4", false, "u32", uint32_t, 26);
-		CHECK_VALUED_VARIABLE("a_5", false, "u32", uint32_t, 18);
-	}
+	CHECK_VALUED_VARIABLE("a_1", false, "u32", uint32_t, 10);
+	CHECK_VALUED_VARIABLE("a_2", false, "u32", uint32_t, 20);
+	CHECK_VALUED_VARIABLE("a_3", false, "u32", uint32_t, 23);
+	CHECK_VALUED_VARIABLE("a_4", false, "u32", uint32_t, 26);
+	CHECK_VALUED_VARIABLE("a_5", false, "u32", uint32_t, 18);
 }
 
 // clang-format off
@@ -184,64 +172,58 @@ TEST_CASE("let a_{1} , ... , a_{5}: u16 = 1, 2, 3, 4, 5; a_{1} , ... , a_{5} = 1
 	intlib::ast::EvaluationContext ctx =
 		intlib::ast::new_evaluation_context(mem);
 
-	{
-		auto declaration = build_ast_test(
-			"let a_{1} , ... , a_{5}: u16 = 1, 2, 3, 4, 5;",
-			ale::parser::rule_e::Parse_Declaration
-		);
-		REQUIRE(declaration.has_value());
-		auto decl_node = std::move(*declaration);
+	auto declaration_0 = build_ast_test(
+		"let a_{1} , ... , a_{5}: u16 = 1, 2, 3, 4, 5;",
+		ale::parser::rule_e::Parse_Declaration
+	);
+	REQUIRE(declaration_0.has_value());
+	auto decl_node_0 = std::move(*declaration_0);
 
-		const auto eval_decl = intlib::ast::interpret_node(ctx, decl_node);
-		CHECK(eval_decl.has_value());
-		CHECK(intlib::detail::holds_cpp_type<void>(*eval_decl));
+	const auto eval_decl_0 = intlib::ast::interpret_node(ctx, decl_node_0);
+	CHECK(eval_decl_0.has_value());
+	CHECK(intlib::detail::holds_cpp_type<void>(*eval_decl_0));
 
-		CHECK_VALUED_VARIABLE("a_1", false, "u16", uint16_t, 1);
-		CHECK_VALUED_VARIABLE("a_2", false, "u16", uint16_t, 2);
-		CHECK_VALUED_VARIABLE("a_3", false, "u16", uint16_t, 3);
-		CHECK_VALUED_VARIABLE("a_4", false, "u16", uint16_t, 4);
-		CHECK_VALUED_VARIABLE("a_5", false, "u16", uint16_t, 5);
-	}
+	CHECK_VALUED_VARIABLE("a_1", false, "u16", uint16_t, 1);
+	CHECK_VALUED_VARIABLE("a_2", false, "u16", uint16_t, 2);
+	CHECK_VALUED_VARIABLE("a_3", false, "u16", uint16_t, 3);
+	CHECK_VALUED_VARIABLE("a_4", false, "u16", uint16_t, 4);
+	CHECK_VALUED_VARIABLE("a_5", false, "u16", uint16_t, 5);
 
-	{
-		auto assignation = build_ast_test(
-			"a_{1} , ... , a_{5} = 10, 12, 14, 16, 18;",
-			ale::parser::rule_e::Parse_Assignation
-		);
-		REQUIRE(assignation.has_value());
-		auto assignation_node = std::move(*assignation);
+	auto assignation_1 = build_ast_test(
+		"a_{1} , ... , a_{5} = 10, 12, 14, 16, 18;",
+		ale::parser::rule_e::Parse_Assignation
+	);
+	REQUIRE(assignation_1.has_value());
+	auto assignation_node_1 = std::move(*assignation_1);
 
-		const auto eval_ass =
-			intlib::ast::interpret_node(ctx, assignation_node);
-		REQUIRE(eval_ass.has_value());
-		CHECK(intlib::detail::holds_cpp_type<void>(*eval_ass));
+	const auto eval_ass_1 =
+		intlib::ast::interpret_node(ctx, assignation_node_1);
+	REQUIRE(eval_ass_1.has_value());
+	CHECK(intlib::detail::holds_cpp_type<void>(*eval_ass_1));
 
-		CHECK_VALUED_VARIABLE("a_1", false, "u16", uint16_t, 10);
-		CHECK_VALUED_VARIABLE("a_2", false, "u16", uint16_t, 12);
-		CHECK_VALUED_VARIABLE("a_3", false, "u16", uint16_t, 14);
-		CHECK_VALUED_VARIABLE("a_4", false, "u16", uint16_t, 16);
-		CHECK_VALUED_VARIABLE("a_5", false, "u16", uint16_t, 18);
-	}
+	CHECK_VALUED_VARIABLE("a_1", false, "u16", uint16_t, 10);
+	CHECK_VALUED_VARIABLE("a_2", false, "u16", uint16_t, 12);
+	CHECK_VALUED_VARIABLE("a_3", false, "u16", uint16_t, 14);
+	CHECK_VALUED_VARIABLE("a_4", false, "u16", uint16_t, 16);
+	CHECK_VALUED_VARIABLE("a_5", false, "u16", uint16_t, 18);
 
-	{
-		auto assignation = build_ast_test(
-			"a_{2} , ... , a_{4} = 20, 23, 26;",
-			ale::parser::rule_e::Parse_Assignation
-		);
-		REQUIRE(assignation.has_value());
-		auto assignation_node = std::move(*assignation);
+	auto assignation_2 = build_ast_test(
+		"a_{2} , ... , a_{4} = 20, 23, 26;",
+		ale::parser::rule_e::Parse_Assignation
+	);
+	REQUIRE(assignation_2.has_value());
+	auto assignation_node_2 = std::move(*assignation_2);
 
-		const auto eval_ass =
-			intlib::ast::interpret_node(ctx, assignation_node);
-		REQUIRE(eval_ass.has_value());
-		CHECK(intlib::detail::holds_cpp_type<void>(*eval_ass));
+	const auto eval_ass_2 =
+		intlib::ast::interpret_node(ctx, assignation_node_2);
+	REQUIRE(eval_ass_2.has_value());
+	CHECK(intlib::detail::holds_cpp_type<void>(*eval_ass_2));
 
-		CHECK_VALUED_VARIABLE("a_1", false, "u16", uint16_t, 10);
-		CHECK_VALUED_VARIABLE("a_2", false, "u16", uint16_t, 20);
-		CHECK_VALUED_VARIABLE("a_3", false, "u16", uint16_t, 23);
-		CHECK_VALUED_VARIABLE("a_4", false, "u16", uint16_t, 26);
-		CHECK_VALUED_VARIABLE("a_5", false, "u16", uint16_t, 18);
-	}
+	CHECK_VALUED_VARIABLE("a_1", false, "u16", uint16_t, 10);
+	CHECK_VALUED_VARIABLE("a_2", false, "u16", uint16_t, 20);
+	CHECK_VALUED_VARIABLE("a_3", false, "u16", uint16_t, 23);
+	CHECK_VALUED_VARIABLE("a_4", false, "u16", uint16_t, 26);
+	CHECK_VALUED_VARIABLE("a_5", false, "u16", uint16_t, 18);
 }
 
 // clang-format off
@@ -254,64 +236,58 @@ TEST_CASE("let a_{1} , ... , a_{5}: u8 = 1, 2, 3, 4, 5; a_{1} , ... , a_{5} = 10
 	intlib::ast::EvaluationContext ctx =
 		intlib::ast::new_evaluation_context(mem);
 
-	{
-		auto declaration = build_ast_test(
-			"let a_{1} , ... , a_{5}: u8 = 1, 2, 3, 4, 5;",
-			ale::parser::rule_e::Parse_Declaration
-		);
-		REQUIRE(declaration.has_value());
-		auto decl_node = std::move(*declaration);
+	auto declaration_0 = build_ast_test(
+		"let a_{1} , ... , a_{5}: u8 = 1, 2, 3, 4, 5;",
+		ale::parser::rule_e::Parse_Declaration
+	);
+	REQUIRE(declaration_0.has_value());
+	auto decl_node_0 = std::move(*declaration_0);
 
-		const auto eval_decl = intlib::ast::interpret_node(ctx, decl_node);
-		CHECK(eval_decl.has_value());
-		CHECK(intlib::detail::holds_cpp_type<void>(*eval_decl));
+	const auto eval_decl_0 = intlib::ast::interpret_node(ctx, decl_node_0);
+	CHECK(eval_decl_0.has_value());
+	CHECK(intlib::detail::holds_cpp_type<void>(*eval_decl_0));
 
-		CHECK_VALUED_VARIABLE("a_1", false, "u8", uint8_t, 1);
-		CHECK_VALUED_VARIABLE("a_2", false, "u8", uint8_t, 2);
-		CHECK_VALUED_VARIABLE("a_3", false, "u8", uint8_t, 3);
-		CHECK_VALUED_VARIABLE("a_4", false, "u8", uint8_t, 4);
-		CHECK_VALUED_VARIABLE("a_5", false, "u8", uint8_t, 5);
-	}
+	CHECK_VALUED_VARIABLE("a_1", false, "u8", uint8_t, 1);
+	CHECK_VALUED_VARIABLE("a_2", false, "u8", uint8_t, 2);
+	CHECK_VALUED_VARIABLE("a_3", false, "u8", uint8_t, 3);
+	CHECK_VALUED_VARIABLE("a_4", false, "u8", uint8_t, 4);
+	CHECK_VALUED_VARIABLE("a_5", false, "u8", uint8_t, 5);
 
-	{
-		auto assignation = build_ast_test(
-			"a_{1} , ... , a_{5} = 10, 12, 14, 16, 18;",
-			ale::parser::rule_e::Parse_Assignation
-		);
-		REQUIRE(assignation.has_value());
-		auto assignation_node = std::move(*assignation);
+	auto assignation_1 = build_ast_test(
+		"a_{1} , ... , a_{5} = 10, 12, 14, 16, 18;",
+		ale::parser::rule_e::Parse_Assignation
+	);
+	REQUIRE(assignation_1.has_value());
+	auto assignation_node_1 = std::move(*assignation_1);
 
-		const auto eval_ass =
-			intlib::ast::interpret_node(ctx, assignation_node);
-		REQUIRE(eval_ass.has_value());
-		CHECK(intlib::detail::holds_cpp_type<void>(*eval_ass));
+	const auto eval_ass_1 =
+		intlib::ast::interpret_node(ctx, assignation_node_1);
+	REQUIRE(eval_ass_1.has_value());
+	CHECK(intlib::detail::holds_cpp_type<void>(*eval_ass_1));
 
-		CHECK_VALUED_VARIABLE("a_1", false, "u8", uint8_t, 10);
-		CHECK_VALUED_VARIABLE("a_2", false, "u8", uint8_t, 12);
-		CHECK_VALUED_VARIABLE("a_3", false, "u8", uint8_t, 14);
-		CHECK_VALUED_VARIABLE("a_4", false, "u8", uint8_t, 16);
-		CHECK_VALUED_VARIABLE("a_5", false, "u8", uint8_t, 18);
-	}
+	CHECK_VALUED_VARIABLE("a_1", false, "u8", uint8_t, 10);
+	CHECK_VALUED_VARIABLE("a_2", false, "u8", uint8_t, 12);
+	CHECK_VALUED_VARIABLE("a_3", false, "u8", uint8_t, 14);
+	CHECK_VALUED_VARIABLE("a_4", false, "u8", uint8_t, 16);
+	CHECK_VALUED_VARIABLE("a_5", false, "u8", uint8_t, 18);
 
-	{
-		auto assignation = build_ast_test(
-			"a_{2} , ... , a_{4} = 20, 23, 26;",
-			ale::parser::rule_e::Parse_Assignation
-		);
-		REQUIRE(assignation.has_value());
-		auto assignation_node = std::move(*assignation);
+	auto assignation_2 = build_ast_test(
+		"a_{2} , ... , a_{4} = 20, 23, 26;",
+		ale::parser::rule_e::Parse_Assignation
+	);
+	REQUIRE(assignation_2.has_value());
+	auto assignation_node_2 = std::move(*assignation_2);
 
-		const auto eval_ass =
-			intlib::ast::interpret_node(ctx, assignation_node);
-		REQUIRE(eval_ass.has_value());
-		CHECK(intlib::detail::holds_cpp_type<void>(*eval_ass));
+	const auto eval_ass_2 =
+		intlib::ast::interpret_node(ctx, assignation_node_2);
+	REQUIRE(eval_ass_2.has_value());
+	CHECK(intlib::detail::holds_cpp_type<void>(*eval_ass_2));
 
-		CHECK_VALUED_VARIABLE("a_1", false, "u8", uint8_t, 10);
-		CHECK_VALUED_VARIABLE("a_2", false, "u8", uint8_t, 20);
-		CHECK_VALUED_VARIABLE("a_3", false, "u8", uint8_t, 23);
-		CHECK_VALUED_VARIABLE("a_4", false, "u8", uint8_t, 26);
-		CHECK_VALUED_VARIABLE("a_5", false, "u8", uint8_t, 18);
-	}
+	CHECK_VALUED_VARIABLE("a_1", false, "u8", uint8_t, 10);
+	CHECK_VALUED_VARIABLE("a_2", false, "u8", uint8_t, 20);
+	CHECK_VALUED_VARIABLE("a_3", false, "u8", uint8_t, 23);
+	CHECK_VALUED_VARIABLE("a_4", false, "u8", uint8_t, 26);
+	CHECK_VALUED_VARIABLE("a_5", false, "u8", uint8_t, 18);
 }
 
 // clang-format off
@@ -324,64 +300,58 @@ TEST_CASE("let a_{1} , ... , a_{5}: i64 = -1, -2, -3, -4, -5; a_{1} , ... , a_{5
 	intlib::ast::EvaluationContext ctx =
 		intlib::ast::new_evaluation_context(mem);
 
-	{
-		auto declaration = build_ast_test(
-			"let a_{1} , ... , a_{5}: i64 = -1, -2, -3, -4, -5;",
-			ale::parser::rule_e::Parse_Declaration
-		);
-		REQUIRE(declaration.has_value());
-		auto decl_node = std::move(*declaration);
+	auto declaration_0 = build_ast_test(
+		"let a_{1} , ... , a_{5}: i64 = -1, -2, -3, -4, -5;",
+		ale::parser::rule_e::Parse_Declaration
+	);
+	REQUIRE(declaration_0.has_value());
+	auto decl_node_0 = std::move(*declaration_0);
 
-		const auto eval_decl = intlib::ast::interpret_node(ctx, decl_node);
-		CHECK(eval_decl.has_value());
-		CHECK(intlib::detail::holds_cpp_type<void>(*eval_decl));
+	const auto eval_decl_0 = intlib::ast::interpret_node(ctx, decl_node_0);
+	CHECK(eval_decl_0.has_value());
+	CHECK(intlib::detail::holds_cpp_type<void>(*eval_decl_0));
 
-		CHECK_VALUED_VARIABLE("a_1", false, "i64", int64_t, -1);
-		CHECK_VALUED_VARIABLE("a_2", false, "i64", int64_t, -2);
-		CHECK_VALUED_VARIABLE("a_3", false, "i64", int64_t, -3);
-		CHECK_VALUED_VARIABLE("a_4", false, "i64", int64_t, -4);
-		CHECK_VALUED_VARIABLE("a_5", false, "i64", int64_t, -5);
-	}
+	CHECK_VALUED_VARIABLE("a_1", false, "i64", int64_t, -1);
+	CHECK_VALUED_VARIABLE("a_2", false, "i64", int64_t, -2);
+	CHECK_VALUED_VARIABLE("a_3", false, "i64", int64_t, -3);
+	CHECK_VALUED_VARIABLE("a_4", false, "i64", int64_t, -4);
+	CHECK_VALUED_VARIABLE("a_5", false, "i64", int64_t, -5);
 
-	{
-		auto assignation = build_ast_test(
-			"a_{1} , ... , a_{5} = -10, -12, -14, -16, -18;",
-			ale::parser::rule_e::Parse_Assignation
-		);
-		REQUIRE(assignation.has_value());
-		auto assignation_node = std::move(*assignation);
+	auto assignation_1 = build_ast_test(
+		"a_{1} , ... , a_{5} = -10, -12, -14, -16, -18;",
+		ale::parser::rule_e::Parse_Assignation
+	);
+	REQUIRE(assignation_1.has_value());
+	auto assignation_node_1 = std::move(*assignation_1);
 
-		const auto eval_ass =
-			intlib::ast::interpret_node(ctx, assignation_node);
-		REQUIRE(eval_ass.has_value());
-		CHECK(intlib::detail::holds_cpp_type<void>(*eval_ass));
+	const auto eval_ass_1 =
+		intlib::ast::interpret_node(ctx, assignation_node_1);
+	REQUIRE(eval_ass_1.has_value());
+	CHECK(intlib::detail::holds_cpp_type<void>(*eval_ass_1));
 
-		CHECK_VALUED_VARIABLE("a_1", false, "i64", int64_t, -10);
-		CHECK_VALUED_VARIABLE("a_2", false, "i64", int64_t, -12);
-		CHECK_VALUED_VARIABLE("a_3", false, "i64", int64_t, -14);
-		CHECK_VALUED_VARIABLE("a_4", false, "i64", int64_t, -16);
-		CHECK_VALUED_VARIABLE("a_5", false, "i64", int64_t, -18);
-	}
+	CHECK_VALUED_VARIABLE("a_1", false, "i64", int64_t, -10);
+	CHECK_VALUED_VARIABLE("a_2", false, "i64", int64_t, -12);
+	CHECK_VALUED_VARIABLE("a_3", false, "i64", int64_t, -14);
+	CHECK_VALUED_VARIABLE("a_4", false, "i64", int64_t, -16);
+	CHECK_VALUED_VARIABLE("a_5", false, "i64", int64_t, -18);
 
-	{
-		auto assignation = build_ast_test(
-			"a_{2} , ... , a_{4} = -20, -23, -26;",
-			ale::parser::rule_e::Parse_Assignation
-		);
-		REQUIRE(assignation.has_value());
-		auto assignation_node = std::move(*assignation);
+	auto assignation_2 = build_ast_test(
+		"a_{2} , ... , a_{4} = -20, -23, -26;",
+		ale::parser::rule_e::Parse_Assignation
+	);
+	REQUIRE(assignation_2.has_value());
+	auto assignation_node_2 = std::move(*assignation_2);
 
-		const auto eval_ass =
-			intlib::ast::interpret_node(ctx, assignation_node);
-		REQUIRE(eval_ass.has_value());
-		CHECK(intlib::detail::holds_cpp_type<void>(*eval_ass));
+	const auto eval_ass_2 =
+		intlib::ast::interpret_node(ctx, assignation_node_2);
+	REQUIRE(eval_ass_2.has_value());
+	CHECK(intlib::detail::holds_cpp_type<void>(*eval_ass_2));
 
-		CHECK_VALUED_VARIABLE("a_1", false, "i64", int64_t, -10);
-		CHECK_VALUED_VARIABLE("a_2", false, "i64", int64_t, -20);
-		CHECK_VALUED_VARIABLE("a_3", false, "i64", int64_t, -23);
-		CHECK_VALUED_VARIABLE("a_4", false, "i64", int64_t, -26);
-		CHECK_VALUED_VARIABLE("a_5", false, "i64", int64_t, -18);
-	}
+	CHECK_VALUED_VARIABLE("a_1", false, "i64", int64_t, -10);
+	CHECK_VALUED_VARIABLE("a_2", false, "i64", int64_t, -20);
+	CHECK_VALUED_VARIABLE("a_3", false, "i64", int64_t, -23);
+	CHECK_VALUED_VARIABLE("a_4", false, "i64", int64_t, -26);
+	CHECK_VALUED_VARIABLE("a_5", false, "i64", int64_t, -18);
 }
 
 // clang-format off
@@ -394,64 +364,58 @@ TEST_CASE("let a_{1} , ... , a_{5}: i32 = -1, -2, -3, -4, -5; a_{1} , ... , a_{5
 	intlib::ast::EvaluationContext ctx =
 		intlib::ast::new_evaluation_context(mem);
 
-	{
-		auto declaration = build_ast_test(
-			"let a_{1} , ... , a_{5}: i32 = -1, -2, -3, -4, -5;",
-			ale::parser::rule_e::Parse_Declaration
-		);
-		REQUIRE(declaration.has_value());
-		auto decl_node = std::move(*declaration);
+	auto declaration_0 = build_ast_test(
+		"let a_{1} , ... , a_{5}: i32 = -1, -2, -3, -4, -5;",
+		ale::parser::rule_e::Parse_Declaration
+	);
+	REQUIRE(declaration_0.has_value());
+	auto decl_node_0 = std::move(*declaration_0);
 
-		const auto eval_decl = intlib::ast::interpret_node(ctx, decl_node);
-		CHECK(eval_decl.has_value());
-		CHECK(intlib::detail::holds_cpp_type<void>(*eval_decl));
+	const auto eval_decl_0 = intlib::ast::interpret_node(ctx, decl_node_0);
+	CHECK(eval_decl_0.has_value());
+	CHECK(intlib::detail::holds_cpp_type<void>(*eval_decl_0));
 
-		CHECK_VALUED_VARIABLE("a_1", false, "i32", int32_t, -1);
-		CHECK_VALUED_VARIABLE("a_2", false, "i32", int32_t, -2);
-		CHECK_VALUED_VARIABLE("a_3", false, "i32", int32_t, -3);
-		CHECK_VALUED_VARIABLE("a_4", false, "i32", int32_t, -4);
-		CHECK_VALUED_VARIABLE("a_5", false, "i32", int32_t, -5);
-	}
+	CHECK_VALUED_VARIABLE("a_1", false, "i32", int32_t, -1);
+	CHECK_VALUED_VARIABLE("a_2", false, "i32", int32_t, -2);
+	CHECK_VALUED_VARIABLE("a_3", false, "i32", int32_t, -3);
+	CHECK_VALUED_VARIABLE("a_4", false, "i32", int32_t, -4);
+	CHECK_VALUED_VARIABLE("a_5", false, "i32", int32_t, -5);
 
-	{
-		auto assignation = build_ast_test(
-			"a_{1} , ... , a_{5} = -10, -12, -14, -16, -18;",
-			ale::parser::rule_e::Parse_Assignation
-		);
-		REQUIRE(assignation.has_value());
-		auto assignation_node = std::move(*assignation);
+	auto assignation_1 = build_ast_test(
+		"a_{1} , ... , a_{5} = -10, -12, -14, -16, -18;",
+		ale::parser::rule_e::Parse_Assignation
+	);
+	REQUIRE(assignation_1.has_value());
+	auto assignation_node_1 = std::move(*assignation_1);
 
-		const auto eval_ass =
-			intlib::ast::interpret_node(ctx, assignation_node);
-		REQUIRE(eval_ass.has_value());
-		CHECK(intlib::detail::holds_cpp_type<void>(*eval_ass));
+	const auto eval_ass_1 =
+		intlib::ast::interpret_node(ctx, assignation_node_1);
+	REQUIRE(eval_ass_1.has_value());
+	CHECK(intlib::detail::holds_cpp_type<void>(*eval_ass_1));
 
-		CHECK_VALUED_VARIABLE("a_1", false, "i32", int32_t, -10);
-		CHECK_VALUED_VARIABLE("a_2", false, "i32", int32_t, -12);
-		CHECK_VALUED_VARIABLE("a_3", false, "i32", int32_t, -14);
-		CHECK_VALUED_VARIABLE("a_4", false, "i32", int32_t, -16);
-		CHECK_VALUED_VARIABLE("a_5", false, "i32", int32_t, -18);
-	}
+	CHECK_VALUED_VARIABLE("a_1", false, "i32", int32_t, -10);
+	CHECK_VALUED_VARIABLE("a_2", false, "i32", int32_t, -12);
+	CHECK_VALUED_VARIABLE("a_3", false, "i32", int32_t, -14);
+	CHECK_VALUED_VARIABLE("a_4", false, "i32", int32_t, -16);
+	CHECK_VALUED_VARIABLE("a_5", false, "i32", int32_t, -18);
 
-	{
-		auto assignation = build_ast_test(
-			"a_{2} , ... , a_{4} = -20, -23, -26;",
-			ale::parser::rule_e::Parse_Assignation
-		);
-		REQUIRE(assignation.has_value());
-		auto assignation_node = std::move(*assignation);
+	auto assignation_2 = build_ast_test(
+		"a_{2} , ... , a_{4} = -20, -23, -26;",
+		ale::parser::rule_e::Parse_Assignation
+	);
+	REQUIRE(assignation_2.has_value());
+	auto assignation_node_2 = std::move(*assignation_2);
 
-		const auto eval_ass =
-			intlib::ast::interpret_node(ctx, assignation_node);
-		REQUIRE(eval_ass.has_value());
-		CHECK(intlib::detail::holds_cpp_type<void>(*eval_ass));
+	const auto eval_ass_2 =
+		intlib::ast::interpret_node(ctx, assignation_node_2);
+	REQUIRE(eval_ass_2.has_value());
+	CHECK(intlib::detail::holds_cpp_type<void>(*eval_ass_2));
 
-		CHECK_VALUED_VARIABLE("a_1", false, "i32", int32_t, -10);
-		CHECK_VALUED_VARIABLE("a_2", false, "i32", int32_t, -20);
-		CHECK_VALUED_VARIABLE("a_3", false, "i32", int32_t, -23);
-		CHECK_VALUED_VARIABLE("a_4", false, "i32", int32_t, -26);
-		CHECK_VALUED_VARIABLE("a_5", false, "i32", int32_t, -18);
-	}
+	CHECK_VALUED_VARIABLE("a_1", false, "i32", int32_t, -10);
+	CHECK_VALUED_VARIABLE("a_2", false, "i32", int32_t, -20);
+	CHECK_VALUED_VARIABLE("a_3", false, "i32", int32_t, -23);
+	CHECK_VALUED_VARIABLE("a_4", false, "i32", int32_t, -26);
+	CHECK_VALUED_VARIABLE("a_5", false, "i32", int32_t, -18);
 }
 
 // clang-format off
@@ -464,64 +428,58 @@ TEST_CASE("let a_{1} , ... , a_{5}: i16 = -1, -2, -3, -4, -5; a_{1} , ... , a_{5
 	intlib::ast::EvaluationContext ctx =
 		intlib::ast::new_evaluation_context(mem);
 
-	{
-		auto declaration = build_ast_test(
-			"let a_{1} , ... , a_{5}: i16 = -1, -2, -3, -4, -5;",
-			ale::parser::rule_e::Parse_Declaration
-		);
-		REQUIRE(declaration.has_value());
-		auto decl_node = std::move(*declaration);
+	auto declaration_0 = build_ast_test(
+		"let a_{1} , ... , a_{5}: i16 = -1, -2, -3, -4, -5;",
+		ale::parser::rule_e::Parse_Declaration
+	);
+	REQUIRE(declaration_0.has_value());
+	auto decl_node_0 = std::move(*declaration_0);
 
-		const auto eval_decl = intlib::ast::interpret_node(ctx, decl_node);
-		CHECK(eval_decl.has_value());
-		CHECK(intlib::detail::holds_cpp_type<void>(*eval_decl));
+	const auto eval_decl_0 = intlib::ast::interpret_node(ctx, decl_node_0);
+	CHECK(eval_decl_0.has_value());
+	CHECK(intlib::detail::holds_cpp_type<void>(*eval_decl_0));
 
-		CHECK_VALUED_VARIABLE("a_1", false, "i16", int16_t, -1);
-		CHECK_VALUED_VARIABLE("a_2", false, "i16", int16_t, -2);
-		CHECK_VALUED_VARIABLE("a_3", false, "i16", int16_t, -3);
-		CHECK_VALUED_VARIABLE("a_4", false, "i16", int16_t, -4);
-		CHECK_VALUED_VARIABLE("a_5", false, "i16", int16_t, -5);
-	}
+	CHECK_VALUED_VARIABLE("a_1", false, "i16", int16_t, -1);
+	CHECK_VALUED_VARIABLE("a_2", false, "i16", int16_t, -2);
+	CHECK_VALUED_VARIABLE("a_3", false, "i16", int16_t, -3);
+	CHECK_VALUED_VARIABLE("a_4", false, "i16", int16_t, -4);
+	CHECK_VALUED_VARIABLE("a_5", false, "i16", int16_t, -5);
 
-	{
-		auto assignation = build_ast_test(
-			"a_{1} , ... , a_{5} = -10, -12, -14, -16, -18;",
-			ale::parser::rule_e::Parse_Assignation
-		);
-		REQUIRE(assignation.has_value());
-		auto assignation_node = std::move(*assignation);
+	auto assignation_1 = build_ast_test(
+		"a_{1} , ... , a_{5} = -10, -12, -14, -16, -18;",
+		ale::parser::rule_e::Parse_Assignation
+	);
+	REQUIRE(assignation_1.has_value());
+	auto assignation_node_1 = std::move(*assignation_1);
 
-		const auto eval_ass =
-			intlib::ast::interpret_node(ctx, assignation_node);
-		REQUIRE(eval_ass.has_value());
-		CHECK(intlib::detail::holds_cpp_type<void>(*eval_ass));
+	const auto eval_ass_1 =
+		intlib::ast::interpret_node(ctx, assignation_node_1);
+	REQUIRE(eval_ass_1.has_value());
+	CHECK(intlib::detail::holds_cpp_type<void>(*eval_ass_1));
 
-		CHECK_VALUED_VARIABLE("a_1", false, "i16", int16_t, -10);
-		CHECK_VALUED_VARIABLE("a_2", false, "i16", int16_t, -12);
-		CHECK_VALUED_VARIABLE("a_3", false, "i16", int16_t, -14);
-		CHECK_VALUED_VARIABLE("a_4", false, "i16", int16_t, -16);
-		CHECK_VALUED_VARIABLE("a_5", false, "i16", int16_t, -18);
-	}
+	CHECK_VALUED_VARIABLE("a_1", false, "i16", int16_t, -10);
+	CHECK_VALUED_VARIABLE("a_2", false, "i16", int16_t, -12);
+	CHECK_VALUED_VARIABLE("a_3", false, "i16", int16_t, -14);
+	CHECK_VALUED_VARIABLE("a_4", false, "i16", int16_t, -16);
+	CHECK_VALUED_VARIABLE("a_5", false, "i16", int16_t, -18);
 
-	{
-		auto assignation = build_ast_test(
-			"a_{2} , ... , a_{4} = -20, -23, -26;",
-			ale::parser::rule_e::Parse_Assignation
-		);
-		REQUIRE(assignation.has_value());
-		auto assignation_node = std::move(*assignation);
+	auto assignation_2 = build_ast_test(
+		"a_{2} , ... , a_{4} = -20, -23, -26;",
+		ale::parser::rule_e::Parse_Assignation
+	);
+	REQUIRE(assignation_2.has_value());
+	auto assignation_node_2 = std::move(*assignation_2);
 
-		const auto eval_ass =
-			intlib::ast::interpret_node(ctx, assignation_node);
-		REQUIRE(eval_ass.has_value());
-		CHECK(intlib::detail::holds_cpp_type<void>(*eval_ass));
+	const auto eval_ass_2 =
+		intlib::ast::interpret_node(ctx, assignation_node_2);
+	REQUIRE(eval_ass_2.has_value());
+	CHECK(intlib::detail::holds_cpp_type<void>(*eval_ass_2));
 
-		CHECK_VALUED_VARIABLE("a_1", false, "i16", int16_t, -10);
-		CHECK_VALUED_VARIABLE("a_2", false, "i16", int16_t, -20);
-		CHECK_VALUED_VARIABLE("a_3", false, "i16", int16_t, -23);
-		CHECK_VALUED_VARIABLE("a_4", false, "i16", int16_t, -26);
-		CHECK_VALUED_VARIABLE("a_5", false, "i16", int16_t, -18);
-	}
+	CHECK_VALUED_VARIABLE("a_1", false, "i16", int16_t, -10);
+	CHECK_VALUED_VARIABLE("a_2", false, "i16", int16_t, -20);
+	CHECK_VALUED_VARIABLE("a_3", false, "i16", int16_t, -23);
+	CHECK_VALUED_VARIABLE("a_4", false, "i16", int16_t, -26);
+	CHECK_VALUED_VARIABLE("a_5", false, "i16", int16_t, -18);
 }
 
 // clang-format off
@@ -534,64 +492,58 @@ TEST_CASE("let a_{1} , ... , a_{5}: i8 = -1, -2, -3, -4, -5; a_{1} , ... , a_{5}
 	intlib::ast::EvaluationContext ctx =
 		intlib::ast::new_evaluation_context(mem);
 
-	{
-		auto declaration = build_ast_test(
-			"let a_{1} , ... , a_{5}: i8 = -1, -2, -3, -4, -5;",
-			ale::parser::rule_e::Parse_Declaration
-		);
-		REQUIRE(declaration.has_value());
-		auto decl_node = std::move(*declaration);
+	auto declaration_0 = build_ast_test(
+		"let a_{1} , ... , a_{5}: i8 = -1, -2, -3, -4, -5;",
+		ale::parser::rule_e::Parse_Declaration
+	);
+	REQUIRE(declaration_0.has_value());
+	auto decl_node_0 = std::move(*declaration_0);
 
-		const auto eval_decl = intlib::ast::interpret_node(ctx, decl_node);
-		CHECK(eval_decl.has_value());
-		CHECK(intlib::detail::holds_cpp_type<void>(*eval_decl));
+	const auto eval_decl_0 = intlib::ast::interpret_node(ctx, decl_node_0);
+	CHECK(eval_decl_0.has_value());
+	CHECK(intlib::detail::holds_cpp_type<void>(*eval_decl_0));
 
-		CHECK_VALUED_VARIABLE("a_1", false, "i8", int8_t, -1);
-		CHECK_VALUED_VARIABLE("a_2", false, "i8", int8_t, -2);
-		CHECK_VALUED_VARIABLE("a_3", false, "i8", int8_t, -3);
-		CHECK_VALUED_VARIABLE("a_4", false, "i8", int8_t, -4);
-		CHECK_VALUED_VARIABLE("a_5", false, "i8", int8_t, -5);
-	}
+	CHECK_VALUED_VARIABLE("a_1", false, "i8", int8_t, -1);
+	CHECK_VALUED_VARIABLE("a_2", false, "i8", int8_t, -2);
+	CHECK_VALUED_VARIABLE("a_3", false, "i8", int8_t, -3);
+	CHECK_VALUED_VARIABLE("a_4", false, "i8", int8_t, -4);
+	CHECK_VALUED_VARIABLE("a_5", false, "i8", int8_t, -5);
 
-	{
-		auto assignation = build_ast_test(
-			"a_{1} , ... , a_{5} = -10, -12, -14, -16, -18;",
-			ale::parser::rule_e::Parse_Assignation
-		);
-		REQUIRE(assignation.has_value());
-		auto assignation_node = std::move(*assignation);
+	auto assignation_1 = build_ast_test(
+		"a_{1} , ... , a_{5} = -10, -12, -14, -16, -18;",
+		ale::parser::rule_e::Parse_Assignation
+	);
+	REQUIRE(assignation_1.has_value());
+	auto assignation_node_1 = std::move(*assignation_1);
 
-		const auto eval_ass =
-			intlib::ast::interpret_node(ctx, assignation_node);
-		REQUIRE(eval_ass.has_value());
-		CHECK(intlib::detail::holds_cpp_type<void>(*eval_ass));
+	const auto eval_ass_1 =
+		intlib::ast::interpret_node(ctx, assignation_node_1);
+	REQUIRE(eval_ass_1.has_value());
+	CHECK(intlib::detail::holds_cpp_type<void>(*eval_ass_1));
 
-		CHECK_VALUED_VARIABLE("a_1", false, "i8", int8_t, -10);
-		CHECK_VALUED_VARIABLE("a_2", false, "i8", int8_t, -12);
-		CHECK_VALUED_VARIABLE("a_3", false, "i8", int8_t, -14);
-		CHECK_VALUED_VARIABLE("a_4", false, "i8", int8_t, -16);
-		CHECK_VALUED_VARIABLE("a_5", false, "i8", int8_t, -18);
-	}
+	CHECK_VALUED_VARIABLE("a_1", false, "i8", int8_t, -10);
+	CHECK_VALUED_VARIABLE("a_2", false, "i8", int8_t, -12);
+	CHECK_VALUED_VARIABLE("a_3", false, "i8", int8_t, -14);
+	CHECK_VALUED_VARIABLE("a_4", false, "i8", int8_t, -16);
+	CHECK_VALUED_VARIABLE("a_5", false, "i8", int8_t, -18);
 
-	{
-		auto assignation = build_ast_test(
-			"a_{2} , ... , a_{4} = -20, -23, -26;",
-			ale::parser::rule_e::Parse_Assignation
-		);
-		REQUIRE(assignation.has_value());
-		auto assignation_node = std::move(*assignation);
+	auto assignation_2 = build_ast_test(
+		"a_{2} , ... , a_{4} = -20, -23, -26;",
+		ale::parser::rule_e::Parse_Assignation
+	);
+	REQUIRE(assignation_2.has_value());
+	auto assignation_node_2 = std::move(*assignation_2);
 
-		const auto eval_ass =
-			intlib::ast::interpret_node(ctx, assignation_node);
-		REQUIRE(eval_ass.has_value());
-		CHECK(intlib::detail::holds_cpp_type<void>(*eval_ass));
+	const auto eval_ass_2 =
+		intlib::ast::interpret_node(ctx, assignation_node_2);
+	REQUIRE(eval_ass_2.has_value());
+	CHECK(intlib::detail::holds_cpp_type<void>(*eval_ass_2));
 
-		CHECK_VALUED_VARIABLE("a_1", false, "i8", int8_t, -10);
-		CHECK_VALUED_VARIABLE("a_2", false, "i8", int8_t, -20);
-		CHECK_VALUED_VARIABLE("a_3", false, "i8", int8_t, -23);
-		CHECK_VALUED_VARIABLE("a_4", false, "i8", int8_t, -26);
-		CHECK_VALUED_VARIABLE("a_5", false, "i8", int8_t, -18);
-	}
+	CHECK_VALUED_VARIABLE("a_1", false, "i8", int8_t, -10);
+	CHECK_VALUED_VARIABLE("a_2", false, "i8", int8_t, -20);
+	CHECK_VALUED_VARIABLE("a_3", false, "i8", int8_t, -23);
+	CHECK_VALUED_VARIABLE("a_4", false, "i8", int8_t, -26);
+	CHECK_VALUED_VARIABLE("a_5", false, "i8", int8_t, -18);
 }
 
 MAIN_TESTS;

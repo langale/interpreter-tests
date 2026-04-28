@@ -39,17 +39,15 @@ def generate_test_case(f, actions):
 
             f.write(
                 f"""
-            {{
-                auto declaration = build_ast_test("{act_str}", ale::parser::rule_e::Parse_Declaration);
-                REQUIRE(declaration.has_value());
-                auto decl_node = std::move(*declaration);
+                auto declaration_{i} = build_ast_test("{act_str}", ale::parser::rule_e::Parse_Declaration);
+                REQUIRE(declaration_{i}.has_value());
+                auto decl_node_{i} = std::move(*declaration_{i});
 
-                const auto eval_decl = intlib::ast::interpret_node(ctx, decl_node);
-                CHECK(eval_decl.has_value());
-                CHECK(intlib::detail::holds_cpp_type<void>(*eval_decl));
+                const auto eval_decl_{i} = intlib::ast::interpret_node(ctx, decl_node_{i});
+                CHECK(eval_decl_{i}.has_value());
+                CHECK(intlib::detail::holds_cpp_type<void>(*eval_decl_{i}));
 
                 {make_declaration_check(act)}
-            }}
             """
             )
 
@@ -59,17 +57,15 @@ def generate_test_case(f, actions):
 
             f.write(
                 f"""
-            {{
-                auto assignation = build_ast_test("{act_str}", ale::parser::rule_e::Parse_Assignation);
-                REQUIRE(assignation.has_value());
-                auto assignation_node = std::move(*assignation);
+                auto assignation_{i} = build_ast_test("{act_str}", ale::parser::rule_e::Parse_Assignation);
+                REQUIRE(assignation_{i}.has_value());
+                auto assignation_node_{i} = std::move(*assignation_{i});
 
-                const auto eval_ass = intlib::ast::interpret_node(ctx, assignation_node);
-                REQUIRE(eval_ass.has_value());
-                CHECK(intlib::detail::holds_cpp_type<void>(*eval_ass));
+                const auto eval_ass_{i} = intlib::ast::interpret_node(ctx, assignation_node_{i});
+                REQUIRE(eval_ass_{i}.has_value());
+                CHECK(intlib::detail::holds_cpp_type<void>(*eval_ass_{i}));
 
                 {make_variable_checks_from_consequences(variable_pool)}
-            }}
             """
             )
 
