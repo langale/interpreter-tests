@@ -46,7 +46,7 @@ def generate_test_case(f, actions):
 
                 const auto eval_decl = intlib::ast::interpret_node(ctx, decl_node);
                 CHECK(eval_decl.has_value());
-                CHECK(intlib::detail::is_type<void>(*eval_decl));
+                CHECK(intlib::detail::holds_cpp_type<void>(*eval_decl));
 
                 {make_declaration_check(act)}
             }}
@@ -66,7 +66,7 @@ def generate_test_case(f, actions):
 
                 const auto eval_ass = intlib::ast::interpret_node(ctx, assignation_node);
                 REQUIRE(eval_ass.has_value());
-                CHECK(intlib::detail::is_type<void>(*eval_ass));
+                CHECK(intlib::detail::holds_cpp_type<void>(*eval_ass));
 
                 {make_variable_checks_from_consequences(variable_pool)}
             }}
