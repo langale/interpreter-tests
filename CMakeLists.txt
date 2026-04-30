@@ -124,16 +124,13 @@ endfunction(configure_object)
 function(configure_test executable)
 
 	add_dependencies(${executable} ${INTERPRETER_TESTS_LIB_NAME})
-
-	set(INTERPRETER_TESTS_LIB ${INTERPRETER_TESTS_LIB_DIR}/lib${INTERPRETER_TESTS_LIB_NAME}.so)
-	target_link_libraries(${executable} ${INTERPRETER_TESTS_LIB})
+	target_link_libraries(${executable} ${INTERPRETER_TESTS_UTIL_LIB_DIR}/lib${INTERPRETER_TESTS_LIB_NAME}.so)
 
 	configure_object(${executable})
 
 	add_test(NAME ${executable} COMMAND ${executable})
 
 endfunction(configure_test)
-
 
 # ******************************************************************************
 # Set default build type
@@ -165,7 +162,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 # Path to ALE's directory
 
 if (NOT DEFINED ALE_DIR)
-	message(STATUS      "ALE's development root directory was not given.")
+	message(STATUS      "ALE's root directory was not given.")
 	message(STATUS      "    Please, rerun 'cmake' with the location of ALE's development root directory:")
 	message(STATUS      "        -DALE_DIR=/path/to/ale")
 	message(STATUS      "    Make sure it is an absolute path!")
@@ -187,7 +184,7 @@ endif()
 # Set libraries names
 
 message(STATUS "Build type: ${CMAKE_BUILD_TYPE}")
-get_filename_component(TESTS_BUILD_DIR "${CMAKE_BINARY_DIR}" NAME)
+get_filename_component(BUILD_TYPE_DIR "${CMAKE_BINARY_DIR}" NAME)
 
 if ("${CMAKE_BUILD_TYPE}" STREQUAL "Debug")
 	set(ALE_LIB_NAME ale)
@@ -212,20 +209,20 @@ else()
 endif()
 
 message(STATUS "Compile against ALE:")
-set(ALE_LIB_DIR ${ALE_DIR}/${TESTS_BUILD_DIR}/ale)
+set(ALE_LIB_DIR ${ALE_DIR}/${BUILD_TYPE_DIR}/ale)
 message(STATUS "    ALE_DIR:      ${ALE_DIR}")
 message(STATUS "    ALE_LIB_DIR:  ${ALE_LIB_DIR}")
 message(STATUS "    ALE_LIB_NAME: ${ALE_LIB_NAME}")
 
-message(STATUS "Compile against ALE's INTERPRETER:")
-set(INTERPRETER_LIB_DIR ${INTERPRETER_DIR}/${TESTS_BUILD_DIR}/intlib)
+message(STATUS "Compile against INTERPRETER library:")
+set(INTERPRETER_LIB_DIR ${INTERPRETER_DIR}/${BUILD_TYPE_DIR}/intlib)
 message(STATUS "    INTERPRETER_DIR:      ${INTERPRETER_DIR}")
 message(STATUS "    INTERPRETER_LIB_DIR:  ${INTERPRETER_LIB_DIR}")
 message(STATUS "    INTERPRETER_LIB_NAME: ${INTERPRETER_LIB_NAME}")
 
-set(INTERPRETER_TESTS_LIB_DIR ${INTERPRETER_TESTS_DIR}/${TESTS_BUILD_DIR}/lib)
+set(INTERPRETER_TESTS_UTIL_LIB_DIR ${INTERPRETER_TESTS_DIR}/${BUILD_TYPE_DIR}/lib)
 
-# *******************************************************************************
+# ******************************************************************************
 # Build-dependent options
 
 message(STATUS "Build-depdendent options:")
@@ -250,7 +247,7 @@ endif()
 
 message(STATUS "    Enable ASAN (-DENABLE_ASAN=ON/OFF)? ${ENABLE_ASAN}")
 
-# *******************************************************************************
+# ******************************************************************************
 # Add subdirectories
 
 add_subdirectory(lib)
@@ -259,3 +256,4 @@ add_subdirectory(001)
 add_subdirectory(002)
 add_subdirectory(003)
 add_subdirectory(004)
+add_subdirectory(999)
