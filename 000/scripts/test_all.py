@@ -11,7 +11,7 @@ def make_test_case_string(f, expression, result, result_type):
 
     type = ""
     if result_type == "float":
-        type = "double"
+        type = "std::float64_t"
     else:
         type = "uint64_t" if result >= 0 else "int64_t"
 

@@ -158,8 +158,8 @@ TEST_CASE("1.2 * 1")
 	CHECK(res);
 
 	const auto& value = *res;
-	REQUIRE(intlib::detail::holds_cpp_type<double>(value));
-	CHECK_EQ(1.2, std::any_cast<double>(value));
+	REQUIRE(intlib::detail::holds_cpp_type<std::float64_t>(value));
+	CHECK_EQ(1.2, std::any_cast<std::float64_t>(value));
 }
 
 // clang-format off
@@ -174,8 +174,8 @@ TEST_CASE("1 * 1.2 * 2.2")
 	CHECK(res);
 
 	const auto& value = *res;
-	REQUIRE(intlib::detail::holds_cpp_type<double>(value));
-	CHECK_EQ(2.64, std::any_cast<double>(value));
+	REQUIRE(intlib::detail::holds_cpp_type<std::float64_t>(value));
+	CHECK_EQ(2.64, std::any_cast<std::float64_t>(value));
 }
 
 // clang-format off
@@ -190,8 +190,8 @@ TEST_CASE("10.0 * 1 * 2")
 	CHECK(res);
 
 	const auto& value = *res;
-	REQUIRE(intlib::detail::holds_cpp_type<double>(value));
-	CHECK_EQ(20.0, std::any_cast<double>(value));
+	REQUIRE(intlib::detail::holds_cpp_type<std::float64_t>(value));
+	CHECK_EQ(20.0, std::any_cast<std::float64_t>(value));
 }
 
 MAIN_TESTS;

@@ -46,8 +46,8 @@ TEST_CASE("10 - 2 ^ 3")
 	CHECK(res);
 
 	const auto& value = *res;
-	REQUIRE(intlib::detail::holds_cpp_type<double>(value));
-	CHECK_EQ(2.0, std::any_cast<double>(value));
+	REQUIRE(intlib::detail::holds_cpp_type<std::float64_t>(value));
+	CHECK_EQ(2.0, std::any_cast<std::float64_t>(value));
 }
 
 // clang-format off
@@ -62,8 +62,8 @@ TEST_CASE("5 ^ 2 - 3")
 	CHECK(res);
 
 	const auto& value = *res;
-	REQUIRE(intlib::detail::holds_cpp_type<double>(value));
-	CHECK_EQ(22.0, std::any_cast<double>(value));
+	REQUIRE(intlib::detail::holds_cpp_type<std::float64_t>(value));
+	CHECK_EQ(22.0, std::any_cast<std::float64_t>(value));
 }
 
 // clang-format off
@@ -78,8 +78,8 @@ TEST_CASE("2 ^ 4 - 1")
 	CHECK(res);
 
 	const auto& value = *res;
-	REQUIRE(intlib::detail::holds_cpp_type<double>(value));
-	CHECK_EQ(15.0, std::any_cast<double>(value));
+	REQUIRE(intlib::detail::holds_cpp_type<std::float64_t>(value));
+	CHECK_EQ(15.0, std::any_cast<std::float64_t>(value));
 }
 
 // clang-format off
@@ -94,8 +94,8 @@ TEST_CASE("(3 ^ 2) - 1")
 	CHECK(res);
 
 	const auto& value = *res;
-	REQUIRE(intlib::detail::holds_cpp_type<double>(value));
-	CHECK_EQ(8.0, std::any_cast<double>(value));
+	REQUIRE(intlib::detail::holds_cpp_type<std::float64_t>(value));
+	CHECK_EQ(8.0, std::any_cast<std::float64_t>(value));
 }
 
 // clang-format off
@@ -110,8 +110,8 @@ TEST_CASE("10 - (1 ^ 3)")
 	CHECK(res);
 
 	const auto& value = *res;
-	REQUIRE(intlib::detail::holds_cpp_type<double>(value));
-	CHECK_EQ(9.0, std::any_cast<double>(value));
+	REQUIRE(intlib::detail::holds_cpp_type<std::float64_t>(value));
+	CHECK_EQ(9.0, std::any_cast<std::float64_t>(value));
 }
 
 // clang-format off
@@ -126,8 +126,8 @@ TEST_CASE("(2 ^ (1 + 2)) - 1")
 	CHECK(res);
 
 	const auto& value = *res;
-	REQUIRE(intlib::detail::holds_cpp_type<double>(value));
-	CHECK_EQ(7.0, std::any_cast<double>(value));
+	REQUIRE(intlib::detail::holds_cpp_type<std::float64_t>(value));
+	CHECK_EQ(7.0, std::any_cast<std::float64_t>(value));
 }
 
 // clang-format off
@@ -142,8 +142,8 @@ TEST_CASE("(4 ^ 2) - (1)")
 	CHECK(res);
 
 	const auto& value = *res;
-	REQUIRE(intlib::detail::holds_cpp_type<double>(value));
-	CHECK_EQ(15.0, std::any_cast<double>(value));
+	REQUIRE(intlib::detail::holds_cpp_type<std::float64_t>(value));
+	CHECK_EQ(15.0, std::any_cast<std::float64_t>(value));
 }
 
 // clang-format off
@@ -158,8 +158,8 @@ TEST_CASE("(3 ^ (1 + 1)) - 1")
 	CHECK(res);
 
 	const auto& value = *res;
-	REQUIRE(intlib::detail::holds_cpp_type<double>(value));
-	CHECK_EQ(8.0, std::any_cast<double>(value));
+	REQUIRE(intlib::detail::holds_cpp_type<std::float64_t>(value));
+	CHECK_EQ(8.0, std::any_cast<std::float64_t>(value));
 }
 
 // clang-format off
@@ -174,8 +174,8 @@ TEST_CASE("10.0 - (1 ^ 3)")
 	CHECK(res);
 
 	const auto& value = *res;
-	REQUIRE(intlib::detail::holds_cpp_type<double>(value));
-	CHECK_EQ(9.0, std::any_cast<double>(value));
+	REQUIRE(intlib::detail::holds_cpp_type<std::float64_t>(value));
+	CHECK_EQ(9.0, std::any_cast<std::float64_t>(value));
 }
 
 // clang-format off
@@ -190,8 +190,8 @@ TEST_CASE("10 - (1 ^ 3.0)")
 	CHECK(res);
 
 	const auto& value = *res;
-	REQUIRE(intlib::detail::holds_cpp_type<double>(value));
-	CHECK_EQ(9.0, std::any_cast<double>(value));
+	REQUIRE(intlib::detail::holds_cpp_type<std::float64_t>(value));
+	CHECK_EQ(9.0, std::any_cast<std::float64_t>(value));
 }
 
 MAIN_TESTS;

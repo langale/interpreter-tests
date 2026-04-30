@@ -174,8 +174,8 @@ TEST_CASE("(5.0 * 3) - 2")
 	CHECK(res);
 
 	const auto& value = *res;
-	REQUIRE(intlib::detail::holds_cpp_type<double>(value));
-	CHECK_EQ(13.0, std::any_cast<double>(value));
+	REQUIRE(intlib::detail::holds_cpp_type<std::float64_t>(value));
+	CHECK_EQ(13.0, std::any_cast<std::float64_t>(value));
 }
 
 // clang-format off
@@ -190,8 +190,8 @@ TEST_CASE("(5 * 3.2) - 2")
 	CHECK(res);
 
 	const auto& value = *res;
-	REQUIRE(intlib::detail::holds_cpp_type<double>(value));
-	CHECK_EQ(14.0, std::any_cast<double>(value));
+	REQUIRE(intlib::detail::holds_cpp_type<std::float64_t>(value));
+	CHECK_EQ(14.0, std::any_cast<std::float64_t>(value));
 }
 
 MAIN_TESTS;
