@@ -43,26 +43,26 @@ using namespace intlib::detail;
 TEST_CASE("C++ string types")
 // clang-format on
 {
-	CHECK_EQ(cpp_type_string<bool>, "bool");
-	CHECK_EQ(cpp_type_string<char>, "char");
+	CHECK_EQ(type_string_cpp<bool>, "bool");
+	CHECK_EQ(type_string_cpp<char>, "char");
 	
-	CHECK_EQ(cpp_type_string<int8_t>, "signed char");
-	CHECK_EQ(cpp_type_string<uint8_t>, "unsigned char");
+	CHECK_EQ(type_string_cpp<int8_t>, "signed char");
+	CHECK_EQ(type_string_cpp<uint8_t>, "unsigned char");
 	
-	CHECK_EQ(cpp_type_string<int16_t>, "short");
-	CHECK_EQ(cpp_type_string<uint16_t>, "unsigned short");
+	CHECK_EQ(type_string_cpp<int16_t>, "short");
+	CHECK_EQ(type_string_cpp<uint16_t>, "unsigned short");
 	
-	CHECK_EQ(cpp_type_string<int32_t>, "int");
-	CHECK_EQ(cpp_type_string<uint32_t>, "unsigned int");
+	CHECK_EQ(type_string_cpp<int32_t>, "int");
+	CHECK_EQ(type_string_cpp<uint32_t>, "unsigned int");
 	
-	CHECK_EQ(cpp_type_string<int64_t>, "long");
-	CHECK_EQ(cpp_type_string<uint64_t>, "unsigned long");
+	CHECK_EQ(type_string_cpp<int64_t>, "long");
+	CHECK_EQ(type_string_cpp<uint64_t>, "unsigned long");
 	
-	CHECK_EQ(cpp_type_string<std::float16_t>, "_Float16");
-	CHECK_EQ(cpp_type_string<std::float32_t>, "_Float32");
-	CHECK_EQ(cpp_type_string<std::float64_t>, "_Float64");
+	CHECK_EQ(type_string_cpp<std::float16_t>, "_Float16");
+	CHECK_EQ(type_string_cpp<std::float32_t>, "_Float32");
+	CHECK_EQ(type_string_cpp<std::float64_t>, "_Float64");
 	
-	CHECK_EQ(cpp_type_string<void>, "void");
+	CHECK_EQ(type_string_cpp<void>, "void");
 }
 
 
