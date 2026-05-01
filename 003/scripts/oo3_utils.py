@@ -41,11 +41,14 @@ def generate_test_case(f, actions):
                 f"""
                 auto declaration_{i} = build_ast_test("{act_str}", ale::parser::rule_e::Parse_Declaration);
                 REQUIRE(declaration_{i}.has_value());
+                
                 auto decl_node_{i} = std::move(*declaration_{i});
-
                 const auto eval_decl_{i} = intlib::ast::interpret_node(ctx, decl_node_{i});
                 REQUIRE(eval_decl_{i}.has_value());
-                CHECK(intlib::detail::holds_cpp_type<void>(*eval_decl_{i}));
+                
+                const auto& result_decl_{i} = *eval_decl_{i};
+                REQUIRE_EQ(result_decl_{i}.type, intlib::detail::type_string_cpp<void>);
+                REQUIRE_FALSE(result_decl_{i}.value.has_value());
 
                 {make_declaration_check(act)}
             """
@@ -59,11 +62,14 @@ def generate_test_case(f, actions):
                 f"""
                 auto assignation_{i} = build_ast_test("{act_str}", ale::parser::rule_e::Parse_Assignation);
                 REQUIRE(assignation_{i}.has_value());
+                
                 auto assignation_node_{i} = std::move(*assignation_{i});
-
                 const auto eval_ass_{i} = intlib::ast::interpret_node(ctx, assignation_node_{i});
                 REQUIRE(eval_ass_{i}.has_value());
-                CHECK(intlib::detail::holds_cpp_type<void>(*eval_ass_{i}));
+
+                const auto& result_ass_{i} = *eval_ass_{i};
+                REQUIRE_EQ(result_ass_{i}.type, intlib::detail::type_string_cpp<void>);
+                REQUIRE_FALSE(result_ass_{i}.value.has_value());
 
                 {make_variable_checks_from_consequences(variable_pool)}
             """

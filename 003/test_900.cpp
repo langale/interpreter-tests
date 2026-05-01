@@ -54,7 +54,8 @@ TEST_CASE("const a: u64 = 5; a = 4;")
 	const auto eval_declaration =
 		intlib::ast::interpret_node(ctx, declaration_node);
 	REQUIRE(eval_declaration.has_value());
-	CHECK(intlib::detail::holds_cpp_type<void>(*eval_declaration));
+	const auto& eval_decl_wrap = *eval_declaration;
+	REQUIRE_EQ(eval_decl_wrap.type, intlib::detail::type_string_cpp<void>);
 
 	CHECK(mem.variable_exists("a"));
 
@@ -98,7 +99,8 @@ TEST_CASE("const a: u32 = 5; a = 4;")
 	const auto eval_declaration =
 		intlib::ast::interpret_node(ctx, declaration_node);
 	REQUIRE(eval_declaration.has_value());
-	CHECK(intlib::detail::holds_cpp_type<void>(*eval_declaration));
+	const auto& eval_decl_wrap = *eval_declaration;
+	REQUIRE_EQ(eval_decl_wrap.type, intlib::detail::type_string_cpp<void>);
 
 	CHECK(mem.variable_exists("a"));
 
@@ -142,7 +144,8 @@ TEST_CASE("const a: u16 = 5; a = 4;")
 	const auto eval_declaration =
 		intlib::ast::interpret_node(ctx, declaration_node);
 	REQUIRE(eval_declaration.has_value());
-	CHECK(intlib::detail::holds_cpp_type<void>(*eval_declaration));
+	const auto& eval_decl_wrap = *eval_declaration;
+	REQUIRE_EQ(eval_decl_wrap.type, intlib::detail::type_string_cpp<void>);
 
 	CHECK(mem.variable_exists("a"));
 
@@ -186,7 +189,8 @@ TEST_CASE("const a: u8 = 5; a = 4;")
 	const auto eval_declaration =
 		intlib::ast::interpret_node(ctx, declaration_node);
 	REQUIRE(eval_declaration.has_value());
-	CHECK(intlib::detail::holds_cpp_type<void>(*eval_declaration));
+	const auto& eval_decl_wrap = *eval_declaration;
+	REQUIRE_EQ(eval_decl_wrap.type, intlib::detail::type_string_cpp<void>);
 
 	CHECK(mem.variable_exists("a"));
 
@@ -230,7 +234,8 @@ TEST_CASE("const a: i64 = -5; a = -4;")
 	const auto eval_declaration =
 		intlib::ast::interpret_node(ctx, declaration_node);
 	REQUIRE(eval_declaration.has_value());
-	CHECK(intlib::detail::holds_cpp_type<void>(*eval_declaration));
+	const auto& eval_decl_wrap = *eval_declaration;
+	REQUIRE_EQ(eval_decl_wrap.type, intlib::detail::type_string_cpp<void>);
 
 	CHECK(mem.variable_exists("a"));
 
@@ -274,7 +279,8 @@ TEST_CASE("const a: i32 = -5; a = -4;")
 	const auto eval_declaration =
 		intlib::ast::interpret_node(ctx, declaration_node);
 	REQUIRE(eval_declaration.has_value());
-	CHECK(intlib::detail::holds_cpp_type<void>(*eval_declaration));
+	const auto& eval_decl_wrap = *eval_declaration;
+	REQUIRE_EQ(eval_decl_wrap.type, intlib::detail::type_string_cpp<void>);
 
 	CHECK(mem.variable_exists("a"));
 
@@ -318,7 +324,8 @@ TEST_CASE("const a: i16 = -5; a = -4;")
 	const auto eval_declaration =
 		intlib::ast::interpret_node(ctx, declaration_node);
 	REQUIRE(eval_declaration.has_value());
-	CHECK(intlib::detail::holds_cpp_type<void>(*eval_declaration));
+	const auto& eval_decl_wrap = *eval_declaration;
+	REQUIRE_EQ(eval_decl_wrap.type, intlib::detail::type_string_cpp<void>);
 
 	CHECK(mem.variable_exists("a"));
 
@@ -362,7 +369,8 @@ TEST_CASE("const a: i8 = -5; a = -4;")
 	const auto eval_declaration =
 		intlib::ast::interpret_node(ctx, declaration_node);
 	REQUIRE(eval_declaration.has_value());
-	CHECK(intlib::detail::holds_cpp_type<void>(*eval_declaration));
+	const auto& eval_decl_wrap = *eval_declaration;
+	REQUIRE_EQ(eval_decl_wrap.type, intlib::detail::type_string_cpp<void>);
 
 	CHECK(mem.variable_exists("a"));
 

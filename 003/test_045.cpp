@@ -31,7 +31,8 @@
  *
  ********************************************************************/
 
-#include <intlib/detail/any_type.hpp>
+#include <intlib/detail/type_string_cpp.hpp>
+#include <intlib/detail/type_string_ale.hpp>
 #include "lib/utils.hpp"
 
 // clang-format off
@@ -49,11 +50,14 @@ TEST_CASE("let d_{1} , ... , d_{4}, a, b: u64 = 1, ..., 6; d_{1} , ... , d_{4}, 
 		ale::parser::rule_e::Parse_Declaration
 	);
 	REQUIRE(declaration_0.has_value());
-	auto decl_node_0 = std::move(*declaration_0);
 
+	auto decl_node_0 = std::move(*declaration_0);
 	const auto eval_decl_0 = intlib::ast::interpret_node(ctx, decl_node_0);
 	REQUIRE(eval_decl_0.has_value());
-	CHECK(intlib::detail::holds_cpp_type<void>(*eval_decl_0));
+
+	const auto& result_decl_0 = *eval_decl_0;
+	REQUIRE_EQ(result_decl_0.type, intlib::detail::type_string_cpp<void>);
+	REQUIRE_FALSE(result_decl_0.value.has_value());
 
 	CHECK_VALUED_VARIABLE("d_1", false, "u64", uint64_t, 1);
 	CHECK_VALUED_VARIABLE("d_2", false, "u64", uint64_t, 2);
@@ -67,12 +71,15 @@ TEST_CASE("let d_{1} , ... , d_{4}, a, b: u64 = 1, ..., 6; d_{1} , ... , d_{4}, 
 		ale::parser::rule_e::Parse_Assignation
 	);
 	REQUIRE(assignation_1.has_value());
-	auto assignation_node_1 = std::move(*assignation_1);
 
+	auto assignation_node_1 = std::move(*assignation_1);
 	const auto eval_ass_1 =
 		intlib::ast::interpret_node(ctx, assignation_node_1);
 	REQUIRE(eval_ass_1.has_value());
-	CHECK(intlib::detail::holds_cpp_type<void>(*eval_ass_1));
+
+	const auto& result_ass_1 = *eval_ass_1;
+	REQUIRE_EQ(result_ass_1.type, intlib::detail::type_string_cpp<void>);
+	REQUIRE_FALSE(result_ass_1.value.has_value());
 
 	CHECK_VALUED_VARIABLE("d_1", false, "u64", uint64_t, 5);
 	CHECK_VALUED_VARIABLE("d_2", false, "u64", uint64_t, 10);
@@ -86,12 +93,15 @@ TEST_CASE("let d_{1} , ... , d_{4}, a, b: u64 = 1, ..., 6; d_{1} , ... , d_{4}, 
 		ale::parser::rule_e::Parse_Assignation
 	);
 	REQUIRE(assignation_2.has_value());
-	auto assignation_node_2 = std::move(*assignation_2);
 
+	auto assignation_node_2 = std::move(*assignation_2);
 	const auto eval_ass_2 =
 		intlib::ast::interpret_node(ctx, assignation_node_2);
 	REQUIRE(eval_ass_2.has_value());
-	CHECK(intlib::detail::holds_cpp_type<void>(*eval_ass_2));
+
+	const auto& result_ass_2 = *eval_ass_2;
+	REQUIRE_EQ(result_ass_2.type, intlib::detail::type_string_cpp<void>);
+	REQUIRE_FALSE(result_ass_2.value.has_value());
 
 	CHECK_VALUED_VARIABLE("d_1", false, "u64", uint64_t, 21);
 	CHECK_VALUED_VARIABLE("d_2", false, "u64", uint64_t, 22);
@@ -116,11 +126,14 @@ TEST_CASE("let d_{1} , ... , d_{4}, a, b: u32 = 1, ..., 6; d_{1} , ... , d_{4}, 
 		ale::parser::rule_e::Parse_Declaration
 	);
 	REQUIRE(declaration_0.has_value());
-	auto decl_node_0 = std::move(*declaration_0);
 
+	auto decl_node_0 = std::move(*declaration_0);
 	const auto eval_decl_0 = intlib::ast::interpret_node(ctx, decl_node_0);
 	REQUIRE(eval_decl_0.has_value());
-	CHECK(intlib::detail::holds_cpp_type<void>(*eval_decl_0));
+
+	const auto& result_decl_0 = *eval_decl_0;
+	REQUIRE_EQ(result_decl_0.type, intlib::detail::type_string_cpp<void>);
+	REQUIRE_FALSE(result_decl_0.value.has_value());
 
 	CHECK_VALUED_VARIABLE("d_1", false, "u32", uint32_t, 1);
 	CHECK_VALUED_VARIABLE("d_2", false, "u32", uint32_t, 2);
@@ -134,12 +147,15 @@ TEST_CASE("let d_{1} , ... , d_{4}, a, b: u32 = 1, ..., 6; d_{1} , ... , d_{4}, 
 		ale::parser::rule_e::Parse_Assignation
 	);
 	REQUIRE(assignation_1.has_value());
-	auto assignation_node_1 = std::move(*assignation_1);
 
+	auto assignation_node_1 = std::move(*assignation_1);
 	const auto eval_ass_1 =
 		intlib::ast::interpret_node(ctx, assignation_node_1);
 	REQUIRE(eval_ass_1.has_value());
-	CHECK(intlib::detail::holds_cpp_type<void>(*eval_ass_1));
+
+	const auto& result_ass_1 = *eval_ass_1;
+	REQUIRE_EQ(result_ass_1.type, intlib::detail::type_string_cpp<void>);
+	REQUIRE_FALSE(result_ass_1.value.has_value());
 
 	CHECK_VALUED_VARIABLE("d_1", false, "u32", uint32_t, 5);
 	CHECK_VALUED_VARIABLE("d_2", false, "u32", uint32_t, 10);
@@ -153,12 +169,15 @@ TEST_CASE("let d_{1} , ... , d_{4}, a, b: u32 = 1, ..., 6; d_{1} , ... , d_{4}, 
 		ale::parser::rule_e::Parse_Assignation
 	);
 	REQUIRE(assignation_2.has_value());
-	auto assignation_node_2 = std::move(*assignation_2);
 
+	auto assignation_node_2 = std::move(*assignation_2);
 	const auto eval_ass_2 =
 		intlib::ast::interpret_node(ctx, assignation_node_2);
 	REQUIRE(eval_ass_2.has_value());
-	CHECK(intlib::detail::holds_cpp_type<void>(*eval_ass_2));
+
+	const auto& result_ass_2 = *eval_ass_2;
+	REQUIRE_EQ(result_ass_2.type, intlib::detail::type_string_cpp<void>);
+	REQUIRE_FALSE(result_ass_2.value.has_value());
 
 	CHECK_VALUED_VARIABLE("d_1", false, "u32", uint32_t, 21);
 	CHECK_VALUED_VARIABLE("d_2", false, "u32", uint32_t, 22);
@@ -183,11 +202,14 @@ TEST_CASE("let d_{1} , ... , d_{4}, a, b: u16 = 1, ..., 6; d_{1} , ... , d_{4}, 
 		ale::parser::rule_e::Parse_Declaration
 	);
 	REQUIRE(declaration_0.has_value());
-	auto decl_node_0 = std::move(*declaration_0);
 
+	auto decl_node_0 = std::move(*declaration_0);
 	const auto eval_decl_0 = intlib::ast::interpret_node(ctx, decl_node_0);
 	REQUIRE(eval_decl_0.has_value());
-	CHECK(intlib::detail::holds_cpp_type<void>(*eval_decl_0));
+
+	const auto& result_decl_0 = *eval_decl_0;
+	REQUIRE_EQ(result_decl_0.type, intlib::detail::type_string_cpp<void>);
+	REQUIRE_FALSE(result_decl_0.value.has_value());
 
 	CHECK_VALUED_VARIABLE("d_1", false, "u16", uint16_t, 1);
 	CHECK_VALUED_VARIABLE("d_2", false, "u16", uint16_t, 2);
@@ -201,12 +223,15 @@ TEST_CASE("let d_{1} , ... , d_{4}, a, b: u16 = 1, ..., 6; d_{1} , ... , d_{4}, 
 		ale::parser::rule_e::Parse_Assignation
 	);
 	REQUIRE(assignation_1.has_value());
-	auto assignation_node_1 = std::move(*assignation_1);
 
+	auto assignation_node_1 = std::move(*assignation_1);
 	const auto eval_ass_1 =
 		intlib::ast::interpret_node(ctx, assignation_node_1);
 	REQUIRE(eval_ass_1.has_value());
-	CHECK(intlib::detail::holds_cpp_type<void>(*eval_ass_1));
+
+	const auto& result_ass_1 = *eval_ass_1;
+	REQUIRE_EQ(result_ass_1.type, intlib::detail::type_string_cpp<void>);
+	REQUIRE_FALSE(result_ass_1.value.has_value());
 
 	CHECK_VALUED_VARIABLE("d_1", false, "u16", uint16_t, 5);
 	CHECK_VALUED_VARIABLE("d_2", false, "u16", uint16_t, 10);
@@ -220,12 +245,15 @@ TEST_CASE("let d_{1} , ... , d_{4}, a, b: u16 = 1, ..., 6; d_{1} , ... , d_{4}, 
 		ale::parser::rule_e::Parse_Assignation
 	);
 	REQUIRE(assignation_2.has_value());
-	auto assignation_node_2 = std::move(*assignation_2);
 
+	auto assignation_node_2 = std::move(*assignation_2);
 	const auto eval_ass_2 =
 		intlib::ast::interpret_node(ctx, assignation_node_2);
 	REQUIRE(eval_ass_2.has_value());
-	CHECK(intlib::detail::holds_cpp_type<void>(*eval_ass_2));
+
+	const auto& result_ass_2 = *eval_ass_2;
+	REQUIRE_EQ(result_ass_2.type, intlib::detail::type_string_cpp<void>);
+	REQUIRE_FALSE(result_ass_2.value.has_value());
 
 	CHECK_VALUED_VARIABLE("d_1", false, "u16", uint16_t, 21);
 	CHECK_VALUED_VARIABLE("d_2", false, "u16", uint16_t, 22);
@@ -250,11 +278,14 @@ TEST_CASE("let d_{1} , ... , d_{4}, a, b: u8 = 1, ..., 6; d_{1} , ... , d_{4}, b
 		ale::parser::rule_e::Parse_Declaration
 	);
 	REQUIRE(declaration_0.has_value());
-	auto decl_node_0 = std::move(*declaration_0);
 
+	auto decl_node_0 = std::move(*declaration_0);
 	const auto eval_decl_0 = intlib::ast::interpret_node(ctx, decl_node_0);
 	REQUIRE(eval_decl_0.has_value());
-	CHECK(intlib::detail::holds_cpp_type<void>(*eval_decl_0));
+
+	const auto& result_decl_0 = *eval_decl_0;
+	REQUIRE_EQ(result_decl_0.type, intlib::detail::type_string_cpp<void>);
+	REQUIRE_FALSE(result_decl_0.value.has_value());
 
 	CHECK_VALUED_VARIABLE("d_1", false, "u8", uint8_t, 1);
 	CHECK_VALUED_VARIABLE("d_2", false, "u8", uint8_t, 2);
@@ -268,12 +299,15 @@ TEST_CASE("let d_{1} , ... , d_{4}, a, b: u8 = 1, ..., 6; d_{1} , ... , d_{4}, b
 		ale::parser::rule_e::Parse_Assignation
 	);
 	REQUIRE(assignation_1.has_value());
-	auto assignation_node_1 = std::move(*assignation_1);
 
+	auto assignation_node_1 = std::move(*assignation_1);
 	const auto eval_ass_1 =
 		intlib::ast::interpret_node(ctx, assignation_node_1);
 	REQUIRE(eval_ass_1.has_value());
-	CHECK(intlib::detail::holds_cpp_type<void>(*eval_ass_1));
+
+	const auto& result_ass_1 = *eval_ass_1;
+	REQUIRE_EQ(result_ass_1.type, intlib::detail::type_string_cpp<void>);
+	REQUIRE_FALSE(result_ass_1.value.has_value());
 
 	CHECK_VALUED_VARIABLE("d_1", false, "u8", uint8_t, 5);
 	CHECK_VALUED_VARIABLE("d_2", false, "u8", uint8_t, 10);
@@ -287,12 +321,15 @@ TEST_CASE("let d_{1} , ... , d_{4}, a, b: u8 = 1, ..., 6; d_{1} , ... , d_{4}, b
 		ale::parser::rule_e::Parse_Assignation
 	);
 	REQUIRE(assignation_2.has_value());
-	auto assignation_node_2 = std::move(*assignation_2);
 
+	auto assignation_node_2 = std::move(*assignation_2);
 	const auto eval_ass_2 =
 		intlib::ast::interpret_node(ctx, assignation_node_2);
 	REQUIRE(eval_ass_2.has_value());
-	CHECK(intlib::detail::holds_cpp_type<void>(*eval_ass_2));
+
+	const auto& result_ass_2 = *eval_ass_2;
+	REQUIRE_EQ(result_ass_2.type, intlib::detail::type_string_cpp<void>);
+	REQUIRE_FALSE(result_ass_2.value.has_value());
 
 	CHECK_VALUED_VARIABLE("d_1", false, "u8", uint8_t, 21);
 	CHECK_VALUED_VARIABLE("d_2", false, "u8", uint8_t, 22);
@@ -317,11 +354,14 @@ TEST_CASE("let d_{1} , ... , d_{4}, a, b: i64 = -6, ..., -1; d_{1} , ... , d_{4}
 		ale::parser::rule_e::Parse_Declaration
 	);
 	REQUIRE(declaration_0.has_value());
-	auto decl_node_0 = std::move(*declaration_0);
 
+	auto decl_node_0 = std::move(*declaration_0);
 	const auto eval_decl_0 = intlib::ast::interpret_node(ctx, decl_node_0);
 	REQUIRE(eval_decl_0.has_value());
-	CHECK(intlib::detail::holds_cpp_type<void>(*eval_decl_0));
+
+	const auto& result_decl_0 = *eval_decl_0;
+	REQUIRE_EQ(result_decl_0.type, intlib::detail::type_string_cpp<void>);
+	REQUIRE_FALSE(result_decl_0.value.has_value());
 
 	CHECK_VALUED_VARIABLE("d_1", false, "i64", int64_t, -6);
 	CHECK_VALUED_VARIABLE("d_2", false, "i64", int64_t, -5);
@@ -335,12 +375,15 @@ TEST_CASE("let d_{1} , ... , d_{4}, a, b: i64 = -6, ..., -1; d_{1} , ... , d_{4}
 		ale::parser::rule_e::Parse_Assignation
 	);
 	REQUIRE(assignation_1.has_value());
-	auto assignation_node_1 = std::move(*assignation_1);
 
+	auto assignation_node_1 = std::move(*assignation_1);
 	const auto eval_ass_1 =
 		intlib::ast::interpret_node(ctx, assignation_node_1);
 	REQUIRE(eval_ass_1.has_value());
-	CHECK(intlib::detail::holds_cpp_type<void>(*eval_ass_1));
+
+	const auto& result_ass_1 = *eval_ass_1;
+	REQUIRE_EQ(result_ass_1.type, intlib::detail::type_string_cpp<void>);
+	REQUIRE_FALSE(result_ass_1.value.has_value());
 
 	CHECK_VALUED_VARIABLE("d_1", false, "i64", int64_t, -2);
 	CHECK_VALUED_VARIABLE("d_2", false, "i64", int64_t, -13);
@@ -354,12 +397,15 @@ TEST_CASE("let d_{1} , ... , d_{4}, a, b: i64 = -6, ..., -1; d_{1} , ... , d_{4}
 		ale::parser::rule_e::Parse_Assignation
 	);
 	REQUIRE(assignation_2.has_value());
-	auto assignation_node_2 = std::move(*assignation_2);
 
+	auto assignation_node_2 = std::move(*assignation_2);
 	const auto eval_ass_2 =
 		intlib::ast::interpret_node(ctx, assignation_node_2);
 	REQUIRE(eval_ass_2.has_value());
-	CHECK(intlib::detail::holds_cpp_type<void>(*eval_ass_2));
+
+	const auto& result_ass_2 = *eval_ass_2;
+	REQUIRE_EQ(result_ass_2.type, intlib::detail::type_string_cpp<void>);
+	REQUIRE_FALSE(result_ass_2.value.has_value());
 
 	CHECK_VALUED_VARIABLE("d_1", false, "i64", int64_t, -22);
 	CHECK_VALUED_VARIABLE("d_2", false, "i64", int64_t, -21);
@@ -384,11 +430,14 @@ TEST_CASE("let d_{1} , ... , d_{4}, a, b: i32 = -6, ..., -1; d_{1} , ... , d_{4}
 		ale::parser::rule_e::Parse_Declaration
 	);
 	REQUIRE(declaration_0.has_value());
-	auto decl_node_0 = std::move(*declaration_0);
 
+	auto decl_node_0 = std::move(*declaration_0);
 	const auto eval_decl_0 = intlib::ast::interpret_node(ctx, decl_node_0);
 	REQUIRE(eval_decl_0.has_value());
-	CHECK(intlib::detail::holds_cpp_type<void>(*eval_decl_0));
+
+	const auto& result_decl_0 = *eval_decl_0;
+	REQUIRE_EQ(result_decl_0.type, intlib::detail::type_string_cpp<void>);
+	REQUIRE_FALSE(result_decl_0.value.has_value());
 
 	CHECK_VALUED_VARIABLE("d_1", false, "i32", int32_t, -6);
 	CHECK_VALUED_VARIABLE("d_2", false, "i32", int32_t, -5);
@@ -402,12 +451,15 @@ TEST_CASE("let d_{1} , ... , d_{4}, a, b: i32 = -6, ..., -1; d_{1} , ... , d_{4}
 		ale::parser::rule_e::Parse_Assignation
 	);
 	REQUIRE(assignation_1.has_value());
-	auto assignation_node_1 = std::move(*assignation_1);
 
+	auto assignation_node_1 = std::move(*assignation_1);
 	const auto eval_ass_1 =
 		intlib::ast::interpret_node(ctx, assignation_node_1);
 	REQUIRE(eval_ass_1.has_value());
-	CHECK(intlib::detail::holds_cpp_type<void>(*eval_ass_1));
+
+	const auto& result_ass_1 = *eval_ass_1;
+	REQUIRE_EQ(result_ass_1.type, intlib::detail::type_string_cpp<void>);
+	REQUIRE_FALSE(result_ass_1.value.has_value());
 
 	CHECK_VALUED_VARIABLE("d_1", false, "i32", int32_t, -2);
 	CHECK_VALUED_VARIABLE("d_2", false, "i32", int32_t, -13);
@@ -421,12 +473,15 @@ TEST_CASE("let d_{1} , ... , d_{4}, a, b: i32 = -6, ..., -1; d_{1} , ... , d_{4}
 		ale::parser::rule_e::Parse_Assignation
 	);
 	REQUIRE(assignation_2.has_value());
-	auto assignation_node_2 = std::move(*assignation_2);
 
+	auto assignation_node_2 = std::move(*assignation_2);
 	const auto eval_ass_2 =
 		intlib::ast::interpret_node(ctx, assignation_node_2);
 	REQUIRE(eval_ass_2.has_value());
-	CHECK(intlib::detail::holds_cpp_type<void>(*eval_ass_2));
+
+	const auto& result_ass_2 = *eval_ass_2;
+	REQUIRE_EQ(result_ass_2.type, intlib::detail::type_string_cpp<void>);
+	REQUIRE_FALSE(result_ass_2.value.has_value());
 
 	CHECK_VALUED_VARIABLE("d_1", false, "i32", int32_t, -22);
 	CHECK_VALUED_VARIABLE("d_2", false, "i32", int32_t, -21);
@@ -451,11 +506,14 @@ TEST_CASE("let d_{1} , ... , d_{4}, a, b: i16 = -6, ..., -1; d_{1} , ... , d_{4}
 		ale::parser::rule_e::Parse_Declaration
 	);
 	REQUIRE(declaration_0.has_value());
-	auto decl_node_0 = std::move(*declaration_0);
 
+	auto decl_node_0 = std::move(*declaration_0);
 	const auto eval_decl_0 = intlib::ast::interpret_node(ctx, decl_node_0);
 	REQUIRE(eval_decl_0.has_value());
-	CHECK(intlib::detail::holds_cpp_type<void>(*eval_decl_0));
+
+	const auto& result_decl_0 = *eval_decl_0;
+	REQUIRE_EQ(result_decl_0.type, intlib::detail::type_string_cpp<void>);
+	REQUIRE_FALSE(result_decl_0.value.has_value());
 
 	CHECK_VALUED_VARIABLE("d_1", false, "i16", int16_t, -6);
 	CHECK_VALUED_VARIABLE("d_2", false, "i16", int16_t, -5);
@@ -469,12 +527,15 @@ TEST_CASE("let d_{1} , ... , d_{4}, a, b: i16 = -6, ..., -1; d_{1} , ... , d_{4}
 		ale::parser::rule_e::Parse_Assignation
 	);
 	REQUIRE(assignation_1.has_value());
-	auto assignation_node_1 = std::move(*assignation_1);
 
+	auto assignation_node_1 = std::move(*assignation_1);
 	const auto eval_ass_1 =
 		intlib::ast::interpret_node(ctx, assignation_node_1);
 	REQUIRE(eval_ass_1.has_value());
-	CHECK(intlib::detail::holds_cpp_type<void>(*eval_ass_1));
+
+	const auto& result_ass_1 = *eval_ass_1;
+	REQUIRE_EQ(result_ass_1.type, intlib::detail::type_string_cpp<void>);
+	REQUIRE_FALSE(result_ass_1.value.has_value());
 
 	CHECK_VALUED_VARIABLE("d_1", false, "i16", int16_t, -2);
 	CHECK_VALUED_VARIABLE("d_2", false, "i16", int16_t, -13);
@@ -488,12 +549,15 @@ TEST_CASE("let d_{1} , ... , d_{4}, a, b: i16 = -6, ..., -1; d_{1} , ... , d_{4}
 		ale::parser::rule_e::Parse_Assignation
 	);
 	REQUIRE(assignation_2.has_value());
-	auto assignation_node_2 = std::move(*assignation_2);
 
+	auto assignation_node_2 = std::move(*assignation_2);
 	const auto eval_ass_2 =
 		intlib::ast::interpret_node(ctx, assignation_node_2);
 	REQUIRE(eval_ass_2.has_value());
-	CHECK(intlib::detail::holds_cpp_type<void>(*eval_ass_2));
+
+	const auto& result_ass_2 = *eval_ass_2;
+	REQUIRE_EQ(result_ass_2.type, intlib::detail::type_string_cpp<void>);
+	REQUIRE_FALSE(result_ass_2.value.has_value());
 
 	CHECK_VALUED_VARIABLE("d_1", false, "i16", int16_t, -22);
 	CHECK_VALUED_VARIABLE("d_2", false, "i16", int16_t, -21);
@@ -518,11 +582,14 @@ TEST_CASE("let d_{1} , ... , d_{4}, a, b: i8 = -6, ..., -1; d_{1} , ... , d_{4},
 		ale::parser::rule_e::Parse_Declaration
 	);
 	REQUIRE(declaration_0.has_value());
-	auto decl_node_0 = std::move(*declaration_0);
 
+	auto decl_node_0 = std::move(*declaration_0);
 	const auto eval_decl_0 = intlib::ast::interpret_node(ctx, decl_node_0);
 	REQUIRE(eval_decl_0.has_value());
-	CHECK(intlib::detail::holds_cpp_type<void>(*eval_decl_0));
+
+	const auto& result_decl_0 = *eval_decl_0;
+	REQUIRE_EQ(result_decl_0.type, intlib::detail::type_string_cpp<void>);
+	REQUIRE_FALSE(result_decl_0.value.has_value());
 
 	CHECK_VALUED_VARIABLE("d_1", false, "i8", int8_t, -6);
 	CHECK_VALUED_VARIABLE("d_2", false, "i8", int8_t, -5);
@@ -536,12 +603,15 @@ TEST_CASE("let d_{1} , ... , d_{4}, a, b: i8 = -6, ..., -1; d_{1} , ... , d_{4},
 		ale::parser::rule_e::Parse_Assignation
 	);
 	REQUIRE(assignation_1.has_value());
-	auto assignation_node_1 = std::move(*assignation_1);
 
+	auto assignation_node_1 = std::move(*assignation_1);
 	const auto eval_ass_1 =
 		intlib::ast::interpret_node(ctx, assignation_node_1);
 	REQUIRE(eval_ass_1.has_value());
-	CHECK(intlib::detail::holds_cpp_type<void>(*eval_ass_1));
+
+	const auto& result_ass_1 = *eval_ass_1;
+	REQUIRE_EQ(result_ass_1.type, intlib::detail::type_string_cpp<void>);
+	REQUIRE_FALSE(result_ass_1.value.has_value());
 
 	CHECK_VALUED_VARIABLE("d_1", false, "i8", int8_t, -2);
 	CHECK_VALUED_VARIABLE("d_2", false, "i8", int8_t, -13);
@@ -555,12 +625,15 @@ TEST_CASE("let d_{1} , ... , d_{4}, a, b: i8 = -6, ..., -1; d_{1} , ... , d_{4},
 		ale::parser::rule_e::Parse_Assignation
 	);
 	REQUIRE(assignation_2.has_value());
-	auto assignation_node_2 = std::move(*assignation_2);
 
+	auto assignation_node_2 = std::move(*assignation_2);
 	const auto eval_ass_2 =
 		intlib::ast::interpret_node(ctx, assignation_node_2);
 	REQUIRE(eval_ass_2.has_value());
-	CHECK(intlib::detail::holds_cpp_type<void>(*eval_ass_2));
+
+	const auto& result_ass_2 = *eval_ass_2;
+	REQUIRE_EQ(result_ass_2.type, intlib::detail::type_string_cpp<void>);
+	REQUIRE_FALSE(result_ass_2.value.has_value());
 
 	CHECK_VALUED_VARIABLE("d_1", false, "i8", int8_t, -22);
 	CHECK_VALUED_VARIABLE("d_2", false, "i8", int8_t, -21);
@@ -585,11 +658,14 @@ TEST_CASE("let d_{1} , ... , d_{4}, c_{1}, k_{3}: u64 = 1, ..., 6; d_{1} , ... ,
 		ale::parser::rule_e::Parse_Declaration
 	);
 	REQUIRE(declaration_0.has_value());
-	auto decl_node_0 = std::move(*declaration_0);
 
+	auto decl_node_0 = std::move(*declaration_0);
 	const auto eval_decl_0 = intlib::ast::interpret_node(ctx, decl_node_0);
 	REQUIRE(eval_decl_0.has_value());
-	CHECK(intlib::detail::holds_cpp_type<void>(*eval_decl_0));
+
+	const auto& result_decl_0 = *eval_decl_0;
+	REQUIRE_EQ(result_decl_0.type, intlib::detail::type_string_cpp<void>);
+	REQUIRE_FALSE(result_decl_0.value.has_value());
 
 	CHECK_VALUED_VARIABLE("d_1", false, "u64", uint64_t, 1);
 	CHECK_VALUED_VARIABLE("d_2", false, "u64", uint64_t, 2);
@@ -603,12 +679,15 @@ TEST_CASE("let d_{1} , ... , d_{4}, c_{1}, k_{3}: u64 = 1, ..., 6; d_{1} , ... ,
 		ale::parser::rule_e::Parse_Assignation
 	);
 	REQUIRE(assignation_1.has_value());
-	auto assignation_node_1 = std::move(*assignation_1);
 
+	auto assignation_node_1 = std::move(*assignation_1);
 	const auto eval_ass_1 =
 		intlib::ast::interpret_node(ctx, assignation_node_1);
 	REQUIRE(eval_ass_1.has_value());
-	CHECK(intlib::detail::holds_cpp_type<void>(*eval_ass_1));
+
+	const auto& result_ass_1 = *eval_ass_1;
+	REQUIRE_EQ(result_ass_1.type, intlib::detail::type_string_cpp<void>);
+	REQUIRE_FALSE(result_ass_1.value.has_value());
 
 	CHECK_VALUED_VARIABLE("d_1", false, "u64", uint64_t, 5);
 	CHECK_VALUED_VARIABLE("d_2", false, "u64", uint64_t, 10);
@@ -622,12 +701,15 @@ TEST_CASE("let d_{1} , ... , d_{4}, c_{1}, k_{3}: u64 = 1, ..., 6; d_{1} , ... ,
 		ale::parser::rule_e::Parse_Assignation
 	);
 	REQUIRE(assignation_2.has_value());
-	auto assignation_node_2 = std::move(*assignation_2);
 
+	auto assignation_node_2 = std::move(*assignation_2);
 	const auto eval_ass_2 =
 		intlib::ast::interpret_node(ctx, assignation_node_2);
 	REQUIRE(eval_ass_2.has_value());
-	CHECK(intlib::detail::holds_cpp_type<void>(*eval_ass_2));
+
+	const auto& result_ass_2 = *eval_ass_2;
+	REQUIRE_EQ(result_ass_2.type, intlib::detail::type_string_cpp<void>);
+	REQUIRE_FALSE(result_ass_2.value.has_value());
 
 	CHECK_VALUED_VARIABLE("d_1", false, "u64", uint64_t, 21);
 	CHECK_VALUED_VARIABLE("d_2", false, "u64", uint64_t, 22);
@@ -652,11 +734,14 @@ TEST_CASE("let d_{1} , ... , d_{4}, c_{1}, k_{3}: u32 = 1, ..., 6; d_{1} , ... ,
 		ale::parser::rule_e::Parse_Declaration
 	);
 	REQUIRE(declaration_0.has_value());
-	auto decl_node_0 = std::move(*declaration_0);
 
+	auto decl_node_0 = std::move(*declaration_0);
 	const auto eval_decl_0 = intlib::ast::interpret_node(ctx, decl_node_0);
 	REQUIRE(eval_decl_0.has_value());
-	CHECK(intlib::detail::holds_cpp_type<void>(*eval_decl_0));
+
+	const auto& result_decl_0 = *eval_decl_0;
+	REQUIRE_EQ(result_decl_0.type, intlib::detail::type_string_cpp<void>);
+	REQUIRE_FALSE(result_decl_0.value.has_value());
 
 	CHECK_VALUED_VARIABLE("d_1", false, "u32", uint32_t, 1);
 	CHECK_VALUED_VARIABLE("d_2", false, "u32", uint32_t, 2);
@@ -670,12 +755,15 @@ TEST_CASE("let d_{1} , ... , d_{4}, c_{1}, k_{3}: u32 = 1, ..., 6; d_{1} , ... ,
 		ale::parser::rule_e::Parse_Assignation
 	);
 	REQUIRE(assignation_1.has_value());
-	auto assignation_node_1 = std::move(*assignation_1);
 
+	auto assignation_node_1 = std::move(*assignation_1);
 	const auto eval_ass_1 =
 		intlib::ast::interpret_node(ctx, assignation_node_1);
 	REQUIRE(eval_ass_1.has_value());
-	CHECK(intlib::detail::holds_cpp_type<void>(*eval_ass_1));
+
+	const auto& result_ass_1 = *eval_ass_1;
+	REQUIRE_EQ(result_ass_1.type, intlib::detail::type_string_cpp<void>);
+	REQUIRE_FALSE(result_ass_1.value.has_value());
 
 	CHECK_VALUED_VARIABLE("d_1", false, "u32", uint32_t, 5);
 	CHECK_VALUED_VARIABLE("d_2", false, "u32", uint32_t, 10);
@@ -689,12 +777,15 @@ TEST_CASE("let d_{1} , ... , d_{4}, c_{1}, k_{3}: u32 = 1, ..., 6; d_{1} , ... ,
 		ale::parser::rule_e::Parse_Assignation
 	);
 	REQUIRE(assignation_2.has_value());
-	auto assignation_node_2 = std::move(*assignation_2);
 
+	auto assignation_node_2 = std::move(*assignation_2);
 	const auto eval_ass_2 =
 		intlib::ast::interpret_node(ctx, assignation_node_2);
 	REQUIRE(eval_ass_2.has_value());
-	CHECK(intlib::detail::holds_cpp_type<void>(*eval_ass_2));
+
+	const auto& result_ass_2 = *eval_ass_2;
+	REQUIRE_EQ(result_ass_2.type, intlib::detail::type_string_cpp<void>);
+	REQUIRE_FALSE(result_ass_2.value.has_value());
 
 	CHECK_VALUED_VARIABLE("d_1", false, "u32", uint32_t, 21);
 	CHECK_VALUED_VARIABLE("d_2", false, "u32", uint32_t, 22);
@@ -719,11 +810,14 @@ TEST_CASE("let d_{1} , ... , d_{4}, c_{1}, k_{3}: u16 = 1, ..., 6; d_{1} , ... ,
 		ale::parser::rule_e::Parse_Declaration
 	);
 	REQUIRE(declaration_0.has_value());
-	auto decl_node_0 = std::move(*declaration_0);
 
+	auto decl_node_0 = std::move(*declaration_0);
 	const auto eval_decl_0 = intlib::ast::interpret_node(ctx, decl_node_0);
 	REQUIRE(eval_decl_0.has_value());
-	CHECK(intlib::detail::holds_cpp_type<void>(*eval_decl_0));
+
+	const auto& result_decl_0 = *eval_decl_0;
+	REQUIRE_EQ(result_decl_0.type, intlib::detail::type_string_cpp<void>);
+	REQUIRE_FALSE(result_decl_0.value.has_value());
 
 	CHECK_VALUED_VARIABLE("d_1", false, "u16", uint16_t, 1);
 	CHECK_VALUED_VARIABLE("d_2", false, "u16", uint16_t, 2);
@@ -737,12 +831,15 @@ TEST_CASE("let d_{1} , ... , d_{4}, c_{1}, k_{3}: u16 = 1, ..., 6; d_{1} , ... ,
 		ale::parser::rule_e::Parse_Assignation
 	);
 	REQUIRE(assignation_1.has_value());
-	auto assignation_node_1 = std::move(*assignation_1);
 
+	auto assignation_node_1 = std::move(*assignation_1);
 	const auto eval_ass_1 =
 		intlib::ast::interpret_node(ctx, assignation_node_1);
 	REQUIRE(eval_ass_1.has_value());
-	CHECK(intlib::detail::holds_cpp_type<void>(*eval_ass_1));
+
+	const auto& result_ass_1 = *eval_ass_1;
+	REQUIRE_EQ(result_ass_1.type, intlib::detail::type_string_cpp<void>);
+	REQUIRE_FALSE(result_ass_1.value.has_value());
 
 	CHECK_VALUED_VARIABLE("d_1", false, "u16", uint16_t, 5);
 	CHECK_VALUED_VARIABLE("d_2", false, "u16", uint16_t, 10);
@@ -756,12 +853,15 @@ TEST_CASE("let d_{1} , ... , d_{4}, c_{1}, k_{3}: u16 = 1, ..., 6; d_{1} , ... ,
 		ale::parser::rule_e::Parse_Assignation
 	);
 	REQUIRE(assignation_2.has_value());
-	auto assignation_node_2 = std::move(*assignation_2);
 
+	auto assignation_node_2 = std::move(*assignation_2);
 	const auto eval_ass_2 =
 		intlib::ast::interpret_node(ctx, assignation_node_2);
 	REQUIRE(eval_ass_2.has_value());
-	CHECK(intlib::detail::holds_cpp_type<void>(*eval_ass_2));
+
+	const auto& result_ass_2 = *eval_ass_2;
+	REQUIRE_EQ(result_ass_2.type, intlib::detail::type_string_cpp<void>);
+	REQUIRE_FALSE(result_ass_2.value.has_value());
 
 	CHECK_VALUED_VARIABLE("d_1", false, "u16", uint16_t, 21);
 	CHECK_VALUED_VARIABLE("d_2", false, "u16", uint16_t, 22);
@@ -786,11 +886,14 @@ TEST_CASE("let d_{1} , ... , d_{4}, c_{1}, k_{3}: u8 = 1, ..., 6; d_{1} , ... , 
 		ale::parser::rule_e::Parse_Declaration
 	);
 	REQUIRE(declaration_0.has_value());
-	auto decl_node_0 = std::move(*declaration_0);
 
+	auto decl_node_0 = std::move(*declaration_0);
 	const auto eval_decl_0 = intlib::ast::interpret_node(ctx, decl_node_0);
 	REQUIRE(eval_decl_0.has_value());
-	CHECK(intlib::detail::holds_cpp_type<void>(*eval_decl_0));
+
+	const auto& result_decl_0 = *eval_decl_0;
+	REQUIRE_EQ(result_decl_0.type, intlib::detail::type_string_cpp<void>);
+	REQUIRE_FALSE(result_decl_0.value.has_value());
 
 	CHECK_VALUED_VARIABLE("d_1", false, "u8", uint8_t, 1);
 	CHECK_VALUED_VARIABLE("d_2", false, "u8", uint8_t, 2);
@@ -804,12 +907,15 @@ TEST_CASE("let d_{1} , ... , d_{4}, c_{1}, k_{3}: u8 = 1, ..., 6; d_{1} , ... , 
 		ale::parser::rule_e::Parse_Assignation
 	);
 	REQUIRE(assignation_1.has_value());
-	auto assignation_node_1 = std::move(*assignation_1);
 
+	auto assignation_node_1 = std::move(*assignation_1);
 	const auto eval_ass_1 =
 		intlib::ast::interpret_node(ctx, assignation_node_1);
 	REQUIRE(eval_ass_1.has_value());
-	CHECK(intlib::detail::holds_cpp_type<void>(*eval_ass_1));
+
+	const auto& result_ass_1 = *eval_ass_1;
+	REQUIRE_EQ(result_ass_1.type, intlib::detail::type_string_cpp<void>);
+	REQUIRE_FALSE(result_ass_1.value.has_value());
 
 	CHECK_VALUED_VARIABLE("d_1", false, "u8", uint8_t, 5);
 	CHECK_VALUED_VARIABLE("d_2", false, "u8", uint8_t, 10);
@@ -823,12 +929,15 @@ TEST_CASE("let d_{1} , ... , d_{4}, c_{1}, k_{3}: u8 = 1, ..., 6; d_{1} , ... , 
 		ale::parser::rule_e::Parse_Assignation
 	);
 	REQUIRE(assignation_2.has_value());
-	auto assignation_node_2 = std::move(*assignation_2);
 
+	auto assignation_node_2 = std::move(*assignation_2);
 	const auto eval_ass_2 =
 		intlib::ast::interpret_node(ctx, assignation_node_2);
 	REQUIRE(eval_ass_2.has_value());
-	CHECK(intlib::detail::holds_cpp_type<void>(*eval_ass_2));
+
+	const auto& result_ass_2 = *eval_ass_2;
+	REQUIRE_EQ(result_ass_2.type, intlib::detail::type_string_cpp<void>);
+	REQUIRE_FALSE(result_ass_2.value.has_value());
 
 	CHECK_VALUED_VARIABLE("d_1", false, "u8", uint8_t, 21);
 	CHECK_VALUED_VARIABLE("d_2", false, "u8", uint8_t, 22);
@@ -853,11 +962,14 @@ TEST_CASE("let d_{1} , ... , d_{4}, c_{1}, k_{3}: i64 = -6, ..., -1; d_{1} , ...
 		ale::parser::rule_e::Parse_Declaration
 	);
 	REQUIRE(declaration_0.has_value());
-	auto decl_node_0 = std::move(*declaration_0);
 
+	auto decl_node_0 = std::move(*declaration_0);
 	const auto eval_decl_0 = intlib::ast::interpret_node(ctx, decl_node_0);
 	REQUIRE(eval_decl_0.has_value());
-	CHECK(intlib::detail::holds_cpp_type<void>(*eval_decl_0));
+
+	const auto& result_decl_0 = *eval_decl_0;
+	REQUIRE_EQ(result_decl_0.type, intlib::detail::type_string_cpp<void>);
+	REQUIRE_FALSE(result_decl_0.value.has_value());
 
 	CHECK_VALUED_VARIABLE("d_1", false, "i64", int64_t, -6);
 	CHECK_VALUED_VARIABLE("d_2", false, "i64", int64_t, -5);
@@ -871,12 +983,15 @@ TEST_CASE("let d_{1} , ... , d_{4}, c_{1}, k_{3}: i64 = -6, ..., -1; d_{1} , ...
 		ale::parser::rule_e::Parse_Assignation
 	);
 	REQUIRE(assignation_1.has_value());
-	auto assignation_node_1 = std::move(*assignation_1);
 
+	auto assignation_node_1 = std::move(*assignation_1);
 	const auto eval_ass_1 =
 		intlib::ast::interpret_node(ctx, assignation_node_1);
 	REQUIRE(eval_ass_1.has_value());
-	CHECK(intlib::detail::holds_cpp_type<void>(*eval_ass_1));
+
+	const auto& result_ass_1 = *eval_ass_1;
+	REQUIRE_EQ(result_ass_1.type, intlib::detail::type_string_cpp<void>);
+	REQUIRE_FALSE(result_ass_1.value.has_value());
 
 	CHECK_VALUED_VARIABLE("d_1", false, "i64", int64_t, -2);
 	CHECK_VALUED_VARIABLE("d_2", false, "i64", int64_t, -13);
@@ -890,12 +1005,15 @@ TEST_CASE("let d_{1} , ... , d_{4}, c_{1}, k_{3}: i64 = -6, ..., -1; d_{1} , ...
 		ale::parser::rule_e::Parse_Assignation
 	);
 	REQUIRE(assignation_2.has_value());
-	auto assignation_node_2 = std::move(*assignation_2);
 
+	auto assignation_node_2 = std::move(*assignation_2);
 	const auto eval_ass_2 =
 		intlib::ast::interpret_node(ctx, assignation_node_2);
 	REQUIRE(eval_ass_2.has_value());
-	CHECK(intlib::detail::holds_cpp_type<void>(*eval_ass_2));
+
+	const auto& result_ass_2 = *eval_ass_2;
+	REQUIRE_EQ(result_ass_2.type, intlib::detail::type_string_cpp<void>);
+	REQUIRE_FALSE(result_ass_2.value.has_value());
 
 	CHECK_VALUED_VARIABLE("d_1", false, "i64", int64_t, -22);
 	CHECK_VALUED_VARIABLE("d_2", false, "i64", int64_t, -21);
@@ -920,11 +1038,14 @@ TEST_CASE("let d_{1} , ... , d_{4}, c_{1}, k_{3}: i32 = -6, ..., -1; d_{1} , ...
 		ale::parser::rule_e::Parse_Declaration
 	);
 	REQUIRE(declaration_0.has_value());
-	auto decl_node_0 = std::move(*declaration_0);
 
+	auto decl_node_0 = std::move(*declaration_0);
 	const auto eval_decl_0 = intlib::ast::interpret_node(ctx, decl_node_0);
 	REQUIRE(eval_decl_0.has_value());
-	CHECK(intlib::detail::holds_cpp_type<void>(*eval_decl_0));
+
+	const auto& result_decl_0 = *eval_decl_0;
+	REQUIRE_EQ(result_decl_0.type, intlib::detail::type_string_cpp<void>);
+	REQUIRE_FALSE(result_decl_0.value.has_value());
 
 	CHECK_VALUED_VARIABLE("d_1", false, "i32", int32_t, -6);
 	CHECK_VALUED_VARIABLE("d_2", false, "i32", int32_t, -5);
@@ -938,12 +1059,15 @@ TEST_CASE("let d_{1} , ... , d_{4}, c_{1}, k_{3}: i32 = -6, ..., -1; d_{1} , ...
 		ale::parser::rule_e::Parse_Assignation
 	);
 	REQUIRE(assignation_1.has_value());
-	auto assignation_node_1 = std::move(*assignation_1);
 
+	auto assignation_node_1 = std::move(*assignation_1);
 	const auto eval_ass_1 =
 		intlib::ast::interpret_node(ctx, assignation_node_1);
 	REQUIRE(eval_ass_1.has_value());
-	CHECK(intlib::detail::holds_cpp_type<void>(*eval_ass_1));
+
+	const auto& result_ass_1 = *eval_ass_1;
+	REQUIRE_EQ(result_ass_1.type, intlib::detail::type_string_cpp<void>);
+	REQUIRE_FALSE(result_ass_1.value.has_value());
 
 	CHECK_VALUED_VARIABLE("d_1", false, "i32", int32_t, -2);
 	CHECK_VALUED_VARIABLE("d_2", false, "i32", int32_t, -13);
@@ -957,12 +1081,15 @@ TEST_CASE("let d_{1} , ... , d_{4}, c_{1}, k_{3}: i32 = -6, ..., -1; d_{1} , ...
 		ale::parser::rule_e::Parse_Assignation
 	);
 	REQUIRE(assignation_2.has_value());
-	auto assignation_node_2 = std::move(*assignation_2);
 
+	auto assignation_node_2 = std::move(*assignation_2);
 	const auto eval_ass_2 =
 		intlib::ast::interpret_node(ctx, assignation_node_2);
 	REQUIRE(eval_ass_2.has_value());
-	CHECK(intlib::detail::holds_cpp_type<void>(*eval_ass_2));
+
+	const auto& result_ass_2 = *eval_ass_2;
+	REQUIRE_EQ(result_ass_2.type, intlib::detail::type_string_cpp<void>);
+	REQUIRE_FALSE(result_ass_2.value.has_value());
 
 	CHECK_VALUED_VARIABLE("d_1", false, "i32", int32_t, -22);
 	CHECK_VALUED_VARIABLE("d_2", false, "i32", int32_t, -21);
@@ -987,11 +1114,14 @@ TEST_CASE("let d_{1} , ... , d_{4}, c_{1}, k_{3}: i16 = -6, ..., -1; d_{1} , ...
 		ale::parser::rule_e::Parse_Declaration
 	);
 	REQUIRE(declaration_0.has_value());
-	auto decl_node_0 = std::move(*declaration_0);
 
+	auto decl_node_0 = std::move(*declaration_0);
 	const auto eval_decl_0 = intlib::ast::interpret_node(ctx, decl_node_0);
 	REQUIRE(eval_decl_0.has_value());
-	CHECK(intlib::detail::holds_cpp_type<void>(*eval_decl_0));
+
+	const auto& result_decl_0 = *eval_decl_0;
+	REQUIRE_EQ(result_decl_0.type, intlib::detail::type_string_cpp<void>);
+	REQUIRE_FALSE(result_decl_0.value.has_value());
 
 	CHECK_VALUED_VARIABLE("d_1", false, "i16", int16_t, -6);
 	CHECK_VALUED_VARIABLE("d_2", false, "i16", int16_t, -5);
@@ -1005,12 +1135,15 @@ TEST_CASE("let d_{1} , ... , d_{4}, c_{1}, k_{3}: i16 = -6, ..., -1; d_{1} , ...
 		ale::parser::rule_e::Parse_Assignation
 	);
 	REQUIRE(assignation_1.has_value());
-	auto assignation_node_1 = std::move(*assignation_1);
 
+	auto assignation_node_1 = std::move(*assignation_1);
 	const auto eval_ass_1 =
 		intlib::ast::interpret_node(ctx, assignation_node_1);
 	REQUIRE(eval_ass_1.has_value());
-	CHECK(intlib::detail::holds_cpp_type<void>(*eval_ass_1));
+
+	const auto& result_ass_1 = *eval_ass_1;
+	REQUIRE_EQ(result_ass_1.type, intlib::detail::type_string_cpp<void>);
+	REQUIRE_FALSE(result_ass_1.value.has_value());
 
 	CHECK_VALUED_VARIABLE("d_1", false, "i16", int16_t, -2);
 	CHECK_VALUED_VARIABLE("d_2", false, "i16", int16_t, -13);
@@ -1024,12 +1157,15 @@ TEST_CASE("let d_{1} , ... , d_{4}, c_{1}, k_{3}: i16 = -6, ..., -1; d_{1} , ...
 		ale::parser::rule_e::Parse_Assignation
 	);
 	REQUIRE(assignation_2.has_value());
-	auto assignation_node_2 = std::move(*assignation_2);
 
+	auto assignation_node_2 = std::move(*assignation_2);
 	const auto eval_ass_2 =
 		intlib::ast::interpret_node(ctx, assignation_node_2);
 	REQUIRE(eval_ass_2.has_value());
-	CHECK(intlib::detail::holds_cpp_type<void>(*eval_ass_2));
+
+	const auto& result_ass_2 = *eval_ass_2;
+	REQUIRE_EQ(result_ass_2.type, intlib::detail::type_string_cpp<void>);
+	REQUIRE_FALSE(result_ass_2.value.has_value());
 
 	CHECK_VALUED_VARIABLE("d_1", false, "i16", int16_t, -22);
 	CHECK_VALUED_VARIABLE("d_2", false, "i16", int16_t, -21);
@@ -1054,11 +1190,14 @@ TEST_CASE("let d_{1} , ... , d_{4}, c_{1}, k_{3}: i8 = -6, ..., -1; d_{1} , ... 
 		ale::parser::rule_e::Parse_Declaration
 	);
 	REQUIRE(declaration_0.has_value());
-	auto decl_node_0 = std::move(*declaration_0);
 
+	auto decl_node_0 = std::move(*declaration_0);
 	const auto eval_decl_0 = intlib::ast::interpret_node(ctx, decl_node_0);
 	REQUIRE(eval_decl_0.has_value());
-	CHECK(intlib::detail::holds_cpp_type<void>(*eval_decl_0));
+
+	const auto& result_decl_0 = *eval_decl_0;
+	REQUIRE_EQ(result_decl_0.type, intlib::detail::type_string_cpp<void>);
+	REQUIRE_FALSE(result_decl_0.value.has_value());
 
 	CHECK_VALUED_VARIABLE("d_1", false, "i8", int8_t, -6);
 	CHECK_VALUED_VARIABLE("d_2", false, "i8", int8_t, -5);
@@ -1072,12 +1211,15 @@ TEST_CASE("let d_{1} , ... , d_{4}, c_{1}, k_{3}: i8 = -6, ..., -1; d_{1} , ... 
 		ale::parser::rule_e::Parse_Assignation
 	);
 	REQUIRE(assignation_1.has_value());
-	auto assignation_node_1 = std::move(*assignation_1);
 
+	auto assignation_node_1 = std::move(*assignation_1);
 	const auto eval_ass_1 =
 		intlib::ast::interpret_node(ctx, assignation_node_1);
 	REQUIRE(eval_ass_1.has_value());
-	CHECK(intlib::detail::holds_cpp_type<void>(*eval_ass_1));
+
+	const auto& result_ass_1 = *eval_ass_1;
+	REQUIRE_EQ(result_ass_1.type, intlib::detail::type_string_cpp<void>);
+	REQUIRE_FALSE(result_ass_1.value.has_value());
 
 	CHECK_VALUED_VARIABLE("d_1", false, "i8", int8_t, -2);
 	CHECK_VALUED_VARIABLE("d_2", false, "i8", int8_t, -13);
@@ -1091,12 +1233,15 @@ TEST_CASE("let d_{1} , ... , d_{4}, c_{1}, k_{3}: i8 = -6, ..., -1; d_{1} , ... 
 		ale::parser::rule_e::Parse_Assignation
 	);
 	REQUIRE(assignation_2.has_value());
-	auto assignation_node_2 = std::move(*assignation_2);
 
+	auto assignation_node_2 = std::move(*assignation_2);
 	const auto eval_ass_2 =
 		intlib::ast::interpret_node(ctx, assignation_node_2);
 	REQUIRE(eval_ass_2.has_value());
-	CHECK(intlib::detail::holds_cpp_type<void>(*eval_ass_2));
+
+	const auto& result_ass_2 = *eval_ass_2;
+	REQUIRE_EQ(result_ass_2.type, intlib::detail::type_string_cpp<void>);
+	REQUIRE_FALSE(result_ass_2.value.has_value());
 
 	CHECK_VALUED_VARIABLE("d_1", false, "i8", int8_t, -22);
 	CHECK_VALUED_VARIABLE("d_2", false, "i8", int8_t, -21);
