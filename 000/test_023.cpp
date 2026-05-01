@@ -31,7 +31,8 @@
  *
  ********************************************************************/
 
-#include <intlib/detail/any_type.hpp>
+#include <intlib/detail/type_string_cpp.hpp>
+#include <intlib/detail/type_string_ale.hpp>
 #include "lib/utils.hpp"
 
 // clang-format off
@@ -42,12 +43,12 @@ TEST_CASE("10 - 2 ^ 3")
 		ale::parser::rule_e::Parse_Expression_Arithmetic
 	);
 
-	const auto res = intlib::ast::interpret_node(ctx, n);
-	CHECK(res);
+	const auto res_w = intlib::ast::interpret_node(ctx, n);
+	REQUIRE(res_w);
 
-	const auto& value = *res;
-	REQUIRE(intlib::detail::holds_cpp_type<std::float64_t>(value));
-	CHECK_EQ(2.0, std::any_cast<std::float64_t>(value));
+	const intlib::ast::EvaluationResult& res = *res_w;
+	REQUIRE_EQ(res.type, intlib::detail::type_string_cpp<std::float64_t>);
+	CHECK_EQ(2.0, std::any_cast<std::float64_t>(res.value));
 }
 
 // clang-format off
@@ -58,12 +59,12 @@ TEST_CASE("5 ^ 2 - 3")
 		ale::parser::rule_e::Parse_Expression_Arithmetic
 	);
 
-	const auto res = intlib::ast::interpret_node(ctx, n);
-	CHECK(res);
+	const auto res_w = intlib::ast::interpret_node(ctx, n);
+	REQUIRE(res_w);
 
-	const auto& value = *res;
-	REQUIRE(intlib::detail::holds_cpp_type<std::float64_t>(value));
-	CHECK_EQ(22.0, std::any_cast<std::float64_t>(value));
+	const intlib::ast::EvaluationResult& res = *res_w;
+	REQUIRE_EQ(res.type, intlib::detail::type_string_cpp<std::float64_t>);
+	CHECK_EQ(22.0, std::any_cast<std::float64_t>(res.value));
 }
 
 // clang-format off
@@ -74,12 +75,12 @@ TEST_CASE("2 ^ 4 - 1")
 		ale::parser::rule_e::Parse_Expression_Arithmetic
 	);
 
-	const auto res = intlib::ast::interpret_node(ctx, n);
-	CHECK(res);
+	const auto res_w = intlib::ast::interpret_node(ctx, n);
+	REQUIRE(res_w);
 
-	const auto& value = *res;
-	REQUIRE(intlib::detail::holds_cpp_type<std::float64_t>(value));
-	CHECK_EQ(15.0, std::any_cast<std::float64_t>(value));
+	const intlib::ast::EvaluationResult& res = *res_w;
+	REQUIRE_EQ(res.type, intlib::detail::type_string_cpp<std::float64_t>);
+	CHECK_EQ(15.0, std::any_cast<std::float64_t>(res.value));
 }
 
 // clang-format off
@@ -90,12 +91,12 @@ TEST_CASE("(3 ^ 2) - 1")
 		ale::parser::rule_e::Parse_Expression_Arithmetic
 	);
 
-	const auto res = intlib::ast::interpret_node(ctx, n);
-	CHECK(res);
+	const auto res_w = intlib::ast::interpret_node(ctx, n);
+	REQUIRE(res_w);
 
-	const auto& value = *res;
-	REQUIRE(intlib::detail::holds_cpp_type<std::float64_t>(value));
-	CHECK_EQ(8.0, std::any_cast<std::float64_t>(value));
+	const intlib::ast::EvaluationResult& res = *res_w;
+	REQUIRE_EQ(res.type, intlib::detail::type_string_cpp<std::float64_t>);
+	CHECK_EQ(8.0, std::any_cast<std::float64_t>(res.value));
 }
 
 // clang-format off
@@ -106,12 +107,12 @@ TEST_CASE("10 - (1 ^ 3)")
 		ale::parser::rule_e::Parse_Expression_Arithmetic
 	);
 
-	const auto res = intlib::ast::interpret_node(ctx, n);
-	CHECK(res);
+	const auto res_w = intlib::ast::interpret_node(ctx, n);
+	REQUIRE(res_w);
 
-	const auto& value = *res;
-	REQUIRE(intlib::detail::holds_cpp_type<std::float64_t>(value));
-	CHECK_EQ(9.0, std::any_cast<std::float64_t>(value));
+	const intlib::ast::EvaluationResult& res = *res_w;
+	REQUIRE_EQ(res.type, intlib::detail::type_string_cpp<std::float64_t>);
+	CHECK_EQ(9.0, std::any_cast<std::float64_t>(res.value));
 }
 
 // clang-format off
@@ -122,12 +123,12 @@ TEST_CASE("(2 ^ (1 + 2)) - 1")
 		ale::parser::rule_e::Parse_Expression_Arithmetic
 	);
 
-	const auto res = intlib::ast::interpret_node(ctx, n);
-	CHECK(res);
+	const auto res_w = intlib::ast::interpret_node(ctx, n);
+	REQUIRE(res_w);
 
-	const auto& value = *res;
-	REQUIRE(intlib::detail::holds_cpp_type<std::float64_t>(value));
-	CHECK_EQ(7.0, std::any_cast<std::float64_t>(value));
+	const intlib::ast::EvaluationResult& res = *res_w;
+	REQUIRE_EQ(res.type, intlib::detail::type_string_cpp<std::float64_t>);
+	CHECK_EQ(7.0, std::any_cast<std::float64_t>(res.value));
 }
 
 // clang-format off
@@ -138,12 +139,12 @@ TEST_CASE("(4 ^ 2) - (1)")
 		ale::parser::rule_e::Parse_Expression_Arithmetic
 	);
 
-	const auto res = intlib::ast::interpret_node(ctx, n);
-	CHECK(res);
+	const auto res_w = intlib::ast::interpret_node(ctx, n);
+	REQUIRE(res_w);
 
-	const auto& value = *res;
-	REQUIRE(intlib::detail::holds_cpp_type<std::float64_t>(value));
-	CHECK_EQ(15.0, std::any_cast<std::float64_t>(value));
+	const intlib::ast::EvaluationResult& res = *res_w;
+	REQUIRE_EQ(res.type, intlib::detail::type_string_cpp<std::float64_t>);
+	CHECK_EQ(15.0, std::any_cast<std::float64_t>(res.value));
 }
 
 // clang-format off
@@ -154,12 +155,12 @@ TEST_CASE("(3 ^ (1 + 1)) - 1")
 		ale::parser::rule_e::Parse_Expression_Arithmetic
 	);
 
-	const auto res = intlib::ast::interpret_node(ctx, n);
-	CHECK(res);
+	const auto res_w = intlib::ast::interpret_node(ctx, n);
+	REQUIRE(res_w);
 
-	const auto& value = *res;
-	REQUIRE(intlib::detail::holds_cpp_type<std::float64_t>(value));
-	CHECK_EQ(8.0, std::any_cast<std::float64_t>(value));
+	const intlib::ast::EvaluationResult& res = *res_w;
+	REQUIRE_EQ(res.type, intlib::detail::type_string_cpp<std::float64_t>);
+	CHECK_EQ(8.0, std::any_cast<std::float64_t>(res.value));
 }
 
 // clang-format off
@@ -170,12 +171,12 @@ TEST_CASE("10.0 - (1 ^ 3)")
 		ale::parser::rule_e::Parse_Expression_Arithmetic
 	);
 
-	const auto res = intlib::ast::interpret_node(ctx, n);
-	CHECK(res);
+	const auto res_w = intlib::ast::interpret_node(ctx, n);
+	REQUIRE(res_w);
 
-	const auto& value = *res;
-	REQUIRE(intlib::detail::holds_cpp_type<std::float64_t>(value));
-	CHECK_EQ(9.0, std::any_cast<std::float64_t>(value));
+	const intlib::ast::EvaluationResult& res = *res_w;
+	REQUIRE_EQ(res.type, intlib::detail::type_string_cpp<std::float64_t>);
+	CHECK_EQ(9.0, std::any_cast<std::float64_t>(res.value));
 }
 
 // clang-format off
@@ -186,12 +187,12 @@ TEST_CASE("10 - (1 ^ 3.0)")
 		ale::parser::rule_e::Parse_Expression_Arithmetic
 	);
 
-	const auto res = intlib::ast::interpret_node(ctx, n);
-	CHECK(res);
+	const auto res_w = intlib::ast::interpret_node(ctx, n);
+	REQUIRE(res_w);
 
-	const auto& value = *res;
-	REQUIRE(intlib::detail::holds_cpp_type<std::float64_t>(value));
-	CHECK_EQ(9.0, std::any_cast<std::float64_t>(value));
+	const intlib::ast::EvaluationResult& res = *res_w;
+	REQUIRE_EQ(res.type, intlib::detail::type_string_cpp<std::float64_t>);
+	CHECK_EQ(9.0, std::any_cast<std::float64_t>(res.value));
 }
 
 MAIN_TESTS;
