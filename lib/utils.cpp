@@ -126,7 +126,7 @@ build_ast_test(const std::string& s, const ale::parser::rule_e func_name)
 	return std::move(m.node);
 }
 
-intlib::ast::EvaluationResult parse_and_eval(
+intlib::ast::Evaluation parse_and_eval(
 	const std::string& str,
 	const ale::parser::rule_e rule,
 	intlib::ast::EvaluationContext& ctx

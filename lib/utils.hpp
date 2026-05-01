@@ -93,9 +93,10 @@ build_ast_test(const std::string& s, ale::parser::rule_e rule);
 		REQUIRE(mem.variable_exists(var_name_));                               \
 		const auto& var = mem.get_variable(var_name_);                         \
 		CHECK_EQ(var.is_constant, is_constant_);                               \
-		CHECK_EQ(var.type, type_str_);                                         \
-		CHECK(intlib::detail::holds_cpp_type<type_>(var.value_w));             \
-		CHECK_EQ(std::any_cast<type_>(var.value_w), value_);                   \
+		CHECK_EQ(var.ale_type, type_str_);                                     \
+		const auto& wrap = var.wrap;                                           \
+		REQUIRE_EQ(wrap.type, intlib::detail::type_string_cpp<type_>);         \
+		CHECK_EQ(std::any_cast<type_>(wrap.value), value_);                    \
 	}
 
 #define CHECK_VALUELESS_VARIABLE(var_name_, is_constant_, type_str_, type_)    \
@@ -103,11 +104,12 @@ build_ast_test(const std::string& s, ale::parser::rule_e rule);
 		REQUIRE(mem.variable_exists(var_name_));                               \
 		const auto& var = mem.get_variable(var_name_);                         \
 		CHECK_EQ(var.is_constant, is_constant_);                               \
-		CHECK_EQ(var.type, type_str_);                                         \
-		CHECK(intlib::detail::holds_cpp_type<void>(var.value_w));              \
+		CHECK_EQ(var.ale_type, type_str_);                                     \
+		const auto& wrap = var.wrap;                                           \
+		REQUIRE_EQ(wrap.type, intlib::detail::type_string_cpp<void>);          \
 	}
 
-[[nodiscard]] intlib::ast::EvaluationResult parse_and_eval(
+[[nodiscard]] intlib::ast::Evaluation parse_and_eval(
 	const std::string& str,
 	const ale::parser::rule_e rule,
 	intlib::ast::EvaluationContext& ctx
