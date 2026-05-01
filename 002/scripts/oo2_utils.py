@@ -28,7 +28,9 @@ def generate_test_case(f, decls):
         const auto eval_{i} = intlib::ast::interpret_node(ctx, n_{i});
         REQUIRE(eval_{i}.has_value());
 
-        CHECK(intlib::detail::holds_cpp_type<void>(*eval_{i}));
+        const auto& result_{i} = *eval_{i};
+        REQUIRE_EQ(result_{i}.type, intlib::detail::type_string_cpp<void>);
+        REQUIRE_FALSE(result_{i}.value.has_value());
 
         {make_declaration_check(decl)}
         """
