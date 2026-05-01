@@ -24,12 +24,12 @@ def make_test_case_string(f, expression, result, result_type):
     {{
     INTERPRETER_TEST_CASE_BUILD_AST(ale::parser::rule_e::Parse_Expression_Boolean);
 
-    const auto res = intlib::ast::interpret_node(ctx, n);
-    CHECK(res);
+    const auto res_w = intlib::ast::interpret_node(ctx, n);
+    REQUIRE(res_w);
 
-    const auto& value = *res;
-    REQUIRE(intlib::detail::holds_cpp_type<{type}>(value));
-    CHECK_EQ(std::any_cast<{type}>(value), {result});
+    const intlib::ast::EvaluationResult& res = *res_w;
+    REQUIRE_EQ(res.type, intlib::detail::type_string_cpp<{type}>);
+    CHECK_EQ({result}, std::any_cast<{type}>(res.value));
     }}
 
     """

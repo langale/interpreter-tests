@@ -31,7 +31,8 @@
  *
  ********************************************************************/
 
-#include <intlib/detail/any_type.hpp>
+#include <intlib/detail/type_string_cpp.hpp>
+#include <intlib/detail/type_string_ale.hpp>
 #include "lib/utils.hpp"
 
 // clang-format off
@@ -42,12 +43,12 @@ TEST_CASE("1 + 2 < 3 or 4 < 5 + 6")
 		ale::parser::rule_e::Parse_Expression_Boolean
 	);
 
-	const auto res = intlib::ast::interpret_node(ctx, n);
-	CHECK(res);
+	const auto res_w = intlib::ast::interpret_node(ctx, n);
+	REQUIRE(res_w);
 
-	const auto& value = *res;
-	REQUIRE(intlib::detail::holds_cpp_type<bool>(value));
-	CHECK_EQ(std::any_cast<bool>(value), true);
+	const intlib::ast::EvaluationResult& res = *res_w;
+	REQUIRE_EQ(res.type, intlib::detail::type_string_cpp<bool>);
+	CHECK_EQ(true, std::any_cast<bool>(res.value));
 }
 
 // clang-format off
@@ -58,12 +59,12 @@ TEST_CASE("1 - 2 < 3 or 4 < 5 - 6")
 		ale::parser::rule_e::Parse_Expression_Boolean
 	);
 
-	const auto res = intlib::ast::interpret_node(ctx, n);
-	CHECK(res);
+	const auto res_w = intlib::ast::interpret_node(ctx, n);
+	REQUIRE(res_w);
 
-	const auto& value = *res;
-	REQUIRE(intlib::detail::holds_cpp_type<bool>(value));
-	CHECK_EQ(std::any_cast<bool>(value), true);
+	const intlib::ast::EvaluationResult& res = *res_w;
+	REQUIRE_EQ(res.type, intlib::detail::type_string_cpp<bool>);
+	CHECK_EQ(true, std::any_cast<bool>(res.value));
 }
 
 // clang-format off
@@ -74,12 +75,12 @@ TEST_CASE("1 * 2 < 3 or 4 < 5 * 6")
 		ale::parser::rule_e::Parse_Expression_Boolean
 	);
 
-	const auto res = intlib::ast::interpret_node(ctx, n);
-	CHECK(res);
+	const auto res_w = intlib::ast::interpret_node(ctx, n);
+	REQUIRE(res_w);
 
-	const auto& value = *res;
-	REQUIRE(intlib::detail::holds_cpp_type<bool>(value));
-	CHECK_EQ(std::any_cast<bool>(value), true);
+	const intlib::ast::EvaluationResult& res = *res_w;
+	REQUIRE_EQ(res.type, intlib::detail::type_string_cpp<bool>);
+	CHECK_EQ(true, std::any_cast<bool>(res.value));
 }
 
 // clang-format off
@@ -90,12 +91,12 @@ TEST_CASE("1 / 2 < 3 or 4 < 5 / 6")
 		ale::parser::rule_e::Parse_Expression_Boolean
 	);
 
-	const auto res = intlib::ast::interpret_node(ctx, n);
-	CHECK(res);
+	const auto res_w = intlib::ast::interpret_node(ctx, n);
+	REQUIRE(res_w);
 
-	const auto& value = *res;
-	REQUIRE(intlib::detail::holds_cpp_type<bool>(value));
-	CHECK_EQ(std::any_cast<bool>(value), true);
+	const intlib::ast::EvaluationResult& res = *res_w;
+	REQUIRE_EQ(res.type, intlib::detail::type_string_cpp<bool>);
+	CHECK_EQ(true, std::any_cast<bool>(res.value));
 }
 
 // clang-format off
@@ -106,12 +107,12 @@ TEST_CASE("1 ^ 2 < 3 or 4 < 5 ^ 6")
 		ale::parser::rule_e::Parse_Expression_Boolean
 	);
 
-	const auto res = intlib::ast::interpret_node(ctx, n);
-	CHECK(res);
+	const auto res_w = intlib::ast::interpret_node(ctx, n);
+	REQUIRE(res_w);
 
-	const auto& value = *res;
-	REQUIRE(intlib::detail::holds_cpp_type<bool>(value));
-	CHECK_EQ(std::any_cast<bool>(value), true);
+	const intlib::ast::EvaluationResult& res = *res_w;
+	REQUIRE_EQ(res.type, intlib::detail::type_string_cpp<bool>);
+	CHECK_EQ(true, std::any_cast<bool>(res.value));
 }
 
 // clang-format off
@@ -122,12 +123,12 @@ TEST_CASE("1 % 2 < 3 or 4 < 5 % 6")
 		ale::parser::rule_e::Parse_Expression_Boolean
 	);
 
-	const auto res = intlib::ast::interpret_node(ctx, n);
-	CHECK(res);
+	const auto res_w = intlib::ast::interpret_node(ctx, n);
+	REQUIRE(res_w);
 
-	const auto& value = *res;
-	REQUIRE(intlib::detail::holds_cpp_type<bool>(value));
-	CHECK_EQ(std::any_cast<bool>(value), true);
+	const intlib::ast::EvaluationResult& res = *res_w;
+	REQUIRE_EQ(res.type, intlib::detail::type_string_cpp<bool>);
+	CHECK_EQ(true, std::any_cast<bool>(res.value));
 }
 
 MAIN_TESTS;
