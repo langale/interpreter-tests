@@ -114,6 +114,3 @@ build_ast_test(const std::string& s, ale::parser::rule_e rule);
 	const ale::parser::rule_e rule,
 	intlib::ast::EvaluationContext& ctx
 );
-
-[[nodiscard]] std::string
-make_variable_name(std::string_view name, const std::vector<int>& v);

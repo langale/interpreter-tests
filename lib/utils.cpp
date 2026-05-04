@@ -136,13 +136,3 @@ intlib::ast::Evaluation parse_and_eval(
 	auto decl_node = std::move(*declaration);
 	return intlib::ast::interpret_node(ctx, decl_node);
 }
-
-std::string make_variable_name(std::string_view name, const std::vector<int>& v)
-{
-	using namespace std::literals;
-	std::string n{name};
-	for (const int i : v) {
-		n += "_"s + std::to_string(i);
-	}
-	return n;
-}
