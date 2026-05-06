@@ -36,7 +36,7 @@
 #include "lib/utils.hpp"
 
 // clang-format off
-TEST_CASE("const k: u64 = 100; const a_{1} , ... , a_{3}: u64 = 6, 7, 8; const a, d_{1} , ... , d_{5}, b: u64 = 1, k, a_{1} , ... , a_{3}, 40, k;")
+TEST_CASE("const k: u64 = 100; const a_{11} , ... , a_{13}: u64 = 6, 7, 8; const a, d_{1} , ... , d_{5}, b: u64 = 1, k, a_{11} , ... , a_{13}, 40, k;")
 // clang-format on
 {
 	intlib::memory::Memory mem;
@@ -61,7 +61,7 @@ TEST_CASE("const k: u64 = 100; const a_{1} , ... , a_{3}: u64 = 6, 7, 8; const a
 	CHECK_VALUED_VARIABLE("k", true, "u64", uint64_t, 100);
 
 	auto res_1 = build_ast_test(
-		"const a_{1} , ... , a_{3}: u64 = 6, 7, 8;",
+		"const a_{11} , ... , a_{13}: u64 = 6, 7, 8;",
 		ale::parser::rule_e::Parse_Declaration
 	);
 	REQUIRE(res_1.has_value());
@@ -74,13 +74,13 @@ TEST_CASE("const k: u64 = 100; const a_{1} , ... , a_{3}: u64 = 6, 7, 8; const a
 	REQUIRE_EQ(result_1.type, intlib::detail::type_string_cpp<void>);
 	REQUIRE_FALSE(result_1.value.has_value());
 
-	CHECK_VALUED_VARIABLE("a_1", true, "u64", uint64_t, 6);
-	CHECK_VALUED_VARIABLE("a_2", true, "u64", uint64_t, 7);
-	CHECK_VALUED_VARIABLE("a_3", true, "u64", uint64_t, 8);
+	CHECK_VALUED_VARIABLE("a_11", true, "u64", uint64_t, 6);
+	CHECK_VALUED_VARIABLE("a_12", true, "u64", uint64_t, 7);
+	CHECK_VALUED_VARIABLE("a_13", true, "u64", uint64_t, 8);
 
 	auto res_2 = build_ast_test(
-		"const a, d_{1} , ... , d_{5}, b: u64 = 1, k, a_{1} , ... , a_{3}, 40, "
-		"k;",
+		"const a, d_{1} , ... , d_{5}, b: u64 = 1, k, a_{11} , ... , a_{13}, "
+		"40, k;",
 		ale::parser::rule_e::Parse_Declaration
 	);
 	REQUIRE(res_2.has_value());
@@ -103,7 +103,7 @@ TEST_CASE("const k: u64 = 100; const a_{1} , ... , a_{3}: u64 = 6, 7, 8; const a
 }
 
 // clang-format off
-TEST_CASE("const k: u32 = 100; const a_{1} , ... , a_{3}: u32 = 6, 7, 8; const a, d_{1} , ... , d_{5}, b: u32 = 1, k, a_{1} , ... , a_{3}, 40, k;")
+TEST_CASE("const k: u32 = 100; const a_{11} , ... , a_{13}: u32 = 6, 7, 8; const a, d_{1} , ... , d_{5}, b: u32 = 1, k, a_{11} , ... , a_{13}, 40, k;")
 // clang-format on
 {
 	intlib::memory::Memory mem;
@@ -128,7 +128,7 @@ TEST_CASE("const k: u32 = 100; const a_{1} , ... , a_{3}: u32 = 6, 7, 8; const a
 	CHECK_VALUED_VARIABLE("k", true, "u32", uint32_t, 100);
 
 	auto res_1 = build_ast_test(
-		"const a_{1} , ... , a_{3}: u32 = 6, 7, 8;",
+		"const a_{11} , ... , a_{13}: u32 = 6, 7, 8;",
 		ale::parser::rule_e::Parse_Declaration
 	);
 	REQUIRE(res_1.has_value());
@@ -141,13 +141,13 @@ TEST_CASE("const k: u32 = 100; const a_{1} , ... , a_{3}: u32 = 6, 7, 8; const a
 	REQUIRE_EQ(result_1.type, intlib::detail::type_string_cpp<void>);
 	REQUIRE_FALSE(result_1.value.has_value());
 
-	CHECK_VALUED_VARIABLE("a_1", true, "u32", uint32_t, 6);
-	CHECK_VALUED_VARIABLE("a_2", true, "u32", uint32_t, 7);
-	CHECK_VALUED_VARIABLE("a_3", true, "u32", uint32_t, 8);
+	CHECK_VALUED_VARIABLE("a_11", true, "u32", uint32_t, 6);
+	CHECK_VALUED_VARIABLE("a_12", true, "u32", uint32_t, 7);
+	CHECK_VALUED_VARIABLE("a_13", true, "u32", uint32_t, 8);
 
 	auto res_2 = build_ast_test(
-		"const a, d_{1} , ... , d_{5}, b: u32 = 1, k, a_{1} , ... , a_{3}, 40, "
-		"k;",
+		"const a, d_{1} , ... , d_{5}, b: u32 = 1, k, a_{11} , ... , a_{13}, "
+		"40, k;",
 		ale::parser::rule_e::Parse_Declaration
 	);
 	REQUIRE(res_2.has_value());
@@ -170,7 +170,7 @@ TEST_CASE("const k: u32 = 100; const a_{1} , ... , a_{3}: u32 = 6, 7, 8; const a
 }
 
 // clang-format off
-TEST_CASE("const k: u16 = 100; const a_{1} , ... , a_{3}: u16 = 6, 7, 8; const a, d_{1} , ... , d_{5}, b: u16 = 1, k, a_{1} , ... , a_{3}, 40, k;")
+TEST_CASE("const k: u16 = 100; const a_{11} , ... , a_{13}: u16 = 6, 7, 8; const a, d_{1} , ... , d_{5}, b: u16 = 1, k, a_{11} , ... , a_{13}, 40, k;")
 // clang-format on
 {
 	intlib::memory::Memory mem;
@@ -195,7 +195,7 @@ TEST_CASE("const k: u16 = 100; const a_{1} , ... , a_{3}: u16 = 6, 7, 8; const a
 	CHECK_VALUED_VARIABLE("k", true, "u16", uint16_t, 100);
 
 	auto res_1 = build_ast_test(
-		"const a_{1} , ... , a_{3}: u16 = 6, 7, 8;",
+		"const a_{11} , ... , a_{13}: u16 = 6, 7, 8;",
 		ale::parser::rule_e::Parse_Declaration
 	);
 	REQUIRE(res_1.has_value());
@@ -208,13 +208,13 @@ TEST_CASE("const k: u16 = 100; const a_{1} , ... , a_{3}: u16 = 6, 7, 8; const a
 	REQUIRE_EQ(result_1.type, intlib::detail::type_string_cpp<void>);
 	REQUIRE_FALSE(result_1.value.has_value());
 
-	CHECK_VALUED_VARIABLE("a_1", true, "u16", uint16_t, 6);
-	CHECK_VALUED_VARIABLE("a_2", true, "u16", uint16_t, 7);
-	CHECK_VALUED_VARIABLE("a_3", true, "u16", uint16_t, 8);
+	CHECK_VALUED_VARIABLE("a_11", true, "u16", uint16_t, 6);
+	CHECK_VALUED_VARIABLE("a_12", true, "u16", uint16_t, 7);
+	CHECK_VALUED_VARIABLE("a_13", true, "u16", uint16_t, 8);
 
 	auto res_2 = build_ast_test(
-		"const a, d_{1} , ... , d_{5}, b: u16 = 1, k, a_{1} , ... , a_{3}, 40, "
-		"k;",
+		"const a, d_{1} , ... , d_{5}, b: u16 = 1, k, a_{11} , ... , a_{13}, "
+		"40, k;",
 		ale::parser::rule_e::Parse_Declaration
 	);
 	REQUIRE(res_2.has_value());
@@ -237,7 +237,7 @@ TEST_CASE("const k: u16 = 100; const a_{1} , ... , a_{3}: u16 = 6, 7, 8; const a
 }
 
 // clang-format off
-TEST_CASE("const k: u8 = 100; const a_{1} , ... , a_{3}: u8 = 6, 7, 8; const a, d_{1} , ... , d_{5}, b: u8 = 1, k, a_{1} , ... , a_{3}, 40, k;")
+TEST_CASE("const k: u8 = 100; const a_{11} , ... , a_{13}: u8 = 6, 7, 8; const a, d_{1} , ... , d_{5}, b: u8 = 1, k, a_{11} , ... , a_{13}, 40, k;")
 // clang-format on
 {
 	intlib::memory::Memory mem;
@@ -262,7 +262,7 @@ TEST_CASE("const k: u8 = 100; const a_{1} , ... , a_{3}: u8 = 6, 7, 8; const a, 
 	CHECK_VALUED_VARIABLE("k", true, "u8", uint8_t, 100);
 
 	auto res_1 = build_ast_test(
-		"const a_{1} , ... , a_{3}: u8 = 6, 7, 8;",
+		"const a_{11} , ... , a_{13}: u8 = 6, 7, 8;",
 		ale::parser::rule_e::Parse_Declaration
 	);
 	REQUIRE(res_1.has_value());
@@ -275,13 +275,13 @@ TEST_CASE("const k: u8 = 100; const a_{1} , ... , a_{3}: u8 = 6, 7, 8; const a, 
 	REQUIRE_EQ(result_1.type, intlib::detail::type_string_cpp<void>);
 	REQUIRE_FALSE(result_1.value.has_value());
 
-	CHECK_VALUED_VARIABLE("a_1", true, "u8", uint8_t, 6);
-	CHECK_VALUED_VARIABLE("a_2", true, "u8", uint8_t, 7);
-	CHECK_VALUED_VARIABLE("a_3", true, "u8", uint8_t, 8);
+	CHECK_VALUED_VARIABLE("a_11", true, "u8", uint8_t, 6);
+	CHECK_VALUED_VARIABLE("a_12", true, "u8", uint8_t, 7);
+	CHECK_VALUED_VARIABLE("a_13", true, "u8", uint8_t, 8);
 
 	auto res_2 = build_ast_test(
-		"const a, d_{1} , ... , d_{5}, b: u8 = 1, k, a_{1} , ... , a_{3}, 40, "
-		"k;",
+		"const a, d_{1} , ... , d_{5}, b: u8 = 1, k, a_{11} , ... , a_{13}, "
+		"40, k;",
 		ale::parser::rule_e::Parse_Declaration
 	);
 	REQUIRE(res_2.has_value());
@@ -304,7 +304,7 @@ TEST_CASE("const k: u8 = 100; const a_{1} , ... , a_{3}: u8 = 6, 7, 8; const a, 
 }
 
 // clang-format off
-TEST_CASE("const k: i64 = -100; const a_{1} , ... , a_{3}: i64 = -6, -7, -8; const a, d_{1} , ... , d_{5}, b: i64 = -1, k, a_{1} , ... , a_{3}, -40, k;")
+TEST_CASE("const k: i64 = -100; const a_{11} , ... , a_{13}: i64 = -6, -7, -8; const a, d_{1} , ... , d_{5}, b: i64 = -1, k, a_{11} , ... , a_{13}, -40, k;")
 // clang-format on
 {
 	intlib::memory::Memory mem;
@@ -329,7 +329,7 @@ TEST_CASE("const k: i64 = -100; const a_{1} , ... , a_{3}: i64 = -6, -7, -8; con
 	CHECK_VALUED_VARIABLE("k", true, "i64", int64_t, -100);
 
 	auto res_1 = build_ast_test(
-		"const a_{1} , ... , a_{3}: i64 = -6, -7, -8;",
+		"const a_{11} , ... , a_{13}: i64 = -6, -7, -8;",
 		ale::parser::rule_e::Parse_Declaration
 	);
 	REQUIRE(res_1.has_value());
@@ -342,12 +342,12 @@ TEST_CASE("const k: i64 = -100; const a_{1} , ... , a_{3}: i64 = -6, -7, -8; con
 	REQUIRE_EQ(result_1.type, intlib::detail::type_string_cpp<void>);
 	REQUIRE_FALSE(result_1.value.has_value());
 
-	CHECK_VALUED_VARIABLE("a_1", true, "i64", int64_t, -6);
-	CHECK_VALUED_VARIABLE("a_2", true, "i64", int64_t, -7);
-	CHECK_VALUED_VARIABLE("a_3", true, "i64", int64_t, -8);
+	CHECK_VALUED_VARIABLE("a_11", true, "i64", int64_t, -6);
+	CHECK_VALUED_VARIABLE("a_12", true, "i64", int64_t, -7);
+	CHECK_VALUED_VARIABLE("a_13", true, "i64", int64_t, -8);
 
 	auto res_2 = build_ast_test(
-		"const a, d_{1} , ... , d_{5}, b: i64 = -1, k, a_{1} , ... , a_{3}, "
+		"const a, d_{1} , ... , d_{5}, b: i64 = -1, k, a_{11} , ... , a_{13}, "
 		"-40, k;",
 		ale::parser::rule_e::Parse_Declaration
 	);
@@ -371,7 +371,7 @@ TEST_CASE("const k: i64 = -100; const a_{1} , ... , a_{3}: i64 = -6, -7, -8; con
 }
 
 // clang-format off
-TEST_CASE("const k: i32 = -100; const a_{1} , ... , a_{3}: i32 = -6, -7, -8; const a, d_{1} , ... , d_{5}, b: i32 = -1, k, a_{1} , ... , a_{3}, -40, k;")
+TEST_CASE("const k: i32 = -100; const a_{11} , ... , a_{13}: i32 = -6, -7, -8; const a, d_{1} , ... , d_{5}, b: i32 = -1, k, a_{11} , ... , a_{13}, -40, k;")
 // clang-format on
 {
 	intlib::memory::Memory mem;
@@ -396,7 +396,7 @@ TEST_CASE("const k: i32 = -100; const a_{1} , ... , a_{3}: i32 = -6, -7, -8; con
 	CHECK_VALUED_VARIABLE("k", true, "i32", int32_t, -100);
 
 	auto res_1 = build_ast_test(
-		"const a_{1} , ... , a_{3}: i32 = -6, -7, -8;",
+		"const a_{11} , ... , a_{13}: i32 = -6, -7, -8;",
 		ale::parser::rule_e::Parse_Declaration
 	);
 	REQUIRE(res_1.has_value());
@@ -409,12 +409,12 @@ TEST_CASE("const k: i32 = -100; const a_{1} , ... , a_{3}: i32 = -6, -7, -8; con
 	REQUIRE_EQ(result_1.type, intlib::detail::type_string_cpp<void>);
 	REQUIRE_FALSE(result_1.value.has_value());
 
-	CHECK_VALUED_VARIABLE("a_1", true, "i32", int32_t, -6);
-	CHECK_VALUED_VARIABLE("a_2", true, "i32", int32_t, -7);
-	CHECK_VALUED_VARIABLE("a_3", true, "i32", int32_t, -8);
+	CHECK_VALUED_VARIABLE("a_11", true, "i32", int32_t, -6);
+	CHECK_VALUED_VARIABLE("a_12", true, "i32", int32_t, -7);
+	CHECK_VALUED_VARIABLE("a_13", true, "i32", int32_t, -8);
 
 	auto res_2 = build_ast_test(
-		"const a, d_{1} , ... , d_{5}, b: i32 = -1, k, a_{1} , ... , a_{3}, "
+		"const a, d_{1} , ... , d_{5}, b: i32 = -1, k, a_{11} , ... , a_{13}, "
 		"-40, k;",
 		ale::parser::rule_e::Parse_Declaration
 	);
@@ -438,7 +438,7 @@ TEST_CASE("const k: i32 = -100; const a_{1} , ... , a_{3}: i32 = -6, -7, -8; con
 }
 
 // clang-format off
-TEST_CASE("const k: i16 = -100; const a_{1} , ... , a_{3}: i16 = -6, -7, -8; const a, d_{1} , ... , d_{5}, b: i16 = -1, k, a_{1} , ... , a_{3}, -40, k;")
+TEST_CASE("const k: i16 = -100; const a_{11} , ... , a_{13}: i16 = -6, -7, -8; const a, d_{1} , ... , d_{5}, b: i16 = -1, k, a_{11} , ... , a_{13}, -40, k;")
 // clang-format on
 {
 	intlib::memory::Memory mem;
@@ -463,7 +463,7 @@ TEST_CASE("const k: i16 = -100; const a_{1} , ... , a_{3}: i16 = -6, -7, -8; con
 	CHECK_VALUED_VARIABLE("k", true, "i16", int16_t, -100);
 
 	auto res_1 = build_ast_test(
-		"const a_{1} , ... , a_{3}: i16 = -6, -7, -8;",
+		"const a_{11} , ... , a_{13}: i16 = -6, -7, -8;",
 		ale::parser::rule_e::Parse_Declaration
 	);
 	REQUIRE(res_1.has_value());
@@ -476,12 +476,12 @@ TEST_CASE("const k: i16 = -100; const a_{1} , ... , a_{3}: i16 = -6, -7, -8; con
 	REQUIRE_EQ(result_1.type, intlib::detail::type_string_cpp<void>);
 	REQUIRE_FALSE(result_1.value.has_value());
 
-	CHECK_VALUED_VARIABLE("a_1", true, "i16", int16_t, -6);
-	CHECK_VALUED_VARIABLE("a_2", true, "i16", int16_t, -7);
-	CHECK_VALUED_VARIABLE("a_3", true, "i16", int16_t, -8);
+	CHECK_VALUED_VARIABLE("a_11", true, "i16", int16_t, -6);
+	CHECK_VALUED_VARIABLE("a_12", true, "i16", int16_t, -7);
+	CHECK_VALUED_VARIABLE("a_13", true, "i16", int16_t, -8);
 
 	auto res_2 = build_ast_test(
-		"const a, d_{1} , ... , d_{5}, b: i16 = -1, k, a_{1} , ... , a_{3}, "
+		"const a, d_{1} , ... , d_{5}, b: i16 = -1, k, a_{11} , ... , a_{13}, "
 		"-40, k;",
 		ale::parser::rule_e::Parse_Declaration
 	);
@@ -505,7 +505,7 @@ TEST_CASE("const k: i16 = -100; const a_{1} , ... , a_{3}: i16 = -6, -7, -8; con
 }
 
 // clang-format off
-TEST_CASE("const k: i8 = -100; const a_{1} , ... , a_{3}: i8 = -6, -7, -8; const a, d_{1} , ... , d_{5}, b: i8 = -1, k, a_{1} , ... , a_{3}, -40, k;")
+TEST_CASE("const k: i8 = -100; const a_{11} , ... , a_{13}: i8 = -6, -7, -8; const a, d_{1} , ... , d_{5}, b: i8 = -1, k, a_{11} , ... , a_{13}, -40, k;")
 // clang-format on
 {
 	intlib::memory::Memory mem;
@@ -530,7 +530,7 @@ TEST_CASE("const k: i8 = -100; const a_{1} , ... , a_{3}: i8 = -6, -7, -8; const
 	CHECK_VALUED_VARIABLE("k", true, "i8", int8_t, -100);
 
 	auto res_1 = build_ast_test(
-		"const a_{1} , ... , a_{3}: i8 = -6, -7, -8;",
+		"const a_{11} , ... , a_{13}: i8 = -6, -7, -8;",
 		ale::parser::rule_e::Parse_Declaration
 	);
 	REQUIRE(res_1.has_value());
@@ -543,12 +543,12 @@ TEST_CASE("const k: i8 = -100; const a_{1} , ... , a_{3}: i8 = -6, -7, -8; const
 	REQUIRE_EQ(result_1.type, intlib::detail::type_string_cpp<void>);
 	REQUIRE_FALSE(result_1.value.has_value());
 
-	CHECK_VALUED_VARIABLE("a_1", true, "i8", int8_t, -6);
-	CHECK_VALUED_VARIABLE("a_2", true, "i8", int8_t, -7);
-	CHECK_VALUED_VARIABLE("a_3", true, "i8", int8_t, -8);
+	CHECK_VALUED_VARIABLE("a_11", true, "i8", int8_t, -6);
+	CHECK_VALUED_VARIABLE("a_12", true, "i8", int8_t, -7);
+	CHECK_VALUED_VARIABLE("a_13", true, "i8", int8_t, -8);
 
 	auto res_2 = build_ast_test(
-		"const a, d_{1} , ... , d_{5}, b: i8 = -1, k, a_{1} , ... , a_{3}, "
+		"const a, d_{1} , ... , d_{5}, b: i8 = -1, k, a_{11} , ... , a_{13}, "
 		"-40, k;",
 		ale::parser::rule_e::Parse_Declaration
 	);

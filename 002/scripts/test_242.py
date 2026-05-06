@@ -9,9 +9,9 @@ from oo2_utils import *
 a = variable("a")
 b = variable("b")
 
-a_1 = variable("a", [1])
-a_5 = variable("a", [5])
-sA = sequence(a_1, ",", a_5, [variable("a", [i]) for i in range(1, 6)])
+a_11 = variable("a", [11])
+a_15 = variable("a", [15])
+sA = sequence(a_11, ",", a_15, [variable("a", [i]) for i in range(11, 16)])
 
 b_1 = variable("b", [1])
 b_8 = variable("b", [8])
