@@ -7,9 +7,9 @@ from oo2_utils import *
 ################################################################################
 
 
-a = variable("a", [])
-b = variable("b", [])
-c = variable("c", [])
+a = variable("a")
+b = variable("b")
+c = variable("c")
 
 with open("test_003.cpp", "w") as f:
     print_header(f)
