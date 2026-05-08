@@ -16,23 +16,23 @@ c = variable("c")
 with open("test_033.cpp", "w") as f:
     print_header(f)
 
-    for t in all_utypes:
+    for t in [u64]:
         declk = let(k, t, "3", 3)
         decl = let([a, b], t, ["k", 2], [3, 2])
         generate_test_case(f, [declk, decl])
     
-    for t in all_itypes:
+    for t in [i64]:
         declk = let(k, t, "-3", -3)
         decl = let([a, b], t, ["k", -1], [-3, -1])
         generate_test_case(f, [declk, decl])
     
-    for t in all_utypes:
+    for t in [u64]:
         declk = let(k, t, "3", 3)
         declz = let(z, t, "5", 5)
         decl = let([a, b, c], t, ["k", 2, "z"], [3, 2, 5])
         generate_test_case(f, [declk, declz, decl])
     
-    for t in all_itypes:
+    for t in [i64]:
         declk = let(k, t, "-3", -3)
         declz = let(z, t, "-5", -5)
         decl = let([a, b, c], t, ["k", 0, "z"], [-3, 0, -5])

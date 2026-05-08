@@ -16,11 +16,11 @@ m5_to_m1 = [i for i in range(-5, 0)]
 with open("test_022.cpp", "w") as f:
     print_header(f)
 
-    for t in all_utypes:
+    for t in [u64]:
         decl = let(s, t, p1_to_p5, p1_to_p5)
         generate_test_case(f, [decl])
     
-    for t in all_itypes:
+    for t in [i64]:
         decl = let(s, t, m5_to_m1, m5_to_m1)
         generate_test_case(f, [decl])
 

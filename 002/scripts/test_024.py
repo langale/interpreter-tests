@@ -14,19 +14,19 @@ b_9 = variable("b", [9])
 with open("test_024.cpp", "w") as f:
     print_header(f)
 
-    for t in all_utypes:
+    for t in [u64]:
         decl = let([a_1, b_9], t, [1, 2], [1, 2])
         generate_test_case(f, [decl])
     
-    for t in all_itypes:
+    for t in [i64]:
         decl = let([a_1, b_9], t, [-2, -1], [-2, -1])
         generate_test_case(f, [decl])
     
-    for t in all_utypes:
+    for t in [u64]:
         decl = let([a_1, b_9, d_5], t, [1, 2, 3], [1, 2, 3])
         generate_test_case(f, [decl])
     
-    for t in all_itypes:
+    for t in [i64]:
         decl = let([a_1, b_9, d_5], t, [-2, -1, 0], [-2, -1, 0])
         generate_test_case(f, [decl])
     

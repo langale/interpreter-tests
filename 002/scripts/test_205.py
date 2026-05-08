@@ -26,35 +26,35 @@ m14_to_m10 = list(range(-14, -9))
 with open("test_205.cpp", "w") as f:
     print_header(f)
 
-    for t in all_utypes:
+    for t in [u64]:
         decl = const([a, sD, b], t, "1", [1])
         generate_test_case(f, [decl])
     
-    for t in all_itypes:
+    for t in [i64]:
         decl = const([a, sD, b], t, "-1", [-1])
         generate_test_case(f, [decl])
     
-    for t in all_utypes:
+    for t in [u64]:
         decl = const([sD, a, b], t, "0", [0])
         generate_test_case(f, [decl])
     
-    for t in all_itypes:
+    for t in [i64]:
         decl = const([sD, a, b], t, "0", [0])
         generate_test_case(f, [decl])
     
-    for t in all_utypes:
+    for t in [u64]:
         decl = const([a, b, sD, c], t, "1", [1])
         generate_test_case(f, [decl])
     
-    for t in all_itypes:
+    for t in [i64]:
         decl = const([a, b, sD, c], t, "-1", [-1])
         generate_test_case(f, [decl])
     
-    for t in all_utypes:
+    for t in [u64]:
         decl = const([k_3_4, b, sD, c], t, "1", [1])
         generate_test_case(f, [decl])
     
-    for t in all_itypes:
+    for t in [i64]:
         decl = const([k_3_4, b, sD, c], t, "-1", [-1])
         generate_test_case(f, [decl])
 

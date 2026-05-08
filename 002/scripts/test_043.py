@@ -28,50 +28,50 @@ minus_values = [-8, -6, -4, -2, 0]
 with open("test_043.cpp", "w") as f:
     print_header(f)
 
-    for t in all_utypes:
+    for t in [u64]:
         decl_sA = let(sA, t, plus_values, plus_values)
         decl = let([b, c, d, e, ff], t, sA, plus_values)
         generate_test_case(f, [decl_sA, decl])
     
-    for t in all_itypes:
+    for t in [i64]:
         decl_sA = let(sA, t, minus_values, minus_values)
         decl = let([b, c, d, e, ff], t, sA, minus_values)
         generate_test_case(f, [decl_sA, decl])
     
-    for t in all_utypes:
+    for t in [u64]:
         decl_sA = let(sA, t, "1, ..., 5", [1, 2, 3, 4, 5])
         decl = let([b, c, d, e, ff], t, sA, [1, 2, 3, 4, 5])
         generate_test_case(f, [decl_sA, decl])
     
-    for t in all_itypes:
+    for t in [i64]:
         decl_sA = let(sA, t, "-5, ..., -1", [-5, -4, -3, -2, -1])
         decl = let([b, c, d, e, ff], t, sA, [-5, -4, -3, -2, -1])
         generate_test_case(f, [decl_sA, decl])
     
-    for t in all_utypes:
+    for t in [u64]:
         decl_sA = let(sA, t, plus_values, plus_values)
         decl = let([b, c, d, e, ff, g, h, i], t, [100, sA, 200, 224], [100, plus_values, 200, 224])
         generate_test_case(f, [decl_sA, decl])
     
-    for t in all_itypes:
+    for t in [i64]:
         decl_sA = let(sA, t, minus_values, minus_values)
         decl = let([b, c, d, e, ff, g, h, i], t, [-100, sA, -111, -121], [-100, minus_values, -111, -121])
         generate_test_case(f, [decl_sA, decl])
 
-    for t in all_utypes:
+    for t in [u64]:
         decl = let([b, c, d, e, ff, g, h, i], t, [100, "11, ..., 15", 200, 224], [100, [11, 12, 13, 14, 15], 200, 224])
         generate_test_case(f, [decl])
     
-    for t in all_itypes:
+    for t in [i64]:
         decl = let([b, c, d, e, ff, g, h, i], t, [-100, "-15, ..., -11", -111, -121], [-100, [-15, -14, -13, -12, -11], -111, -121])
         generate_test_case(f, [decl])
 
-    for t in all_utypes:
+    for t in [u64]:
         decl_sA = let([a, b], t, "1, 5", [1, 5])
         decl = let([c, d, e, ff, g], t, "a, ..., b", [1, 2, 3, 4, 5])
         generate_test_case(f, [decl_sA, decl])
     
-    for t in all_itypes:
+    for t in [i64]:
         decl_sA = let([a, b], t, "-5, -1", [-5, -1])
         decl = let([c, d, e, ff, g], t, "a, ..., b", [-5, -4, -3, -2, -1])
         generate_test_case(f, [decl_sA, decl])

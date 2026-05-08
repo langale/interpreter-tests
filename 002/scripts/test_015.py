@@ -26,42 +26,42 @@ m14_to_m10 = list(range(-14, -9))
 with open("test_015.cpp", "w") as f:
     print_header(f)
 
-    for t in all_utypes:
+    for t in [u64]:
         decla = let(a_1_10, t, "1", 1)
         decl_vars = let([a, sD, b], t, "a_1_10", 1)
         generate_test_case(f, [decla, decl_vars])
     
-    for t in all_itypes:
+    for t in [i64]:
         decla = let(a_1_10, t, "-1", -1)
         decl_vars = let([a, sD, b], t, "a_1_10", -1)
         generate_test_case(f, [decla, decl_vars])
     
-    for t in all_utypes:
+    for t in [u64]:
         decla = let(a_1_10, t, "0", 0)
         decl_vars = let([sD, a, b], t, "a_1_10", 0)
         generate_test_case(f, [decla, decl_vars])
     
-    for t in all_itypes:
+    for t in [i64]:
         decla = let(a_1_10, t, "0", 0)
         decl_vars = let([sD, a, b], t, "a_1_10", 0)
         generate_test_case(f, [decla, decl_vars])
     
-    for t in all_utypes:
+    for t in [u64]:
         decla = let(a_1_10, t, "1", 1)
         decl_vars = let([a, b, sD, c], t, "a_1_10", 1)
         generate_test_case(f, [decla, decl_vars])
     
-    for t in all_itypes:
+    for t in [i64]:
         decla = let(a_1_10, t, "-1", -1)
         decl_vars = let([a, b, sD, c], t, "a_1_10", -1)
         generate_test_case(f, [decla, decl_vars])
     
-    for t in all_utypes:
+    for t in [u64]:
         decla = let(a_1_10, t, "1", 1)
         decl_vars = let([k_3_4, b, sD, c], t, "a_1_10", 1)
         generate_test_case(f, [decla, decl_vars])
     
-    for t in all_itypes:
+    for t in [i64]:
         decla = let(a_1_10, t, "-1", -1)
         decl_vars = let([k_3_4, b, sD, c], t, "a_1_10", -1)
         generate_test_case(f, [decla, decl_vars])

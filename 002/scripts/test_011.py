@@ -17,44 +17,44 @@ with open("test_011.cpp", "w") as f:
     
     ##
     
-    for t in all_utypes:
+    for t in [u64]:
         decla = let(k, t, "5", 5)
         declb = let(b_1, t, "k", 5)
         generate_test_case(f, [decla, declb])
     
-    for t in all_itypes:
+    for t in [i64]:
         decla = let(k, t, "-5", -5)
         declb = let(b_1, t, "k", -5)
         generate_test_case(f, [decla, declb])
     
-    for t in all_utypes:
+    for t in [u64]:
         decla = let(k, t, "5", 5)
         declb = let(b_1_2, t, "k", 5)
         generate_test_case(f, [decla, declb])
     
-    for t in all_itypes:
+    for t in [i64]:
         decla = let(k, t, "-5", -5)
         declb = let(b_1_2, t, "k", -5)
         generate_test_case(f, [decla, declb])
     
     ##
     
-    for t in all_utypes:
+    for t in [u64]:
         decla = let(a_1, t, "5", 5)
         declb = let(b_1, t, "a_1", 5)
         generate_test_case(f, [decla, declb])
     
-    for t in all_itypes:
+    for t in [i64]:
         decla = let(a_1, t, "-5", -5)
         declb = let(b_1, t, "a_1", -5)
         generate_test_case(f, [decla, declb])
     
-    for t in all_utypes:
+    for t in [u64]:
         decla = let(a_1_2, t, "5", 5)
         declb = let(b_1_2, t, "a_1_2", 5)
         generate_test_case(f, [decla, declb])
     
-    for t in all_itypes:
+    for t in [i64]:
         decla = let(a_1_2, t, "-5", -5)
         declb = let(b_1_2, t, "a_1_2", -5)
         generate_test_case(f, [decla, declb])

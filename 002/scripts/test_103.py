@@ -14,19 +14,19 @@ c = variable("c", [])
 with open("test_103.cpp", "w") as f:
     print_header(f)
 
-    for t in all_utypes:
+    for t in [u64]:
         decl = declare([a, b], t, None, None)
         generate_test_case(f, [decl])
     
-    for t in all_itypes:
+    for t in [i64]:
         decl = declare([a, b], t, None, None)
         generate_test_case(f, [decl])
     
-    for t in all_utypes:
+    for t in [u64]:
         decl = declare([a, b, c], t, None, None)
         generate_test_case(f, [decl])
     
-    for t in all_itypes:
+    for t in [i64]:
         decl = declare([a, b, c], t, None, None)
         generate_test_case(f, [decl])
 

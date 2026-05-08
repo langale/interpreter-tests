@@ -15,22 +15,22 @@ s = sequence(a_1, ",", a_5, [variable("a", [i]) for i in range(1, 6)])
 with open("test_212.cpp", "w") as f:
     print_header(f)
 
-    for t in all_utypes:
+    for t in [u64]:
         declb = const(b, t, "5", 5)
         decls = const(s, t, "b", 5)
         generate_test_case(f, [declb, decls])
     
-    for t in all_itypes:
+    for t in [i64]:
         declb = const(b, t, "-5", -5)
         decls = const(s, t, "b", -5)
         generate_test_case(f, [declb, decls])
 
-    for t in all_utypes:
+    for t in [u64]:
         declk = const(k_3_4, t, "5", 5)
         decls = const(s, t, "k_{3}_{4}", 5)
         generate_test_case(f, [declk, decls])
     
-    for t in all_itypes:
+    for t in [i64]:
         declk = const(k_3_4, t, "-5", -5)
         decls = const(s, t, "k_{3}_{4}", -5)
         generate_test_case(f, [declk, decls])

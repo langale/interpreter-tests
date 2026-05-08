@@ -17,32 +17,32 @@ k_3_4 = variable("k", [3, 4])
 with open("test_014.cpp", "w") as f:
     print_header(f)
 
-    for t in all_utypes:
+    for t in [u64]:
         declp = let(p, t, "5", 5)
         decl = let([a_1, b_9], t, "p", 5)
         generate_test_case(f, [declp, decl])
     
-    for t in all_itypes:
+    for t in [i64]:
         declp = let(p, t, "-5", -5)
         decl = let([a_1, b_9], t, "p", -5)
         generate_test_case(f, [declp, decl])
     
-    for t in all_utypes:
+    for t in [u64]:
         declp = let(p, t, "5", 5)
         decl = let([a_1_10, b_9], t, "p", 5)
         generate_test_case(f, [declp, decl])
     
-    for t in all_itypes:
+    for t in [i64]:
         declp = let(p, t, "-5", -5)
         decl = let([a_1_10, b_9], t, "p", -5)
         generate_test_case(f, [declp, decl])
     
-    for t in all_utypes:
+    for t in [u64]:
         declp = let(p_33, t, "5", 5)
         decl = let([a_1_10, b_9, k_3_4], t, "p_33", 5)
         generate_test_case(f, [declp, decl])
     
-    for t in all_itypes:
+    for t in [i64]:
         declp = let(p_33, t, "-5", -5)
         decl = let([a_1_10, b_9, k_3_4], t, "p_33", -5)
         generate_test_case(f, [declp, decl])

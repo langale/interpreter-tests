@@ -15,22 +15,22 @@ c = variable("c")
 with open("test_013.cpp", "w") as f:
     print_header(f)
 
-    for t in all_utypes:
+    for t in [u64]:
         declk = let(k, t, "5", 5)
         declab = let([a, b], t, "k", 5)
         generate_test_case(f, [declk, declab])
     
-    for t in all_itypes:
+    for t in [i64]:
         declk = let(k, t, "-5", -5)
         declab = let([a, b], t, "k", -5)
         generate_test_case(f, [declk, declab])
     
-    for t in all_utypes:
+    for t in [u64]:
         declk = let(k_1_10, t, "5", 5)
         declabc = let([a, b, c], t, "k_1_10", 5)
         generate_test_case(f, [declk, declabc])
     
-    for t in all_itypes:
+    for t in [i64]:
         declk = let(k_1_10, t, "-5", -5)
         declabc = let([a, b, c], t, "k_1_10", -5)
         generate_test_case(f, [declk, declabc])

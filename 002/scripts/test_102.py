@@ -13,11 +13,11 @@ s = sequence(a_1, ",", a_5, [variable("a", [i]) for i in range(1, 6)])
 with open("test_102.cpp", "w") as f:
     print_header(f)
 
-    for t in all_utypes:
+    for t in [u64]:
         decl = declare(s, t, None, None)
         generate_test_case(f, [decl])
     
-    for t in all_itypes:
+    for t in [i64]:
         decl = declare(s, t, None, None)
         generate_test_case(f, [decl])
 

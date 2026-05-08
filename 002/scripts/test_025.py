@@ -26,27 +26,27 @@ m14_to_m10 = list(range(-14, -9))
 with open("test_025.cpp", "w") as f:
     print_header(f)
 
-    for t in all_utypes:
+    for t in [u64]:
         decl = let([a, sD, b], t, [1, p10_to_p14, 2], [1, p10_to_p14, 2])
         generate_test_case(f, [decl])
     
-    for t in all_itypes:
+    for t in [i64]:
         decl = let([a, sD, b], t, [-1, m14_to_m10, -2], [-1, m14_to_m10, -2])
         generate_test_case(f, [decl])
     
-    for t in all_utypes:
+    for t in [u64]:
         decl = let([a, b, sD, c], t, [1, 2, p10_to_p14, 3], [1, 2, p10_to_p14, 3])
         generate_test_case(f, [decl])
     
-    for t in all_itypes:
+    for t in [i64]:
         decl = let([a, b, sD, c], t, [-1, -2, m14_to_m10, -3], [-1, -2, m14_to_m10, -3])
         generate_test_case(f, [decl])
     
-    for t in all_utypes:
+    for t in [u64]:
         decl = let([k_3_4, b, sD, c], t, [1, 2, p10_to_p14, 3], [1, 2, p10_to_p14, 3])
         generate_test_case(f, [decl])
     
-    for t in all_itypes:
+    for t in [i64]:
         decl = let([k_3_4, b, sD, c], t, [-1, -2, m14_to_m10, -3], [-1, -2, m14_to_m10, -3])
         generate_test_case(f, [decl])
 

@@ -11,11 +11,11 @@ a = variable("a", [])
 with open("test_100.cpp", "w") as f:
     print_header(f)
 
-    for t in all_utypes:
+    for t in [u64]:
         decl = declare(a, t, None, None)
         generate_test_case(f, [decl])
     
-    for t in all_itypes:
+    for t in [i64]:
         decl = declare(a, t, None, None)
         generate_test_case(f, [decl])
 

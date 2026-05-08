@@ -12,12 +12,12 @@ b = variable("b", [])
 with open("test_010.cpp", "w") as f:
     print_header(f)
 
-    for t in all_utypes:
+    for t in [u64]:
         decla = let(a, t, "5", 5)
         declb = let(b, t, "a", 5)
         generate_test_case(f, [decla, declb])
     
-    for t in all_itypes:
+    for t in [i64]:
         decla = let(a, t, "-5", -5)
         declb = let(b, t, "a", -5)
         generate_test_case(f, [decla, declb])

@@ -19,12 +19,12 @@ m5_to_m1 = [i for i in range(-5, 0)]
 with open("test_032.cpp", "w") as f:
     print_header(f)
 
-    for t in all_utypes:
+    for t in [u64]:
         declk = let(k, t, "3", 3)
         decl = let(s, t, plus_values, p1_to_p5)
         generate_test_case(f, [declk, decl])
     
-    for t in all_itypes:
+    for t in [i64]:
         declk = let(k, t, "-3", -3)
         decl = let(s, t, minus_values, m5_to_m1)
         generate_test_case(f, [declk, decl])

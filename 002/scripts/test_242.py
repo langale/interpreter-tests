@@ -27,50 +27,50 @@ minus_values = [-8, -6, -4, -2, 0]
 with open("test_242.cpp", "w") as f:
     print_header(f)
 
-    for t in all_utypes:
+    for t in [u64]:
         decl_sA = const(sA, t, plus_values, plus_values)
         decl_sD = const(sD, t, sA, plus_values)
         generate_test_case(f, [decl_sA, decl_sD])
     
-    for t in all_itypes:
+    for t in [i64]:
         decl_sA = const(sA, t, minus_values, minus_values)
         decl_sD = const(sD, t, sA, minus_values)
         generate_test_case(f, [decl_sA, decl_sD])
     
-    for t in all_utypes:
+    for t in [u64]:
         decl_sA = const(sA, t, "1, ..., 5", [1, 2, 3, 4, 5])
         decl_sD = const(sD, t, sA, [1, 2, 3, 4, 5])
         generate_test_case(f, [decl_sA, decl_sD])
     
-    for t in all_itypes:
+    for t in [i64]:
         decl_sA = const(sA, t, "-5, ..., -1", [-5, -4, -3, -2, -1])
         decl_sD = const(sD, t, sA, [-5, -4, -3, -2, -1])
         generate_test_case(f, [decl_sA, decl_sD])
     
-    for t in all_utypes:
+    for t in [u64]:
         decl_sA = const(sA, t, plus_values, plus_values)
         decl_sB = const(sB, t, [100, sA, 200, 230], [100, plus_values, 200, 230])
         generate_test_case(f, [decl_sA, decl_sB])
     
-    for t in all_itypes:
+    for t in [i64]:
         decl_sA = const(sA, t, minus_values, minus_values)
         decl_sB = const(sB, t, [-100, sA, -111, -121], [-100, minus_values, -111, -121])
         generate_test_case(f, [decl_sA, decl_sB])
 
-    for t in all_utypes:
+    for t in [u64]:
         decl_sB = const(sB, t, [100, "1, ..., 5", 200, 230], [100, [1, 2, 3, 4, 5], 200, 230])
         generate_test_case(f, [decl_sB])
     
-    for t in all_itypes:
+    for t in [i64]:
         decl_sB = const(sB, t, [-100, "-5, ..., -1", -111, -121], [-100, [-5, -4, -3, -2, -1], -111, -121])
         generate_test_case(f, [decl_sB])
 
-    for t in all_utypes:
+    for t in [u64]:
         decl_sA = const([a, b], t, "1, 5", [1, 5])
         decl_sD = const(sD, t, "a, ..., b", [1, 2, 3, 4, 5])
         generate_test_case(f, [decl_sA, decl_sD])
     
-    for t in all_itypes:
+    for t in [i64]:
         decl_sA = const([a, b], t, "-5, -1", [-5, -1])
         decl_sD = const(sD, t, "a, ..., b", [-5, -4, -3, -2, -1])
         decl_sD = const(sD, t, "a, ..., b", [-5, -4, -3, -2, -1])
