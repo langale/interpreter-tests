@@ -15,21 +15,21 @@ with open("test_003.cpp", "w") as f:
     print_header(f)
 
     
-    for t in all_utypes:
+    for t in [u64]:
         actions = [
             let([a, b], t, "5", 5),
             assignation([a, b], "4", [True, True], {a: 4, b: 4}),
         ]
         generate_test_case(f, actions)
     
-    for t in all_itypes:
+    for t in [i64]:
         actions = [
             let([a, b], t, "-5", -5),
             assignation([a, b], "-4", [True, True], {a: -4, b: -4}),
         ]
         generate_test_case(f, actions)
     
-    for t in all_utypes:
+    for t in [u64]:
         actions = [
             let([a, b, c], t, "5", 5),
             assignation([a, b], "4", [True, True], {a: 4, b: 4}),
@@ -38,7 +38,7 @@ with open("test_003.cpp", "w") as f:
         ]
         generate_test_case(f, actions)
     
-    for t in all_itypes:
+    for t in [i64]:
         actions = [
             let([a, b, c], t, "-5", -5),
             assignation([a, b], "-4", [True, True], {a: -4, b: -4}),

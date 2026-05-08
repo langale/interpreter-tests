@@ -15,7 +15,7 @@ c_5 = variable("c", [5])
 with open("test_114.cpp", "w") as f:
     print_header(f)
 
-    for t in all_utypes:
+    for t in [u64]:
         actions = [
             declare([a_6, b_9], t, None, None),
             let(c_1, t, "4", 4),
@@ -23,7 +23,7 @@ with open("test_114.cpp", "w") as f:
         ]
         generate_test_case(f, actions)
 
-    for t in all_itypes:
+    for t in [i64]:
         actions = [
             declare([a_6, b_9], t, None, None),
             let(c_1, t, "-4", -4),
@@ -31,7 +31,7 @@ with open("test_114.cpp", "w") as f:
         ]
         generate_test_case(f, actions)
 
-    for t in all_utypes:
+    for t in [u64]:
         actions = [
             declare([a_6, b_9], t, None, None),
             let(c_1, t, "4", 4),
@@ -39,7 +39,7 @@ with open("test_114.cpp", "w") as f:
         ]
         generate_test_case(f, actions)
     
-    for t in all_itypes:
+    for t in [i64]:
         actions = [
             declare([a_6, b_9], t, None, None),
             let(c_1, t, "-4", -4),

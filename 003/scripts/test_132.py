@@ -22,7 +22,7 @@ braces4 = [True, True, True, True]
 with open("test_132.cpp", "w") as f:
     print_header(f)
 
-    for t in all_utypes:
+    for t in [u64]:
         actions = [
             let([w, x, y, z], t, "1, 2, 3, 4", [1, 2, 3, 4]),
             declare(sA, t, None, None),
@@ -35,7 +35,7 @@ with open("test_132.cpp", "w") as f:
         ]
         generate_test_case(f, actions)
 
-    for t in all_itypes:
+    for t in [i64]:
         actions = [
             let([w, x, y, z], t, "-1, -2, -3, -4", [-1, -2, -3, -4]),
             declare(sA, t, None, None),

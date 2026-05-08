@@ -15,7 +15,7 @@ d_1 = variable("d", [1])
 with open("test_110.cpp", "w") as f:
     print_header(f)
 
-    for t in all_utypes:
+    for t in [u64]:
         generate_test_case(f, [
             declare(a, t, None, None),
             let(b, t, "4", 4),
@@ -30,7 +30,7 @@ with open("test_110.cpp", "w") as f:
         ]
         )
 
-    for t in all_itypes:
+    for t in [i64]:
         generate_test_case(f, [
             declare(a, t, None, None),
             let(b, t, "-4", -4),

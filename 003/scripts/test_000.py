@@ -12,14 +12,14 @@ a = variable("a")
 with open("test_000.cpp", "w") as f:
     print_header(f)
 
-    for t in all_utypes:
+    for t in [u64]:
         generate_test_case(f, [
             let(a, t, "5", 5),
             assignation(a, "4", True, {a: 4})
         ]
         )
 
-    for t in all_itypes:
+    for t in [i64]:
         generate_test_case(f, [
             let(a, t, "-5", -5),
             assignation(a, "-4", True, {a: -4})

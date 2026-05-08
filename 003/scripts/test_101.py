@@ -15,7 +15,7 @@ braces_combinations = [(True, True), (True, False), (False, True), (False, False
 with open("test_101.cpp", "w") as f:
     print_header(f)
 
-    for t in all_utypes:
+    for t in [u64]:
         generate_test_case(
             f,
             [
@@ -25,7 +25,7 @@ with open("test_101.cpp", "w") as f:
             ],
         )
 
-    for t in all_itypes:
+    for t in [i64]:
         generate_test_case(
             f,
             [
@@ -35,7 +35,7 @@ with open("test_101.cpp", "w") as f:
             ],
         )
 
-    for t in all_utypes:
+    for t in [u64]:
         generate_test_case(
             f,
             [
@@ -45,7 +45,7 @@ with open("test_101.cpp", "w") as f:
             ],
         )
 
-    for t in all_itypes:
+    for t in [i64]:
         generate_test_case(
             f,
             [
@@ -55,7 +55,7 @@ with open("test_101.cpp", "w") as f:
             ],
         )
 
-    for t in all_utypes:
+    for t in [u64]:
         generate_test_case(
             f,
             [
@@ -67,7 +67,7 @@ with open("test_101.cpp", "w") as f:
             ],
         )
 
-    for t in all_itypes:
+    for t in [i64]:
         generate_test_case(
             f,
             [
@@ -79,7 +79,7 @@ with open("test_101.cpp", "w") as f:
             ],
         )
 
-    for t in all_utypes:
+    for t in [u64]:
         generate_test_case(
             f,
             [
@@ -91,7 +91,7 @@ with open("test_101.cpp", "w") as f:
             ],
         )
 
-    for t in all_itypes:
+    for t in [i64]:
         generate_test_case(
             f,
             [

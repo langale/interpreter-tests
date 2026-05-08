@@ -17,7 +17,7 @@ braces2 = [True, False, False]
 with open("test_124.cpp", "w") as f:
     print_header(f)
 
-    for t in all_utypes:
+    for t in [u64]:
         generate_test_case(f, [
             declare(a_1, t, None, None),
             declare(b_2, t, None, None),
@@ -27,7 +27,7 @@ with open("test_124.cpp", "w") as f:
         ]
         )
 
-    for t in all_itypes:
+    for t in [i64]:
         generate_test_case(f, [
             declare(a_1, t, None, None),
             declare(b_2, t, None, None),

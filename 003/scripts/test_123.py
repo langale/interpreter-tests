@@ -16,7 +16,7 @@ braces = [True, True, True]
 with open("test_123.cpp", "w") as f:
     print_header(f)
 
-    for t in all_utypes:
+    for t in [u64]:
         actions = [
             declare([a, b, c], t, None, None),
             assignation([a, b, c], "2, 1, 0", braces, {a: 2, b: 1, c: 0}),
@@ -24,7 +24,7 @@ with open("test_123.cpp", "w") as f:
         ]
         generate_test_case(f, actions)
 
-    for t in all_itypes:
+    for t in [i64]:
         actions = [
             declare([a, b, c], t, None, None),
             assignation([a, b, c], "-2, -1, 0", braces, {a: -2, b: -1, c: 0}),

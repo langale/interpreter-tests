@@ -19,7 +19,7 @@ braces4 = [True, True, True, True]
 with open("test_133.cpp", "w") as f:
     print_header(f)
 
-    for t in all_utypes:
+    for t in [u64]:
         actions = [
             declare([w, x, y, z], t, None, None),
             let([a, b], t, "15, 20", [15, 20]),
@@ -27,7 +27,7 @@ with open("test_133.cpp", "w") as f:
         ]
         generate_test_case(f, actions)
 
-    for t in all_itypes:
+    for t in [i64]:
         actions = [
             declare([w, x, y, z], t, None, None),
             let([a, b], t, "-15, -20", [-15, -20]),

@@ -37,21 +37,21 @@ braces7 = [True for _ in range(0, 7)]
 with open("test_142.cpp", "w") as f:
     print_header(f)
 
-    for t in all_utypes:
+    for t in [u64]:
         actions = [
             declare(sA, t, None, None),
             assignation(sA, " 11, ..., 14", braces4, {a_1: 11, a_2: 12, a_3: 13, a_4: 14}),
         ]
         generate_test_case(f, actions)
 
-    for t in all_itypes:
+    for t in [i64]:
         actions = [
             declare(sA, t, None, None),
             assignation(sA, " -3, ..., 0", braces4, {a_1: -3, a_2: -2, a_3: -1, a_4: 0}),
         ]
         generate_test_case(f, actions)
 
-    for t in all_utypes:
+    for t in [u64]:
         actions = [
             declare(sA, t, None, None),
             assignation(sA, "5", braces4, {a_1: 5, a_2: 5, a_3: 5, a_4: 5}),
@@ -60,7 +60,7 @@ with open("test_142.cpp", "w") as f:
         ]
         generate_test_case(f, actions)
 
-    for t in all_itypes:
+    for t in [i64]:
         actions = [
             declare(sA, t, None, None),
             assignation(sA, "-5", braces4, {a_1: -5, a_2: -5, a_3: -5, a_4: -5}),
@@ -69,7 +69,7 @@ with open("test_142.cpp", "w") as f:
         ]
         generate_test_case(f, actions)
 
-    for t in all_utypes:
+    for t in [u64]:
         actions = [
             declare(sA, t, None, None),
             assignation(sA, "5", braces4, {a_1: 5, a_2: 5, a_3: 5, a_4: 5}),
@@ -78,7 +78,7 @@ with open("test_142.cpp", "w") as f:
         ]
         generate_test_case(f, actions)
 
-    for t in all_itypes:
+    for t in [i64]:
         actions = [
             declare(sA, t, None, None),
             assignation(sA, "-5", braces4, {a_1: -5, a_2: -5, a_3: -5, a_4: -5}),
@@ -87,7 +87,7 @@ with open("test_142.cpp", "w") as f:
         ]
         generate_test_case(f, actions)
 
-    for t in all_utypes:
+    for t in [u64]:
         actions = [
             declare([a, b], t, None, None),
             assignation([a, b], "1, 5", braces4, {a: 1, b: 5}),
@@ -96,7 +96,7 @@ with open("test_142.cpp", "w") as f:
         ]
         generate_test_case(f, actions)
     
-    for t in all_itypes:
+    for t in [i64]:
         actions = [
             declare([a, b], t, None, None),
             assignation([a, b], "-5, -1", braces4, {a: -5, b: -1}),

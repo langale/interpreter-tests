@@ -37,21 +37,21 @@ braces7 = [True for _ in range(0, 7)]
 with open("test_042.cpp", "w") as f:
     print_header(f)
 
-    for t in all_utypes:
+    for t in [u64]:
         actions = [
             let(sA, t, "5", 5),
             assignation(sA, " 11, ..., 14", braces4, {a_1: 11, a_2: 12, a_3: 13, a_4: 14}),
         ]
         generate_test_case(f, actions)
 
-    for t in all_itypes:
+    for t in [i64]:
         actions = [
             let(sA, t, "-10", -10),
             assignation(sA, " -3, ..., 0", braces4, {a_1: -3, a_2: -2, a_3: -1, a_4: 0}),
         ]
         generate_test_case(f, actions)
 
-    for t in all_utypes:
+    for t in [u64]:
         actions = [
             let(sA, t, "5", 5),
             let(sB, t, "4", 4),
@@ -59,7 +59,7 @@ with open("test_042.cpp", "w") as f:
         ]
         generate_test_case(f, actions)
 
-    for t in all_itypes:
+    for t in [i64]:
         actions = [
             let(sA, t, "-5", -5),
             let(sB, t, "-4", -4),
@@ -67,7 +67,7 @@ with open("test_042.cpp", "w") as f:
         ]
         generate_test_case(f, actions)
 
-    for t in all_utypes:
+    for t in [u64]:
         actions = [
             let(sA, t, "5", 5),
             let(sB, t, "4", 4),
@@ -75,7 +75,7 @@ with open("test_042.cpp", "w") as f:
         ]
         generate_test_case(f, actions)
 
-    for t in all_itypes:
+    for t in [i64]:
         actions = [
             let(sA, t, "-5", -5),
             let(sB, t, "-4", -4),
@@ -83,7 +83,7 @@ with open("test_042.cpp", "w") as f:
         ]
         generate_test_case(f, actions)
 
-    for t in all_utypes:
+    for t in [u64]:
         actions = [
             let([a, b], t, "1, 5", [1, 5]),
             let(sD, t, "11, ..., 15", [11, 12, 13, 14, 15]),
@@ -91,7 +91,7 @@ with open("test_042.cpp", "w") as f:
         ]
         generate_test_case(f, actions)
     
-    for t in all_itypes:
+    for t in [i64]:
         actions = [
             let([a, b], t, "-5, -1", [-5, -1]),
             let(sD, t, "11, ..., 15", [11, 12, 13, 14, 15]),

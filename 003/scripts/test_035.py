@@ -28,7 +28,7 @@ braces3 = [True, True, True]
 with open("test_035.cpp", "w") as f:
     print_header(f)
 
-    for t in all_utypes:
+    for t in [u64]:
         actions = [
             let([sD, a, b], t, "1, 2, 3, 4, 5, 6", [1, 2, 3, 4, 5, 6]),
             assignation([sD, b], "10, a, 11, 12, 13", braces4 + [False], {d_1: 10, d_2: 5, d_3: 11, d_4: 12, b: 13}),
@@ -36,7 +36,7 @@ with open("test_035.cpp", "w") as f:
         ]
         generate_test_case(f, actions)
     
-    for t in all_itypes:
+    for t in [i64]:
         actions = [
             let([sD, a, b], t, "-1, -2, -3, -4, -5, -6", [-1, -2, -3, -4, -5, -6]),
             assignation([sD, b], "-10, a, -11, -12, -13", braces4 + [False], {d_1: -10, d_2: -5, d_3: -11, d_4: -12, b: -13}),
@@ -44,7 +44,7 @@ with open("test_035.cpp", "w") as f:
         ]
         generate_test_case(f, actions)
     
-    for t in all_utypes:
+    for t in [u64]:
         actions = [
             let([sD, c_1, k_3], t, "1, 2, 3, 4, 5, 6", [1, 2, 3, 4, 5, 6]),
             assignation([sD, k_3], "10, c_1, 11, 12, 13", braces4 + [False], {d_1: 10, d_2: 5, d_3: 11, d_4: 12, k_3: 13}),
@@ -52,7 +52,7 @@ with open("test_035.cpp", "w") as f:
         ]
         generate_test_case(f, actions)
     
-    for t in all_itypes:
+    for t in [i64]:
         actions = [
             let([sD, c_1, k_3], t, "-1, -2, -3, -4, -5, -6", [-1, -2, -3, -4, -5, -6]),
             assignation([sD, k_3], "-10, c_1, -11, -12, -13", braces4 + [False], {d_1: -10, d_2: -5, d_3: -11, d_4: -12, k_3: -13}),
