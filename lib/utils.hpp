@@ -33,6 +33,8 @@
 
 #pragma once
 
+#define DOCTEST_CONFIG_SUPER_FAST_ASSERTS
+#define DOCTEST_CONFIG_NO_MULTITHREADING
 #define DOCTEST_CONFIG_IMPLEMENT
 #include <doctest/doctest.h>
 
