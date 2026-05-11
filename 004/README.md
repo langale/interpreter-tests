@@ -21,6 +21,7 @@ Logical expressions
 - `101`: enumeration of boolean expressions
 - `102`: enumeration of logical expressions
 
+- `110`: Sequences with less operators than indices
 
 ## Simple sequences with expressions
 

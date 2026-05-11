@@ -25,6 +25,7 @@ add_sub_test(021)
 add_sub_test(100)
 add_sub_test(101)
 add_sub_test(102)
+add_sub_test(110)
 
 add_sub_test(200)
 add_sub_test(201)
