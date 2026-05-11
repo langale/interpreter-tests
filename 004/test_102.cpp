@@ -186,7 +186,7 @@ TEST_CASE(
 			false, false, false, false, false,\
 			false, false, false, false, false,\
 			false, false, false, false, false,\
-			false, false, false, false, false;"
+			false, false, false, false, false;",
 		ale::parser::rule_e::Parse_Declaration,
 		ctx
 	);
@@ -225,7 +225,7 @@ TEST_CASE(
 	CHECK_VALUED_VARIABLE("a_5_5", false, "bool", bool, false);
 
 	const auto decl_s = parse_and_eval(
-		"let b_{1}, ..., b_{5}: u64 = (a_{1}_{1} and ... and a_{1}_{5}), ..., (a_{5}_{1} and ... and a_{5}_{5});"
+		"let b_{1}, ..., b_{5}: u64 = (a_{1}_{1} and ... and a_{1}_{5}), ..., (a_{5}_{1} and ... and a_{5}_{5});",
 		ale::parser::rule_e::Parse_Declaration,
 		ctx
 	);
@@ -261,7 +261,7 @@ TEST_CASE(
 			false, false, false, false, false,\
 			false, false, false, false, false,\
 			false, false, false, false, false,\
-			false, false, false, false, false;"
+			false, false, false, false, false;",
 		ale::parser::rule_e::Parse_Declaration,
 		ctx
 	);
@@ -300,7 +300,7 @@ TEST_CASE(
 	CHECK_VALUED_VARIABLE("a_5_5", false, "bool", bool, false);
 
 	const auto decl_s = parse_and_eval(
-		"let b_{1}, ..., b_{5}: u64 = (a_{1}_{1} and ... and a_{5}_{1}), ..., (a_{1}_{5} and ... and a_{5}_{5});"
+		"let b_{1}, ..., b_{5}: u64 = (a_{1}_{1} and ... and a_{5}_{1}), ..., (a_{1}_{5} and ... and a_{5}_{5});",
 		ale::parser::rule_e::Parse_Declaration,
 		ctx
 	);
