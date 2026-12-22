@@ -39,8 +39,8 @@ def print_header(f):
  *
  ********************************************************************/
  
-    # include <intlib/detail/type_string_cpp.hpp>
-    # include <intlib/detail/type_string_ale.hpp>
+    # include <intlib/detail/type-string-cpp.hpp>
+    # include <intlib/detail/type-string-ale.hpp>
     # include "lib/utils.hpp"
  
 """

@@ -7,9 +7,9 @@ message(STATUS "Configuring tests ${test_set_id}")
 message(STATUS "================================")
 
 function(add_sub_test test_id)
-	set(test_name test_${test_set_id}_${test_id})
+	set(test_name test-${test_set_id}-${test_id})
 	
-	add_executable(${test_name} test_${test_id}.cpp)
+	add_executable(${test_name} test-${test_id}.cpp)
 	configure_test(${test_name})
 endfunction(add_sub_test)
 

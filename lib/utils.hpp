@@ -43,7 +43,7 @@
 
 #if defined ALE_LOGGING_MESSAGES
 
-#include <ale/logger/Logger.hpp>
+#include <ale/logger/logger.hpp>
 
 #define MAIN_TESTS                                                             \
 	int main(int argc, char **argv)                                            \
@@ -67,14 +67,14 @@
 
 #endif
 
-#include <ale/parser/utils/rule_enum.hpp>
+#include <ale/parser/utils/rule-enum.hpp>
 
-#include <intlib/memory/Memory.hpp>
-#include <intlib/ast/EvaluationContext.hpp>
-#include <intlib/ast/EvaluationResult.hpp>
+#include <intlib/memory/memory.hpp>
+#include <intlib/ast/evaluation-context.hpp>
+#include <intlib/ast/evaluation-result.hpp>
 #include <intlib/ast/interpretation.hpp>
 
-#include "lib/build_error_enum.hpp"
+#include "lib/build-error-enum.hpp"
 
 [[nodiscard]] std::expected<std::unique_ptr<ale::ast::Node>, build_error_e>
 build_ast_test(const std::string& s, ale::parser::rule_e rule);
