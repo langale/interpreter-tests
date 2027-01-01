@@ -8,7 +8,7 @@ set(INTERPRETER_TESTS_MINOR 99)
 set(INTERPRETER_TESTS_PATCH 99)
 set(INTERPRETER_TESTS_VERSION "${INTERPRETER_TESTS_MAJOR}.${INTERPRETER_TESTS_MINOR}.${INTERPRETER_TESTS_PATCH}")
 
-set(INTERPRETER_TESTS_DIR ${CMAKE_SOURCE_DIR})
+set(INTERPRETER_TESTS_DIR ${CMAKE_CURRENT_SOURCE_DIR})
 message(STATUS "INTERPRETER_TESTS_DIR: ${INTERPRETER_TESTS_DIR}")
 
 # ******************************************************************************
@@ -116,15 +116,15 @@ function(configure_object thing)
 	target_include_directories(${thing} PRIVATE ${INTERPRETER_DIR})
 	target_include_directories(${thing} PRIVATE ${INTERPRETER_TESTS_DIR})
 
-	target_link_libraries(${thing} ${ALE_LIB_DIR}/lib${ALE_LIB_NAME}.so)
-	target_link_libraries(${thing} ${INTERPRETER_LIB_DIR}/lib${INTERPRETER_LIB_NAME}.so)
+	target_link_libraries(${thing} ${ALE_LIB_NAME})
+	target_link_libraries(${thing} ${INTERPRETER_LIB_NAME})
 
 endfunction(configure_object)
 
 function(configure_test executable)
 
 	add_dependencies(${executable} ${INTERPRETER_TESTS_LIB_NAME})
-	target_link_libraries(${executable} ${INTERPRETER_TESTS_UTIL_LIB_DIR}/lib${INTERPRETER_TESTS_LIB_NAME}.so)
+	target_link_libraries(${executable} ${INTERPRETER_TESTS_LIB_NAME})
 
 	configure_object(${executable})
 
@@ -209,18 +209,18 @@ else()
 endif()
 
 message(STATUS "Compile against ALE:")
-set(ALE_LIB_DIR ${ALE_DIR}/${BUILD_TYPE_DIR}/ale)
+set(ALE_LIB_DIR ${CMAKE_BINARY_DIR}/ale/ale)
 message(STATUS "    ALE_DIR:      ${ALE_DIR}")
 message(STATUS "    ALE_LIB_DIR:  ${ALE_LIB_DIR}")
 message(STATUS "    ALE_LIB_NAME: ${ALE_LIB_NAME}")
 
 message(STATUS "Compile against INTERPRETER library:")
-set(INTERPRETER_LIB_DIR ${INTERPRETER_DIR}/${BUILD_TYPE_DIR}/intlib)
+set(INTERPRETER_LIB_DIR ${CMAKE_BINARY_DIR}/interpreter/intlib)
 message(STATUS "    INTERPRETER_DIR:      ${INTERPRETER_DIR}")
 message(STATUS "    INTERPRETER_LIB_DIR:  ${INTERPRETER_LIB_DIR}")
 message(STATUS "    INTERPRETER_LIB_NAME: ${INTERPRETER_LIB_NAME}")
 
-set(INTERPRETER_TESTS_UTIL_LIB_DIR ${INTERPRETER_TESTS_DIR}/${BUILD_TYPE_DIR}/lib)
+set(INTERPRETER_TESTS_UTIL_LIB_DIR ${CMAKE_CURRENT_BINARY_DIR}/lib)
 
 # ******************************************************************************
 # Build-dependent options
